@@ -1,6 +1,7 @@
 {
   "base_key": "leg_press",
   "name_pl": "Wypychanie nogami na suwnicy (leg press)",
+  "short_pl": "Leg press",
   "name_en": "Leg press",
   "aliases": [
     "leg press",
@@ -46,5 +47,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -1,6 +1,7 @@
 {
   "base_key": "barbell_row",
   "name_pl": "Wiosłowanie sztangą",
+  "short_pl": "Wiosłowanie",
   "name_en": "Barbell row",
   "aliases": [
     "wiosłowanie",
@@ -48,5 +49,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

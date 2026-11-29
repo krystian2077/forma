@@ -1,6 +1,7 @@
 {
   "base_key": "overhead_triceps_extension",
   "name_pl": "Prostowanie ramion zza głowy na wyciągu",
+  "short_pl": "Triceps zza głowy",
   "name_en": "Overhead cable triceps extension",
   "aliases": [
     "triceps zza głowy",
@@ -39,5 +40,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

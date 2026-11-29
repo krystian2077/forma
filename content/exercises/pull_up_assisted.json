@@ -1,6 +1,7 @@
 {
   "base_key": "pull_up_assisted",
   "name_pl": "Podciąganie z odciążeniem",
+  "short_pl": "Podciąganie lżejsze",
   "name_en": "Assisted pull-up",
   "aliases": [
     "podciąganie na maszynie",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

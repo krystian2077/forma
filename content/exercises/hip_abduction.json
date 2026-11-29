@@ -1,6 +1,7 @@
 {
   "base_key": "hip_abduction",
   "name_pl": "Odwodzenie nóg na maszynie (hip abduction)",
+  "short_pl": "Hip abduction",
   "name_en": "Hip abduction",
   "aliases": [
     "hip abduction",
@@ -44,5 +45,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

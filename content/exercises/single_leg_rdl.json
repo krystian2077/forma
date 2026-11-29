@@ -1,6 +1,7 @@
 {
   "base_key": "single_leg_rdl",
   "name_pl": "Martwy ciąg rumuński na jednej nodze",
+  "short_pl": "RDL jednonóż",
   "name_en": "Single-leg Romanian deadlift",
   "aliases": [
     "rdl jednonóż",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

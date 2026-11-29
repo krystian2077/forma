@@ -1,6 +1,7 @@
 {
   "base_key": "incline_dumbbell_press",
   "name_pl": "Wyciskanie hantli na skosie",
+  "short_pl": "Hantle na skosie",
   "name_en": "Incline dumbbell press",
   "aliases": [
     "hantle skos",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

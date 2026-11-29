@@ -1,6 +1,7 @@
 {
   "base_key": "hammer_curl",
   "name_pl": "Uginanie młotkowe",
+  "short_pl": "Młotki",
   "name_en": "Hammer curl",
   "aliases": [
     "młotki",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

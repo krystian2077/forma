@@ -1,6 +1,7 @@
 {
   "base_key": "skull_crusher",
   "name_pl": "Wyciskanie francuskie leżąc",
+  "short_pl": "Francuskie",
   "name_en": "Skull crusher",
   "aliases": [
     "francuskie",
@@ -40,5 +41,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

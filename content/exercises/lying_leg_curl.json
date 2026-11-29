@@ -1,6 +1,7 @@
 {
   "base_key": "lying_leg_curl",
   "name_pl": "Uginanie nóg leżąc",
+  "short_pl": "Leg curl leżąc",
   "name_en": "Lying leg curl",
   "aliases": [
     "leg curl leżąc",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

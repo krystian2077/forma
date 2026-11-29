@@ -1,6 +1,7 @@
 {
   "base_key": "walking_lunge",
   "name_pl": "Wykroki chodzone",
+  "short_pl": "Wykroki",
   "name_en": "Walking lunge",
   "aliases": [
     "wykroki",
@@ -44,5 +45,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

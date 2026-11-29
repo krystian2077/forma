@@ -1,6 +1,7 @@
 {
   "base_key": "overhead_press",
   "name_pl": "Wyciskanie sztangi nad głowę (OHP)",
+  "short_pl": "OHP",
   "name_en": "Overhead press",
   "aliases": [
     "ohp",
@@ -45,5 +46,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

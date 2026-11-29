@@ -1,6 +1,7 @@
 {
   "base_key": "dumbbell_shoulder_press",
   "name_pl": "Wyciskanie hantli nad głowę",
+  "short_pl": "Hantle nad głowę",
   "name_en": "Dumbbell shoulder press",
   "aliases": [
     "wyciskanie hantli barki",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

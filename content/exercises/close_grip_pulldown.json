@@ -1,6 +1,7 @@
 {
   "base_key": "close_grip_pulldown",
   "name_pl": "Ściąganie uchwytu wąskiego",
+  "short_pl": "Pulldown wąski",
   "name_en": "Close-grip lat pulldown",
   "aliases": [
     "ściąganie wąskim chwytem",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

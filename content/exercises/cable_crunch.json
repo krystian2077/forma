@@ -1,6 +1,7 @@
 {
   "base_key": "cable_crunch",
   "name_pl": "Spięcia na wyciągu klęcząc",
+  "short_pl": "Brzuch na wyciągu",
   "name_en": "Cable crunch",
   "aliases": [
     "allahy",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -1,6 +1,7 @@
 {
   "base_key": "cable_kickback",
   "name_pl": "Odwodzenie nogi w tył na wyciągu (kickback)",
+  "short_pl": "Kickback",
   "name_en": "Cable kickback",
   "aliases": [
     "kickback",
@@ -45,5 +46,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -1,6 +1,7 @@
 {
   "base_key": "seated_cable_row_v",
   "name_pl": "Przyciąganie uchwytem V",
+  "short_pl": "Przyciąganie V",
   "name_en": "Seated cable row, V-handle",
   "aliases": [
     "przyciąganie V",
@@ -48,5 +49,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

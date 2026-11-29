@@ -1,6 +1,7 @@
 {
   "base_key": "hip_adduction",
   "name_pl": "Przywodzenie nóg na maszynie (hip adduction)",
+  "short_pl": "Hip adduction",
   "name_en": "Hip adduction",
   "aliases": [
     "hip adduction",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -1,6 +1,7 @@
 {
   "base_key": "dumbbell_hip_thrust",
   "name_pl": "Hip thrust z hantlem",
+  "short_pl": "Hip thrust hantel",
   "name_en": "Dumbbell hip thrust",
   "aliases": [
     "hip thrust hantel"
@@ -40,5 +41,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

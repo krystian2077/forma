@@ -1,6 +1,7 @@
 {
   "base_key": "glute_bridge",
   "name_pl": "Unoszenie bioder leżąc (glute bridge)",
+  "short_pl": "Glute bridge",
   "name_en": "Glute bridge",
   "aliases": [
     "glute bridge",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

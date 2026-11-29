@@ -1,6 +1,7 @@
 {
   "base_key": "reverse_pec_deck",
   "name_pl": "Odwrotne rozpiętki na maszynie",
+  "short_pl": "Odwrotny butterfly",
   "name_en": "Reverse pec deck",
   "aliases": [
     "odwrotne rozpiętki",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

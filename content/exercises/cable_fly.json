@@ -1,6 +1,7 @@
 {
   "base_key": "cable_fly",
   "name_pl": "Krzyżowanie linek wyciągu",
+  "short_pl": "Brama",
   "name_en": "Cable fly",
   "aliases": [
     "brama",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -1,6 +1,7 @@
 {
   "base_key": "lateral_raise",
   "name_pl": "Wznosy hantli bokiem",
+  "short_pl": "Wznosy bokiem",
   "name_en": "Dumbbell lateral raise",
   "aliases": [
     "wznosy bokiem",
@@ -44,5 +45,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

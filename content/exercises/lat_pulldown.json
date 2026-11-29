@@ -1,6 +1,7 @@
 {
   "base_key": "lat_pulldown",
   "name_pl": "Ściąganie drążka (lat pulldown)",
+  "short_pl": "Lat pulldown",
   "name_en": "Lat pulldown",
   "aliases": [
     "lat pulldown",
@@ -48,5 +49,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

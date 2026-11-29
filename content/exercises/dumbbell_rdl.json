@@ -1,6 +1,7 @@
 {
   "base_key": "dumbbell_rdl",
   "name_pl": "Martwy ciąg rumuński z hantlami",
+  "short_pl": "RDL z hantlami",
   "name_en": "Dumbbell Romanian deadlift",
   "aliases": [
     "rdl hantle",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

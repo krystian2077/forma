@@ -1,6 +1,7 @@
 {
   "base_key": "hanging_knee_raise",
   "name_pl": "Unoszenie kolan w zwisie",
+  "short_pl": "Kolana w zwisie",
   "name_en": "Hanging knee raise",
   "aliases": [
     "unoszenie kolan",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

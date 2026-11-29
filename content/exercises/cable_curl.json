@@ -1,6 +1,7 @@
 {
   "base_key": "cable_curl",
   "name_pl": "Uginanie ramion na wyciągu",
+  "short_pl": "Biceps wyciąg",
   "name_en": "Cable curl",
   "aliases": [
     "biceps wyciąg",
@@ -41,5 +42,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

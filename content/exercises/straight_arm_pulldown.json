@@ -1,6 +1,7 @@
 {
   "base_key": "straight_arm_pulldown",
   "name_pl": "Ściąganie drążka na prostych ramionach",
+  "short_pl": "Narciarz",
   "name_en": "Straight-arm pulldown",
   "aliases": [
     "narciarz",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

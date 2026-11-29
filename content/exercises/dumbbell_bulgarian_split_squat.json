@@ -1,6 +1,7 @@
 {
   "base_key": "dumbbell_bulgarian_split_squat",
   "name_pl": "Przysiad bułgarski z hantlami",
+  "short_pl": "Bułgarski z hantlami",
   "name_en": "Dumbbell Bulgarian split squat",
   "aliases": [
     "bułgary z hantlami",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

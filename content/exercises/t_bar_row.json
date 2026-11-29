@@ -1,6 +1,7 @@
 {
   "base_key": "t_bar_row",
   "name_pl": "Wiosłowanie półsztangą (T-bar)",
+  "short_pl": "T-bar",
   "name_en": "T-bar row",
   "aliases": [
     "t-bar",
@@ -44,5 +45,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

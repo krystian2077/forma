@@ -1,6 +1,7 @@
 {
   "base_key": "one_arm_dumbbell_row",
   "name_pl": "Wiosłowanie hantlem jednorącz",
+  "short_pl": "Wiosło hantlem",
   "name_en": "One-arm dumbbell row",
   "aliases": [
     "wiosłowanie hantlem",
@@ -44,5 +45,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

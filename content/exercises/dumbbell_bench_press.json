@@ -1,6 +1,7 @@
 {
   "base_key": "dumbbell_bench_press",
   "name_pl": "Wyciskanie hantli leżąc",
+  "short_pl": "Wyciskanie hantli",
   "name_en": "Dumbbell bench press",
   "aliases": [
     "wyciskanie hantli",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

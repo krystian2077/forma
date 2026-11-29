@@ -1,6 +1,7 @@
 {
   "base_key": "romanian_deadlift",
   "name_pl": "Martwy ciąg rumuński (RDL)",
+  "short_pl": "RDL",
   "name_en": "Romanian deadlift",
   "aliases": [
     "rdl",
@@ -46,5 +47,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

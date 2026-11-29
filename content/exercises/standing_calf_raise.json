@@ -1,6 +1,7 @@
 {
   "base_key": "standing_calf_raise",
   "name_pl": "Wspięcia na palce stojąc",
+  "short_pl": "Łydki stojąc",
   "name_en": "Standing calf raise",
   "aliases": [
     "łydki",
@@ -41,5 +42,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

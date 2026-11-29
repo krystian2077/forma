@@ -1,6 +1,7 @@
 {
   "base_key": "preacher_curl",
   "name_pl": "Uginanie ramion na modlitewniku",
+  "short_pl": "Modlitewnik",
   "name_en": "Preacher curl",
   "aliases": [
     "modlitewnik",
@@ -41,5 +42,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }
