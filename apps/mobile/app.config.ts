@@ -13,9 +13,12 @@ const config: ExpoConfig = {
   ios: {
     bundleIdentifier: 'pl.krystianpotaczek.forma',
     supportsTablet: false,
+    usesAppleSignIn: true,
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false,
       CFBundleDevelopmentRegion: 'pl',
+      // Lets the system translate the Sign in with Apple button.
+      CFBundleAllowMixedLocalizations: true,
       // Reanimated runs at 120 Hz on ProMotion displays only with this flag.
       CADisableMinimumFrameDurationOnPhone: true,
     },
@@ -24,6 +27,9 @@ const config: ExpoConfig = {
     'expo-router',
     'expo-font',
     'expo-localization',
+    'expo-sqlite',
+    'expo-secure-store',
+    'expo-apple-authentication',
     [
       'expo-splash-screen',
       { backgroundColor: '#000000', image: './assets/splash.png', imageWidth: 84 },
