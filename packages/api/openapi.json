@@ -1,0 +1,5322 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Forma API",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/v1/auth/apple": {
+      "post": {
+        "operationId": "signInWithApple",
+        "summary": "Sign In With Apple",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignInOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Content Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "account"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppleSignInIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "refreshTokens",
+        "summary": "Refresh",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokensOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Content Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "account"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "signOut",
+        "summary": "Sign Out",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "SignedIn": []
+          }
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "getMe",
+        "summary": "Me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "SignedIn": []
+          }
+        ]
+      }
+    },
+    "/api/v1/account": {
+      "delete": {
+        "operationId": "deleteAccount",
+        "summary": "Delete Account",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "account"
+        ],
+        "security": [
+          {
+            "SignedIn": []
+          }
+        ]
+      }
+    },
+    "/api/v1/sync/push": {
+      "post": {
+        "operationId": "pushChanges",
+        "summary": "Push",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Content Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sync"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SignedIn": []
+          }
+        ]
+      }
+    },
+    "/api/v1/sync/pull": {
+      "get": {
+        "operationId": "pullChanges",
+        "summary": "Pull",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "since",
+            "schema": {
+              "default": 0,
+              "maximum": 9007199254740992,
+              "minimum": 0,
+              "title": "Since",
+              "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "epoch",
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Epoch"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PullOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sync"
+        ],
+        "security": [
+          {
+            "SignedIn": []
+          }
+        ]
+      }
+    },
+    "/api/v1/content/meta": {
+      "get": {
+        "operationId": "getContentMeta",
+        "summary": "Meta",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "content"
+        ],
+        "security": [
+          {
+            "SignedIn": []
+          }
+        ]
+      }
+    },
+    "/api/v1/content/exercises": {
+      "get": {
+        "operationId": "getExercises",
+        "summary": "Exercises",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "since_version",
+            "schema": {
+              "default": 0,
+              "maximum": 2147483647,
+              "minimum": 0,
+              "title": "Since Version",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExercisesOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "content"
+        ],
+        "security": [
+          {
+            "SignedIn": []
+          }
+        ]
+      }
+    },
+    "/api/v1/content/programs": {
+      "get": {
+        "operationId": "getPrograms",
+        "summary": "Programs",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "since_version",
+            "schema": {
+              "default": 0,
+              "maximum": 2147483647,
+              "minimum": 0,
+              "title": "Since Version",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgramsOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "content"
+        ],
+        "security": [
+          {
+            "SignedIn": []
+          }
+        ]
+      }
+    },
+    "/api/v1/plans/share": {
+      "post": {
+        "operationId": "sharePlan",
+        "summary": "Share",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Content Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sharing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShareIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "SignedIn": []
+          }
+        ]
+      }
+    },
+    "/api/v1/plans/share/{token}": {
+      "get": {
+        "operationId": "getSharedPlan",
+        "summary": "Get Shared",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{22}$",
+              "title": "Token",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SharedPlanOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sharing"
+        ]
+      },
+      "delete": {
+        "operationId": "revokeSharedPlan",
+        "summary": "Revoke",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{22}$",
+              "title": "Token",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "sharing"
+        ],
+        "security": [
+          {
+            "SignedIn": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthOut": {
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "HealthOut",
+        "type": "object"
+      },
+      "SignInOut": {
+        "properties": {
+          "access": {
+            "title": "Access",
+            "type": "string"
+          },
+          "refresh": {
+            "title": "Refresh",
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserOut"
+          },
+          "is_new": {
+            "title": "Is New",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "access",
+          "refresh",
+          "user",
+          "is_new"
+        ],
+        "title": "SignInOut",
+        "type": "object"
+      },
+      "UserOut": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "email_relay": {
+            "title": "Email Relay",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "display_name",
+          "email_relay",
+          "created_at"
+        ],
+        "title": "UserOut",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "ErrorOut": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorOut",
+        "type": "object"
+      },
+      "AppleSignInIn": {
+        "additionalProperties": false,
+        "properties": {
+          "identity_token": {
+            "maxLength": 8192,
+            "minLength": 1,
+            "title": "Identity Token",
+            "type": "string"
+          },
+          "authorization_code": {
+            "maxLength": 8192,
+            "minLength": 1,
+            "title": "Authorization Code",
+            "type": "string"
+          },
+          "nonce": {
+            "maxLength": 255,
+            "minLength": 16,
+            "pattern": "^[^\\x00]*$",
+            "title": "Nonce",
+            "type": "string"
+          },
+          "full_name": {
+            "default": "",
+            "maxLength": 100,
+            "pattern": "^[^\\x00]*$",
+            "title": "Full Name",
+            "type": "string"
+          },
+          "device_name": {
+            "default": "",
+            "maxLength": 100,
+            "pattern": "^[^\\x00]*$",
+            "title": "Device Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identity_token",
+          "authorization_code",
+          "nonce"
+        ],
+        "title": "AppleSignInIn",
+        "type": "object"
+      },
+      "TokensOut": {
+        "properties": {
+          "access": {
+            "title": "Access",
+            "type": "string"
+          },
+          "refresh": {
+            "title": "Refresh",
+            "type": "string"
+          }
+        },
+        "required": [
+          "access",
+          "refresh"
+        ],
+        "title": "TokensOut",
+        "type": "object"
+      },
+      "RefreshIn": {
+        "additionalProperties": false,
+        "properties": {
+          "refresh": {
+            "maxLength": 8192,
+            "minLength": 1,
+            "title": "Refresh",
+            "type": "string"
+          }
+        },
+        "required": [
+          "refresh"
+        ],
+        "title": "RefreshIn",
+        "type": "object"
+      },
+      "ChangeRef": {
+        "properties": {
+          "table": {
+            "title": "Table",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "table",
+          "id"
+        ],
+        "title": "ChangeRef",
+        "type": "object"
+      },
+      "PushOut": {
+        "properties": {
+          "accepted": {
+            "items": {
+              "$ref": "#/components/schemas/ChangeRef"
+            },
+            "title": "Accepted",
+            "type": "array"
+          },
+          "rejected": {
+            "items": {
+              "$ref": "#/components/schemas/RejectedChange"
+            },
+            "title": "Rejected",
+            "type": "array"
+          }
+        },
+        "required": [
+          "accepted",
+          "rejected"
+        ],
+        "title": "PushOut",
+        "type": "object"
+      },
+      "RejectedChange": {
+        "properties": {
+          "table": {
+            "title": "Table",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "code": {
+            "$ref": "#/components/schemas/Rejection"
+          }
+        },
+        "required": [
+          "table",
+          "id",
+          "code"
+        ],
+        "title": "RejectedChange",
+        "type": "object"
+      },
+      "Rejection": {
+        "enum": [
+          "stale",
+          "unknown_table",
+          "invalid_payload",
+          "missing_parent",
+          "invalid_id"
+        ],
+        "title": "Rejection",
+        "type": "string"
+      },
+      "ChangeIn": {
+        "additionalProperties": false,
+        "properties": {
+          "table": {
+            "maxLength": 40,
+            "title": "Table",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "upsert",
+              "delete"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "updated_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payload"
+          }
+        },
+        "required": [
+          "table",
+          "id",
+          "op",
+          "updated_at"
+        ],
+        "title": "ChangeIn",
+        "type": "object"
+      },
+      "PushIn": {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/ChangeIn"
+            },
+            "maxItems": 200,
+            "title": "Changes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "changes"
+        ],
+        "title": "PushIn",
+        "type": "object"
+      },
+      "BadgePayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "kind": {
+            "pattern": "^[a-z][A-Za-z0-9_.]{0,99}$",
+            "title": "Kind",
+            "type": "string"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "achieved_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Achieved At",
+            "type": "integer"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          }
+        },
+        "required": [
+          "created_at",
+          "kind",
+          "achieved_at"
+        ],
+        "title": "BadgePayload",
+        "type": "object"
+      },
+      "BadgeRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "badges",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BadgePayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "BadgeRecord",
+        "type": "object"
+      },
+      "BodyMeasurementPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "weight_g": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight G"
+          },
+          "waist_mm": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waist Mm"
+          },
+          "source": {
+            "const": "manual",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "created_at",
+          "date",
+          "source"
+        ],
+        "title": "BodyMeasurementPayload",
+        "type": "object"
+      },
+      "BodyMeasurementRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "body_measurements",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BodyMeasurementPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "BodyMeasurementRecord",
+        "type": "object"
+      },
+      "Ingredient": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name",
+            "type": "string"
+          },
+          "qty": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Qty",
+            "type": "integer"
+          },
+          "unit": {
+            "maxLength": 20,
+            "pattern": "^[^\\x00]*$",
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "qty",
+          "unit"
+        ],
+        "title": "Ingredient",
+        "type": "object"
+      },
+      "JsonValue": {},
+      "LayoutCard": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "pattern": "^[a-z][A-Za-z0-9_.]{0,99}$",
+            "title": "Type",
+            "type": "string"
+          },
+          "size": {
+            "pattern": "^(small|large)$",
+            "title": "Size",
+            "type": "string"
+          },
+          "config": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "title": "Config",
+            "type": "object"
+          }
+        },
+        "required": [
+          "type",
+          "size",
+          "config"
+        ],
+        "title": "LayoutCard",
+        "type": "object"
+      },
+      "PlanDayPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "plan_id": {
+            "format": "uuid",
+            "title": "Plan Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name",
+            "type": "string"
+          },
+          "weekdays": {
+            "items": {
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 7,
+            "title": "Weekdays",
+            "type": "array"
+          },
+          "position": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Position",
+            "type": "integer"
+          },
+          "estimated_minutes": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Minutes"
+          },
+          "rest_default_s": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rest Default S"
+          }
+        },
+        "required": [
+          "created_at",
+          "plan_id",
+          "name",
+          "weekdays",
+          "position"
+        ],
+        "title": "PlanDayPayload",
+        "type": "object"
+      },
+      "PlanDayRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "plan_days",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanDayPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "PlanDayRecord",
+        "type": "object"
+      },
+      "PlanItemPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "plan_day_id": {
+            "format": "uuid",
+            "title": "Plan Day Id",
+            "type": "string"
+          },
+          "exercise_id": {
+            "format": "uuid",
+            "title": "Exercise Id",
+            "type": "string"
+          },
+          "position": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Position",
+            "type": "integer"
+          },
+          "set_type": {
+            "enum": [
+              "weight_reps",
+              "reps_only",
+              "bodyweight",
+              "time",
+              "cardio"
+            ],
+            "title": "Set Type",
+            "type": "string"
+          },
+          "sets": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Sets",
+            "type": "integer"
+          },
+          "reps_min": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps Min"
+          },
+          "reps_max": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps Max"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration S"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "rest_s": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rest S"
+          },
+          "unilateral": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unilateral"
+          },
+          "superset_group": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "pattern": "^[^\\x00]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superset Group"
+          },
+          "warmup_sets": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Warmup Sets",
+            "type": "integer"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "pattern": "^[^\\x00]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "created_at",
+          "plan_day_id",
+          "exercise_id",
+          "position",
+          "set_type",
+          "sets",
+          "warmup_sets"
+        ],
+        "title": "PlanItemPayload",
+        "type": "object"
+      },
+      "PlanItemRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "plan_items",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanItemPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "PlanItemRecord",
+        "type": "object"
+      },
+      "PlanPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "own",
+              "program",
+              "generated",
+              "shared"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "program_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Program Id"
+          },
+          "program_version": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Program Version"
+          },
+          "length_weeks": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Length Weeks"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "archived"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "archived_at": {
+            "anyOf": [
+              {
+                "maximum": 253402300799999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archived At"
+          }
+        },
+        "required": [
+          "created_at",
+          "name",
+          "source",
+          "status"
+        ],
+        "title": "PlanPayload",
+        "type": "object"
+      },
+      "PlanRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "plans",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "PlanRecord",
+        "type": "object"
+      },
+      "ProfilePayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "display_name": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Display Name",
+            "type": "string"
+          },
+          "height_mm": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height Mm"
+          },
+          "birth_year": {
+            "anyOf": [
+              {
+                "maximum": 2100,
+                "minimum": 1900,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Birth Year"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "enum": [
+                  "strength",
+                  "physique",
+                  "fitness"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal"
+          },
+          "weight_unit": {
+            "enum": [
+              "kg",
+              "lb"
+            ],
+            "title": "Weight Unit",
+            "type": "string"
+          },
+          "distance_unit": {
+            "enum": [
+              "km",
+              "mi"
+            ],
+            "title": "Distance Unit",
+            "type": "string"
+          },
+          "locale": {
+            "enum": [
+              "pl",
+              "en",
+              "system"
+            ],
+            "title": "Locale",
+            "type": "string"
+          },
+          "onboarding_step": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Onboarding Step",
+            "type": "string"
+          }
+        },
+        "required": [
+          "created_at",
+          "display_name",
+          "weight_unit",
+          "distance_unit",
+          "locale",
+          "onboarding_step"
+        ],
+        "title": "ProfilePayload",
+        "type": "object"
+      },
+      "ProfileRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "profile",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProfilePayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "ProfileRecord",
+        "type": "object"
+      },
+      "ProposalPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "progression",
+              "plateau",
+              "deload",
+              "review",
+              "missed_day",
+              "swap"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "title": "Payload",
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "accepted",
+              "dismissed",
+              "snoozed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "maximum": 253402300799999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "undo_payload": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/JsonValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Undo Payload"
+          }
+        },
+        "required": [
+          "created_at",
+          "kind",
+          "payload",
+          "status"
+        ],
+        "title": "ProposalPayload",
+        "type": "object"
+      },
+      "ProposalRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "proposals",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProposalPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "ProposalRecord",
+        "type": "object"
+      },
+      "PullOut": {
+        "properties": {
+          "changes": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "badges": "#/components/schemas/BadgeRecord",
+                  "body_measurements": "#/components/schemas/BodyMeasurementRecord",
+                  "exercises": "#/components/schemas/UserExerciseRecord",
+                  "plan_days": "#/components/schemas/PlanDayRecord",
+                  "plan_items": "#/components/schemas/PlanItemRecord",
+                  "plans": "#/components/schemas/PlanRecord",
+                  "profile": "#/components/schemas/ProfileRecord",
+                  "proposals": "#/components/schemas/ProposalRecord",
+                  "recipes": "#/components/schemas/RecipeRecord",
+                  "records": "#/components/schemas/RecordRecord",
+                  "reminders": "#/components/schemas/ReminderRecord",
+                  "screen_layouts": "#/components/schemas/ScreenLayoutRecord",
+                  "session_exercises": "#/components/schemas/SessionExerciseRecord",
+                  "sessions": "#/components/schemas/SessionRecord",
+                  "sets": "#/components/schemas/SetRecord",
+                  "settings": "#/components/schemas/SettingRecord",
+                  "supplement_logs": "#/components/schemas/SupplementLogRecord",
+                  "supplements": "#/components/schemas/SupplementRecord",
+                  "user_exercise_prefs": "#/components/schemas/UserExercisePrefRecord"
+                },
+                "propertyName": "table"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ProfileRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/SettingRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/ScreenLayoutRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/UserExerciseRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/UserExercisePrefRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/PlanRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/PlanDayRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/PlanItemRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/ProposalRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/SessionRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/SessionExerciseRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/SetRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/RecordRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/BadgeRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/BodyMeasurementRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/SupplementRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/SupplementLogRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/RecipeRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/ReminderRecord"
+                }
+              ]
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "cursor": {
+            "title": "Cursor",
+            "type": "integer"
+          },
+          "epoch": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Epoch"
+          },
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "changes",
+          "cursor",
+          "epoch",
+          "has_more"
+        ],
+        "title": "PullOut",
+        "type": "object"
+      },
+      "RecipePayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "title": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Title",
+            "type": "string"
+          },
+          "category": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Category",
+            "type": "string"
+          },
+          "minutes": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Minutes",
+            "type": "integer"
+          },
+          "servings": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "title": "Servings",
+            "type": "integer"
+          },
+          "kcal": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kcal"
+          },
+          "protein_g": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protein G"
+          },
+          "carbs_g": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carbs G"
+          },
+          "fat_g": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fat G"
+          },
+          "ingredients": {
+            "items": {
+              "$ref": "#/components/schemas/Ingredient"
+            },
+            "maxItems": 100,
+            "title": "Ingredients",
+            "type": "array"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/RecipeStep"
+            },
+            "maxItems": 100,
+            "title": "Steps",
+            "type": "array"
+          },
+          "tags": {
+            "items": {
+              "maxLength": 200,
+              "pattern": "^[^\\x00]*$",
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "created_at",
+          "title",
+          "category",
+          "minutes",
+          "servings",
+          "ingredients",
+          "steps",
+          "tags"
+        ],
+        "title": "RecipePayload",
+        "type": "object"
+      },
+      "RecipeRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "recipes",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RecipePayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "RecipeRecord",
+        "type": "object"
+      },
+      "RecipeStep": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "maxLength": 4000,
+            "pattern": "^[^\\x00]*$",
+            "title": "Text",
+            "type": "string"
+          },
+          "timer_s": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timer S"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "RecipeStep",
+        "type": "object"
+      },
+      "RecordPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "exercise_id": {
+            "format": "uuid",
+            "title": "Exercise Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "max_weight",
+              "max_reps_at_weight",
+              "est_1rm",
+              "max_volume_session"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "value": {
+            "maximum": 9007199254740992,
+            "minimum": 0,
+            "title": "Value",
+            "type": "integer"
+          },
+          "reps": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps"
+          },
+          "weight_g": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight G"
+          },
+          "set_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Set Id"
+          },
+          "achieved_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Achieved At",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "created_at",
+          "exercise_id",
+          "kind",
+          "value",
+          "achieved_at"
+        ],
+        "title": "RecordPayload",
+        "type": "object"
+      },
+      "RecordRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "records",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RecordPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "RecordRecord",
+        "type": "object"
+      },
+      "ReminderPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "title": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Title",
+            "type": "string"
+          },
+          "time": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "title": "Time",
+            "type": "string"
+          },
+          "weekdays": {
+            "items": {
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 7,
+            "title": "Weekdays",
+            "type": "array"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "kind": {
+            "enum": [
+              "custom",
+              "supplement"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "ref_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref Id"
+          }
+        },
+        "required": [
+          "created_at",
+          "title",
+          "time",
+          "weekdays",
+          "enabled",
+          "kind"
+        ],
+        "title": "ReminderPayload",
+        "type": "object"
+      },
+      "ReminderRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "reminders",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReminderPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "ReminderRecord",
+        "type": "object"
+      },
+      "ScreenLayoutPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "screen": {
+            "enum": [
+              "home",
+              "history",
+              "plan"
+            ],
+            "title": "Screen",
+            "type": "string"
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/LayoutCard"
+            },
+            "maxItems": 20,
+            "title": "Cards",
+            "type": "array"
+          }
+        },
+        "required": [
+          "created_at",
+          "screen",
+          "cards"
+        ],
+        "title": "ScreenLayoutPayload",
+        "type": "object"
+      },
+      "ScreenLayoutRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "screen_layouts",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScreenLayoutPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "ScreenLayoutRecord",
+        "type": "object"
+      },
+      "SessionExercisePayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "exercise_id": {
+            "format": "uuid",
+            "title": "Exercise Id",
+            "type": "string"
+          },
+          "position": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Position",
+            "type": "integer"
+          },
+          "plan_item_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Item Id"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "boolean"
+          },
+          "swapped_from_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Swapped From Id"
+          },
+          "superset_group": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "pattern": "^[^\\x00]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superset Group"
+          },
+          "set_type": {
+            "enum": [
+              "weight_reps",
+              "reps_only",
+              "bodyweight",
+              "time",
+              "cardio"
+            ],
+            "title": "Set Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "created_at",
+          "session_id",
+          "exercise_id",
+          "position",
+          "skipped",
+          "set_type"
+        ],
+        "title": "SessionExercisePayload",
+        "type": "object"
+      },
+      "SessionExerciseRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "session_exercises",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SessionExercisePayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "SessionExerciseRecord",
+        "type": "object"
+      },
+      "SessionPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "plan_day_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Day Id"
+          },
+          "name_snapshot": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name Snapshot",
+            "type": "string"
+          },
+          "local_date": {
+            "format": "date",
+            "title": "Local Date",
+            "type": "string"
+          },
+          "started_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Started At",
+            "type": "integer"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "maximum": 253402300799999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "finished",
+              "discarded"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "duration_s": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Duration S",
+            "type": "integer"
+          },
+          "total_volume_g": {
+            "maximum": 9007199254740992,
+            "minimum": 0,
+            "title": "Total Volume G",
+            "type": "integer"
+          },
+          "total_sets": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Total Sets",
+            "type": "integer"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "pattern": "^[^\\x00]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "source": {
+            "enum": [
+              "phone",
+              "watch",
+              "web_edit"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "recovery_adjustment": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recovery Adjustment"
+          }
+        },
+        "required": [
+          "created_at",
+          "name_snapshot",
+          "local_date",
+          "started_at",
+          "status",
+          "duration_s",
+          "total_volume_g",
+          "total_sets",
+          "source"
+        ],
+        "title": "SessionPayload",
+        "type": "object"
+      },
+      "SessionRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "sessions",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SessionPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "SessionRecord",
+        "type": "object"
+      },
+      "SetPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "session_exercise_id": {
+            "format": "uuid",
+            "title": "Session Exercise Id",
+            "type": "string"
+          },
+          "position": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Position",
+            "type": "integer"
+          },
+          "side": {
+            "enum": [
+              "both",
+              "left",
+              "right"
+            ],
+            "title": "Side",
+            "type": "string"
+          },
+          "is_warmup": {
+            "title": "Is Warmup",
+            "type": "boolean"
+          },
+          "weight_g": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight G"
+          },
+          "added_weight_g": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Added Weight G"
+          },
+          "assist_g": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assist G"
+          },
+          "reps": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration S"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "incline": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incline"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "completed_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Completed At",
+            "type": "integer"
+          },
+          "rpe": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rpe"
+          }
+        },
+        "required": [
+          "created_at",
+          "session_exercise_id",
+          "position",
+          "side",
+          "is_warmup",
+          "completed_at"
+        ],
+        "title": "SetPayload",
+        "type": "object"
+      },
+      "SetRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "sets",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SetPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "SetRecord",
+        "type": "object"
+      },
+      "SettingPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "key": {
+            "pattern": "^[a-z][A-Za-z0-9_.]{0,99}$",
+            "title": "Key",
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/components/schemas/JsonValue"
+          }
+        },
+        "required": [
+          "created_at",
+          "key",
+          "value"
+        ],
+        "title": "SettingPayload",
+        "type": "object"
+      },
+      "SettingRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "settings",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SettingPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "SettingRecord",
+        "type": "object"
+      },
+      "SupplementLogPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "supplement_id": {
+            "format": "uuid",
+            "title": "Supplement Id",
+            "type": "string"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "taken_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Taken At",
+            "type": "integer"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "created_at",
+          "supplement_id",
+          "date",
+          "taken_at",
+          "skipped"
+        ],
+        "title": "SupplementLogPayload",
+        "type": "object"
+      },
+      "SupplementLogRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "supplement_logs",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SupplementLogPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "SupplementLogRecord",
+        "type": "object"
+      },
+      "SupplementPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name",
+            "type": "string"
+          },
+          "abbr": {
+            "maxLength": 10,
+            "pattern": "^[^\\x00]*$",
+            "title": "Abbr",
+            "type": "string"
+          },
+          "color": {
+            "maxLength": 30,
+            "pattern": "^[^\\x00]*$",
+            "title": "Color",
+            "type": "string"
+          },
+          "dose_value": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Dose Value",
+            "type": "integer"
+          },
+          "dose_unit": {
+            "enum": [
+              "g",
+              "mg",
+              "IU",
+              "caps"
+            ],
+            "title": "Dose Unit",
+            "type": "string"
+          },
+          "time_of_day": {
+            "enum": [
+              "morning",
+              "lunch",
+              "evening",
+              "pre",
+              "post",
+              "custom"
+            ],
+            "title": "Time Of Day",
+            "type": "string"
+          },
+          "time": {
+            "anyOf": [
+              {
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time"
+          },
+          "days": {
+            "enum": [
+              "daily",
+              "training",
+              "weekdays"
+            ],
+            "title": "Days",
+            "type": "string"
+          },
+          "weekdays": {
+            "items": {
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 7,
+            "title": "Weekdays",
+            "type": "array"
+          },
+          "reminder": {
+            "title": "Reminder",
+            "type": "boolean"
+          },
+          "servings_per_pack": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Servings Per Pack"
+          },
+          "servings_left": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Servings Left"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "pattern": "^[^\\x00]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "position": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Position",
+            "type": "integer"
+          },
+          "archived": {
+            "title": "Archived",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "created_at",
+          "name",
+          "abbr",
+          "color",
+          "dose_value",
+          "dose_unit",
+          "time_of_day",
+          "days",
+          "weekdays",
+          "reminder",
+          "position",
+          "archived"
+        ],
+        "title": "SupplementPayload",
+        "type": "object"
+      },
+      "SupplementRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "supplements",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SupplementPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "SupplementRecord",
+        "type": "object"
+      },
+      "UserExercisePayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name",
+            "type": "string"
+          },
+          "equipment": {
+            "enum": [
+              "barbell",
+              "dumbbell",
+              "machine",
+              "cable",
+              "smith",
+              "ez_bar",
+              "bodyweight",
+              "band",
+              "kettlebell",
+              "cardio_machine",
+              "other"
+            ],
+            "title": "Equipment",
+            "type": "string"
+          },
+          "primary_muscles": {
+            "items": {
+              "enum": [
+                "chest",
+                "shoulders_front",
+                "shoulders_side",
+                "shoulders_rear",
+                "biceps",
+                "triceps",
+                "forearms",
+                "abs",
+                "obliques",
+                "lats",
+                "traps",
+                "upper_back",
+                "lower_back",
+                "glutes",
+                "quads",
+                "hamstrings",
+                "adductors",
+                "abductors",
+                "calves"
+              ],
+              "type": "string"
+            },
+            "maxItems": 19,
+            "title": "Primary Muscles",
+            "type": "array"
+          },
+          "secondary_muscles": {
+            "items": {
+              "enum": [
+                "chest",
+                "shoulders_front",
+                "shoulders_side",
+                "shoulders_rear",
+                "biceps",
+                "triceps",
+                "forearms",
+                "abs",
+                "obliques",
+                "lats",
+                "traps",
+                "upper_back",
+                "lower_back",
+                "glutes",
+                "quads",
+                "hamstrings",
+                "adductors",
+                "abductors",
+                "calves"
+              ],
+              "type": "string"
+            },
+            "maxItems": 19,
+            "title": "Secondary Muscles",
+            "type": "array"
+          },
+          "unilateral": {
+            "title": "Unilateral",
+            "type": "boolean"
+          },
+          "default_set_type": {
+            "enum": [
+              "weight_reps",
+              "reps_only",
+              "bodyweight",
+              "time",
+              "cardio"
+            ],
+            "title": "Default Set Type",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "pattern": "^[^\\x00]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "created_at",
+          "name",
+          "equipment",
+          "primary_muscles",
+          "secondary_muscles",
+          "unilateral",
+          "default_set_type"
+        ],
+        "title": "UserExercisePayload",
+        "type": "object"
+      },
+      "UserExercisePrefPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "maximum": 253402300799999,
+            "minimum": 0,
+            "title": "Created At",
+            "type": "integer"
+          },
+          "exercise_id": {
+            "format": "uuid",
+            "title": "Exercise Id",
+            "type": "string"
+          },
+          "machine_note": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "pattern": "^[^\\x00]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Machine Note"
+          },
+          "pinned": {
+            "title": "Pinned",
+            "type": "boolean"
+          },
+          "preferred_substitute_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preferred Substitute Id"
+          }
+        },
+        "required": [
+          "created_at",
+          "exercise_id",
+          "pinned"
+        ],
+        "title": "UserExercisePrefPayload",
+        "type": "object"
+      },
+      "UserExercisePrefRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "user_exercise_prefs",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserExercisePrefPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "UserExercisePrefRecord",
+        "type": "object"
+      },
+      "UserExerciseRecord": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "server_seq": {
+            "title": "Server Seq",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "integer"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "table": {
+            "const": "exercises",
+            "title": "Table",
+            "type": "string"
+          },
+          "payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserExercisePayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "server_seq",
+          "version",
+          "updated_at",
+          "deleted_at",
+          "table",
+          "payload"
+        ],
+        "title": "UserExerciseRecord",
+        "type": "object"
+      },
+      "MetaOut": {
+        "properties": {
+          "exercises": {
+            "title": "Exercises",
+            "type": "integer"
+          },
+          "programs": {
+            "title": "Programs",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "exercises",
+          "programs"
+        ],
+        "title": "MetaOut",
+        "type": "object"
+      },
+      "ExerciseFile": {
+        "additionalProperties": false,
+        "properties": {
+          "base_key": {
+            "pattern": "^[a-z][a-z0-9_]{0,99}$",
+            "title": "Base Key",
+            "type": "string"
+          },
+          "name_pl": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name Pl",
+            "type": "string"
+          },
+          "name_en": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name En",
+            "type": "string"
+          },
+          "aliases": {
+            "default": [],
+            "items": {
+              "maxLength": 4000,
+              "pattern": "^[^\\x00]*$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Aliases",
+            "type": "array"
+          },
+          "equipment": {
+            "enum": [
+              "barbell",
+              "dumbbell",
+              "machine",
+              "cable",
+              "smith",
+              "ez_bar",
+              "bodyweight",
+              "band",
+              "kettlebell",
+              "cardio_machine",
+              "other"
+            ],
+            "title": "Equipment",
+            "type": "string"
+          },
+          "equipment_detail_pl": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "pattern": "^[^\\x00]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Equipment Detail Pl"
+          },
+          "primary_muscles": {
+            "items": {
+              "enum": [
+                "chest",
+                "shoulders_front",
+                "shoulders_side",
+                "shoulders_rear",
+                "biceps",
+                "triceps",
+                "forearms",
+                "abs",
+                "obliques",
+                "lats",
+                "traps",
+                "upper_back",
+                "lower_back",
+                "glutes",
+                "quads",
+                "hamstrings",
+                "adductors",
+                "abductors",
+                "calves"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Primary Muscles",
+            "type": "array"
+          },
+          "secondary_muscles": {
+            "default": [],
+            "items": {
+              "enum": [
+                "chest",
+                "shoulders_front",
+                "shoulders_side",
+                "shoulders_rear",
+                "biceps",
+                "triceps",
+                "forearms",
+                "abs",
+                "obliques",
+                "lats",
+                "traps",
+                "upper_back",
+                "lower_back",
+                "glutes",
+                "quads",
+                "hamstrings",
+                "adductors",
+                "abductors",
+                "calves"
+              ],
+              "type": "string"
+            },
+            "title": "Secondary Muscles",
+            "type": "array"
+          },
+          "mechanic": {
+            "enum": [
+              "compound",
+              "isolation"
+            ],
+            "title": "Mechanic",
+            "type": "string"
+          },
+          "level": {
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "unilateral": {
+            "title": "Unilateral",
+            "type": "boolean"
+          },
+          "default_set_type": {
+            "enum": [
+              "weight_reps",
+              "reps_only",
+              "bodyweight",
+              "time",
+              "cardio"
+            ],
+            "title": "Default Set Type",
+            "type": "string"
+          },
+          "popularity": {
+            "default": 0,
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Popularity",
+            "type": "integer"
+          },
+          "technique_pl": {
+            "$ref": "#/components/schemas/Technique"
+          },
+          "technique_en": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Technique"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "substitutes": {
+            "default": [],
+            "items": {
+              "pattern": "^[a-z][a-z0-9_]{0,99}$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Substitutes",
+            "type": "array"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "pattern": "^[^\\x00]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "source": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Source",
+            "type": "string"
+          },
+          "license": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "License",
+            "type": "string"
+          },
+          "reviewed_by": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "pattern": "^[^\\x00]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed By"
+          },
+          "draft": {
+            "default": false,
+            "title": "Draft",
+            "type": "boolean"
+          },
+          "version": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "base_key",
+          "name_pl",
+          "name_en",
+          "equipment",
+          "primary_muscles",
+          "mechanic",
+          "level",
+          "unilateral",
+          "default_set_type",
+          "technique_pl",
+          "source",
+          "license",
+          "version"
+        ],
+        "title": "ExerciseFile",
+        "type": "object"
+      },
+      "ExerciseItem": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_retired": {
+            "title": "Is Retired",
+            "type": "boolean"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ExerciseFile"
+          }
+        },
+        "required": [
+          "id",
+          "is_retired",
+          "data"
+        ],
+        "title": "ExerciseItem",
+        "type": "object"
+      },
+      "ExercisesOut": {
+        "properties": {
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ExerciseItem"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "version",
+          "items"
+        ],
+        "title": "ExercisesOut",
+        "type": "object"
+      },
+      "Technique": {
+        "additionalProperties": false,
+        "properties": {
+          "start": {
+            "maxLength": 4000,
+            "pattern": "^[^\\x00]*$",
+            "title": "Start",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "maxLength": 4000,
+              "pattern": "^[^\\x00]*$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Steps",
+            "type": "array"
+          },
+          "mistakes": {
+            "items": {
+              "maxLength": 4000,
+              "pattern": "^[^\\x00]*$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Mistakes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "start",
+          "steps",
+          "mistakes"
+        ],
+        "title": "Technique",
+        "type": "object"
+      },
+      "ProgramContentItem": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_retired": {
+            "title": "Is Retired",
+            "type": "boolean"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ProgramFile"
+          }
+        },
+        "required": [
+          "id",
+          "is_retired",
+          "data"
+        ],
+        "title": "ProgramContentItem",
+        "type": "object"
+      },
+      "ProgramDay": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "pattern": "^[a-z][a-z0-9_]{0,99}$",
+            "title": "Key",
+            "type": "string"
+          },
+          "name_pl": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name Pl",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProgramItem"
+            },
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "name_pl",
+          "items"
+        ],
+        "title": "ProgramDay",
+        "type": "object"
+      },
+      "ProgramFile": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "pattern": "^[a-z][a-z0-9_]{0,99}$",
+            "title": "Key",
+            "type": "string"
+          },
+          "version": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "title": "Version",
+            "type": "integer"
+          },
+          "name_pl": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name Pl",
+            "type": "string"
+          },
+          "name_en": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "pattern": "^[^\\x00]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name En"
+          },
+          "subtitle_pl": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Subtitle Pl",
+            "type": "string"
+          },
+          "description_pl": {
+            "maxLength": 4000,
+            "pattern": "^[^\\x00]*$",
+            "title": "Description Pl",
+            "type": "string"
+          },
+          "why_pl": {
+            "maxLength": 4000,
+            "pattern": "^[^\\x00]*$",
+            "title": "Why Pl",
+            "type": "string"
+          },
+          "level": {
+            "enum": [
+              "beginner",
+              "intermediate",
+              "advanced"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "goal": {
+            "enum": [
+              "strength",
+              "physique",
+              "fitness"
+            ],
+            "title": "Goal",
+            "type": "string"
+          },
+          "days_per_week": {
+            "maximum": 7,
+            "minimum": 1,
+            "title": "Days Per Week",
+            "type": "integer"
+          },
+          "length_weeks": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "title": "Length Weeks",
+            "type": "integer"
+          },
+          "equipment": {
+            "items": {
+              "enum": [
+                "barbell",
+                "dumbbell",
+                "machine",
+                "cable",
+                "smith",
+                "ez_bar",
+                "bodyweight",
+                "band",
+                "kettlebell",
+                "cardio_machine",
+                "other"
+              ],
+              "type": "string"
+            },
+            "title": "Equipment",
+            "type": "array"
+          },
+          "suggested_weekdays": {
+            "items": {
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 7,
+            "title": "Suggested Weekdays",
+            "type": "array"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/ProgramDay"
+            },
+            "minItems": 1,
+            "title": "Days",
+            "type": "array"
+          },
+          "progression": {
+            "$ref": "#/components/schemas/Progression"
+          },
+          "weekly_changes": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/WeeklyChange"
+            },
+            "title": "Weekly Changes",
+            "type": "array"
+          },
+          "variants": {
+            "additionalProperties": true,
+            "default": {},
+            "title": "Variants",
+            "type": "object"
+          },
+          "safety_pl": {
+            "maxLength": 4000,
+            "pattern": "^[^\\x00]*$",
+            "title": "Safety Pl",
+            "type": "string"
+          },
+          "tags": {
+            "default": [],
+            "items": {
+              "pattern": "^[a-z][a-z0-9_]{0,99}$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "version",
+          "name_pl",
+          "subtitle_pl",
+          "description_pl",
+          "why_pl",
+          "level",
+          "goal",
+          "days_per_week",
+          "length_weeks",
+          "equipment",
+          "suggested_weekdays",
+          "days",
+          "progression",
+          "safety_pl"
+        ],
+        "title": "ProgramFile",
+        "type": "object"
+      },
+      "ProgramItem": {
+        "additionalProperties": false,
+        "properties": {
+          "exercise": {
+            "pattern": "^[a-z][a-z0-9_]{0,99}$",
+            "title": "Exercise",
+            "type": "string"
+          },
+          "sets": {
+            "maximum": 6,
+            "minimum": 1,
+            "title": "Sets",
+            "type": "integer"
+          },
+          "reps": {
+            "anyOf": [
+              {
+                "items": {
+                  "maximum": 2147483647,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration S"
+          },
+          "rest_s": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rest S"
+          },
+          "unilateral": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unilateral"
+          }
+        },
+        "required": [
+          "exercise",
+          "sets"
+        ],
+        "title": "ProgramItem",
+        "type": "object"
+      },
+      "ProgramsOut": {
+        "properties": {
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProgramContentItem"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "version",
+          "items"
+        ],
+        "title": "ProgramsOut",
+        "type": "object"
+      },
+      "Progression": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "double",
+            "title": "Type",
+            "type": "string"
+          },
+          "rule": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Rule",
+            "type": "string"
+          },
+          "increment": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "enum": [
+                "barbell",
+                "dumbbell",
+                "machine",
+                "cable",
+                "smith",
+                "ez_bar",
+                "bodyweight",
+                "band",
+                "kettlebell",
+                "cardio_machine",
+                "other"
+              ]
+            },
+            "title": "Increment",
+            "type": "object"
+          }
+        },
+        "required": [
+          "type",
+          "rule",
+          "increment"
+        ],
+        "title": "Progression",
+        "type": "object"
+      },
+      "WeeklyChange": {
+        "additionalProperties": false,
+        "properties": {
+          "from_week": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "title": "From Week",
+            "type": "integer"
+          },
+          "change": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Change",
+            "type": "string"
+          },
+          "text_pl": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Text Pl",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_week",
+          "change",
+          "text_pl"
+        ],
+        "title": "WeeklyChange",
+        "type": "object"
+      },
+      "ShareOut": {
+        "properties": {
+          "token": {
+            "title": "Token",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token",
+          "url",
+          "expires_at"
+        ],
+        "title": "ShareOut",
+        "type": "object"
+      },
+      "PlanSnapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name",
+            "type": "string"
+          },
+          "length_weeks": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Length Weeks"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/SharedDay"
+            },
+            "maxItems": 14,
+            "minItems": 1,
+            "title": "Days",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "days"
+        ],
+        "title": "PlanSnapshot",
+        "type": "object"
+      },
+      "ShareIn": {
+        "additionalProperties": false,
+        "properties": {
+          "plan_snapshot": {
+            "$ref": "#/components/schemas/PlanSnapshot"
+          }
+        },
+        "required": [
+          "plan_snapshot"
+        ],
+        "title": "ShareIn",
+        "type": "object"
+      },
+      "SharedDay": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name",
+            "type": "string"
+          },
+          "weekdays": {
+            "items": {
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 7,
+            "title": "Weekdays",
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SharedExercise"
+            },
+            "maxItems": 50,
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "weekdays",
+          "items"
+        ],
+        "title": "SharedDay",
+        "type": "object"
+      },
+      "SharedExercise": {
+        "additionalProperties": false,
+        "properties": {
+          "base_key": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][A-Za-z0-9_.]{0,99}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Key"
+          },
+          "name": {
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name",
+            "type": "string"
+          },
+          "set_type": {
+            "enum": [
+              "weight_reps",
+              "reps_only",
+              "bodyweight",
+              "time",
+              "cardio"
+            ],
+            "title": "Set Type",
+            "type": "string"
+          },
+          "sets": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Sets",
+            "type": "integer"
+          },
+          "reps_min": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps Min"
+          },
+          "reps_max": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps Max"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration S"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "rest_s": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rest S"
+          },
+          "unilateral": {
+            "default": false,
+            "title": "Unilateral",
+            "type": "boolean"
+          },
+          "superset_group": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "pattern": "^[^\\x00]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superset Group"
+          },
+          "warmup_sets": {
+            "default": 0,
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Warmup Sets",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "set_type",
+          "sets"
+        ],
+        "title": "SharedExercise",
+        "type": "object"
+      },
+      "SharedPlanOut": {
+        "properties": {
+          "plan_snapshot": {
+            "$ref": "#/components/schemas/PlanSnapshot"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_snapshot",
+          "expires_at"
+        ],
+        "title": "SharedPlanOut",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "SignedIn": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "servers": []
+}
