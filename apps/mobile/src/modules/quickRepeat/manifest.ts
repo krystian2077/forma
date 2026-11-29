@@ -1,4 +1,5 @@
 import type { ModuleManifest } from '../contract/ModuleManifest';
+import { QuickRepeatButton } from './QuickRepeatButton';
 
 export const quickRepeat: ModuleManifest = {
   id: 'quickRepeat',
@@ -7,4 +8,5 @@ export const quickRepeat: ModuleManifest = {
   isOnByDefault: true,
   presets: ['simple', 'gym', 'all'],
   stage: 'mvp',
+  slots: { 'workout.keypadShortcut': QuickRepeatButton },
 };

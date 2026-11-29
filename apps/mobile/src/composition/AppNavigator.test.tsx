@@ -28,6 +28,8 @@ async function setUp(startsSignedIn: boolean) {
     _layout: Root,
     '(tabs)/index': page('tabs'),
     '(auth)/welcome': page('welcome'),
+    'workout/session': page('workout'),
+    'workout/finish': page('finish'),
     '(dev)/gallery': page('gallery'),
     '(dev)/gallery-sheet': page('sheet'),
   });
@@ -71,6 +73,24 @@ describe('the gates of the app', () => {
     expect(screen.queryByText('gallery')).toBeNull();
     expect(screen.getByText('welcome')).toBeTruthy();
     expect(router.canGoBack()).toBe(false);
+  });
+
+  it('lead from the sheet above a workout back to the tabs', async () => {
+    await setUp(true);
+    await act(async () => router.push('/workout/session'));
+    await act(async () => router.push('/workout/finish'));
+    expect(screen.getByText('finish')).toBeTruthy();
+    await act(async () => router.dismissTo('/'));
+    expect(screen.getByText('tabs')).toBeTruthy();
+    expect(screen.queryByText('workout')).toBeNull();
+  });
+
+  it('close a running workout after signing out', async () => {
+    const { change } = await setUp(true);
+    await act(async () => router.push('/workout/session'));
+    await change(false);
+    expect(screen.queryByText('workout')).toBeNull();
+    expect(screen.getByText('welcome')).toBeTruthy();
   });
 
   it('stay closed to somebody who asks for a screen by its address', async () => {

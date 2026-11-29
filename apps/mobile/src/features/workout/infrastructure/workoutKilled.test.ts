@@ -47,6 +47,14 @@ describe('a killed app', () => {
     expect(createStore().view()?.draft?.cells['both.kg']).toBe('45');
   });
 
+  it('keeps the last digit when the workout is read again in the middle of typing', () => {
+    const { type, store, neverLater } = started();
+    neverLater();
+    type('45');
+    store.reload();
+    expect(store.view()?.draft?.cells['both.kg']).toBe('45');
+  });
+
   it('never finds old numbers in the next set', () => {
     const { type, store, createStore, neverLater } = started();
     type('45');

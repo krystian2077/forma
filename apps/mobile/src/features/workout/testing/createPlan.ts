@@ -6,6 +6,7 @@ type Phone = ReturnType<typeof createLocalDatabase>;
 interface Item {
   readonly key: string;
   readonly sets?: number;
+  readonly rest?: number;
   readonly setType?: 'weight_reps' | 'reps_only' | 'bodyweight' | 'time' | 'cardio';
   readonly isUnilateral?: boolean;
   readonly shortName?: string;
@@ -46,6 +47,7 @@ export function addDay(phone: Phone, id: string, items: readonly Item[]): void {
       sets: item.sets ?? 3,
       reps_min: 8,
       reps_max: 12,
+      rest_s: item.rest ?? null,
       unilateral: item.isUnilateral ?? null,
       warmup_sets: 0,
     });

@@ -160,6 +160,11 @@ Robocze:
 - **R-29. Trening zrobiony w inny dzień wypełnia pierwszy wolny kafelek tego samego treningu** w tym tygodniu [robocza].
 - **R-30. Ciężar, którego nikt nie zmienił, zostaje dokładny** przy edycji serii, nawet gdy klawiatura pokazuje go w przybliżeniu (wpisany w funtach) [robocza].
 
+- **R-31. Trasa `workout/session` zamiast `workout/[sessionId]`** [robocza]: trwający trening jest zawsze jeden, więc identyfikator w adresie mógłby się z nim tylko rozjechać.
+- **R-32. Gdy ćwiczenie jest zrobione, główny przycisk prowadzi dalej** („Dalej: …”, na końcu „Zakończ”) [robocza]: gest przesunięcia nie może być jedyną drogą, a klawiatura nie znika i nie wraca między ćwiczeniami.
+- **R-33. Przerwa trwa po zwinięciu treningu**, kończy się z treningiem, nie rusza po rozgrzewce ani po ostatniej serii treningu [robocza]. Sygnał tylko przy otwartej apce (powiadomienia: Sesja 12).
+- **R-34. Przełączniki modułów w galerii deweloperskiej** do czasu Sesji 8 [robocza].
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

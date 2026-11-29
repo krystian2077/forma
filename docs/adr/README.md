@@ -45,3 +45,4 @@ Format: [MADR](https://adr.github.io/madr/). Product decisions stay in [docs/02]
 | 0039 | [Sentry with an allowlist](0039-sentry-with-an-allowlist.md) | accepted |
 | 0040 | [SVG map of muscles](0040-svg-body-map.md) | accepted |
 | 0041 | [A plain workout store](0041-workout-store.md) | accepted |
+| 0042 | [Screen that stays on](0042-keep-awake.md) | accepted |

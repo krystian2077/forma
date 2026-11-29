@@ -8,6 +8,7 @@ import { DataSection } from './DataSection';
 import { DevPanelSection } from './DevPanelSection';
 import { LibrarySection } from './LibrarySection';
 import { ListsSection } from './ListsSection';
+import { ModulesSection } from './ModulesSection';
 import { SurfacesSection } from './SurfacesSection';
 import { ThemePicker } from './ThemePicker';
 import { TypographySection } from './TypographySection';
@@ -43,6 +44,7 @@ export function GalleryScreen() {
     <ScreenPush title="Galeria" backLabel="Wstecz: Trening">
       <ThemePicker />
       <DevPanelSection />
+      <ModulesSection />
       <LibrarySection />
       <ControlsSection />
       <SurfacesSection />

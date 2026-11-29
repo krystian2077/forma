@@ -36,12 +36,12 @@ CLIENT_KEY = ec.generate_private_key(ec.SECP256R1())
 REVOKED: list[str] = []
 
 
-def identity_token(nonce: str | None = None) -> str:
+def identity_token(nonce: str | None = None, sub: str = "e2e-user") -> str:
     now = int(time.time())
     claims: dict[str, Any] = {
         "iss": "https://appleid.apple.com",
         "aud": "pl.krystianpotaczek.forma",
-        "sub": "e2e-user",
+        "sub": sub,
         "iat": now,
         "exp": now + 600,
     }
@@ -53,9 +53,15 @@ def identity_token(nonce: str | None = None) -> str:
 class FakeApple(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         url = urlsplit(self.path)
-        # The last two are not Apple: they let a test command sign in and break the server.
+        # These are not Apple: they let a test command sign in, get a plan and break the server.
         if url.path == "/identity":
-            self._send(identity_token(parse_qs(url.query)["nonce"][0]).encode())
+            query = parse_qs(url.query)
+            sub = query.get("sub", ["e2e-user"])[0]
+            self._send(identity_token(query["nonce"][0], sub).encode())
+            return
+        if url.path == "/control/seed":
+            seed_plan(parse_qs(url.query)["user"][0])
+            self._answer(None)
             return
         if url.path == "/control/restore-empty":
             restore_empty_backup()
@@ -77,7 +83,10 @@ class FakeApple(BaseHTTPRequestHandler):
             REVOKED.append(form["token"])
             self._answer(None)
         else:
-            self._answer({"refresh_token": "apple-refresh", "id_token": identity_token()})
+            # The code of a test command names the person, the way a real code belongs to one.
+            code = form["code"]
+            sub = "e2e-user" if code == "code" else code
+            self._answer({"refresh_token": "apple-refresh", "id_token": identity_token(sub=sub)})
 
     def _answer(self, body: Any) -> None:
         self._send(json.dumps(body).encode() if body else b"")
@@ -103,12 +112,24 @@ def restore_empty_backup() -> None:
         for table in ("settings", "records", "badges", "recipes", "exercises", "proposals"):
             connection.execute(sql.SQL("TRUNCATE {}").format(sql.Identifier(table)))
         connection.execute("UPDATE sync_syncstate SET last_seq = 0")
-    environment = {**os.environ, "DATABASE_URL": e2e_database()}
-    command = [sys.executable, "manage.py", "start_new_sync_epoch"]
+    manage("start_new_sync_epoch")
+
+
+def seed_plan(user_id: str) -> None:
+    manage(
+        "seed_user_plan", "--user-id", user_id, "--file", "../content/seed/example_5day_plan.json"
+    )
+
+
+def manage(*command: str) -> None:
     subprocess.run(
-        command,
+        [sys.executable, "manage.py", *command],
         cwd=BACKEND,
-        env={**environment, "DJANGO_SETTINGS_MODULE": "config.settings.dev"},
+        env={
+            **os.environ,
+            "DATABASE_URL": e2e_database(),
+            "DJANGO_SETTINGS_MODULE": "config.settings.dev",
+        },
         check=True,
     )
 

@@ -18,6 +18,8 @@ export interface ExercisePlan {
   readonly equipment: string;
   readonly plannedSets: number;
   readonly reps: readonly [number, number] | null;
+  /** Seconds between sets; null when the plan does not say. */
+  readonly rest: number | null;
   /** Null for a kind of set that comes with Session 9. */
   readonly shape: DraftShape | null;
   readonly setType: 'weight_reps' | 'reps_only' | 'bodyweight' | 'time' | 'cardio';

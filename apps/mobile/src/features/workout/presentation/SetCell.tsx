@@ -1,0 +1,104 @@
+import { radius, size } from '@forma/design';
+import { memo, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+import Animated, {
+  cancelAnimation,
+  FadeInDown,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
+
+import { makeStyles, Text, Touchable, useMotion } from '@/ui';
+
+import type { CellKey } from '../domain/setDraft';
+import { useWorkout, useWorkoutStore } from './WorkoutContext';
+
+const BLINK_MS = 500;
+const CURSOR_HEIGHT = 24;
+const EMPTY = '–';
+
+function Cursor() {
+  const styles = useStyles();
+  const opacity = useSharedValue(1);
+  useEffect(() => {
+    const blink = withSequence(
+      withTiming(1, { duration: BLINK_MS }),
+      withTiming(0, { duration: 0 }),
+      withTiming(0, { duration: BLINK_MS }),
+    );
+    opacity.set(withRepeat(blink, -1));
+    return () => cancelAnimation(opacity);
+  }, [opacity]);
+  const style = useAnimatedStyle(() => ({ opacity: opacity.get() }));
+  return <Animated.View style={[styles.cursor, style]} />;
+}
+
+interface DraftCellProps {
+  readonly cell: CellKey;
+  /** Spoken, for example "Seria 2, kilogramy". */
+  readonly label: string;
+}
+
+/** The only part of the screen that a digit draws again. */
+export const DraftCell = memo(function DraftCell({ cell, label }: DraftCellProps) {
+  const { t } = useTranslation();
+  const styles = useStyles();
+  const store = useWorkoutStore();
+  const text = useWorkout((view) => view?.draft?.cells[cell] ?? '');
+  const isActive = useWorkout((view) => view?.draft?.active === cell);
+  return (
+    <Touchable
+      accessibilityLabel={label}
+      accessibilityValue={{ text: text || t('workout.emptyField') }}
+      accessibilityState={{ selected: isActive }}
+      scale="none"
+      onPress={() => store.focus(cell)}
+      style={[styles.cell, isActive && styles.active]}
+    >
+      {text ? <Text variant="setValue">{text}</Text> : null}
+      {!text && isActive ? <Cursor /> : null}
+      {!text && !isActive ? (
+        <Text variant="setValue" color="textQuaternary">
+          {EMPTY}
+        </Text>
+      ) : null}
+    </Touchable>
+  );
+});
+
+/** A saved value snaps into its place; an empty one waits for its turn. */
+export const StillCell = memo(function StillCell({ text }: { readonly text: string | undefined }) {
+  const styles = useStyles();
+  const isFull = useMotion() === 'full';
+  return (
+    <View style={styles.cell}>
+      {text ? (
+        <Animated.View {...(isFull ? { entering: FadeInDown.duration(150) } : {})}>
+          <Text variant="setValue">{text}</Text>
+        </Animated.View>
+      ) : (
+        <Text variant="setValue" color="textQuaternary">
+          {EMPTY}
+        </Text>
+      )}
+    </View>
+  );
+});
+
+const useStyles = makeStyles(({ colors }) => ({
+  cell: {
+    flex: 1,
+    minHeight: size.setCell,
+    borderRadius: radius.field,
+    borderCurve: 'continuous',
+    backgroundColor: colors.fill1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  active: { boxShadow: `0px 0px 0px 2px ${colors.accent}` },
+  cursor: { width: 2, height: CURSOR_HEIGHT, backgroundColor: colors.accent },
+}));

@@ -120,5 +120,132 @@
       "name": "Udostępnianie planu",
       "description": "Wyślij plan linkiem, bez historii"
     }
+  },
+  "close": "Zamknij",
+  "weekday": {
+    "short": {
+      "1": "Pn",
+      "2": "Wt",
+      "3": "Śr",
+      "4": "Czw",
+      "5": "Pt",
+      "6": "Sb",
+      "7": "Nd"
+    },
+    "long": {
+      "1": "poniedziałek",
+      "2": "wtorek",
+      "3": "środa",
+      "4": "czwartek",
+      "5": "piątek",
+      "6": "sobota",
+      "7": "niedziela"
+    }
+  },
+  "workout": {
+    "exercises": {
+      "one": "{{count}} ćwiczenie",
+      "few": "{{count}} ćwiczenia",
+      "many": "{{count}} ćwiczeń"
+    },
+    "sets": {
+      "one": "{{count}} seria",
+      "few": "{{count}} serie",
+      "many": "{{count}} serii"
+    },
+    "today": "dziś",
+    "yesterday": "wczoraj",
+    "daysAgo": "{{count}} dni temu",
+    "last": "ostatnio {{when}}",
+    "todayLabel": "Dziś",
+    "other": "Inny trening",
+    "freeDay": "Dziś wolne",
+    "doneToday": "Zrobione dziś",
+    "start": "Rozpocznij trening",
+    "running": "Trwa trening",
+    "resume": "Wróć do treningu",
+    "thisWeek": "Ten tydzień",
+    "doneOf": "{{done}} z {{all}}",
+    "state": {
+      "done": "zrobiony",
+      "today": "dziś",
+      "open": "przed Tobą"
+    },
+    "choose": "Który trening dziś?",
+    "todayByPlan": "Dziś wg planu",
+    "emptyFields": "Pola serii będą puste — stare wyniki zobaczysz w Historii",
+    "fold": "Zwiń trening",
+    "finish": "Zakończ",
+    "progress": "Postęp treningu",
+    "exerciseOf": "Ćwiczenie {{number}} z {{count}}",
+    "technique": "Technika ćwiczenia",
+    "more": "Więcej",
+    "grid": {
+      "set": "Seria",
+      "side": "Str.",
+      "kg": "kg",
+      "reps": "powt.",
+      "left": "L",
+      "right": "P",
+      "unilateral": "L / P"
+    },
+    "spoken": {
+      "kg": "kilogramy",
+      "reps": "powtórzenia",
+      "left": "lewa strona",
+      "right": "prawa strona",
+      "unilateral": "osobno lewa i prawa strona"
+    },
+    "setNumber": "Seria {{number}}",
+    "editHint": "Dotknij dwukrotnie, żeby poprawić",
+    "emptyField": "puste",
+    "set": "Seria",
+    "warmup": "Rozgrzewka",
+    "addSet": "Dodaj serię",
+    "addWarmup": "Dodaj serię rozgrzewkową",
+    "next": "Dalej: {{name}}",
+    "save": "Zapisz serię",
+    "saveChanges": "Zapisz zmiany",
+    "nextReps": "Dalej: powtórzenia",
+    "nextWeight": "Dalej: ciężar",
+    "nextRight": "Dalej: prawa strona",
+    "comma": "przecinek",
+    "erase": "Usuń znak",
+    "cancel": "Anuluj",
+    "remove": "Usuń serię",
+    "removeLast": "Usuń ostatnią serię",
+    "removed": "Usunięto serię",
+    "undo": "Cofnij",
+    "skip": "Pomiń ćwiczenie",
+    "unskip": "Wróć do ćwiczenia",
+    "skipped": "To ćwiczenie jest pominięte.",
+    "unsupported": "Tego rodzaju serii nie da się jeszcze wpisać.",
+    "swap": "Zamień ćwiczenie",
+    "mistakes": "Częste błędy",
+    "noTechnique": "Do tego ćwiczenia nie ma jeszcze opisu.",
+    "finishTitle": "Zakończyć trening?",
+    "finishNote": "Zapisane serie zostaną w historii.",
+    "finishEmpty": "Nie ma żadnej serii, więc ten trening nie trafi do historii.",
+    "goOn": "Wróć do treningu",
+    "likeSet": "Jak seria {{number}}: {{values}}",
+    "likeLast": "Jak ostatnio: {{values}}",
+    "machine": {
+      "add": "Ustawienie maszyny",
+      "hint": "Dotknij dwukrotnie, żeby zmienić",
+      "title": "Ustawienie maszyny",
+      "placeholder": "Np. siedzisko 4 · wałki na 2",
+      "save": "Zapisz"
+    },
+    "rest": {
+      "title": "Przerwa",
+      "left": "Przerwa, zostało {{time}}",
+      "of": "z {{time}}",
+      "more": "+30 s",
+      "skip": "Pomiń",
+      "fold": "Zwiń przerwę",
+      "then": "Dalej",
+      "next": "{{name}} · seria {{number}}",
+      "vibration": "wibracja na koniec"
+    }
   }
 }

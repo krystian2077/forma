@@ -10,6 +10,7 @@ export const toExercise = (id: string, data: ExerciseData): Exercise => ({
   id: createId(id),
   key: data.base_key,
   namePl: data.name_pl,
+  shortName: data.short_pl ?? data.name_pl,
   nameEn: data.name_en,
   aliases: data.aliases ?? [],
   equipment: data.equipment,

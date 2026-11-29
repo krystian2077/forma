@@ -1,0 +1,48 @@
+import { createContext, useContext, useSyncExternalStore, type ReactNode } from 'react';
+
+import { useToday } from '@/composition/useToday';
+
+import type { WorkoutStore } from '../application/WorkoutStore';
+import type { WorkoutView } from '../application/workoutView';
+import { overviewOf, type Overview } from '../domain/overview';
+import type { Agenda } from '../application/Agenda';
+
+interface WorkoutServices {
+  readonly workout: WorkoutStore;
+  readonly agenda: Agenda;
+}
+
+const WorkoutContext = createContext<WorkoutServices | null>(null);
+
+interface WorkoutProviderProps {
+  readonly services: WorkoutServices | null;
+  readonly children: ReactNode;
+}
+
+export const WorkoutProvider = ({ services, children }: WorkoutProviderProps) => (
+  <WorkoutContext value={services}>{children}</WorkoutContext>
+);
+
+function useServices(): WorkoutServices {
+  const services = useContext(WorkoutContext);
+  if (!services) throw new Error('A workout needs somebody signed in');
+  return services;
+}
+
+export const useWorkoutStore = (): WorkoutStore => useServices().workout;
+
+/**
+ * One part of the running workout. The selector has to return a primitive or an object that stays
+ * the same until it changes: then a digit draws one cell again and not the whole screen.
+ */
+export function useWorkout<Part>(select: (view: WorkoutView | null) => Part): Part {
+  const store = useWorkoutStore();
+  return useSyncExternalStore(store.subscribe, () => select(store.view()));
+}
+
+export function useOverview(): Overview {
+  const { agenda } = useServices();
+  const { days, sessions } = useSyncExternalStore(agenda.subscribe, agenda.get);
+  const today = useToday();
+  return overviewOf({ today, days, sessions });
+}

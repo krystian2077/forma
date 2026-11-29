@@ -20,13 +20,35 @@ jest.mock('@shopify/react-native-skia', () => ({
   DashPathEffect: 'DashPathEffect',
   Line: 'Line',
   Path: 'Path',
+  Skia: {
+    PathBuilder: { Make: () => ({ addArc: () => undefined, build: () => null }) },
+    XYWHRect: () => null,
+  },
   useCanvasRef: () => ({ current: null }),
   vec: (x, y) => ({ x, y }),
+}));
+// Its gestures need the UI runtime of a phone.
+jest.mock('react-native-gesture-handler', () => {
+  const pan = new Proxy({}, { get: () => () => pan });
+  return {
+    Gesture: { Pan: () => pan },
+    GestureDetector: ({ children }) => children,
+    GestureHandlerRootView: 'GestureHandlerRootView',
+  };
+});
+jest.mock('expo-keep-awake', () => ({
+  activateKeepAwakeAsync: () => Promise.resolve(),
+  deactivateKeepAwake: () => Promise.resolve(),
 }));
 jest.mock('react-native-svg', () => ({ __esModule: true, default: 'Svg', Path: 'Path' }));
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 54, right: 0, bottom: 34, left: 0 }),
 }));
 jest.mock('expo-router', () => ({
-  useRouter: () => ({ back: () => undefined, push: () => undefined }),
+  useRouter: () => ({
+    back: () => undefined,
+    push: () => undefined,
+    replace: () => undefined,
+    dismissTo: () => undefined,
+  }),
 }));

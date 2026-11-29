@@ -20,7 +20,7 @@ import {
   type ExerciseState,
 } from './exerciseState';
 import { LastValues, loadRunning, ProgressKeeper } from './progress';
-import type { PrimaryResult, Undo, WorkoutDependencies } from './workoutContract';
+import type { PrimaryResult, SavedEvent, Undo, WorkoutDependencies } from './workoutContract';
 import {
   createView,
   nextIndex,
@@ -38,6 +38,7 @@ export class WorkoutStore {
   private readonly keeper: ProgressKeeper;
   private readonly last: LastValues;
   private readonly listeners = new Set<() => void>();
+  private readonly savedListeners = new Set<(event: SavedEvent) => void>();
 
   constructor(private readonly deps: WorkoutDependencies) {
     this.last = new LastValues(deps.repository);
@@ -50,6 +51,11 @@ export class WorkoutStore {
   readonly subscribe = (listener: () => void): (() => void) => {
     this.listeners.add(listener);
     return () => void this.listeners.delete(listener);
+  };
+
+  readonly onSaved = (listener: (event: SavedEvent) => void): (() => void) => {
+    this.savedListeners.add(listener);
+    return () => void this.savedListeners.delete(listener);
   };
 
   start(planDayId: string): 'Started' | 'AlreadyActive' | 'NothingToDo' {
@@ -71,6 +77,7 @@ export class WorkoutStore {
 
   /** Reads the workout again, for example after a change from another phone. */
   reload(): void {
+    this.keeper.flush();
     this.undoable = null;
     this.last.forget();
     this.load();
@@ -87,17 +94,11 @@ export class WorkoutStore {
     return !result.isRefused;
   }
 
-  backspace(): void {
-    this.update(edits.backspace);
-  }
+  readonly backspace = (): void => this.update(edits.backspace);
 
-  clear(): void {
-    this.update(edits.clear);
-  }
+  readonly clear = (): void => this.update(edits.clear);
 
-  focus(cell: CellKey): void {
-    this.update((state) => edits.focus(state, cell));
-  }
+  readonly focus = (cell: CellKey): void => this.update((state) => edits.focus(state, cell));
 
   primary(): PrimaryResult {
     const state = this.state();
@@ -117,21 +118,16 @@ export class WorkoutStore {
     if (repeat) this.update((state) => edits.fill(state, repeat.values));
   }
 
-  addSet(): void {
+  readonly addSet = (): void =>
     this.update((state) => patch(state, { extra: state.progress.extra + 1 }));
-  }
 
   addWarmup(): void {
     this.update((state) => patch(state, { openWarmups: state.progress.openWarmups + 1 }));
   }
 
-  edit(slot: Slot): void {
-    this.update((state) => startEditing(state, slot));
-  }
+  readonly edit = (slot: Slot): void => this.update((state) => startEditing(state, slot));
 
-  stopEditing(): void {
-    this.update(stopEditing);
-  }
+  readonly stopEditing = (): void => this.update(stopEditing);
 
   remove(slot: Slot): void {
     const state = this.state();
@@ -199,15 +195,14 @@ export class WorkoutStore {
 
   /** The account is being closed: writes what still waits, then touches nothing. */
   close(): void {
-    this.keeper.stop();
+    this.keeper.flush();
     this.running = null;
     this.listeners.clear();
   }
 
   /** A workout without a single set leaves no trace in the history. */
   finish(): 'finished' | 'discarded' {
-    const isEmpty = this.running?.states.every(({ exercise }) => exercise.saved.length === 0);
-    const status = isEmpty === false ? 'finished' : 'discarded';
+    const status = this.cached?.isEmpty === false ? 'finished' : 'discarded';
     this.end(status);
     return status;
   }
@@ -223,7 +218,11 @@ export class WorkoutStore {
     const isUpdate = state.progress.editing !== null;
     const after = afterSaving(state, set);
     this.commit(after, () => repository.saveSet(state.exercise.id, set));
-    return isUpdate ? { kind: 'updated' } : { kind: 'saved', isExerciseDone: isDone(after) };
+    if (isUpdate) return { kind: 'updated' };
+    const isExerciseDone = isDone(after);
+    const event = { isWarmup: set.isWarmup, isExerciseDone, rest: state.exercise.rest };
+    this.savedListeners.forEach((listener) => listener(event));
+    return { kind: 'saved', isExerciseDone };
   }
 
   private setSkipped(isSkipped: boolean): void {

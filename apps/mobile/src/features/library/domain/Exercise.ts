@@ -11,6 +11,8 @@ export interface Exercise {
   readonly id: Id<'Exercise'>;
   readonly key: string;
   readonly namePl: string;
+  /** For headings and chips. */
+  readonly shortName: string;
   readonly nameEn: string;
   readonly aliases: readonly string[];
   readonly equipment: string;

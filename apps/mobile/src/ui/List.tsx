@@ -33,9 +33,13 @@ interface ListRowProps {
   /** A control such as Toggle or Segmented. It carries its own accessibility. */
   readonly control?: ReactNode;
   readonly onPress?: () => void;
+  /** Does something here, instead of leading somewhere: no chevron. */
+  readonly isAction?: boolean;
 }
 
-export function ListRow({ title, subtitle, icon, value, control, onPress }: ListRowProps) {
+export function ListRow(props: ListRowProps) {
+  const { title, subtitle, icon, value, control, onPress, isAction = false } = props;
+  const hasChevron = onPress !== undefined && !isAction;
   const styles = useStyles();
   const content = (
     <>
@@ -49,14 +53,14 @@ export function ListRow({ title, subtitle, icon, value, control, onPress }: List
         ) : null}
       </View>
       {control}
-      {value || onPress ? (
+      {value || hasChevron ? (
         <View style={styles.trailing}>
           {value ? (
             <Text variant="subhead" color="textSecondary">
               {value}
             </Text>
           ) : null}
-          {onPress ? (
+          {hasChevron ? (
             <Symbol name="chevron.right" size={CHEVRON_BOX} color="textQuaternary" />
           ) : null}
         </View>

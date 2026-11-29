@@ -15,6 +15,13 @@ export interface WorkoutDependencies {
   readonly defer: (work: () => void) => void;
 }
 
+/** A set was done; what reacts to it (the rest timer) does not have to watch every change. */
+export interface SavedEvent {
+  readonly isWarmup: boolean;
+  readonly isExerciseDone: boolean;
+  readonly rest: number | null;
+}
+
 /** What was removed last. */
 export interface Undo {
   readonly index: number;

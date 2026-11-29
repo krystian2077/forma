@@ -11,7 +11,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 2 | Backend | 🟡 kod gotowy; czeka: staging na Hetznerze, prawdziwe Apple (konto) |
 | 3 | Dane w apce, logowanie, rejestry | 🟡 kod gotowy; czeka: sprawdzenie na iPhonie (lista we wpisie) |
 | 4 | Treści: ćwiczenia, mapa mięśni, plany | 🟡 kod gotowy; czeka: ocena na iPhonie, przegląd opisów przez trenera |
-| 5 | Trening (rdzeń) | 🟡 część 1 z 2 (logika i dane); ekrany w części 2 |
+| 5 | Trening (rdzeń) | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
 | 6 | Podsumowanie i Historia | ⬜ |
 | 7 | Plan i biblioteka | ⬜ |
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | ⬜ |
@@ -49,6 +49,8 @@ _(wpisuj tutaj, z datą)_
 | niski | Publikacja treści na serwerze jest ręczna; obraz Dockera nie zawiera `content/` | przy wdrożeniu |
 | średni | Sentry: 1,5 MB kodu JS w paczce, nawet bez DSN; brak map źródeł; wysyłka niesprawdzona | przed TestFlight: `includeWebReplay: false`, projekt Sentry |
 | średni | Wygasła sesja: ponowne logowanie tylko z panelu deweloperskiego | Sesja 8 (Konto) |
+| średni | Karta „Niedokończony trening z wczoraj” (docs/05, ponad 6 h) jeszcze nie istnieje; stary trening widać jako „Trwa trening” | Sesja 6, razem z podsumowaniem |
+| niski | Jeden przedmiot w „…”: usunięcie ostatniej serii; przenoszenie ćwiczeń i notatki do serii później | Sesje 7 i 9 |
 | niski | Data po polsku także w angielskiej wersji (`formatLongDate`) | Sesja 8, razem z wyborem języka |
 | niski | `glob` (umiarkowana podatność) przez narzędzia Sentry | przy aktualizacji Sentry |
 | niski | ESLint 9 (ADR 0017), `expo-updates` nieobecne (R-07) | przy najbliższej okazji |
@@ -56,6 +58,30 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 29.11.2026 — Sesja 5, część 2: ekrany treningu
+**Zrobione:** Main, Wybór, Seria z L/P, menu, zamiana, technika, zakończenie, moduły „Szybkie powtórzenie”, „Ustawienie maszyny” i „Timer przerwy” jako wtyczki, animacje serii i ✓, wibracje, VoiceOver, niewygaszany ekran (ADR 0042). Przykładowy plan jest na lokalnym koncie.
+
+**Sprawdzone:** testy całych ekranów na prawdziwym magazynie i SQLite (26), mutacje ekranów i modułów (27: pierwszy przebieg wykrył 17, po dopisaniu testów wszystkie), router prawdziwy, E2E na żywym Django: plan z serwera → trening offline z L/P → zabicie w połowie → koniec → drugi telefon ma te same serie.
+**Nie sprawdzone:** wygląd i zgodność z makietą, płynność, gest przesunięcia, wibracje, czas zapisu, VoiceOver i większy tekst na prawdziwym iPhonie. Testy nie rysują pikseli.
+
+**iPhone, pierwsze zrzuty (29.11.2026):** działają Main, „Trwa trening”, zapis serii, „Jak seria 2”, przerwa, menu, technika, „Zakończ” z powrotem na Main; trening z 2 seriami jest na serwerze. Próba szła na „Testowej serii” z galerii, więc ćwiczenie nie miało nazwy. Poprawione: pusta linia w nagłówku, obcięte „+2”, klawisze bez pola do wpisania, strzałki przy czynnościach, za wysokie arkusze menu i zakończenia, poświata nieaktywnego przycisku; „Testowa seria” kończy się od razu.
+
+**Scenariusz na iPhonie:**
+1. Otwórz apkę, poczekaj na synchronizację: Main pokazuje plan („Góra” w poniedziałek, w niedzielę „Dziś wolne”, wtedy „Inny trening”).
+2. Przytrzymaj pierwszą zakładkę → galeria → Moduły → włącz `restTimer`.
+3. Zrób „Górę”: 5 ćwiczeń po 3 serie. Sprawdź „Jak seria 1”, zwinięcie przerwy, +30 s, przejście do następnego ćwiczenia.
+4. W połowie wpisz jedną cyfrę i zabij apkę. Po otwarciu: „Trwa trening”, w polu ta sama cyfra.
+5. Popraw i usuń serię, „Cofnij”. Pomiń i zamień ćwiczenie w „…”.
+6. Czwartkowy dzień (Pośladki + nogi): przysiad bułgarski ma wiersze L i P.
+7. Tryb samolotowy, „Zakończ”, potem sieć: trening jest w bazie na komputerze.
+8. „Ogranicz ruch”, VoiceOver (pasek postępu zmienia ćwiczenie), największy tekst.
+
+**Do zrozumienia:**
+- **Selektor zamiast całego stanu.** Komórka czyta tylko swój tekst, więc cyfra rysuje jedną komórkę, a nie siatkę i klawiaturę.
+- **Zdarzenie zamiast importu.** Timer słucha „zapisano serię”; rdzeń nie wie, że timer istnieje, dlatego wyłączony moduł nie zostawia śladu.
+- **Moment końca zamiast licznika.** Uśpiona apka nie odlicza, ale godzina końca pozostaje prawdziwa.
+- **Dotknięcie, nie puszczenie.** Klawisz reaguje na `pressIn`; zwykły `onPress` czeka, aż palec się podniesie.
 
 ### 29.11.2026 — Sesja 5, część 1: logika i dane treningu
 **Zrobione:** wpis serii, siatka ćwiczenia, odczyt ekranu głównego, trwający trening z wznowieniem po zabiciu apki, zamiana i pominięcie, „Jak seria N” i „Jak ostatnio”, krótkie nazwy ćwiczeń. Ekranów jeszcze nie ma.

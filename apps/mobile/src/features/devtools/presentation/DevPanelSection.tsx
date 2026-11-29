@@ -21,7 +21,10 @@ import { GallerySection } from './GallerySection';
 
 const newId = () => v7({ random: getRandomBytes(16) });
 
-function saveTestSet({ sessions }: AccountScope): void {
+/** Finished at once: it would take the place of a workout from the plan. */
+function saveTestSet({ sessions, workout, workouts, exercises }: AccountScope): void {
+  const known = exercises.all()[0];
+  if (!known || workout.view()) return;
   const now = new Date();
   const weight = Weight.fromKilograms(22.5);
   const reps = Reps.of(10);
@@ -36,7 +39,7 @@ function saveTestSet({ sessions }: AccountScope): void {
   sessions.addExercise({
     id: exercise,
     sessionId,
-    exerciseId: createId(newId()),
+    exerciseId: createId(known.id),
     position: 0,
   });
   sessions.saveSet({
@@ -50,6 +53,8 @@ function saveTestSet({ sessions }: AccountScope): void {
     reps: reps.ok ? reps.value : null,
     completedAt: now,
   });
+  workouts.close(sessionId, 'finished', now);
+  workout.reload();
 }
 
 /** A string, so that React can compare two snapshots. */

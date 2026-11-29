@@ -6,6 +6,7 @@ import type { ModuleId } from '@/core/domain/ModuleId';
 export type SlotName =
   | 'workout.belowHeader'
   | 'workout.keypadShortcut'
+  | 'workout.overlay'
   | 'summary.sections'
   | 'home.cards'
   | 'history.cards'

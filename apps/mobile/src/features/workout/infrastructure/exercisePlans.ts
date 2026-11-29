@@ -82,6 +82,7 @@ export function exercisePlan(db: Database, source: PlanSource): ExercisePlan {
     equipment,
     plannedSets: item?.sets ?? 0,
     reps: repsOf(item),
+    rest: item?.rest_s ?? null,
     shape: shapeOf(setType, planned ?? isUnilateral),
     setType,
   };

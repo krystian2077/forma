@@ -40,7 +40,8 @@ app/
 │   └── supplements.tsx            # Suplementy [moduł]
 ├── workout/
 │   ├── choose.tsx                 # Wybor (formSheet)
-│   ├── [sessionId]/index.tsx      # Seria (fullScreenModal) – wszystkie typy serii
+│   ├── session.tsx                # Seria (fullScreenModal) – wszystkie typy serii (R-31)
+│   ├── menu / swap / technique / finish / machine.tsx   # arkusze treningu
 │   ├── [sessionId]/summary.tsx    # Podsumowanie / PierwszyTrening / OnbZapiszJakoPlan
 │   ├── [sessionId]/swap.tsx       # ZamienCwiczenie (formSheet)
 │   └── [sessionId]/voice.tsx      # Glos (formSheet) [moduł]
