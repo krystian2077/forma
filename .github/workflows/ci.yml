@@ -63,4 +63,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
+      - name: No private words in the repository
+        run: pnpm private-words
+        env:
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}
       - run: pnpm audit --prod --audit-level high

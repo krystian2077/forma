@@ -94,7 +94,7 @@ Decyzje techniczne T-01…T-16 i nowe mają pełne wersje w [docs/adr/](adr/READ
 
 **D-22. Przyciski usuwania mają ikonę kosza** (decyzja Krystiana, 29.11.2026). Czerwony akcent i `danger` to ten sam kolor, a kolor nie może być jedyną informacją (docs/03 §10). `TextButton` dodaje ikonę sam.
 
-**D-23. Repozytorium jest publiczne** (decyzja Krystiana, 29.11.2026; zmienia wcześniejszy wybór prywatnego). Konsekwencja: zasada z docs/17 §15 (bez danych osobowych) obowiązuje od teraz dla każdego nowego pliku, zrzutu i opisu PR, a anonimizacja istniejących treści zostaje otwarta.
+**D-23. Repozytorium jest publiczne** (decyzja Krystiana, 29.11.2026). Konsekwencja: zasada z docs/17 §15 (bez danych osobowych) obowiązuje dla każdego pliku, zrzutu, opisu PR i commita. Pilnuje jej `pnpm private-words` (lista słów lokalna i w sekrecie CI, nigdy w repo).
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
