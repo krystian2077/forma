@@ -64,7 +64,7 @@ export function PrimaryButton(props: PrimaryButtonProps) {
     >
       <AccentSurface
         cornerRadius={radius.button}
-        shadow={effects.primaryShadow}
+        {...(isDisabled ? {} : { shadow: effects.primaryShadow })}
         style={[styles.center, { minHeight: height }]}
       >
         <ButtonContent label={label} symbol={symbol} color="onAccent" variant="body" />

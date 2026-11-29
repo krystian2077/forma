@@ -30,6 +30,7 @@ interface Item {
   readonly label: string;
   readonly symbol: SymbolName;
   readonly onPress: () => void;
+  readonly leadsOn?: boolean;
 }
 
 /** "…" next to the name of the exercise. */
@@ -59,6 +60,7 @@ export function MenuSheet() {
     items.push({
       label: t('workout.swap'),
       symbol: 'arrow.triangle.swap',
+      leadsOn: true,
       onPress: () => router.replace('/workout/swap'),
     });
   if (last)
@@ -70,12 +72,13 @@ export function MenuSheet() {
   return (
     <Sheet title={name} closeLabel={t('close')} onClose={() => router.back()}>
       <ListGroup>
-        {items.map(({ label, symbol, onPress }) => (
+        {items.map(({ label, symbol, onPress, leadsOn = false }) => (
           <ListRow
             key={label}
             title={label}
             icon={<IconSquare symbol={symbol} tone="neutral" />}
             onPress={onPress}
+            isAction={!leadsOn}
           />
         ))}
       </ListGroup>
@@ -105,6 +108,7 @@ export function SwapSheet() {
               <ExerciseThumb main={exercise.primaryMuscles} helping={exercise.secondaryMuscles} />
             }
             onPress={() => swap(exercise.id)}
+            isAction
           />
         ))}
       </ListGroup>

@@ -10,7 +10,6 @@ import {
   Appear,
   Card,
   Glow,
-  ListGroup,
   makeStyles,
   OfflinePill,
   PrimaryButton,
@@ -23,10 +22,10 @@ import {
 import type { Overview, PlannedDay, WeekTile } from '../domain/overview';
 import { Elapsed } from './Elapsed';
 import { NoPlanScreen } from './NoPlanScreen';
+import { Upcoming } from './Upcoming';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { useOverview, useWorkout, useWorkoutStore } from './WorkoutContext';
 
-const SHOWN_IN_PLAN = 3;
 const GLOW_SIZE = 400;
 
 function OtherTraining() {
@@ -181,38 +180,6 @@ function ThisWeek({ week, doneCount }: Pick<Overview, 'week' | 'doneCount'>) {
   );
 }
 
-/** Editing a day joins in Session 7, so the rows do not pretend to lead somewhere. */
-function Upcoming({ upcoming }: Pick<Overview, 'upcoming'>) {
-  const { t } = useTranslation();
-  const styles = useStyles();
-  const { list, weekdayShort, weekdayLong } = useWorkoutTexts();
-  return (
-    <View style={styles.section}>
-      <SectionHeader title={t('tabs.plan')} />
-      <ListGroup>
-        {upcoming.map(({ day, weekday }) => (
-          <View
-            key={`${weekday} ${day.id}`}
-            accessible
-            accessibilityLabel={`${weekdayLong(weekday)}, ${day.name}, ${list(day.exercises, SHOWN_IN_PLAN)}`}
-            style={styles.row}
-          >
-            <Text variant="footnoteStrong" color="textSecondary" style={styles.rowDay} isUppercase>
-              {weekdayShort(weekday)}
-            </Text>
-            <View style={styles.rowTexts}>
-              <Text variant="bodyRowStrong">{day.name}</Text>
-              <Text variant="footnote" color="textSecondary" numberOfLines={1}>
-                {list(day.exercises, SHOWN_IN_PLAN)}
-              </Text>
-            </View>
-          </View>
-        ))}
-      </ListGroup>
-    </View>
-  );
-}
-
 /** A1 Main. */
 export function MainScreen() {
   const { t } = useTranslation();
@@ -271,13 +238,4 @@ const useStyles = makeStyles(({ colors }) => ({
   tileContent: { alignItems: 'center', gap: spacing.x8, paddingVertical: spacing.x12 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.fill2 },
   dotLit: { backgroundColor: colors.accent },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.x14,
-    paddingHorizontal: spacing.x16,
-    paddingVertical: spacing.x14,
-  },
-  rowDay: { minWidth: 36 },
-  rowTexts: { flex: 1, gap: spacing.x2 },
 }));

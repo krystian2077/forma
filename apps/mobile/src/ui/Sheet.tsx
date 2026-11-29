@@ -18,6 +18,12 @@ export const sheetOptions = ({ colors }: Theme): NativeStackNavigationOptions =>
   contentStyle: { backgroundColor: colors.sheet },
 });
 
+/** For a question or a few actions: half a screen would be mostly empty. */
+export const shortSheetOptions = (theme: Theme): NativeStackNavigationOptions => ({
+  ...sheetOptions(theme),
+  sheetAllowedDetents: [0.36, 1],
+});
+
 interface SheetProps {
   readonly title: string;
   readonly closeLabel: string;

@@ -65,6 +65,13 @@ describe('the main screen', () => {
     expect(screen.getByText('Trwa trening')).toBeTruthy();
   });
 
+  it('says how many exercises did not fit, whatever is cut', async () => {
+    const keys = ['a', 'b', 'c', 'd', 'e'];
+    await show(setUp(keys.map((key) => ({ key, shortName: key }))), <MainScreen />);
+    expect(screen.getAllByText('a, b, c').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('+2').length).toBeGreaterThan(0);
+  });
+
   it('counts the week and does not offer a workout that is done', async () => {
     const world = started();
     world.save('45', '12');

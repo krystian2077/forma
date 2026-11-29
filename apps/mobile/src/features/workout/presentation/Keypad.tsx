@@ -1,5 +1,5 @@
 import { duration, radius, size, spacing } from '@forma/design';
-import { memo, type ReactNode } from 'react';
+import { memo, useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -13,6 +13,8 @@ import { useWorkout, useWorkoutStore } from './WorkoutContext';
 
 const DIGITS: readonly Key[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 const ERASE_ICON = 22;
+/** Later than the screen goes on by itself. */
+const HIDE_AFTER_MS = 800;
 
 interface KeyButtonProps {
   readonly label: string;
@@ -123,14 +125,28 @@ const Digits = memo(function Digits() {
   );
 });
 
+/** Nothing to type into: the keys leave, but not for the moment before the next exercise. */
+function useHasKeys(): boolean {
+  const isDone = useWorkout((view) => view?.draft === null);
+  const exercise = useWorkout((view) => view?.exercise.id ?? '');
+  const [hiddenFor, setHiddenFor] = useState('');
+  useEffect(() => {
+    if (!isDone) return;
+    const timer = setTimeout(() => setHiddenFor(exercise), HIDE_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [isDone, exercise]);
+  return !isDone || hiddenFor !== exercise;
+}
+
 export function Keypad({ onPrimary }: KeypadProps) {
   const styles = useStyles();
   const { bottom } = useSafeAreaInsets();
+  const hasKeys = useHasKeys();
   return (
     <Card style={[styles.sheet, { paddingBottom: Math.max(bottom, spacing.x20) }]}>
       <Slot name="workout.keypadShortcut" />
       <MainButton onPrimary={onPrimary} />
-      <Digits />
+      {hasKeys ? <Digits /> : null}
     </Card>
   );
 }

@@ -31,10 +31,10 @@ export function useWorkoutTexts() {
     ago,
     weekdayShort: (weekday: IsoWeekday) => t(`weekday.short.${weekday}`),
     weekdayLong: (weekday: IsoWeekday) => t(`weekday.long.${weekday}`),
-    /** "RDL, leg press, leg extension +2" */
+    /** "RDL, leg press, leg extension" and "+2", apart: only the names may be cut. */
     list: (names: readonly string[], shown: number) => {
       const rest = names.length - shown;
-      return names.slice(0, shown).join(', ') + (rest > 0 ? ` +${rest}` : '');
+      return { names: names.slice(0, shown).join(', '), more: rest > 0 ? `+${rest}` : '' };
     },
     chips: (names: readonly string[]) => {
       const rest = names.length - FIRST_CHIPS;

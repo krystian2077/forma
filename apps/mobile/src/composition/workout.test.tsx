@@ -172,6 +172,17 @@ describe('the screen of a set', () => {
     expect(world.store.view()?.index).toBe(0);
   });
 
+  it('takes away keys that have nothing to type into, and brings them back', async () => {
+    const world = started([{ key: 'pulldown', sets: 1 }]);
+    await show(world, <WorkoutScreen />);
+    await saveSet('45', '12');
+    expect(screen.getByLabelText('7')).toBeTruthy();
+    await act(async () => void jest.advanceTimersByTime(800));
+    expect(screen.queryByLabelText('7')).toBeNull();
+    await tap('Dodaj serię');
+    expect(screen.getByLabelText('7')).toBeTruthy();
+  });
+
   it('leads onward from an exercise that is already done', async () => {
     const world = started();
     world.save('45', '12');

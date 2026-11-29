@@ -23,6 +23,7 @@ export function ExerciseHeader() {
   if (!exercise) return null;
   const { reps, plannedSets, equipment, name, shape } = exercise;
   const plan = reps ? `${plannedSets}${NBSP}×${NBSP}${formatRange(reps[0], reps[1])}` : '';
+  const details = [capitalized(equipment), plan].filter(Boolean).join(' · ');
   return (
     <View style={styles.header}>
       <View style={styles.texts}>
@@ -33,9 +34,11 @@ export function ExerciseHeader() {
           {name}
         </Text>
         <View style={styles.details}>
-          <Text variant="subhead" color="textSecondary">
-            {[capitalized(equipment), plan].filter(Boolean).join(' · ')}
-          </Text>
+          {details ? (
+            <Text variant="subhead" color="textSecondary">
+              {details}
+            </Text>
+          ) : null}
           {shape?.isUnilateral ? (
             <View style={styles.badge}>
               <Text

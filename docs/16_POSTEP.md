@@ -65,6 +65,8 @@ _(wpisuj tutaj, z datą)_
 **Sprawdzone:** testy całych ekranów na prawdziwym magazynie i SQLite (26), mutacje ekranów i modułów (27: pierwszy przebieg wykrył 17, po dopisaniu testów wszystkie), router prawdziwy, E2E na żywym Django: plan z serwera → trening offline z L/P → zabicie w połowie → koniec → drugi telefon ma te same serie.
 **Nie sprawdzone:** wygląd i zgodność z makietą, płynność, gest przesunięcia, wibracje, czas zapisu, VoiceOver i większy tekst na prawdziwym iPhonie. Testy nie rysują pikseli.
 
+**iPhone, pierwsze zrzuty (29.11.2026):** działają Main, „Trwa trening”, zapis serii, „Jak seria 2”, przerwa, menu, technika, „Zakończ” z powrotem na Main; trening z 2 seriami jest na serwerze. Próba szła na „Testowej serii” z galerii, więc ćwiczenie nie miało nazwy. Poprawione: pusta linia w nagłówku, obcięte „+2”, klawisze bez pola do wpisania, strzałki przy czynnościach, za wysokie arkusze menu i zakończenia, poświata nieaktywnego przycisku; „Testowa seria” kończy się od razu.
+
 **Scenariusz na iPhonie:**
 1. Otwórz apkę, poczekaj na synchronizację: Main pokazuje plan („Góra” w poniedziałek, w niedzielę „Dziś wolne”, wtedy „Inny trening”).
 2. Przytrzymaj pierwszą zakładkę → galeria → Moduły → włącz `restTimer`.
