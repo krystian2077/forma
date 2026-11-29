@@ -104,6 +104,8 @@ content_meta                kind ('exercises'|'programs'), version, updated_at
 
 ## SQLite na telefonie (Drizzle)
 
+- Treści wspólne: `content_items` (ćwiczenia i plany jako JSON) i `content_state` (wersja z serwera, skrót wbudowanej kopii). Nigdy nie trafiają do outboxa.
+
 - Schemat w `apps/mobile/src/platform/db/schema/` (Drizzle ORM). Po zmianie: `pnpm --filter mobile db:generate`. Migracje idą przed pierwszą klatką (design/003).
 - Dostęp do danych tylko przez repozytoria w `features/<x>/infrastructure`, zapis tylko przez `LocalDatabase` (wiersz i outbox w jednej transakcji). Nigdy SQL w komponentach.
 - Reaktywność: `useLiveQuery` (Drizzle) dla ekranów.

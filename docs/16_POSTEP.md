@@ -10,7 +10,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 1 | Monorepo, design system, szkielet nawigacji | 🟡 kod gotowy; czeka: development build (konto Apple), reszta sprawdzenia na iPhonie |
 | 2 | Backend | 🟡 kod gotowy; czeka: staging na Hetznerze, prawdziwe Apple (konto) |
 | 3 | Dane w apce, logowanie, rejestry | 🟡 kod gotowy; czeka: sprawdzenie na iPhonie (lista we wpisie) |
-| 4 | Treści: ćwiczenia, mapa mięśni, plany | ⬜ |
+| 4 | Treści: ćwiczenia, mapa mięśni, plany | 🟡 kod gotowy; czeka: ocena na iPhonie, przegląd opisów przez trenera |
 | 5 | Trening (rdzeń) | ⬜ |
 | 6 | Podsumowanie i Historia | ⬜ |
 | 7 | Plan i biblioteka | ⬜ |
@@ -44,6 +44,9 @@ _(wpisuj tutaj, z datą)_
 | niski | `minimatch` (umiarkowana podatność) przez narzędzia Expo | przy aktualizacji Expo |
 | niski | Brak Dependabota (docs/12 §4); `pip-audit` i `pnpm audit` są w CI | Sesja 8 |
 | niski | Brak zdalnej flagi awaryjnej (docs/17 §16) | Sesja 8 |
+| wysoki | Opisy 163 ćwiczeń i 10 planów to wersje robocze (`reviewed_by: null`), pisane bez trenera | przegląd przed App Store |
+| niski | Treści tylko po polsku (`technique_en`, opisy planów) | przed angielską wersją |
+| niski | Publikacja treści na serwerze jest ręczna; obraz Dockera nie zawiera `content/` | przy wdrożeniu |
 | średni | Sentry: 1,5 MB kodu JS w paczce, nawet bez DSN; brak map źródeł; wysyłka niesprawdzona | przed TestFlight: `includeWebReplay: false`, projekt Sentry |
 | średni | Wygasła sesja: ponowne logowanie tylko z panelu deweloperskiego | Sesja 8 (Konto) |
 | niski | Data po polsku także w angielskiej wersji (`formatLongDate`) | Sesja 8, razem z wyborem języka |
@@ -53,6 +56,26 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 29.11.2026 — Sesja 4: treści
+**Zrobione:** 163 ćwiczenia z opisami, 10 planów, reguły jakości w Pythonie i TS, JSON Schema, import szkiców (714 z 876), `seed_user_plan`; w apce treści w SQLite (wbudowane + z serwera), wyszukiwarka, `BodyMap`, `ExerciseThumb`, galeria „Mapa mięśni” i „Ćwiczenia”.
+
+**Sprawdzone:** testy, 24 wspólne przypadki reguł w obu językach, celowe mutacje (treści i reguły: pierwszy przebieg 41 z 44; apka: przepuścił 15 miejsc; po dopisaniu testów i usunięciu zbędnego kodu wszystkie wykryte), E2E pobrania treści z żywego Django. Rysunek obejrzany w przeglądarce w 240, 120, 70 i 40 pt.
+**Nie sprawdzone:** nic na iPhonie (mapa, czas wyszukiwania, migracja bazy z wersji 1 do 2, czas rozpakowania treści). Poprawność opisów i planów ocenia człowiek, nie reguły.
+
+**Odstępstwa:** testy powstały razem z kodem (docs/17 §8). Odrzucone jedno ćwiczenie: unoszenie palców stóp trenuje piszczel, którego nie ma na liście mięśni.
+
+**Scenariusz na iPhonie:** galeria → „Mapa mięśni”: przewiń chipy, obejrzyj 120, 70 i 40 pt. „Ćwiczenia”: wpisz `latpuldown`, `wycisk na barki`, `pszysiad`; pod polem jest czas (budżet 8 ms). Zabij apkę, włącz tryb samolotowy przed otwarciem galerii: ćwiczenia są. Seria testowa z Sesji 3 ma zostać po migracji.
+
+**Nowy build EAS:** niepotrzebny (`react-native-svg` jest w Expo Go).
+
+**Następnym razem:** Sesja 5 (trening). Agregat `Session` i klawiatura; pigułka Offline wraca na ekran serii.
+
+**Do zrozumienia:**
+- **Wspólne przypadki zamiast wspólnego kodu.** Reguły są w dwóch językach, bo serwer i telefon liczą je osobno. Plik z przypadkami sprawia, że rozjazd od razu czerwieni CI.
+- **Ćwiartki serii.** Pół serii pomocniczej i pół za lędźwie to ćwierć. Liczby całkowite nie gubią się w zaokrągleniach i dają ten sam wynik w Pythonie i JS.
+- **Klasy trafień w wyszukiwarce.** Punkty klas są daleko od siebie, więc popularność rozstrzyga tylko remisy, nigdy nie przebija dokładnego trafienia.
+- **Wersja przesuwana na końcu.** Przerwane pobieranie powtórzy się w całości, a ponowne zapisanie tego samego nic nie zmienia.
 
 ### 29.11.2026 — Sesja 3, część 2: ustawienia, moduły, Powitanie
 **Zrobione (etapy 6–12 planu):** 23 ustawienia i 19 modułów w rejestrach, sloty, zestawy 5/11/19; motyw, animacje i haptyka z ustawień; `en.json`; Powitanie z logowaniem; konto i synchronizacja podłączone do apki; pigułka Offline; granica błędu na każdym ekranie; Sentry z listą dozwolonych pól; panel „Dane i konto” w galerii (zastąpił próbę).
