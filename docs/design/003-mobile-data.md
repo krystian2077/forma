@@ -20,6 +20,8 @@ Telefon jest źródłem prawdy. Zapis ma być natychmiastowy, przetrwać zabicie
 - Potwierdzenie usuwa wpis tylko wtedy, gdy numer jest ten sam. Edycja w trakcie wysyłki ma nowy numer i zostaje.
 - `stale` usuwa wpis. Inne odrzucenia odkładają go (`parked`) i są raportowane; następna edycja rekordu zdejmuje odłożenie.
 
+Gdy serwer nie rozumie całej paczki (400, 413, 422), jest ona połowiona, aż zostanie jedna zmiana. Tę odkładamy, reszta idzie dalej.
+
 ## Pull
 | Rekord w outboxie | Wersja z serwera | Co robimy |
 |---|---|---|
@@ -39,7 +41,9 @@ Jeden naraz: push do opróżnienia, potem pull do końca. Sygnał w trakcie cykl
 Trzy niezależne bariery: typ `writeSynced` zna tylko tabele z API; `CHECK` w outboxie odrzuca nieznane tabele i `health_local`; serwer nie ma na to kolumn.
 
 ## Tokeny
-W pęku kluczy, który może przeżyć odinstalowanie apki. Dlatego sesja jest ważna tylko razem ze znacznikiem w plikach apki: po ponownej instalacji zaczynamy od Powitania. Odświeżanie idzie pojedynczo (002). Tokeny kasuje tylko odpowiedź 401 z odświeżania, nigdy błąd sieci.
+Token wydajemy tylko na pytanie o konkretne konto: żądanie konta A po wylogowaniu nie może pójść z tokenem konta B.
+
+Tokeny są w pęku kluczy (Keychain), który może przeżyć odinstalowanie apki. Dlatego sesja jest ważna tylko razem ze znacznikiem w plikach apki: po ponownej instalacji zaczynamy od Powitania. Odświeżanie idzie pojedynczo (002). Tokeny kasuje tylko odpowiedź 401 z odświeżania, nigdy błąd sieci.
 
 ## Odrzucone
 - **Wspólna baza z `user_id`**: każde zapytanie musiałoby filtrować, a pomyłka ujawnia cudze dane.

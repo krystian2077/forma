@@ -9,7 +9,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 0 | Dokumentacja i makieta (110 ekranów) | ✅ gotowe (29.11.2026) |
 | 1 | Monorepo, design system, szkielet nawigacji | 🟡 kod gotowy; czeka: development build (konto Apple), reszta sprawdzenia na iPhonie |
 | 2 | Backend | 🟡 kod gotowy; czeka: staging na Hetznerze, prawdziwe Apple (konto) |
-| 3 | Dane w apce, logowanie, rejestry | ⬜ |
+| 3 | Dane w apce, logowanie, rejestry | 🟡 część 1 z 2 (dane, konto, sync); brak potwierdzenia logowania Apple na iPhonie |
 | 4 | Treści: ćwiczenia, mapa mięśni, plany | ⬜ |
 | 5 | Trening (rdzeń) | ⬜ |
 | 6 | Podsumowanie i Historia | ⬜ |
@@ -49,6 +49,26 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 29.11.2026 — Sesja 3, część 1: baza, konto, synchronizacja
+**Zrobione (etapy 0–5 planu):** baza na konto (19 tabel i 2 lokalne, migracje, outbox), repozytorium treningu, sesja logowania z odświeżaniem, synchronizacja, E2E prawdziwego klienta z żywym Django (`pnpm e2e:mobile`, job `e2e` w CI).
+
+**Próba na iPhonie nie przeszła.** Przyczyna po stronie komputera: brak `.env.local`, więc próba kończyła się przed Apple (w bazie nie powstało żadne konto). Adres API wynika teraz z adresu Metro (R-16). **Logowanie Apple w Expo Go pozostaje niesprawdzone.**
+
+**Sprawdzone:** 60 losowych symulacji dwóch urządzeń, przerwanie w każdym kroku cyklu, 46 celowych mutacji (wszystkie wykryte; pierwszy przebieg wykrył 42), 6 scenariuszy na żywym serwerze.
+**Nie sprawdzone:** cokolwiek z tego na iPhonie (expo-sqlite, Keychain, NetInfo, `fetch` z Expo), czas stosowania kawałka pull (budżet 8 ms).
+
+**Jeszcze niepodłączone:** `AuthSession` i `Synchronizer` nie mają miejsca w kompozycji apki, w galerii działa tylko próba. Połączenie jest w części 2.
+
+**Zostało (część 2):** ustawienia i motyw, moduły i sloty, i18n, Powitanie, Offline, granice błędu, Sentry, panel deweloperski, repozytoria ustawień i profilu (przesunięte z etapu 3, bo dopiero tam mają użycie).
+
+**Nowy build EAS:** niepotrzebny (Expo Go).
+
+**Do zrozumienia:**
+- **Numer zamiast flagi „wysłane”.** Edycja w trakcie wysyłki dostaje nowy numer, więc potwierdzenie starego niczego nie kasuje. Alternatywa: blokada edycji na czas sieci, niedopuszczalna w treningu.
+- **Dlaczego przy remisie wygrywa telefon.** Serwer przy równym czasie przyjmuje przychodzącą zmianę, więc telefon musi myśleć tak samo; inaczej oba miałyby inną wersję.
+- **Pojedyncze odświeżanie.** Refresh token jest jednorazowy; dwa odświeżenia naraz wyglądają dla serwera jak kradzież.
+- **Test na żywym serwerze obok fałszywki.** Fałszywka pozwala zasymulować awarie, ale tylko żywy serwer dowodzi, że obie strony rozumieją ten sam kontrakt.
 
 ### 29.11.2026 — Sesja 2: przegląd po scaleniu
 Pierwszy PR scalono bez pełnego `/przeglad-kodu`. W przeglądzie każdy z ośmiu błędów backendu najpierw dostał czerwony test:
