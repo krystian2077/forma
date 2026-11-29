@@ -131,6 +131,10 @@ describe('the points of a chart', () => {
     ]);
   });
 
+  it('take the earlier of two equal sets', () => {
+    expect(recordsIn([set(45, 8), set(45, 8)]).points).toMatchObject([{ setId: 's0-0' }]);
+  });
+
   it('leave out a workout without a working set', () => {
     expect(recordsIn([set(20, 8, { isWarmup: true })], [set(45, 8)]).points).toHaveLength(1);
   });

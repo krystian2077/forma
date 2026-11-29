@@ -82,12 +82,38 @@ describe('the end of a workout', () => {
     expect(kinds()).toEqual(['start']);
   });
 
+  it('tells nobody about a workout that was thrown away', () => {
+    const { workout, history, save } = withHistory();
+    workout.start('day');
+    save('45', '12', workout);
+    const read = jest.spyOn(history.store.repository, 'workout');
+    workout.discard();
+    expect(read).not.toHaveBeenCalled();
+  });
+
+  it('hears of other sets, but not of other things', async () => {
+    const { history, local } = withHistory();
+    const refresh = jest.spyOn(history.store.records, 'refresh');
+    local.save('plans', 'p', { created_at: 1, name: 'P', source: 'own', status: 'archived' });
+    expect(refresh).not.toHaveBeenCalled();
+    local.remove('plans', 'p');
+    local.save('session_exercises', 'x', {
+      created_at: 1,
+      session_id: 'none',
+      exercise_id: 'row',
+      position: 0,
+      skipped: false,
+      set_type: 'weight_reps',
+    });
+    expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
   it('counts nothing while sets are being saved', () => {
     const { workout, save, history } = withHistory();
     workout.start('day');
-    const read = jest.spyOn(history.store.repository, 'fingerprints');
+    const refresh = jest.spyOn(history.store.records, 'refresh');
     save('45', '12', workout);
-    expect(read).not.toHaveBeenCalled();
+    expect(refresh).not.toHaveBeenCalled();
   });
 
   it('follows a workout that arrives from another phone', async () => {

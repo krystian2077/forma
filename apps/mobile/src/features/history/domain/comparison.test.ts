@@ -107,7 +107,7 @@ describe('the strongest workout for weeks', () => {
     ['a stronger one last week', 100, before([7, 120], [35, 80]), null],
     ['history shorter than four weeks', 100, before([7, 90], [27, 80]), null],
     ['no history', 100, [], null],
-    ['no kilograms at all', 0, before([7, 0], [35, 0]), null],
+    ['no kilograms at all', 0, before([35, 0]), null],
     ['the nearest of two stronger ones', 100, before([30, 120], [60, 130]), 4],
   ])('%s', (...[, grams, past, expected]) => {
     expect(weeksSinceStronger(grams, past)).toBe(expected);

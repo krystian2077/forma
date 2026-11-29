@@ -60,6 +60,57 @@ describe('records kept on the phone', () => {
     expect(heaviest(world)).toBe(42_500);
   });
 
+  it('follow a single corrected set', async () => {
+    const world = withTwo();
+    await world.keeper.refresh();
+    const set = { created_at: 1, session_exercise_id: 'b-row', position: 0, completed_at: 1 };
+    world.local.save('sets', 'b-row-0', {
+      ...set,
+      side: 'both',
+      is_warmup: false,
+      weight_g: 70_000,
+      reps: 1,
+    });
+    world.keeper.refreshNow(['row']);
+    expect(heaviest(world)).toBe(70_000);
+  });
+
+  it('a warm-up and a working set in the same place are two sets', async () => {
+    const world = withTwo();
+    world.local.save('sets', 'b-warm', {
+      created_at: 1,
+      session_exercise_id: 'b-row',
+      position: 0,
+      side: 'both',
+      is_warmup: true,
+      weight_g: 20_000,
+      reps: 5,
+      completed_at: 1,
+    });
+    const places = world.repository
+      .setsOf('row')
+      .filter(({ sessionId, position }) => sessionId === 'b' && position === 0)
+      .map(({ place }) => place);
+    expect(new Set(places).size).toBe(2);
+  });
+
+  it('count the weight that was added to the body', async () => {
+    const world = withTwo();
+    world.local.save('sets', 'b-row-0', {
+      created_at: 1,
+      session_exercise_id: 'b-row',
+      position: 0,
+      side: 'both',
+      is_warmup: false,
+      weight_g: 1000,
+      added_weight_g: 90_000,
+      reps: 1,
+      completed_at: 1,
+    });
+    await world.keeper.refresh();
+    expect(heaviest(world)).toBe(90_000);
+  });
+
   it('follow a deleted workout, down to nothing', async () => {
     const world = withTwo();
     await world.keeper.refresh();
@@ -122,6 +173,7 @@ describe('records kept on the phone', () => {
     const { repository } = world;
     const killed = new RecordKeeper(repository, () => new Promise(() => undefined));
     void killed.refresh();
+    await new Promise((resolve) => setTimeout(resolve, 0));
     expect(repository.knownFingerprints().size).toBe(1);
     await world.keeper.refresh();
     expect(repository.knownFingerprints()).toEqual(repository.fingerprints());
@@ -178,6 +230,15 @@ describe('records kept on the phone', () => {
     expect(world.repository.knownFingerprints().size).toBe(1);
     await keeper.refresh();
     expect(world.repository.knownFingerprints().size).toBe(1);
+  });
+
+  it('a keeper stopped before its run does not ask a closed database', async () => {
+    const world = withTwo();
+    const ask = jest.spyOn(world.repository, 'fingerprints');
+    const run = world.keeper.refresh();
+    world.keeper.stop();
+    await run;
+    expect(ask).not.toHaveBeenCalled();
   });
 
   it('step by step are the same as from the beginning', async () => {

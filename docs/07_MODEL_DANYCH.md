@@ -78,7 +78,7 @@ records                     id, user_id, exercise_id, kind ('max_weight'|'max_re
                             value, reps?, weight_g?, set_id, achieved_at
 badges                      id, user_id, kind, level?, achieved_at, session_id?
 ```
-Wyliczane po zakończeniu sesji i po poprawce treningu (pełne przeliczenie dla zmienionych ćwiczeń). docs/09.
+Rekordy: lokalna tabela `exercise_records` (ćwiczenie, odcisk serii, wynik), poza synchronizacją (D-34, ADR 0043). Przeliczane są ćwiczenia, których odcisk się zmienił: po zakończeniu, poprawce, pobraniu zmian i przy starcie. Odznaki: tabela `badges`, synchronizowana, `id` = UUID v5 z osoby i klucza odznaki (D-35). Tabela `records` zostaje w API, ale nikt do niej nie pisze.
 
 ### Moduły dodatkowe
 ```

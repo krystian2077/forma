@@ -40,7 +40,6 @@ function isEven(sets: readonly Performance[]): boolean {
 
 /** Left and right alike in the last four workouts with this exercise. */
 function isBalanced(repository: HistoryRepository, workout: PastWorkout, done: Done): boolean {
-  if (!done.sets.some(({ left, right }) => left && right)) return false;
   const known = repository
     .setsOf(done.exerciseId)
     .filter(({ startedAt }) => startedAt <= workout.startedAt);

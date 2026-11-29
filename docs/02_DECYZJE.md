@@ -165,6 +165,26 @@ Robocze:
 - **R-33. Przerwa trwa po zwinięciu treningu**, kończy się z treningiem, nie rusza po rozgrzewce ani po ostatniej serii treningu [robocza]. Sygnał tylko przy otwartej apce (powiadomienia: Sesja 12).
 - **R-34. Przełączniki modułów w galerii deweloperskiej** do czasu Sesji 8 [robocza].
 
+## Decyzje z Sesji 6 (29.11.2026)
+
+Zaakceptowane w planie:
+
+- **D-34. Rekordy liczy każdy telefon z serii**, do tabeli lokalnej (ADR 0043). Tabela `records` w API zostaje nieużywana.
+- **D-35. Odznaki są synchronizowane i zostają na zawsze**, z identyfikatorem wynikającym z osoby i odznaki.
+- **D-36. Pierwsze wykonanie ćwiczenia to punkt startowy**, nie rekord. Rekord powtórzeń dotyczy ciężaru użytego w innym treningu.
+- **D-37. W trakcie treningu nic o rekordzie.** Błysk i wibracja raz, w podsumowaniu.
+- **D-38. Układ podsumowania w ustawieniach** (`summary.sections`); Czas, Objętość i Serie to jeden rząd kafelków.
+- **D-39. Poprawka treningu na kopii roboczej**, zapis w jednej transakcji.
+- **D-40. „Najmocniejsza … od N tygodni”** liczymy z objętości, od 4 tygodni historii.
+- **D-41. „Najbliżej rekordu” (docs/04 C4) nie powstaje**: nie ma go na makiecie ani reguły.
+
+Robocze:
+
+- **R-35. Seria L/P jest warta tyle, co słabsza strona**; osobno są rekordy stron [robocza]. Seria z jedną stroną nie liczy się do rekordu ćwiczenia.
+- **R-36. W podsumowaniu jeden rekord na ćwiczenie**: ciężar przed powtórzeniami [robocza].
+- **R-37. Porównanie z poprzednim takim samym treningiem pomija ćwiczenia, których w nim nie było** [robocza]: „vs 23 listopada” nie może dotyczyć innego dnia.
+- **R-38. Odznaki liczy telefon, na którym trening się skończył** [robocza].
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

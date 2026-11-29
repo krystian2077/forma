@@ -41,9 +41,12 @@ export class RecordKeeper {
   /** Everything, giving way to touches after each exercise. One run at a time. */
   refresh(): Promise<void> {
     this.isWanted = true;
-    this.running ??= this.run().finally(() => {
-      this.running = null;
-    });
+    // Not before this call returns: a request from inside the run has to find it running.
+    this.running ??= Promise.resolve()
+      .then(() => this.run())
+      .finally(() => {
+        this.running = null;
+      });
     return this.running;
   }
 

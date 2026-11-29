@@ -60,9 +60,7 @@ function pointOf(lifts: readonly Lift[]): Point[] {
 }
 
 export function recordsOf(sets: readonly Performance[]): ExerciseRecords {
-  const sessions = bySession(sets)
-    .map(wholeLifts)
-    .filter((lifts) => lifts.length > 0);
+  const sessions = bySession(sets).map(wholeLifts);
   const past: Lift[] = [];
   const events: RecordEvent[] = [];
   for (const lifts of sessions) {
