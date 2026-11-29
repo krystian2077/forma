@@ -2,7 +2,8 @@
  * Architecture rules (docs/17 §2). Every rule has a deliberately broken fixture in
  * apps/mobile/architecture/fixtures, so a rule that stops matching fails the tests.
  */
-const SRC = '(^|/)src';
+// Non-capturing, so that $1 in a rule refers to the feature name.
+const SRC = '(?:^|/)src';
 const LIBRARIES =
   '(react|react-native|react-i18next|expo|@expo|@shopify|drizzle-orm|zustand|i18next)';
 const FRAMEWORKS = `(^|node_modules/)${LIBRARIES}([/-]|$)`;

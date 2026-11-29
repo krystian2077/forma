@@ -6,6 +6,8 @@ export type Gradient = readonly [Color, Color];
 export interface Palette {
   readonly bg: Hex;
   readonly bgTransparent: Color;
+  /** Background at 85%, the middle stop of the fade under the tab bar. */
+  readonly bgFade: Color;
   readonly card: Gradient;
   readonly cardBorder: Color;
   readonly cardBorderHighContrast: Color;
@@ -70,6 +72,7 @@ export const palettes = {
     ...DARK_SHARED,
     bg: '#000000',
     bgTransparent: 'rgba(0,0,0,0)',
+    bgFade: 'rgba(0,0,0,0.85)',
     card: ['#161618', '#0F0F11'],
     fill1: '#1C1C1E',
     fill2: '#2C2C2E',
@@ -81,6 +84,7 @@ export const palettes = {
     ...DARK_SHARED,
     bg: '#111113',
     bgTransparent: 'rgba(17,17,19,0)',
+    bgFade: 'rgba(17,17,19,0.85)',
     card: ['#1E1E21', '#18181B'],
     fill1: '#26262A',
     fill2: '#323236',
@@ -92,6 +96,7 @@ export const palettes = {
   light: {
     bg: '#F2F2F7',
     bgTransparent: 'rgba(242,242,247,0)',
+    bgFade: 'rgba(242,242,247,0.85)',
     card: ['#FFFFFF', '#FFFFFF'],
     cardBorder: 'rgba(0,0,0,0.06)',
     cardBorderHighContrast: 'rgba(0,0,0,0.3)',
