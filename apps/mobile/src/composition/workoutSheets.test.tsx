@@ -1,9 +1,18 @@
 import { contentItems } from '@/platform/db/schema/content';
-import { act, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen } from '@testing-library/react-native';
 
-import { ChooseScreen, FinishSheet, MainScreen, MenuSheet, SwapSheet } from '@/features/workout';
+import {
+  ChooseScreen,
+  FinishSheet,
+  MainScreen,
+  MenuSheet,
+  SwapSheet,
+  WorkoutScreen,
+} from '@/features/workout';
 import { setUp, started } from '@/features/workout/testing/setUpWorkout';
-import { hidden, show, tap } from './testing/showWorkout';
+import { MachineSettingLine, MachineSettingSheet } from '@/modules/machineSetting/MachineSetting';
+
+import { exerciseId, hidden, show, tap } from './testing/showWorkout';
 
 jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
 jest.mock('expo-crypto', () => ({}));
@@ -96,5 +105,29 @@ describe('the main screen', () => {
     expect(screen.getByText('1 z 2')).toBeTruthy();
     expect(screen.getByText('Zrobione dziś')).toBeTruthy();
     expect(screen.queryByText('Rozpocznij trening')).toBeNull();
+  });
+});
+
+describe('the setting of a machine', () => {
+  it.each([
+    ['pulldown', true],
+    ['bench', false],
+  ])('asks how the machine was set only where there is one: %s', async (key, isAsked) => {
+    await show(started([{ key }]), <WorkoutScreen />);
+    expect(screen.queryAllByText('Ustawienie maszyny')).toHaveLength(isAsked ? 1 : 0);
+  });
+
+  it('remembers how the machine was set', async () => {
+    const world = started([{ key: exerciseId }]);
+    await show(
+      world,
+      <>
+        <MachineSettingLine />
+        <MachineSettingSheet />
+      </>,
+    );
+    await fireEvent.changeText(screen.getByPlaceholderText(/siedzisko/), 'Siedzisko 4');
+    await tap('Zapisz');
+    expect(screen.getByText('Siedzisko 4')).toBeTruthy();
   });
 });

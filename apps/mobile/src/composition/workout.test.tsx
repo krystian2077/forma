@@ -3,7 +3,6 @@ import { AppState } from 'react-native';
 
 import { WorkoutScreen } from '@/features/workout';
 import { started } from '@/features/workout/testing/setUpWorkout';
-import { MachineSettingLine, MachineSettingSheet } from '@/modules/machineSetting/MachineSetting';
 import {
   container,
   field,
@@ -14,7 +13,6 @@ import {
   show,
   tap,
   typeKeys,
-  exerciseId,
 } from './testing/showWorkout';
 
 jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
@@ -136,20 +134,6 @@ describe('the screen of a set', () => {
     await first.unmount();
     await show(world, <WorkoutScreen />, { 'training.firstSetFromLast': true });
     expect(screen.getByText(/Jak ostatnio/)).toBeTruthy();
-  });
-
-  it('remembers how the machine was set', async () => {
-    const world = started([{ key: exerciseId }]);
-    await show(
-      world,
-      <>
-        <MachineSettingLine />
-        <MachineSettingSheet />
-      </>,
-    );
-    await fireEvent.changeText(screen.getByPlaceholderText(/siedzisko/), 'Siedzisko 4');
-    await tap('Zapisz');
-    expect(screen.getByText('Siedzisko 4')).toBeTruthy();
   });
 
   it('moves on by itself after the last set', async () => {

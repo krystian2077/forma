@@ -9,7 +9,7 @@ import { makeStyles, Text, Touchable, useAnnouncement } from '@/ui';
 import { useWorkout, useWorkoutStore } from './WorkoutContext';
 
 const UNDO_MS = 5000;
-const HIT = { top: 12, bottom: 12, left: 4, right: 4 };
+const HIT = { top: 14, bottom: 14, left: 4, right: 4 };
 
 /** In the place of the removed row's controls, for five seconds (docs/09 §1). */
 function UndoLine() {
@@ -110,7 +110,6 @@ const useStyles = makeStyles(() => ({
   line: {
     marginTop: spacing.x12,
     paddingHorizontal: spacing.x4,
-    minHeight: 30,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',

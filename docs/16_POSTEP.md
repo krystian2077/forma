@@ -68,6 +68,8 @@ _(wpisuj tutaj, z datą)_
 
 **iPhone, czerwony ekran (30.11.2026):** klucz Reacta z nazwy ćwiczenia powtórzył się, bo plan przyszedł przed biblioteką i wszystkie nazwy były „–”. Poprawione w 5 miejscach (klucz z identyfikatora albo kolejności), a Main nie pokazuje kresek, tylko czeka na nazwy. Testy tego nie widziały, bo `console.error` ich nie zatrzymywał; teraz każdy taki komunikat jest błędem testu.
 
+**iPhone, kolejne zrzuty (30.11.2026):** działają serie, technika z mapą mięśni, arkusz maszyny i podsumowanie (3 serie są na serwerze). Poprawione: siatka 3 serii z „Jak seria N” nie mieściła się o ok. 17 pt, „Ustawienie maszyny” przy sztandze, podwójny odstęp po pustej sekcji podsumowania.
+
 **Scenariusz na iPhonie:**
 1. Zrób trening z jedną serią i „Zakończ”: „Pierwszy trening za Tobą” (jeśli na koncie są już treningi, zobaczysz zwykłe podsumowanie).
 2. Zrób ten sam trening drugi raz z większym ciężarem: rekord z błyskiem i jedną wibracją, strzałka „+2,5 kg”.

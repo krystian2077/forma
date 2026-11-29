@@ -262,6 +262,6 @@ const useStyles = makeStyles(({ colors }) => ({
   barTexts: { flex: 1, alignItems: 'center', gap: 1 },
   progress: { marginTop: spacing.x18 },
   exercise: { flex: 1 },
-  content: { paddingTop: spacing.x14, paddingBottom: spacing.x14 },
+  content: { paddingTop: spacing.x14, paddingBottom: spacing.x4 },
   note: { marginTop: spacing.x24, gap: spacing.x16 },
 }));

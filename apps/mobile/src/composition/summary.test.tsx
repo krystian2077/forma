@@ -1,11 +1,12 @@
+import { spacing } from '@forma/design';
+import { StyleSheet } from 'react-native';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 
-import { SummaryScreen } from '@/features/history';
 import { FinishSheet } from '@/features/workout';
 import { addDay } from '@/features/workout/testing/createPlan';
 import { MINUTE, setUp, started } from '@/features/workout/testing/setUpWorkout';
 
-import { container, hidden, show, tap } from './testing/showWorkout';
+import { container, hidden, show } from './testing/showWorkout';
 import { WorkoutRoute } from './WorkoutRoute';
 
 jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
@@ -181,6 +182,16 @@ describe('after a workout', () => {
     expect(screen.getAllByLabelText('Wiosłowanie, 45 kg')).toHaveLength(2);
   });
 
+  it('an empty section leaves no gap', async () => {
+    const saved = { 'summary.sections': 'records,badges,ready,sets,-time,-volume,-week' };
+    await finishSecond(['20', '10'], ['20', '10'], saved);
+    const spaced = screen.container.queryAll(
+      ({ type, props }) =>
+        type === 'View' && StyleSheet.flatten(props['style'])?.marginTop === spacing.x12,
+    );
+    expect(spaced).toHaveLength(1);
+  });
+
   it('does not compare with nothing', async () => {
     const world = setUp([{ key: 'pulldown' }]);
     await doFirst(world);
@@ -214,21 +225,6 @@ describe('after a workout', () => {
     await screen.unmount();
     await finishSecond(['45', '10'], ['47,5', '8'], { 'motion.recordEffect': false });
     expect(flashes()).toBe(0);
-  });
-
-  it('"Gotowe" leads out, and so does a workout that is gone', async () => {
-    const world = started();
-    world.save('45', '12');
-    const id = world.store.view()?.id ?? '';
-    world.store.finish();
-    const onDone = jest.fn();
-    await show(world, <SummaryScreen id={id} onDone={onDone} />);
-    expect(onDone).not.toHaveBeenCalled();
-    await tap('Gotowe');
-    expect(onDone).toHaveBeenCalledTimes(1);
-    await screen.unmount();
-    await show(world, <SummaryScreen id="gone" onDone={onDone} />);
-    expect(onDone).toHaveBeenCalledTimes(2);
   });
 
   it('also when the workout began after the screen was opened', async () => {

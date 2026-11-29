@@ -151,7 +151,6 @@ const useStyles = makeStyles(({ colors }) => ({
   content: {
     paddingHorizontal: layout.screenMargin,
     paddingBottom: spacing.x20,
-    gap: spacing.x12,
   },
   head: { alignItems: 'center', gap: spacing.x8, marginBottom: spacing.x8 },
   firstHead: { marginTop: spacing.x16, gap: spacing.x12, marginBottom: spacing.x10 },

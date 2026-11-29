@@ -193,6 +193,8 @@ Robocze:
 
 - **R-44. Gdy nie ma z czym porównać**, sekcja „Tydzień do tygodnia” pokazuje zdanie o punkcie startowym [robocza]: same kafelki wyglądały jak błąd (zrzut z iPhone'a, 30.11.2026).
 
+- **R-45. „Ustawienie maszyny” przy maszynach, wyciągach i Smithie** [robocza]; gdzie indziej tylko wtedy, gdy notatka już istnieje. Sztanga nie ma siedziska (zrzut z iPhone'a, 30.11.2026).
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

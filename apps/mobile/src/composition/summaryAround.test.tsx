@@ -1,7 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { AppState } from 'react-native';
 
-import { CustomizeScreen } from '@/features/history';
+import { CustomizeScreen, SummaryScreen } from '@/features/history';
 import { DiscardSheet, MainScreen, WorkoutScreen } from '@/features/workout';
 import { MINUTE, setUp, START, started } from '@/features/workout/testing/setUpWorkout';
 
@@ -135,4 +135,21 @@ it('a workout that ends elsewhere does not leave the set screen behind', async (
   await show(world, <WorkoutScreen />);
   await act(async () => void world.store.discard());
   expect(isThere('Ćwiczenie 1 z 3')).toBe(false);
+});
+
+describe('leaving the summary', () => {
+  it('"Gotowe" leads out, and so does a workout that is gone', async () => {
+    const world = started();
+    world.save('45', '12');
+    const id = world.store.view()?.id ?? '';
+    world.store.finish();
+    const onDone = jest.fn();
+    await show(world, <SummaryScreen id={id} onDone={onDone} />);
+    expect(onDone).not.toHaveBeenCalled();
+    await tap('Gotowe');
+    expect(onDone).toHaveBeenCalledTimes(1);
+    await screen.unmount();
+    await show(world, <SummaryScreen id="gone" onDone={onDone} />);
+    expect(onDone).toHaveBeenCalledTimes(2);
+  });
 });

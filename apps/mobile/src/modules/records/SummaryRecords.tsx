@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { useHistoryTexts, useSummary } from '@/features/history';
+import { SummarySection, useHistoryTexts, useSummary } from '@/features/history';
 import { useSetting } from '@/features/settings';
 import { Card, makeStyles, Shine, Symbol, Text, useHaptics } from '@/ui';
 
@@ -22,30 +22,32 @@ export function SummaryRecords() {
   }, [count, haptics]);
   if (count === 0) return null;
   return (
-    <Card cornerRadius={radius.card} style={styles.card}>
-      <View style={styles.title}>
-        <Symbol name="trophy" size={ICON} color="record" />
-        <Text variant="bodyRowStrong" accessibilityRole="header">
-          {newRecords(count)}
-        </Text>
-      </View>
-      {records.map(({ exerciseId, name, event }) => (
-        <View
-          key={exerciseId}
-          accessible
-          accessibilityLabel={`${name}, ${record(event)}`}
-          style={styles.row}
-        >
-          <Text variant="subhead" color="textOnCardDim" style={styles.name}>
-            {name}
-          </Text>
-          <Text variant="subheadStrong" color="record">
-            {record(event)}
+    <SummarySection>
+      <Card cornerRadius={radius.card} style={styles.card}>
+        <View style={styles.title}>
+          <Symbol name="trophy" size={ICON} color="record" />
+          <Text variant="bodyRowStrong" accessibilityRole="header">
+            {newRecords(count)}
           </Text>
         </View>
-      ))}
-      {hasEffect ? <Shine cornerRadius={radius.card} /> : null}
-    </Card>
+        {records.map(({ exerciseId, name, event }) => (
+          <View
+            key={exerciseId}
+            accessible
+            accessibilityLabel={`${name}, ${record(event)}`}
+            style={styles.row}
+          >
+            <Text variant="subhead" color="textOnCardDim" style={styles.name}>
+              {name}
+            </Text>
+            <Text variant="subheadStrong" color="record">
+              {record(event)}
+            </Text>
+          </View>
+        ))}
+        {hasEffect ? <Shine cornerRadius={radius.card} /> : null}
+      </Card>
+    </SummarySection>
   );
 }
 
@@ -59,26 +61,28 @@ export function SummaryBadges() {
   const { badge, badgeMark } = useHistoryTexts();
   if (badges.length === 0) return null;
   return (
-    <View style={styles.badges}>
-      {badges.map((one) => {
-        const label = t(one.kind === 'start' ? 'badges.first' : 'badges.new');
-        return (
-          <Card key={`${one.kind} ${one.level}`} cornerRadius={radius.card} style={styles.badge}>
-            <View style={styles.mark} accessibilityElementsHidden>
-              <Text variant="subheadStrong" color="onAccent">
-                {badgeMark(one)}
-              </Text>
-            </View>
-            <View accessible accessibilityLabel={`${label}, ${badge(one)}`} style={styles.name}>
-              <Text variant="captionCaps" color="accent" isUppercase>
-                {label}
-              </Text>
-              <Text variant="bodyRowStrong">{badge(one)}</Text>
-            </View>
-          </Card>
-        );
-      })}
-    </View>
+    <SummarySection>
+      <View style={styles.badges}>
+        {badges.map((one) => {
+          const label = t(one.kind === 'start' ? 'badges.first' : 'badges.new');
+          return (
+            <Card key={`${one.kind} ${one.level}`} cornerRadius={radius.card} style={styles.badge}>
+              <View style={styles.mark} accessibilityElementsHidden>
+                <Text variant="subheadStrong" color="onAccent">
+                  {badgeMark(one)}
+                </Text>
+              </View>
+              <View accessible accessibilityLabel={`${label}, ${badge(one)}`} style={styles.name}>
+                <Text variant="captionCaps" color="accent" isUppercase>
+                  {label}
+                </Text>
+                <Text variant="bodyRowStrong">{badge(one)}</Text>
+              </View>
+            </Card>
+          );
+        })}
+      </View>
+    </SummarySection>
   );
 }
 

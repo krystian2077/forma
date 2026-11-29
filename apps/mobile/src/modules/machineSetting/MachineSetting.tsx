@@ -4,13 +4,16 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TextInput } from 'react-native';
 
-import { useMachineNote } from '@/features/library';
+import { useExercise, useMachineNote } from '@/features/library';
 import { useWorkout } from '@/features/workout';
 import { makeStyles, PrimaryButton, Sheet, Symbol, Text, Touchable, useTheme } from '@/ui';
 
 const ICON = 13;
 const MAX_LENGTH = 80;
 const HIT = { top: 12, bottom: 12 };
+
+/** Something to adjust before sitting down; a barbell has no seat. */
+const ADJUSTABLE = ['machine', 'cable', 'smith'];
 
 const useExerciseId = () => useWorkout((view) => view?.exercise.exerciseId ?? '');
 
@@ -19,7 +22,10 @@ export function MachineSettingLine() {
   const { t } = useTranslation();
   const router = useRouter();
   const styles = useStyles();
-  const [note] = useMachineNote(useExerciseId());
+  const id = useExerciseId();
+  const [note] = useMachineNote(id);
+  const equipment = useExercise(id)?.equipment ?? '';
+  if (!note && !ADJUSTABLE.includes(equipment)) return null;
   const label = note || t('workout.machine.add');
   return (
     <Touchable

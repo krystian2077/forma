@@ -50,6 +50,17 @@ const other = {
   secondaryMuscles: [],
 } as unknown as Exercise;
 
+/** What the library knows; anything else is unknown to it. */
+const MACHINES = { pulldown: 'cable', bench: 'barbell', [exerciseId]: 'machine' };
+
+const known = new Map<string, Exercise>();
+const machine = (id: string): Exercise => {
+  const equipment = MACHINES[id as keyof typeof MACHINES];
+  const found = known.get(id) ?? ({ ...other, id, equipment } as unknown as Exercise);
+  known.set(id, found);
+  return found;
+};
+
 const exercises: readonly Exercise[] = [other];
 
 const USER = '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b21';
@@ -57,7 +68,12 @@ const USER = '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b21';
 function libraryOf({ local }: World) {
   const all = () => exercises;
   return {
-    exercises: { all, find: () => null, substitutesOf: all, subscribe: () => silent },
+    exercises: {
+      all,
+      find: (id: string) => (id in MACHINES ? machine(id) : null),
+      substitutesOf: all,
+      subscribe: () => silent,
+    },
     notes: createExerciseNotes({
       local,
       userId: USER,

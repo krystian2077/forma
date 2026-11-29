@@ -5,5 +5,6 @@ export { createSqliteHistory } from './infrastructure/sqliteHistory';
 export { EmptyHistoryScreen } from './presentation/EmptyHistoryScreen';
 export { CustomizeScreen } from './presentation/CustomizeScreen';
 export { HistoryProvider, useHistory, useSummary } from './presentation/HistoryContext';
+export { Section as SummarySection } from './presentation/SummaryParts';
 export { SummaryScreen } from './presentation/SummaryScreen';
 export { useHistoryTexts } from './presentation/useHistoryTexts';

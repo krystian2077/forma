@@ -1,10 +1,11 @@
-import { radius, spacing } from '@forma/design';
+import { spacing } from '@forma/design';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Slot } from '@/composition/modules';
 import { formatClock, formatDayMonth } from '@/platform/format/format';
-import { Card, ListGroup, makeStyles, Note, SectionHeader, StatTile, Symbol, Text } from '@/ui';
+import { ListGroup, makeStyles, Note, SectionHeader, StatTile, Symbol, Text } from '@/ui';
 
 import type { Summary, SummaryRow } from '../application/summary';
 import type { Block, TileId } from '../domain/summaryLayout';
@@ -13,7 +14,13 @@ import { useHistoryTexts, volumeText } from './useHistoryTexts';
 
 const ARROW = 14;
 
-export function Tiles({ tiles }: { readonly tiles: readonly TileId[] }) {
+/** A section owns the space above it: one that is empty must not leave a gap. */
+export function Section({ children }: { readonly children: ReactNode }) {
+  const styles = useStyles();
+  return <View style={styles.section}>{children}</View>;
+}
+
+function Tiles({ tiles }: { readonly tiles: readonly TileId[] }) {
   const { t } = useTranslation();
   const styles = useStyles();
   const { workout } = useSummary();
@@ -97,14 +104,23 @@ function Ready() {
       t('summary.ready', { name, sets: target.sets, reps: target.mostReps }),
     ),
   ];
-  return sentences.length > 0 ? <Note text={sentences.join(' ')} /> : null;
+  if (sentences.length === 0) return null;
+  return (
+    <Section>
+      <Note text={sentences.join(' ')} />
+    </Section>
+  );
 }
 
 /** One section of the summary. Those of modules come through slots. */
 export function SummaryBlock({ block }: { readonly block: Block }) {
   switch (block.kind) {
     case 'tiles':
-      return <Tiles tiles={block.tiles} />;
+      return (
+        <Section>
+          <Tiles tiles={block.tiles} />
+        </Section>
+      );
     case 'records':
       return <Slot name="summary.records" />;
     case 'week':
@@ -118,23 +134,18 @@ export function SummaryBlock({ block }: { readonly block: Block }) {
 
 export function FirstNote() {
   const { t } = useTranslation();
-  return <Note text={t('summary.firstNote')} />;
-}
-
-/** Shared by the cards that modules add. */
-export function SummaryCard({ children }: { readonly children: React.ReactNode }) {
-  const styles = useStyles();
   return (
-    <Card cornerRadius={radius.card} style={styles.card}>
-      {children}
-    </Card>
+    <Section>
+      <Note text={t('summary.firstNote')} />
+    </Section>
   );
 }
 
 const useStyles = makeStyles(() => ({
   tiles: { flexDirection: 'row', gap: spacing.x8 },
   tile: { flex: 1 },
-  week: { gap: spacing.x10, marginTop: spacing.x6 },
+  section: { marginTop: spacing.x12 },
+  week: { gap: spacing.x10, marginTop: spacing.x18 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -143,5 +154,4 @@ const useStyles = makeStyles(() => ({
     paddingVertical: spacing.x12,
   },
   name: { flex: 1 },
-  card: { padding: spacing.x16, gap: spacing.x12 },
 }));
