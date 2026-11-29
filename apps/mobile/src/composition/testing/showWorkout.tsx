@@ -35,7 +35,7 @@ export const container: Container = {
   },
 };
 
-export const uuidKey = '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b22';
+export const exerciseId = '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b22';
 
 type World = ReturnType<typeof setUp>;
 

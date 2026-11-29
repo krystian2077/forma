@@ -14,7 +14,7 @@ import {
   show,
   tap,
   typeKeys,
-  uuidKey,
+  exerciseId,
 } from './testing/showWorkout';
 
 jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
@@ -139,7 +139,7 @@ describe('the screen of a set', () => {
   });
 
   it('remembers how the machine was set', async () => {
-    const world = started([{ key: uuidKey }]);
+    const world = started([{ key: exerciseId }]);
     await show(
       world,
       <>
