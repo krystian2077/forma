@@ -1,7 +1,14 @@
-import { createApi } from '@forma/api';
+import { createApi, type ApiClient } from '@forma/api';
 
 import type { Clock } from '@/core/application/Clock';
 import { createAuthorizedFetch, type AuthSession } from '@/features/account';
+import {
+  appBundle,
+  ContentUpdater,
+  createApiContentGateway,
+  createSqliteLibrary,
+  type ExerciseCatalog,
+} from '@/features/library';
 import {
   createSqliteProfileReader,
   createSqliteSettingsRepository,
@@ -24,6 +31,8 @@ export interface ScopeDependencies {
     breathe(): Promise<void>;
   };
   readonly watch: (onOpportunity: () => void) => () => void;
+  /** The copy of the content in the app; tests bring their own. */
+  readonly bundle?: typeof appBundle;
   readonly onCrash: (error: unknown) => void;
 }
 
@@ -34,6 +43,7 @@ export interface AccountScope {
   readonly settings: SettingsStore;
   readonly profile: ProfileReader;
   readonly sessions: SessionRepository;
+  readonly exercises: ExerciseCatalog;
   readonly sync: Synchronizer;
   /** Begins talking to the server; called after the first frame. */
   start(): void;
@@ -42,13 +52,16 @@ export interface AccountScope {
   erase(): void;
 }
 
-function createSynchronizer(local: LocalDatabase, userId: string, deps: ScopeDependencies) {
-  const { session, baseUrl, send, timers, onCrash } = deps;
-  const api = createApi({
+function createScopeApi(userId: string, { session, baseUrl, send }: ScopeDependencies) {
+  return createApi({
     baseUrl,
     accessToken: () => session.accessToken(userId),
     fetch: createAuthorizedFetch(session, userId, send),
   });
+}
+
+function createSynchronizer(local: LocalDatabase, api: ApiClient, deps: ScopeDependencies) {
+  const { timers, onCrash } = deps;
   return new Synchronizer({
     store: createSqliteSyncStore(local),
     gateway: createApiSyncGateway(api),
@@ -63,11 +76,22 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
   const database = open(userId);
   const local = new LocalDatabase(database.db, clock);
   const settings = new SettingsStore(createSqliteSettingsRepository({ local, userId, clock }));
-  const sync = createSynchronizer(local, userId, deps);
+  const api = createScopeApi(userId, deps);
+  const sync = createSynchronizer(local, api, deps);
+  const library = createSqliteLibrary(local);
+  const content = new ContentUpdater({
+    store: library.store,
+    gateway: createApiContentGateway(api),
+    bundle: deps.bundle ?? appBundle,
+    breathe: () => deps.timers.breathe(),
+    now: () => clock.now().getTime(),
+  });
+  const updateContent = () => void content.run().catch(deps.onCrash);
   let stopWatching: (() => void) | null = null;
 
   const release = () => {
     sync.stop();
+    content.stop();
     settings.close();
     stopWatching?.();
   };
@@ -78,16 +102,21 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     settings,
     profile: createSqliteProfileReader(local),
     sessions: createSqliteSessionRepository(local),
+    exercises: library.exercises,
     sync,
     start() {
       if (stopWatching) return;
-      const stopPhone = watch(() => sync.request());
+      const stopPhone = watch(() => {
+        sync.request();
+        updateContent();
+      });
       const stopEdits = local.subscribe(() => sync.edited());
       stopWatching = () => {
         stopPhone();
         stopEdits();
       };
       sync.request();
+      updateContent();
     },
     close() {
       release();

@@ -12,6 +12,7 @@ import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AccountProvider } from '@/features/account';
+import { LibraryProvider } from '@/features/library';
 import { languageFor, SettingsProvider } from '@/features/settings';
 import { Modules } from '@/modules/contract/Modules';
 import { MANIFESTS, RELEASED_STAGES } from '@/modules/registry';
@@ -68,7 +69,9 @@ export function AppProviders({ children }: AppProvidersProps) {
               <HapticsProvider haptics={app.container.haptics}>
                 <AccountProvider enter={app.enter}>
                   <AccountScopeProvider active={app.active} scope={scope}>
-                    <Appearance>{children(scope !== null)}</Appearance>
+                    <LibraryProvider exercises={scope?.exercises ?? null}>
+                      <Appearance>{children(scope !== null)}</Appearance>
+                    </LibraryProvider>
                   </AccountScopeProvider>
                 </AccountProvider>
               </HapticsProvider>

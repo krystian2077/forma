@@ -197,7 +197,13 @@ def main() -> None:
         "APPLE_PRIVATE_KEY_BASE64": base64.b64encode(key).decode(),
     }
     manage = [sys.executable, "manage.py"]
-    for command in (["migrate", "--verbosity=0"], ["createcachetable"]):
+    commands = (
+        ["migrate", "--verbosity=0"],
+        ["createcachetable"],
+        ["import_exercises", "../content/exercises"],
+        ["load_programs", "../content/programs"],
+    )
+    for command in commands:
         subprocess.run([*manage, *command], cwd=BACKEND, env=env, check=True)
     apple = HTTPServer(("127.0.0.1", APPLE_PORT), FakeApple)
     threading.Thread(target=apple.serve_forever, daemon=True).start()
