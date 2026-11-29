@@ -12,6 +12,7 @@ import {
   PrimaryButton,
   ProgressSegments,
   Segmented,
+  Sheet,
   StatTile,
   TabBar,
   Text,
@@ -22,6 +23,11 @@ import {
   useThemeControls,
   type TabBarItem,
 } from './index';
+
+interface ReactTestJson {
+  readonly type: string;
+  readonly props: Readonly<Record<string, unknown>>;
+}
 
 const createRecordingHaptics = () => {
   const played: (keyof Haptics)[] = [];
@@ -136,6 +142,33 @@ describe('native controls', () => {
       />,
     );
     expect(ignoresSafeArea()).toBe(true);
+  });
+});
+
+describe('Sheet', () => {
+  // react-native-screens lays the list out below the header only for exactly these two views.
+  it('is one solid header followed by the scroll view', async () => {
+    await render(
+      <Sheet title="Dodaj kartę" closeLabel="Zamknij" onClose={jest.fn()}>
+        <Text>treść</Text>
+      </Sheet>,
+    );
+    // The renderer wraps several roots in one unnamed node.
+    const wrapper = screen.toJSON() as unknown as { readonly children: readonly ReactTestJson[] };
+    const root = wrapper.children;
+    expect(root.map(({ type }) => type)).toEqual(['View', 'RCTScrollView']);
+    expect(root[0]?.props['collapsable']).toBe(false);
+  });
+
+  it('closes with its button', async () => {
+    const onClose = jest.fn();
+    await render(
+      <Sheet title="Dodaj kartę" closeLabel="Zamknij" onClose={onClose}>
+        <Text>treść</Text>
+      </Sheet>,
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Zamknij' }));
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
 

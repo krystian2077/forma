@@ -30,7 +30,8 @@ export default function RootLayout() {
 }
 
 function Navigator() {
-  const { colors, scheme } = useTheme();
+  const theme = useTheme();
+  const { colors, scheme } = theme;
   return (
     <>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
@@ -38,7 +39,7 @@ function Navigator() {
         <Stack.Screen name="(tabs)" />
         <Stack.Protected guard={__DEV__}>
           <Stack.Screen name="(dev)/gallery" />
-          <Stack.Screen name="(dev)/gallery-sheet" options={sheetOptions} />
+          <Stack.Screen name="(dev)/gallery-sheet" options={sheetOptions(theme)} />
         </Stack.Protected>
       </Stack>
     </>

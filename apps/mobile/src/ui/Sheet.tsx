@@ -1,4 +1,4 @@
-import { layout, radius, size, spacing } from '@forma/design';
+import { layout, radius, size, spacing, type Theme } from '@forma/design';
 import type { NativeStackNavigationOptions } from 'expo-router';
 import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
@@ -9,13 +9,14 @@ import { Text } from './Text';
 import { makeStyles } from './theme/makeStyles';
 
 /** Stack options of every sheet: the system draws the sheet, gesture and scrim. */
-export const sheetOptions: NativeStackNavigationOptions = {
+export const sheetOptions = ({ colors }: Theme): NativeStackNavigationOptions => ({
   presentation: 'formSheet',
   headerShown: false,
   sheetAllowedDetents: [0.5, 1],
   sheetCornerRadius: radius.sheet,
   sheetGrabberVisible: false,
-};
+  contentStyle: { backgroundColor: colors.sheet },
+});
 
 interface SheetProps {
   readonly title: string;
@@ -28,23 +29,25 @@ export function Sheet({ title, closeLabel, onClose, children }: SheetProps) {
   const styles = useStyles();
   const { bottom } = useSafeAreaInsets();
   return (
-    <View style={styles.sheet}>
-      <View accessibilityElementsHidden style={styles.handle} />
-      <View style={styles.header}>
-        <Text variant="title3" accessibilityRole="header">
-          {title}
-        </Text>
-        <CloseButton accessibilityLabel={closeLabel} onPress={onClose} />
+    // formSheet supports exactly two native views: a header that is not flattened, and the list.
+    <>
+      <View collapsable={false}>
+        <View accessibilityElementsHidden style={styles.handle} />
+        <View style={styles.header}>
+          <Text variant="title3" accessibilityRole="header">
+            {title}
+          </Text>
+          <CloseButton accessibilityLabel={closeLabel} onPress={onClose} />
+        </View>
       </View>
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottom + spacing.x20 }]}>
         {children}
       </ScrollView>
-    </View>
+    </>
   );
 }
 
 const useStyles = makeStyles(({ colors }) => ({
-  sheet: { flex: 1, backgroundColor: colors.sheet },
   handle: {
     alignSelf: 'center',
     marginTop: spacing.x10,

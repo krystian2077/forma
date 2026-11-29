@@ -32,7 +32,7 @@ _(wpisuj tutaj, z datą)_
 | Priorytet | Problem | Plan |
 |---|---|---|
 | wysoki | GitHub Actions nie startuje: konto ma nieudaną płatność albo limit wydatków | Krystian: Settings → Billing & plans, potem „Re-run” w PR 1 i 2. PR 2 (celowo zepsuty) ma być czerwony na kroku lint; potem zamknąć bez scalania |
-| wysoki | Na iPhonie niesprawdzone: poprawka przełączników pod paskiem statusu, arkusz, 4. zakładka, animacje, „Ogranicz ruch”, VoiceOver, większy tekst | Krystian: lista z wpisu Sesji 1 |
+| wysoki | Na iPhonie niesprawdzone: poprawka arkusza (treść nachodziła na tytuł), „Ogranicz ruch”, VoiceOver, większy tekst, płynność animacji | Krystian: lista z wpisu Sesji 1 |
 | wysoki | Brak konta Apple Developer, więc brak development buildu (konto Expo jest) | komendy w docs/00 §8 |
 | niski | Kontrast poniżej 4,5:1. Biały na akcencie: niebieski 3,84, różowy 3,11, fioletowy 3,15, czerwony 3,41. Indygo jako tekst: 4,15 na czarnym, 3,73 na grafitowym. Jasny motyw: wszystkie poza indygo | kolory zostają (D-21); test w `packages/design` pilnuje listy, przegląd w Sesji 15 |
 | średni | Przed upublicznieniem repo: sprawdzić dane osobowe w docs i makiecie | osobne zadanie, wymaga zgody na przepisanie historii |
@@ -56,7 +56,7 @@ _(wpisuj tutaj, z datą)_
 **Sprawdzone, a czego nie:**
 - Kroki CI uruchomione na czystym Linuksie w Dockerze. Gałąź z zepsutą granicą: czerwony lint i test architektury. Na GitHubie CI nie wystartowało (rozliczenia konta).
 - Paczka produkcyjna nie zawiera galerii; sam test sprawdzony przez celowy przeciek.
-- Paczka deweloperska dla Expo Go się buduje. Trzy zakładki działają w Expo Go na iPhonie i zostały zmierzone na zrzutach: poprawione górne marginesy (8 pt) i krawędź szkła. Po poprawkach Trening zgadza się z makietą do 1 pt (data, ikona), pasek zakładek jest o ok. 3 pt niższy. Sekcja Przyciski w 8 akcentach i 3 tłach obejrzana. Reszta galerii obejrzana: wykryte i poprawione nachodzenie natywnych kontrolek pod paskiem statusu (`ignoreSafeArea`) oraz odstęp strzałki w wierszu. Haptyka potwierdzona przez Krystiana, bez podwójnej wibracji.
+- Paczka deweloperska dla Expo Go się buduje. Trzy zakładki działają w Expo Go na iPhonie i zostały zmierzone na zrzutach: poprawione górne marginesy (8 pt) i krawędź szkła. Po poprawkach Trening zgadza się z makietą do 1 pt (data, ikona), pasek zakładek jest o ok. 3 pt niższy. Sekcja Przyciski w 8 akcentach i 3 tłach obejrzana. Reszta galerii obejrzana: wykryte i poprawione nachodzenie natywnych kontrolek pod paskiem statusu (`ignoreSafeArea`) oraz odstęp strzałki w wierszu. 4. zakładka, kosz i odstęp strzałki potwierdzone. Arkusz: `formSheet` wymaga dokładnie dwóch natywnych widoków (nagłówek z `collapsable={false}`, potem `ScrollView`). Haptyka potwierdzona przez Krystiana, bez podwójnej wibracji.
 
 **Decyzje:** docs/adr 0001–0024, docs/02 R-01…R-07.
 
