@@ -61,7 +61,7 @@ _(wpisuj tutaj, z datą)_
 **Zrobione:** 163 ćwiczenia z opisami, 10 planów, reguły jakości w Pythonie i TS, JSON Schema, import szkiców (714 z 876), `seed_user_plan`; w apce treści w SQLite (wbudowane + z serwera), wyszukiwarka, `BodyMap`, `ExerciseThumb`, galeria „Mapa mięśni” i „Ćwiczenia”.
 
 **Sprawdzone:** testy, 24 wspólne przypadki reguł w obu językach, celowe mutacje (treści i reguły: pierwszy przebieg 41 z 44; apka: pierwsze przebiegi przepuściły kilkanaście; po dopisaniu testów i usunięciu zbędnego kodu wszystkie wykryte), E2E pobrania treści z żywego Django. Rysunek obejrzany w przeglądarce w 240, 120, 70 i 40 pt.
-**Nie sprawdzone:** nic na iPhonie (mapa, czas wyszukiwania, migracja bazy z wersji 1 do 2, czas rozpakowania treści). Poprawność opisów i planów ocenia człowiek, nie reguły.
+**Na iPhonie (Expo Go, 29.11.2026):** apka wstaje po migracji bazy, mapa i miniatury rysują się poprawnie, wyszukiwanie 3,6–5,7 ms (budżet 8 ms). Wykryte i poprawione: alias wygrywał z nazwą („wio”), „lat” znajdowało „łatwiejsze”. **Nie sprawdzone:** czy testowa seria przetrwała migrację, tryb samolotowy, czas rozpakowania treści. Poprawność opisów i planów ocenia człowiek, nie reguły.
 
 **Odstępstwa:** testy powstały razem z kodem (docs/17 §8). Odrzucone jedno ćwiczenie: unoszenie palców stóp trenuje piszczel, którego nie ma na liście mięśni.
 

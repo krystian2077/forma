@@ -15,6 +15,8 @@ interface Entry {
 }
 
 // Classes of matches, far enough apart that popularity never mixes them.
+// Between two equal matches the name in the list wins over an alias nobody sees.
+const IN_NAME = 50;
 const EXACT = 1000;
 const STARTS = 900;
 const ALL_WORDS = 800;
@@ -67,6 +69,15 @@ function scoreLiteral(query: Term, term: Term): number {
   return term.compact.includes(query.compact) ? INSIDE : 0;
 }
 
+function scoreLiterals(query: Term, terms: readonly Term[]): number {
+  // The first term is the name.
+  const scores = terms.map((term, index) => {
+    const score = scoreLiteral(query, term);
+    return score > 0 && index === 0 ? score + IN_NAME : score;
+  });
+  return Math.max(...scores);
+}
+
 function scoreTypos(query: Term, term: Term, near: Near): number {
   if (near(query.compact, term.compact)) return TYPO;
   if (everyWord(query, term, (typed, word) => startsWith(typed, word) || near(typed, word)))
@@ -77,7 +88,7 @@ function scoreTypos(query: Term, term: Term, near: Near): number {
 
 /** Typos are looked for only where nothing matches as it is written. */
 function scoreEntry(query: Term, terms: readonly Term[], near: Near): number {
-  const literal = Math.max(...terms.map((term) => scoreLiteral(query, term)));
+  const literal = scoreLiterals(query, terms);
   return literal > 0 ? literal : Math.max(...terms.map((term) => scoreTypos(query, term, near)));
 }
 

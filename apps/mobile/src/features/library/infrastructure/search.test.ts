@@ -78,6 +78,17 @@ describe('searching the real library', () => {
     ['bieznia', 'treadmill'],
   ])('%s finds %s first', (text, expected) => expect(find(text)[0]).toBe(expected));
 
+  // Seen on the phone: an alias used to win over the name people see in the list.
+  it('puts a name before an alias', () => {
+    const [first] = search.find('wio');
+    expect(first?.namePl).toMatch(/^Wiosłowanie/);
+    expect(find('wio')).toContain('seated_cable_row_v');
+  });
+
+  it('does not answer "lat" with something easier', () => {
+    expect(find('lat')).not.toContain('incline_push_up');
+  });
+
   it('matches words in any order', () => {
     expect(find('hantli wznosy bokiem')[0]).toBe('lateral_raise');
   });
@@ -150,6 +161,13 @@ describe('the order of matches', () => {
       make('c', 'brzuch', { popularity: 90 }),
     ];
     expect(order('brzuch', ...list)).toEqual(['c', 'a', 'b']);
+  });
+
+  it('prefers a name among equal matches, but never over a better match of an alias', () => {
+    const named = make('named', 'brzuchy', { popularity: 1 });
+    const alias = make('alias', 'inne', { popularity: 99, aliases: ['brzuchy'] });
+    const exact = make('exact', 'inne', { popularity: 1, aliases: ['brzuch'] });
+    expect(order('brzuch', alias, named, exact)).toEqual(['exact', 'named', 'alias']);
   });
 
   it('counts an alias like a name', () => {
