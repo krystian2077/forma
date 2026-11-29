@@ -9,7 +9,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 0 | Dokumentacja i makieta (110 ekranów) | ✅ gotowe (29.11.2026) |
 | 1 | Monorepo, design system, szkielet nawigacji | 🟡 kod gotowy; czeka: development build (konto Apple), reszta sprawdzenia na iPhonie |
 | 2 | Backend | 🟡 kod gotowy; czeka: staging na Hetznerze, prawdziwe Apple (konto) |
-| 3 | Dane w apce, logowanie, rejestry | 🟡 część 1 z 2 (dane, konto, sync); brak potwierdzenia logowania Apple na iPhonie |
+| 3 | Dane w apce, logowanie, rejestry | 🟡 kod gotowy; czeka: sprawdzenie na iPhonie (lista we wpisie) |
 | 4 | Treści: ćwiczenia, mapa mięśni, plany | ⬜ |
 | 5 | Trening (rdzeń) | ⬜ |
 | 6 | Podsumowanie i Historia | ⬜ |
@@ -44,11 +44,53 @@ _(wpisuj tutaj, z datą)_
 | niski | `minimatch` (umiarkowana podatność) przez narzędzia Expo | przy aktualizacji Expo |
 | niski | Brak Dependabota (docs/12 §4); `pip-audit` i `pnpm audit` są w CI | Sesja 8 |
 | niski | Brak zdalnej flagi awaryjnej (docs/17 §16) | Sesja 8 |
+| średni | Sentry: 1,5 MB kodu JS w paczce, nawet bez DSN; brak map źródeł; wysyłka niesprawdzona | przed TestFlight: `includeWebReplay: false`, projekt Sentry |
+| średni | Wygasła sesja: ponowne logowanie tylko z panelu deweloperskiego | Sesja 8 (Konto) |
+| niski | Data po polsku także w angielskiej wersji (`formatLongDate`) | Sesja 8, razem z wyborem języka |
+| niski | `glob` (umiarkowana podatność) przez narzędzia Sentry | przy aktualizacji Sentry |
 | niski | ESLint 9 (ADR 0017), `expo-updates` nieobecne (R-07) | przy najbliższej okazji |
 
 ---
 
 ## Wpisy
+
+### 29.11.2026 — Sesja 3, część 2: ustawienia, moduły, Powitanie
+**Zrobione (etapy 6–12 planu):** 23 ustawienia i 19 modułów w rejestrach, sloty, zestawy 5/11/19; motyw, animacje i haptyka z ustawień; `en.json`; Powitanie z logowaniem; konto i synchronizacja podłączone do apki; pigułka Offline; granica błędu na każdym ekranie; Sentry z listą dozwolonych pól; panel „Dane i konto” w galerii (zastąpił próbę).
+
+**Sprawdzone:** testy, 56 celowych mutacji (pierwszy przebieg wykrył 47, po dopisaniu testów wszystkie), E2E na żywym Django, paczka produkcyjna bez panelu.
+**Nie sprawdzone:** nic z tej części na iPhonie; start przed i po (budżet 1 s) niezmierzony; wysyłka do Sentry; Apple po polsku w buildzie; 120 Hz.
+
+**Znalezione w przeglądzie:**
+
+| Plik | Problem | Zasada | Poprawka |
+|---|---|---|---|
+| `OfflinePill`, `WelcomeScreen` | VoiceOver nie odczytałby błędu (`accessibilityLiveRegion` działa tylko na Androidzie) | dostępność | `useAnnouncement` |
+| `AppProviders` | język ustawiany w trakcie renderowania | React | efekt przed malowaniem |
+| `sqliteSettingsRepository` | ekran mógł zapytać zamkniętą bazę o język | §6 | wartość w pamięci |
+| `ActiveAccount` | po wyczyszczeniu danych ekrany czekały na odpowiedź serwera, mając zamkniętą bazę | §6 | zmiana ogłaszana od razu |
+
+**Odstępstwa:** testy powstały razem z kodem (docs/17 §8). Powitanie: ikony SF zamiast szkiców, poświata to gradient, ikona apki ma połysk akcentu, zdanie o regulaminie ukryte (D-25).
+
+**Scenariusz na iPhonie (Expo Go, `pnpm dev`):**
+1. Otwórz apkę: **Powitanie**. Porównaj z `Powitanie.png`.
+2. Dotknij Apple → zakładka Trening. Przytrzymaj zakładkę → galeria → „Dane i konto”: `Sync: stoi · ostatnio: Done`.
+3. Zmień kolor, zabij apkę, otwórz: kolor od pierwszej klatki, bez mignięcia Powitania.
+4. Tryb samolotowy (Wi-Fi też wyłączone): pigułka na Treningu. W panelu „Zapisz testową serię”: `do wysłania` rośnie. Zabij i otwórz: seria jest. (Expo Go potrzebuje Metro do startu, więc przed otwarciem włącz sieć albo pomiń zabijanie.)
+5. Włącz sieć: pigułka znika, `do wysłania: 0`.
+6. „Wyczyść dane tego konta” → Powitanie → zaloguj: serie i kolor wracają.
+7. Tryb samolotowy → „Wyloguj” → sieć → zaloguj: nic nie zginęło.
+8. VoiceOver, większy tekst, „Ogranicz ruch” na Powitaniu.
+
+**Nowy build EAS:** niepotrzebny (Expo Go). Pierwszy development build powstanie już z tymi bibliotekami.
+
+**Następnym razem:** Sesja 4 (treści).
+
+**Do zrozumienia:**
+- **Konteksty zamiast jednego kontenera.** Ekran pyta kontekst, a nie importuje kontenera, bo kontener importuje ekran: byłby cykl. Alternatywa: globalny singleton, którego nie da się podmienić w teście.
+- **Lista dozwolonych, nie zakazanych.** Filtr usuwający znane pola przepuści pole dodane w nowej wersji SDK. Lista dozwolonych nie.
+- **Nieznana wartość ustawienia to wartość domyślna, ale zapis zostaje.** Starsza apka nie psuje ustawienia z nowszej.
+- **Ustawienie niezmienione nie jest zapisywane.** Inaczej pusta edycja miałaby nowszy czas i wygrałaby z prawdziwą zmianą z drugiego telefonu.
+- Pytanie: „Skąd apka zna kolor przed pierwszą klatką?” → token z Keychain mówi, które konto, plik SQLite tego konta jest czytany synchronicznie, dopiero potem renderuje się React.
 
 ### 29.11.2026 — Sesja 3, część 1: baza, konto, synchronizacja
 **Zrobione (etapy 0–5 planu):** baza na konto (19 tabel i 2 lokalne, migracje, outbox), repozytorium treningu, sesja logowania z odświeżaniem, synchronizacja, E2E prawdziwego klienta z żywym Django (`pnpm e2e:mobile`, job `e2e` w CI).

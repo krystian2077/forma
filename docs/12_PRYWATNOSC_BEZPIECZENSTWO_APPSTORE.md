@@ -21,7 +21,7 @@
 ## 2. RODO
 
 - Administrator: Krystian (osoba fizyczna) — dane kontaktowe w polityce.
-- Podstawa: wykonanie umowy (świadczenie usługi apki); zgoda dla zgłaszania awarii (przełącznik).
+- Podstawa: wykonanie umowy (świadczenie usługi apki); prawnie uzasadniony interes dla zgłaszania awarii: bez danych osobowych, z możliwością wyłączenia (D-26, **do potwierdzenia prawnego**).
 - Serwer i baza w UE. Podmioty przetwarzające: hosting (UE), Sentry, Apple (logowanie). Lista w polityce.
 - Prawa: dostęp i przenoszenie (eksport CSV w apce), usunięcie (usuń konto w apce), sprostowanie (edycja w apce), kontakt e-mail.
 - Retencja: dane do usunięcia konta; po usunięciu — usunięcie z bazy natychmiast, z kopii zapasowych w cyklu ich rotacji (np. 30 dni).

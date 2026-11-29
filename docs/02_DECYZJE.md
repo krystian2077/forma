@@ -111,7 +111,7 @@ Techniczne: ADR 0025–0031 ([spis](adr/README.md)). Zaakceptowane w planie, poz
 
 ## Decyzje z Sesji 3 (29.11.2026)
 
-Techniczne: ADR 0032–0037 ([spis](adr/README.md)). Decyzje Krystiana:
+Techniczne: ADR 0032–0039 ([spis](adr/README.md)). Decyzje Krystiana:
 
 - **D-24. Osobny plik bazy na konto**; wylogowanie niczego nie kasuje.
 - **D-25. Zdanie o regulaminie i prywatności na Powitaniu jest ukryte do Sesji 8**, bo dokumentów jeszcze nie ma.
@@ -123,6 +123,10 @@ Robocze:
 - **R-17. Serwer nie rozumie całej paczki (400, 413, 422)** [robocza, poza planem]: paczka jest połowiona, aż zostanie jedna błędna zmiana, która zostaje odłożona. Inaczej jeden rekord zatrzymałby sync na zawsze.
 - **R-18. Rekord z nowszego serwera, którego apka nie umie zapisać, jest pomijany** [robocza]. Migracja dodająca jego tabelę musi wyzerować kursor.
 - **R-19. Token jest zawsze pytany o konkretne konto** [robocza, poza planem]: żądanie wysłane tuż przed zmianą konta nie może pójść z tokenem następnej osoby.
+
+- **R-20. Profil jest tylko do odczytu do Sesji 8** [robocza]: profil zapisany przed pierwszym pull miałby nowszy czas i nadpisałby ten z serwera.
+- **R-21. Natywne raporty awarii wyłączone** [robocza, poza planem]: omijają filtr danych (ADR 0039).
+- **R-22. Pigułka Offline tymczasowo na zakładce Trening** [zaakceptowana w planie]: makieta ma ją na ekranie serii, który powstanie w Sesji 5.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 

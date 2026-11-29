@@ -25,6 +25,7 @@ export interface ModuleManifest {
 }
 ```
 
+- Kontrakt w kodzie: `src/modules/contract/`. Nazwa i opis wynikają z id (`modules.<id>` w i18n), a miejsca na ekranach to `slots` (ADR 0038).
 - Rejestr: `src/modules/registry.ts` (lista manifestów). Hook `useModule(id)` → `{ enabled, setEnabled }`. Komponent `<ModuleGate id="timer">…</ModuleGate>` renderuje dzieci tylko przy włączonym module.
 - Stan modułów: tabela `settings` (klucz `modules.<id>`), synchronizowana z kontem.
 - Włączenie modułu z uprawnieniami: najpierw włączenie, potem — przy pierwszym realnym użyciu albo od razu na ekranie ModulSzczegoly — systemowa prośba o zgodę. Odmowa: moduł zostaje włączony, ale pokazuje w swoim miejscu spokojną linijkę „Brak zgody na Zdrowie · Otwórz Ustawienia”.
@@ -101,7 +102,7 @@ Wygląd: Kolor (8) · Motyw (Ciemny | Jasny | Jak system) · Tło (Czarne | Graf
 Wibracje i ruch: Zapis serii ✅ · Nowy rekord ✅ · Koniec przerwy ✅ · Koniec treningu ❌ · Animacje (Pełne | Spokojne | Bez) · Efekt przy rekordzie ✅ · Dźwięki ❌
 ```
 
-Każde ustawienie jest zdefiniowane w rejestrze `src/settings/registry.ts`:
+Każde ustawienie jest zdefiniowane w rejestrze `src/features/settings/domain/registry.ts` (klucz, wartość domyślna, sprawdzanie; tytuły i synonimy dojdą z ekranami w Sesji 8). Jednostki i język są w profilu. Docelowy kształt:
 ```ts
 { key: 'training.restDefault', type: 'duration', default: 360, titleKey, path: ['training'], synonyms: ['odpoczynek','pauza'], control: 'duration' }
 ```
