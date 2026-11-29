@@ -46,6 +46,8 @@ export const createApiAccountGateway = (api: ApiClient): AccountGateway => ({
       const body = { refresh: token };
       const { data, response } = await api.POST('/api/v1/auth/refresh', { body });
       if (!data) return err(response.status === UNAUTHORIZED ? 'Refused' : 'ServerFailed');
+      // A captive portal answers 200 as well; its page must not replace the tokens.
+      if (!data.access || !data.refresh) return err('ServerFailed');
       return ok({ access: data.access, refresh: data.refresh });
     }),
 

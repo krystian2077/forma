@@ -59,6 +59,12 @@ describe('the account gateway', () => {
     expect(sent).toEqual([{ refresh: 'r1' }]);
   });
 
+  it('does not take a page of a captive portal for new tokens', async () => {
+    const gateway = gatewayAnswering(() => Promise.resolve(Response.json({ hello: 'wifi' })));
+    expect(await gateway.refresh('r1')).toEqual(err('ServerFailed'));
+    expect((await gateway.signIn(credential)).ok).toBe(false);
+  });
+
   // Refused throws tokens away, so only a plain "no" from the server may mean it.
   it.each([
     [401, 'Refused'],
