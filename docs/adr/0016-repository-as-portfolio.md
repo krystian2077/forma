@@ -20,4 +20,4 @@ Option 1: English README, visible CI, changelog, case study; no secrets or perso
 ## Consequences
 
 - Good: Quality is visible in five minutes.
-- Bad: The repository stays private until personal details are removed from docs and history.
+- Bad: The repository is public (D-23), so nothing personal may be added. Cleaning existing docs and history is still open.

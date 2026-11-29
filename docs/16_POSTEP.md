@@ -7,7 +7,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | Sesja | Zakres | Status |
 |---|---|---|
 | 0 | Dokumentacja i makieta (110 ekranów) | ✅ gotowe (29.11.2026) |
-| 1 | Monorepo, design system, szkielet nawigacji | 🟡 kod gotowy; czeka: CI na GitHubie, podgląd i build na iPhonie |
+| 1 | Monorepo, design system, szkielet nawigacji | 🟡 kod gotowy; czeka: development build (konto Apple), reszta sprawdzenia na iPhonie |
 | 2 | Backend | ⬜ |
 | 3 | Dane w apce, logowanie, rejestry | ⬜ |
 | 4 | Treści: ćwiczenia, mapa mięśni, plany | ⬜ |
@@ -31,11 +31,10 @@ _(wpisuj tutaj, z datą)_
 ## Znane problemy / dług techniczny
 | Priorytet | Problem | Plan |
 |---|---|---|
-| wysoki | GitHub Actions nie startuje: konto ma nieudaną płatność albo limit wydatków | Krystian: Settings → Billing & plans, potem „Re-run” w PR 1 i 2. PR 2 (celowo zepsuty) ma być czerwony na kroku lint; potem zamknąć bez scalania |
 | średni | Na iPhonie niesprawdzone: zamykanie i pełna wysokość arkusza, „Ogranicz ruch”, VoiceOver, większy tekst, płynność animacji | Krystian: lista z wpisu Sesji 1 |
 | wysoki | Brak konta Apple Developer, więc brak development buildu (konto Expo jest) | komendy w docs/00 §8 |
 | niski | Kontrast poniżej 4,5:1. Biały na akcencie: niebieski 3,84, różowy 3,11, fioletowy 3,15, czerwony 3,41. Indygo jako tekst: 4,15 na czarnym, 3,73 na grafitowym. Jasny motyw: wszystkie poza indygo | kolory zostają (D-21); test w `packages/design` pilnuje listy, przegląd w Sesji 15 |
-| średni | Przed upublicznieniem repo: sprawdzić dane osobowe w docs i makiecie | osobne zadanie, wymaga zgody na przepisanie historii |
+| wysoki | Repo jest publiczne (D-23), a docs/17 §15 wymaga anonimizacji dokumentacji, makiety i historii gita | osobne zadanie; przepisanie historii wymaga zgody Krystiana |
 | niski | Jasny motyw: przycisk drugorzędny (`fill1`) prawie zlewa się z tłem (wartości z docs/03) | Sesja 15 |
 | niski | Pasek z 4 zakładkami ma ok. 353 pt, więc na telefonie 375 pt zostaje 11 pt z każdej strony, a przy większym tekście może się nie zmieścić | przed Sesją 11 |
 | niski | Kolor ikon SF i poświaty przycisku zmienia się skokowo, nie przez 250 ms (docs/10 #11) | ocenić na iPhonie |
@@ -55,7 +54,7 @@ _(wpisuj tutaj, z datą)_
 - README (EN), 24 ADR-y, C4, CHANGELOG. 174 testy zielone.
 
 **Sprawdzone, a czego nie:**
-- Kroki CI uruchomione na czystym Linuksie w Dockerze. Gałąź z zepsutą granicą: czerwony lint i test architektury. Na GitHubie CI nie wystartowało (rozliczenia konta).
+- Kroki CI uruchomione na czystym Linuksie w Dockerze. Gałąź z zepsutą granicą: czerwony lint i test architektury. Na GitHubie pierwsze przebiegi nie wystartowały (rozliczenia konta), późniejsze są zielone.
 - Paczka produkcyjna nie zawiera galerii; sam test sprawdzony przez celowy przeciek.
 - Paczka deweloperska dla Expo Go się buduje. Trzy zakładki działają w Expo Go na iPhonie i zostały zmierzone na zrzutach: poprawione górne marginesy (8 pt) i krawędź szkła. Po poprawkach Trening zgadza się z makietą do 1 pt (data, ikona), pasek zakładek jest o ok. 3 pt niższy. Sekcja Przyciski w 8 akcentach i 3 tłach obejrzana. Reszta galerii obejrzana: wykryte i poprawione nachodzenie natywnych kontrolek pod paskiem statusu (`ignoreSafeArea`) oraz odstęp strzałki w wierszu. 4. zakładka, kosz i odstęp strzałki potwierdzone. Przełączniki pod paskiem statusu i układ arkusza potwierdzone po poprawkach. Arkusz: `formSheet` wymaga dokładnie dwóch natywnych widoków (nagłówek z `collapsable={false}`, potem `ScrollView`). Haptyka potwierdzona przez Krystiana, bez podwójnej wibracji.
 
