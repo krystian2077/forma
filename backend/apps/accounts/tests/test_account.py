@@ -301,6 +301,14 @@ def test_forget_expired_keeps_what_is_still_needed(anna: Api) -> None:
     assert Device.objects.count() == UsedNonce.objects.count() == RefreshToken.objects.count() == 1
 
 
+def test_a_nonce_is_kept_as_long_as_its_token_is_accepted() -> None:
+    UsedNonce.objects.create(nonce_hash="a", expires_at=timezone.now() - timedelta(minutes=1))
+
+    call_command("forget_expired")
+
+    assert UsedNonce.objects.exists()
+
+
 def test_an_admin_is_not_an_apple_user() -> None:
     admin = User.objects.create_superuser("admin", "a-long-enough-password")
 

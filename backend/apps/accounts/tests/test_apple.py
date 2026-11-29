@@ -26,7 +26,8 @@ def test_accepts_a_token_signed_by_apple_for_this_app() -> None:
         pytest.param(identity_token(aud="another.app"), id="audience"),
         pytest.param(identity_token(aud="host.exp.Exponent"), id="Expo Go outside development"),
         pytest.param(identity_token(aud=["pl.krystianpotaczek.forma", "x"]), id="many audiences"),
-        pytest.param(identity_token(exp=int(time.time()) - 1), id="expired"),
+        pytest.param(identity_token(exp=int(time.time()) - 61), id="expired"),
+        pytest.param(identity_token(iat=int(time.time()) + 120), id="from the future"),
         pytest.param(identity_token(exp=None), id="no expiry"),
         pytest.param(identity_token(sub=""), id="empty subject"),
         pytest.param(identity_token(sub=None), id="no subject"),
@@ -77,6 +78,16 @@ def test_forged_key_ids_do_not_flood_apple(fake_apple: FakeApple) -> None:
             apple.verify_identity_token(identity_token(key_id=f"forged-{index}"), NONCE)
 
     assert fake_apple.key_fetches == 1
+
+
+def test_a_clock_slightly_behind_apple_does_not_block_signing_in() -> None:
+    apple.verify_identity_token(identity_token(iat=int(time.time()) + 10), NONCE)
+
+
+def test_a_key_of_another_type_does_not_break_signing_in(fake_apple: FakeApple) -> None:
+    fake_apple.keys = [{"kty": "EC", "kid": "ec", "crv": "P-256"}, public_key()]
+
+    apple.verify_identity_token(identity_token(), NONCE)
 
 
 class TestHttpGateway:

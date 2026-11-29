@@ -5,6 +5,7 @@ from http import HTTPStatus
 from typing import Any
 
 from apps.common.errors import ApiError
+from apps.sync.cursor import Cursor
 from apps.sync.models import SyncState
 from apps.training.models import SyncedModel
 from apps.training.tables import TABLES, SyncTable
@@ -15,38 +16,32 @@ PAGE_SIZE = 500
 @dataclass(frozen=True)
 class Page:
     changes: list[dict[str, Any]]
-    cursor: int
-    epoch: uuid.UUID | None
+    # None until the first push.
+    cursor: Cursor | None
     has_more: bool
 
 
-@dataclass(frozen=True)
-class Cursor:
-    since: int = 0
-    epoch: uuid.UUID | None = None
-
-
-def pull(user_id: uuid.UUID, start: Cursor, limit: int = PAGE_SIZE) -> Page:
+def pull(user_id: uuid.UUID, start: Cursor | None, limit: int = PAGE_SIZE) -> Page:
     # Read before the rows: a push committed while the tables are read waits for the next pull.
     state = _state(user_id)
-    since = start.since
-    if since and (start.epoch != state.epoch or since > state.last_seq):
+    if start and (start.epoch != state.epoch or start.seq > state.last_seq):
         raise ApiError(HTTPStatus.GONE, "server_restored", "Push everything again, then pull.")
+    since = start.seq if start else 0
+    floor = start.floor if start else state.purged_seq
     found = [
         (row.server_seq, table, row)
         for table in TABLES
         for row in _rows(table, user_id, since, state.last_seq)[: limit + 1]
     ]
     # Read again after the rows: a purge in the meantime may have removed some of them.
-    purged_seq = _state(user_id).purged_seq
-    if 0 < since < purged_seq:
+    if start and max(since, floor) < _state(user_id).purged_seq:
         raise ApiError(HTTPStatus.GONE, "cursor_expired", "Pull everything again.")
     page = heapq.nsmallest(limit + 1, found, key=lambda item: item[0])
     has_more = len(page) > limit
     page = page[:limit]
-    cursor = page[-1][0] if has_more else state.last_seq
-    epoch = state.epoch if state.last_seq else None
-    return Page([_record(table, row) for _, table, row in page], cursor, epoch, has_more)
+    seq = page[-1][0] if has_more else state.last_seq
+    cursor = Cursor(state.epoch, seq, floor) if state.last_seq else None
+    return Page([_record(table, row) for _, table, row in page], cursor, has_more)
 
 
 def _state(user_id: uuid.UUID) -> SyncState:

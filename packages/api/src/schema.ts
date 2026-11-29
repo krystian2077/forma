@@ -306,6 +306,8 @@ export interface components {
         };
         /** ChangeRef */
         ChangeRef: {
+            /** Index */
+            index: number;
             /** Table */
             table: string;
             /**
@@ -323,6 +325,8 @@ export interface components {
         };
         /** RejectedChange */
         RejectedChange: {
+            /** Index */
+            index: number;
             /** Table */
             table: string;
             /**
@@ -719,9 +723,7 @@ export interface components {
             /** Changes */
             changes: (components["schemas"]["ProfileRecord"] | components["schemas"]["SettingRecord"] | components["schemas"]["ScreenLayoutRecord"] | components["schemas"]["UserExerciseRecord"] | components["schemas"]["UserExercisePrefRecord"] | components["schemas"]["PlanRecord"] | components["schemas"]["PlanDayRecord"] | components["schemas"]["PlanItemRecord"] | components["schemas"]["ProposalRecord"] | components["schemas"]["SessionRecord"] | components["schemas"]["SessionExerciseRecord"] | components["schemas"]["SetRecord"] | components["schemas"]["RecordRecord"] | components["schemas"]["BadgeRecord"] | components["schemas"]["BodyMeasurementRecord"] | components["schemas"]["SupplementRecord"] | components["schemas"]["SupplementLogRecord"] | components["schemas"]["RecipeRecord"] | components["schemas"]["ReminderRecord"])[];
             /** Cursor */
-            cursor: number;
-            /** Epoch */
-            epoch: string | null;
+            cursor: string | null;
             /** Has More */
             has_more: boolean;
         };
@@ -1964,8 +1966,7 @@ export interface operations {
     pullChanges: {
         parameters: {
             query?: {
-                since?: number;
-                epoch?: string | null;
+                cursor?: string | null;
             };
             header?: never;
             path?: never;

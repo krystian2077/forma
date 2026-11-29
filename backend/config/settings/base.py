@@ -71,6 +71,8 @@ CACHES: dict[str, dict[str, object]] = {
     "default": {
         "BACKEND": "django.core.cache.backends.db.DatabaseCache",
         "LOCATION": "cache",
+        # The default of 300 would throw away live counters.
+        "OPTIONS": {"MAX_ENTRIES": 100_000},
     }
 }
 # 200 changes fit easily; a client that gets 413 sends smaller batches.
