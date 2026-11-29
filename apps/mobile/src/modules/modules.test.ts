@@ -121,14 +121,14 @@ describe('slots', () => {
   const First = () => null;
   const Second = () => null;
   const manifests = [
-    manifest('records', { slots: { 'summary.sections': First } }),
-    manifest('balance', { slots: { 'summary.sections': Second, 'plan.sections': Second } }),
-    manifest('voice', { slots: { 'summary.sections': First }, stage: 'stage2' }),
+    manifest('records', { slots: { 'summary.records': First } }),
+    manifest('balance', { slots: { 'summary.records': Second, 'plan.sections': Second } }),
+    manifest('voice', { slots: { 'summary.records': First }, stage: 'stage2' }),
   ];
 
   it('show what active modules add, in the order of the registry', () => {
     const { modules } = setUp(['mvp'], manifests);
-    expect(modules.contributions('summary.sections')).toEqual([
+    expect(modules.contributions('summary.records')).toEqual([
       { id: 'records', Component: First },
       { id: 'balance', Component: Second },
     ]);
@@ -138,7 +138,7 @@ describe('slots', () => {
   it('show nothing of a module that is off', () => {
     const { modules } = setUp(['mvp'], manifests);
     modules.setOn('records', false);
-    expect(modules.contributions('summary.sections')).toEqual([
+    expect(modules.contributions('summary.records')).toEqual([
       { id: 'balance', Component: Second },
     ]);
   });

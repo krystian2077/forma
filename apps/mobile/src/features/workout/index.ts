@@ -10,7 +10,13 @@ export { MainScreen } from './presentation/MainScreen';
 export { valuesText } from './presentation/useWorkoutTexts';
 export { useWorkout, useWorkoutStore, WorkoutProvider } from './presentation/WorkoutContext';
 export { WorkoutScreen } from './presentation/WorkoutScreen';
-export { FinishSheet, MenuSheet, SwapSheet, TechniqueSheet } from './presentation/WorkoutSheets';
+export {
+  DiscardSheet,
+  FinishSheet,
+  MenuSheet,
+  SwapSheet,
+  TechniqueSheet,
+} from './presentation/WorkoutSheets';
 export { NoPlanScreen } from './presentation/NoPlanScreen';
 export { overviewOf, type PlannedDay } from './domain/overview';
 export { describeExercise } from './infrastructure/exercisePlans';

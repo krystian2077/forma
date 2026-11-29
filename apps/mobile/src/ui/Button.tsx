@@ -73,6 +73,23 @@ export function PrimaryButton(props: PrimaryButtonProps) {
   );
 }
 
+/** White on black, or black on white: the way out of a screen that is over. */
+export function InvertedButton(props: ButtonProps) {
+  const { label, onPress, symbol, isDisabled = false, style } = props;
+  const styles = useStyles();
+  return (
+    <Touchable
+      {...accessibility(label, isDisabled)}
+      onPress={onPress}
+      scale="primary"
+      feedback="press"
+      style={[styles.inverted, styles.center, isDisabled && styles.disabled, style]}
+    >
+      <ButtonContent label={label} symbol={symbol} color="bg" variant="body" />
+    </Touchable>
+  );
+}
+
 export function SecondaryButton(props: ButtonProps) {
   const { label, onPress, symbol, isDisabled = false, style } = props;
   const styles = useStyles();
@@ -131,6 +148,12 @@ const useStyles = makeStyles(({ colors }) => ({
     borderRadius: radius.button,
     borderCurve: 'continuous',
     backgroundColor: colors.fill1,
+  },
+  inverted: {
+    minHeight: size.primaryButton,
+    borderRadius: radius.button,
+    borderCurve: 'continuous',
+    backgroundColor: colors.text,
   },
   glass: { minHeight: GLASS_HEIGHT },
   text: { minHeight: size.primaryButton },

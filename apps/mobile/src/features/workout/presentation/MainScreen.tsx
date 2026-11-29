@@ -1,4 +1,4 @@
-import { effects, layout, radius, spacing } from '@forma/design';
+import { layout, spacing } from '@forma/design';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -6,27 +6,16 @@ import { View } from 'react-native';
 import { useToday } from '@/composition/useToday';
 import { formatLongDate } from '@/platform/format/format';
 import { useIsOffline } from '@/platform/network/useIsOffline';
-import {
-  Appear,
-  Card,
-  Glow,
-  makeStyles,
-  OfflinePill,
-  PrimaryButton,
-  ScreenTab,
-  SectionHeader,
-  Text,
-  Touchable,
-} from '@/ui';
+import { Appear, makeStyles, OfflinePill, PrimaryButton, ScreenTab, Text, Touchable } from '@/ui';
 
-import type { Overview, PlannedDay, WeekTile } from '../domain/overview';
-import { Elapsed } from './Elapsed';
+import type { Overview, PlannedDay } from '../domain/overview';
+import { HeroCard } from './HeroCard';
 import { NoPlanScreen } from './NoPlanScreen';
+import { RunningCard } from './RunningCard';
 import { Upcoming } from './Upcoming';
 import { useWorkoutTexts } from './useWorkoutTexts';
+import { ThisWeek } from './WeekTiles';
 import { useOverview, useWorkout, useWorkoutStore } from './WorkoutContext';
-
-const GLOW_SIZE = 400;
 
 function OtherTraining() {
   const { t } = useTranslation();
@@ -41,44 +30,6 @@ function OtherTraining() {
         {t('workout.other')}
       </Text>
     </Touchable>
-  );
-}
-
-function RunningCard() {
-  const { t } = useTranslation();
-  const router = useRouter();
-  const styles = useStyles();
-  const name = useWorkout((view) => view?.name ?? '');
-  const startedAt = useWorkout((view) => view?.startedAt ?? null);
-  return (
-    <HeroCard>
-      <View style={styles.heroTexts}>
-        <Text variant="eyebrowCaps" color="accent" isUppercase>
-          {t('workout.running')}
-        </Text>
-        <Text variant="title1" accessibilityRole="header">
-          {name}
-        </Text>
-        {startedAt ? <Elapsed since={startedAt} variant="subhead" color="textSecondary" /> : null}
-      </View>
-      <PrimaryButton
-        label={t('workout.resume')}
-        symbol="play.fill"
-        onPress={() => router.push('/workout/session')}
-      />
-    </HeroCard>
-  );
-}
-
-function HeroCard({ children }: { readonly children: React.ReactNode }) {
-  const styles = useStyles();
-  return (
-    <Card cornerRadius={radius.cardHero} style={styles.hero}>
-      <View pointerEvents="none" style={styles.clip}>
-        <Glow opacity={effects.glow.medium} style={styles.glow} />
-      </View>
-      {children}
-    </Card>
   );
 }
 
@@ -137,49 +88,6 @@ function TodayCard({ today }: Pick<Overview, 'today'>) {
   );
 }
 
-function Tile({ tile }: { readonly tile: WeekTile }) {
-  const { t } = useTranslation();
-  const styles = useStyles();
-  const { weekdayShort, weekdayLong } = useWorkoutTexts();
-  const isToday = tile.state === 'today';
-  const isLit = tile.state !== 'open';
-  return (
-    <Card
-      cornerRadius={radius.chip}
-      style={[styles.tile, isToday ? styles.tileToday : styles.tileOther]}
-    >
-      <View
-        accessible
-        accessibilityLabel={`${weekdayLong(tile.weekday)}, ${t(`workout.state.${tile.state}`)}`}
-        style={styles.tileContent}
-      >
-        <Text variant="footnoteStrong" color={isLit ? 'text' : 'textSecondary'}>
-          {weekdayShort(tile.weekday)}
-        </Text>
-        <View style={[styles.dot, isLit && styles.dotLit]} />
-      </View>
-    </Card>
-  );
-}
-
-function ThisWeek({ week, doneCount }: Pick<Overview, 'week' | 'doneCount'>) {
-  const { t } = useTranslation();
-  const styles = useStyles();
-  return (
-    <View style={styles.section}>
-      <SectionHeader
-        title={t('workout.thisWeek')}
-        detail={t('workout.doneOf', { done: doneCount, all: week.length })}
-      />
-      <View style={styles.week}>
-        {week.map((tile) => (
-          <Tile key={`${tile.weekday} ${tile.day.id}`} tile={tile} />
-        ))}
-      </View>
-    </View>
-  );
-}
-
 /** A1 Main. */
 export function MainScreen() {
   const { t } = useTranslation();
@@ -207,20 +115,7 @@ export function MainScreen() {
 
 const useStyles = makeStyles(({ colors }) => ({
   first: { marginTop: spacing.x22 },
-  hero: { padding: spacing.x22, gap: spacing.x18 },
   heroTexts: { gap: spacing.x6 },
-  // The glow is clipped, the shadow of the button is not.
-  clip: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    borderRadius: radius.cardHero,
-    borderCurve: 'continuous',
-    overflow: 'hidden',
-  },
-  glow: { position: 'absolute', top: -160, right: -140, width: GLOW_SIZE, height: GLOW_SIZE },
   spread: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.x6 },
   chip: {
@@ -230,12 +125,4 @@ const useStyles = makeStyles(({ colors }) => ({
     paddingHorizontal: spacing.x10,
     paddingVertical: spacing.x6,
   },
-  section: { marginTop: spacing.x26, gap: spacing.x12 },
-  week: { flexDirection: 'row', gap: spacing.x8 },
-  tile: { flex: 1, borderWidth: 1.5 },
-  tileToday: { borderColor: colors.accent },
-  tileOther: { borderColor: 'transparent' },
-  tileContent: { alignItems: 'center', gap: spacing.x8, paddingVertical: spacing.x12 },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.fill2 },
-  dotLit: { backgroundColor: colors.accent },
 }));

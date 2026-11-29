@@ -21,6 +21,8 @@ export interface WorkoutView {
   readonly canUndo: boolean;
   /** Without a single set the workout would leave no trace. */
   readonly isEmpty: boolean;
+  /** The last set, or the start. Milliseconds. */
+  readonly lastActivityAt: number;
 }
 
 export interface Running {
@@ -69,6 +71,14 @@ function nextNameOf(running: Running): string | null {
   return next === null ? null : (running.states[next]?.exercise.name ?? null);
 }
 
+const lastActivity = ({ workout, states }: Running): number =>
+  states
+    .flatMap(({ exercise }) => exercise.saved)
+    .reduce(
+      (last, { completedAt }) => Math.max(last, completedAt.getTime()),
+      workout.startedAt.getTime(),
+    );
+
 export function createView(running: Running, context: ViewContext): WorkoutView | null {
   const { workout, index, states } = running;
   const state = states[index];
@@ -92,5 +102,6 @@ export function createView(running: Running, context: ViewContext): WorkoutView 
     nextName: nextNameOf(running),
     canUndo: context.canUndo,
     isEmpty: states.every((one) => one.exercise.saved.length === 0),
+    lastActivityAt: lastActivity(running),
   };
 }

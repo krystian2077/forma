@@ -78,3 +78,13 @@ export function formatLongDate(date: LocalDate): string {
   const month = MONTHS_GENITIVE[date.month - 1];
   return `${weekday}, ${date.day} ${month}`;
 }
+
+/** "23 listopada" */
+export const formatDayMonth = (date: LocalDate): string =>
+  `${date.day} ${MONTHS_GENITIVE[date.month - 1]}`;
+
+/** Hours and minutes of a whole workout: "1:47". */
+export function formatClock(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
+}

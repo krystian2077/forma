@@ -246,6 +246,79 @@
       "then": "Next",
       "next": "{{name}} · set {{number}}",
       "vibration": "vibrates at the end"
+    },
+    "unfinished": "Unfinished workout",
+    "finishAndSave": "Finish and save",
+    "discard": "Delete workout",
+    "discardTitle": "Delete this workout?",
+    "discardNote": "Its sets will disappear from the phone and from the copy. This cannot be undone.",
+    "keep": "Keep"
+  },
+  "done": "Done",
+  "back": "Back",
+  "reorder": {
+    "handle": "Order",
+    "up": "Move up",
+    "down": "Move down"
+  },
+  "summary": {
+    "sections": {
+      "time": "Time",
+      "volume": "Volume",
+      "sets": "Sets",
+      "records": "New records",
+      "week": "Week to week",
+      "badges": "Badges",
+      "ready": "“3 × 12 in every set”"
+    },
+    "title": "Workout finished",
+    "firstTitle": "Your first workout is done",
+    "minutes": "{{count}} min",
+    "customize": "Customize",
+    "customizeTitle": "Customize the summary",
+    "customizeLead": "Turn on what you want to see after a workout. Drag to change the order.",
+    "customizeNote": "The summary is shown only after a workout. Nothing pops up during one.",
+    "newRecords": {
+      "one": "{{count}} new record",
+      "few": "{{count}} new records",
+      "many": "{{count}} new records"
+    },
+    "same": "no change",
+    "inTotal": "{{text}} in total",
+    "comparedWith": "vs {{date}}",
+    "comparedWithLast": "vs last time",
+    "strongest": {
+      "one": "The strongest “{{name}}” in {{count}} week.",
+      "few": "The strongest “{{name}}” in {{count}} weeks.",
+      "many": "The strongest “{{name}}” in {{count}} weeks."
+    },
+    "ready": "{{name}}: {{sets}} × {{reps}} in every set — you can raise the weight next time.",
+    "firstNote": "From the next time on you will see a comparison with the previous workout here. Today is your starting point."
+  },
+  "badges": {
+    "first": "First badge",
+    "new": "New badge",
+    "start": "The journey begins",
+    "workouts": "Workouts",
+    "tons": "Tons",
+    "months": "A month with Forma",
+    "record": "New record",
+    "repsRecord": "Reps record",
+    "fullWeek": "Full week",
+    "weeks": "Weeks in a row",
+    "levelUp": "Level up",
+    "balance": "L/R balance",
+    "mark": {
+      "start": "1",
+      "workouts": "{{level}}",
+      "tons": "{{level}} t",
+      "months": "{{level}} m",
+      "record": "PR",
+      "repsRecord": "×",
+      "fullWeek": "7",
+      "weeks": "{{level}}",
+      "levelUp": "↑",
+      "balance": "L=R"
     }
   }
 }

@@ -4,7 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { sheetOptions, shortSheetOptions, useTheme } from '@/ui';
 
 const SHEETS = ['workout/choose', 'workout/swap', 'workout/technique', 'workout/machine'];
-const SHORT_SHEETS = ['workout/menu', 'workout/finish'];
+const SHORT_SHEETS = ['workout/menu', 'workout/finish', 'workout/discard'];
 
 /** Which screens exist for whom. */
 export function AppNavigator({ isSignedIn }: { readonly isSignedIn: boolean }) {
@@ -18,6 +18,7 @@ export function AppNavigator({ isSignedIn }: { readonly isSignedIn: boolean }) {
         <Stack.Protected guard={isSignedIn}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="workout/session" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="workout/customize" options={{ presentation: 'fullScreenModal' }} />
           {SHEETS.map((name) => (
             <Stack.Screen key={name} name={name} options={sheetOptions(theme)} />
           ))}

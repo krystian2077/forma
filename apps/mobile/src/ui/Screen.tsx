@@ -7,7 +7,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BackButton } from './CircleButton';
 import { LargeTitle } from './Headers';
 import { screenGlow } from './theme/css';
+import { Text } from './Text';
 import { makeStyles } from './theme/makeStyles';
+import { Touchable } from './Touchable';
 
 interface ScreenBodyProps {
   readonly top: number;
@@ -60,10 +62,12 @@ export function ScreenTab({ title, eyebrow, hasGlow = true, children }: ScreenTa
 interface ScreenPushProps {
   readonly title: string;
   readonly backLabel: string;
+  /** In the top right corner. */
+  readonly action?: { readonly label: string; readonly onPress: () => void };
   readonly children: ReactNode;
 }
 
-export function ScreenPush({ title, backLabel, children }: ScreenPushProps) {
+export function ScreenPush({ title, backLabel, action, children }: ScreenPushProps) {
   const styles = useStyles();
   const router = useRouter();
   const { top, bottom } = useSafeAreaInsets();
@@ -71,6 +75,17 @@ export function ScreenPush({ title, backLabel, children }: ScreenPushProps) {
     <ScreenBody top={top + layout.pushScreenTopInset} bottom={bottom + spacing.x34}>
       <View style={styles.back}>
         <BackButton accessibilityLabel={backLabel} onPress={() => router.back()} />
+        {action ? (
+          <Touchable
+            accessibilityLabel={action.label}
+            hitSlop={layout.minTouchTarget / 4}
+            onPress={action.onPress}
+          >
+            <Text variant="bodyRowStrong" color="accent">
+              {action.label}
+            </Text>
+          </Touchable>
+        ) : null}
       </View>
       <View style={styles.pushTitle}>
         <LargeTitle title={title} />
@@ -85,6 +100,6 @@ const useStyles = makeStyles(({ colors }) => ({
   glow: { backgroundImage: screenGlow(colors.accentGlow) },
   content: { paddingHorizontal: layout.screenMargin },
   tabTitle: { paddingTop: spacing.x8 },
-  back: { flexDirection: 'row' },
+  back: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   pushTitle: { marginTop: spacing.x6 },
 }));

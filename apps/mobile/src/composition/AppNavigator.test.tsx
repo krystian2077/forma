@@ -30,6 +30,7 @@ async function setUp(startsSignedIn: boolean) {
     '(auth)/welcome': page('welcome'),
     'workout/session': page('workout'),
     'workout/finish': page('finish'),
+    'workout/customize': page('customize'),
     '(dev)/gallery': page('gallery'),
     '(dev)/gallery-sheet': page('sheet'),
   });
@@ -83,6 +84,15 @@ describe('the gates of the app', () => {
     await act(async () => router.dismissTo('/'));
     expect(screen.getByText('tabs')).toBeTruthy();
     expect(screen.queryByText('workout')).toBeNull();
+  });
+
+  it('lead to customizing the summary and back to it', async () => {
+    await setUp(true);
+    await act(async () => router.push('/workout/session'));
+    await act(async () => router.push('/workout/customize'));
+    expect(screen.getByText('customize')).toBeTruthy();
+    await act(async () => router.back());
+    expect(screen.getByText('workout')).toBeTruthy();
   });
 
   it('close a running workout after signing out', async () => {

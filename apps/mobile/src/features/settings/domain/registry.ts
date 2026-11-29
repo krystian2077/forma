@@ -29,6 +29,15 @@ const seconds = (value: number, max: number): Setting<number> => ({
     candidate <= max,
 });
 
+/** Names in an order, separated by commas. Their meaning belongs to another feature. */
+const list = (): Setting<string> => ({
+  default: '',
+  accepts: (candidate): candidate is string =>
+    typeof candidate === 'string' && candidate.length <= MAX_LIST && LIST.test(candidate),
+});
+
+const MAX_LIST = 200;
+const LIST = /^(-?[a-zA-Z]+(,-?[a-zA-Z]+)+)?$/;
 const LONGEST_REST_S = 3600;
 const ACCENTS = ['blue', 'pink', 'purple', 'indigo', 'mint', 'green', 'orange', 'red'] as const;
 const SET_TYPES = ['auto', 'weight_reps', 'reps_only', 'bodyweight', 'time', 'cardio'] as const;
@@ -46,6 +55,7 @@ export const SETTINGS = {
   'hints.missedDay': flag(true),
   'hints.exerciseChart': flag(true),
   'summary.repsInfo': flag(true),
+  'summary.sections': list(),
   'appearance.accent': choice(ACCENTS, 'blue'),
   'appearance.mode': choice(['dark', 'light', 'system'], 'dark'),
   'appearance.background': choice(['black', 'graphite'], 'black'),

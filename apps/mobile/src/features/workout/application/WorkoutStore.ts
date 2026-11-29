@@ -200,15 +200,15 @@ export class WorkoutStore {
     this.listeners.clear();
   }
 
-  /** A workout without a single set leaves no trace in the history. */
-  finish(): 'finished' | 'discarded' {
+  /** A workout without a single set leaves no trace. A forgotten one ended with its last set. */
+  finish(at: Date = this.deps.clock.now()): 'finished' | 'discarded' {
     const status = this.cached?.isEmpty === false ? 'finished' : 'discarded';
-    this.end(status);
+    this.end(status, at);
     return status;
   }
 
   discard(): void {
-    this.end('discarded');
+    this.end('discarded', this.deps.clock.now());
   }
 
   private save(state: ExerciseState): PrimaryResult {
@@ -233,10 +233,10 @@ export class WorkoutStore {
     );
   }
 
-  private end(status: 'finished' | 'discarded'): void {
+  private end(status: 'finished' | 'discarded', at: Date): void {
     if (!this.running) return;
     const { id } = this.running.workout;
-    this.deps.repository.close(id, status, this.deps.clock.now());
+    this.deps.repository.close(id, status, at);
     this.running = null;
     this.undoable = null;
     // Before the screens hear of it: what they show next is already counted.
