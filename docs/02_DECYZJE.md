@@ -96,9 +96,21 @@ Decyzje techniczne T-01…T-16 i nowe mają pełne wersje w [docs/adr/](adr/READ
 
 **D-23. Repozytorium jest publiczne** (decyzja Krystiana, 29.11.2026). Konsekwencja: zasada z docs/17 §15 (bez danych osobowych) obowiązuje dla każdego pliku, zrzutu, opisu PR i commita. Pilnuje jej `pnpm private-words` (lista słów lokalna i w sekrecie CI, nigdy w repo).
 
+## Decyzje z Sesji 2 (29.11.2026)
+
+Techniczne: ADR 0025–0031 ([spis](adr/README.md)). Zaakceptowane w planie, poza oznaczonymi:
+
+- **R-08. Klucz `(user_id, id)`** zamiast globalnego UUID [robocza, zmiana względem planu]: baza sama wyklucza nadpisanie cudzego rekordu (ADR 0026).
+- **R-09. `epoch` przy kursorze** [robocza, poza planem]: bez niego odtworzenie starszej kopii usunęłoby treningi z telefonów (design/001).
+- **R-10. Ułamki jako liczby całkowite** [robocza]: `recovery_adjustment` w procentach, `dose_value` i `qty` składnika w tysięcznych, `rpe` i `incline` w dziesiątych. Ten sam powód co T-14.
+- **R-11. `days` suplementu** to `daily`/`training`/`weekdays` i osobna lista `weekdays` [robocza]: jedno pole o dwóch typach nie da się ograniczyć w bazie.
+- **R-12. Pomiary ciała** mają tylko `weight_g` i `waist_mm` [robocza]: tylko te są w docs/07.
+- **R-13. Link do planu** ważny 90 dni, najwyżej 50 aktywnych [robocza].
+- **R-14. PostgreSQL deweloperski na porcie 5434**, bo na 5432 działa lokalna instalacja [robocza].
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).
 - O-02. Silnik rozpoznawania mowy po polsku (spike w Etapie 2, docs/08).
 - O-03. `expo-widgets` (React) czy SwiftUI przez `@bacons/apple-targets` dla widżetów i Live Activity — sprawdzić dojrzałość `expo-widgets` w chwili implementacji.
-- O-04. Hosting: Railway EU vs Hetzner.
+- ~~O-04. Hosting~~ → Hetzner + Docker Compose (decyzja Krystiana, ADR 0029).

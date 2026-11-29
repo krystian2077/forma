@@ -8,7 +8,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 |---|---|---|
 | 0 | Dokumentacja i makieta (110 ekranów) | ✅ gotowe (29.11.2026) |
 | 1 | Monorepo, design system, szkielet nawigacji | 🟡 kod gotowy; czeka: development build (konto Apple), reszta sprawdzenia na iPhonie |
-| 2 | Backend | ⬜ |
+| 2 | Backend | 🟡 kod gotowy; czeka: staging na Hetznerze, prawdziwe Apple (konto) |
 | 3 | Dane w apce, logowanie, rejestry | ⬜ |
 | 4 | Treści: ćwiczenia, mapa mięśni, plany | ⬜ |
 | 5 | Trening (rdzeń) | ⬜ |
@@ -37,11 +37,46 @@ _(wpisuj tutaj, z datą)_
 | niski | Jasny motyw: przycisk drugorzędny (`fill1`) prawie zlewa się z tłem (wartości z docs/03) | Sesja 15 |
 | niski | Pasek z 4 zakładkami ma ok. 353 pt, więc na telefonie 375 pt zostaje 11 pt z każdej strony, a przy większym tekście może się nie zmieścić | przed Sesją 11 |
 | niski | Kolor ikon SF i poświaty przycisku zmienia się skokowo, nie przez 250 ms (docs/10 #11) | ocenić na iPhonie |
+| wysoki | Wymiana kodu i revoke w Apple sprawdzone tylko na fałszywym Apple | po założeniu konta Apple Developer, przed TestFlight |
+| wysoki | Brak stagingu, więc kopie, Sentry i TLS od Let's Encrypt nie działały jeszcze na prawdziwym serwerze | `backend/README.md`, gdy będzie konto Hetzner |
+| średni | Limit zapytań jest przybliżony (Ninja, liczniki nieatomowe), a Caddy bez wtyczki go nie ma | zapora Hetznera; ocenić przed publicznym wydaniem |
+| średni | Brak monitoringu, czy kopia z dziś istnieje | przy wdrożeniu |
+| niski | Brak Dependabota (docs/12 §4); `pip-audit` i `pnpm audit` są w CI | Sesja 8 |
+| niski | Brak zdalnej flagi awaryjnej (docs/17 §16) | Sesja 8 |
 | niski | ESLint 9 (ADR 0017), `expo-updates` nieobecne (R-07) | przy najbliższej okazji |
 
 ---
 
 ## Wpisy
+
+### 29.11.2026 — Sesja 2: backend
+**Zrobione:**
+- Django 5.2 + Ninja: accounts, training (19 tabel), sync, content, sharing; `/api/v1`, jeden format błędów, id żądania, logi bez danych osobowych.
+- Klient TypeScript z OpenAPI (`packages/api`). `pnpm dev:api`, `pnpm check:api`, job `backend` w CI.
+- Obraz produkcyjny, `deploy/` (Compose, Caddy, szyfrowane kopie), runbooki, STRIDE, ADR 0025–0031, design/001 i 002.
+
+**Sprawdzone, a czego nie:**
+- 394 testy, pokrycie 99% (accounts i sync powyżej 90%). Testy współbieżne na dwóch połączeniach. Schemathesis na prawie całym API (bez wylogowania i usuwania konta; bez sprawdzania, czy poprawne dane są przyjmowane, a błędne odrzucane).
+- 30 celowych mutacji: 29 wykrytych. Pozostała (dopuszczenie HS256 dla tokenu Apple) nic nie zmienia, bo klucz z JWKS jest typu RSA. Pierwszy przebieg wykrył 25; między innymi **brak filtra użytkownika w pull przechodził testy**. Kod był dobry, testy poprawione.
+- Scenariusz end-to-end na żywym serwerze z fałszywym Apple.
+- Obraz uruchomiony lokalnie w konfiguracji produkcyjnej z TLS. Wykrył błąd 500 w panelu admina (pliki statyczne), poprawiony. Kopia zaszyfrowana, odtworzona do pustej bazy i zgodna (liczby wierszy, MD5 planów, klucze obce).
+- **Nie sprawdzone:** prawdziwe Apple, Hetzner, Let's Encrypt, wysyłka do zdalnego magazynu, prawdziwe Sentry.
+
+**Decyzje:** ADR 0025–0031, docs/02 R-08…R-14, O-04 zamknięte (Hetzner).
+
+**Do sprawdzenia na iPhonie:** `pnpm dev:api`, reguła zapory z docs/00 §8, Safari: `http://<IP>:8000/api/docs`. Nowy build EAS nie jest potrzebny.
+
+**Następnym razem:** Sesja 3. Przed pisaniem sync przeczytaj „Kontrakt dla klienta” w design/001. Serwer wdraża się zawsze przed apką (nieznane pola są odrzucane).
+
+**Do zrozumienia (do obrony na rozmowie):**
+- **Dlaczego nie zwykła sekwencja jako kursor.** PostgreSQL nadaje numer przed commitem, więc 11 może być widoczne przed 10. Klient z kursorem 11 nigdy nie zobaczy 10. Licznik pod blokadą wiersza użytkownika nadaje numery w kolejności commitów. Alternatywa: logiczna replikacja, za ciężka.
+- **Klucz `(user_id, id)`.** UUID tworzy telefon, więc ktoś mógłby podać cudzy. Złożony klucz i złożone klucze obce przenoszą izolację do bazy. Koszt: FK w SQL, bo Django ich nie ma.
+- **Rotacja, która wybacza zgubioną odpowiedź.** Stary refresh token działa, dopóki następca nie został użyty; później jego użycie to kradzież i urządzenie jest unieważniane. Alternatywa: okno czasowe, które w piwnicy bez zasięgu nie wystarcza.
+- **`epoch`.** Po odtworzeniu kopii serwer wie mniej niż telefon. Bez osobnego sygnału pełny pull skasowałby nowsze dane.
+- **Test przez mutację.** Pokrycie 99% nie wykryło pustego testu izolacji; zepsucie kodu tak.
+- Pytanie: „Co, gdy zegar telefonu spieszy się o rok?” → `updated_at` jest przycinany do czasu serwera, więc kolejne edycje nadal wygrywają.
+- Pytanie: „Skąd wiesz, że nowy endpoint nie ujawni cudzych danych?” → metatest porównuje trasy z OpenAPI z listą testów izolacji i nie przechodzi, gdy któregoś brakuje.
+- Pytanie: „Co z usunięciem konta, gdy Apple nie odpowiada?” → dane znikają od razu, w kolejce zostaje tylko zaszyfrowany token, komenda ponawia.
 
 ### 29.11.2026 — Sesja 1: monorepo, design system, szkielet nawigacji
 **Zrobione:**

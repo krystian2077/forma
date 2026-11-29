@@ -111,11 +111,11 @@ Pełne zasady: **docs/17 (obowiązkowe)**. Skrót:
 - Python 3.12+, Django 5.x, Django Ninja (API + OpenAPI, wersjonowane `/api/v1`), PostgreSQL 16, `uv` do zależności.
 - Układ każdej aplikacji Django: `models.py` (dane + ograniczenia), `services.py` (zapisy, transakcje), `selectors.py` (odczyty, zawsze z `user`), `api.py` (cienkie), `schemas.py`, `tests/`. import-linter pilnuje warstw (docs/17 §9).
 - Auth: weryfikacja `identity_token` Apple (pobranie JWKS `https://appleid.apple.com/auth/keys`, sprawdzenie `iss`, `aud` = bundle id, `exp`), utworzenie użytkownika po `sub`. Własne JWT (PyJWT): access 15 min, refresh 60 dni z rotacją i listą unieważnionych. Usuwanie konta: wywołanie Apple `https://appleid.apple.com/auth/revoke` (wymaga klucza Sign in with Apple — client secret JWT z kluczem .p8).
-- Sync: tabela `server_seq` (bigserial) aktualizowana przy każdym zapisie; endpointy push/pull (docs/07).
+- Sync: licznik `server_seq` na użytkownika pod blokadą (ADR 0025); endpointy push/pull (docs/07).
 - Treści: modele `Exercise`, `Program`; komendy `import_exercises`, `load_programs`; panel admina do poprawek.
-- Testy: pytest + pytest-django, fabryki (factory_boy). Testy izolacji danych (użytkownik A nie widzi B) dla każdego endpointu.
-- Wdrożenie: Docker; hosting w UE (Railway region EU albo Hetzner + Coolify/Docker Compose). Kopie bazy codziennie. HTTPS. Sentry dla backendu.
-- Konfiguracja przez zmienne środowiskowe (`.env` lokalnie, nigdy w repo): `DATABASE_URL`, `SECRET_KEY`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`, `APPLE_BUNDLE_ID`, `SENTRY_DSN`.
+- Testy: pytest + pytest-django, schemathesis. Testy izolacji danych (użytkownik A nie widzi B) dla każdego endpointu.
+- Wdrożenie: Docker; Hetzner + Docker Compose (ADR 0029, `deploy/`). Kopie bazy codziennie. HTTPS. Sentry dla backendu.
+- Konfiguracja przez zmienne środowiskowe (`.env` lokalnie, nigdy w repo): `DATABASE_URL`, `SECRET_KEY`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY_BASE64`, `APPLE_BUNDLE_ID`, `SENTRY_DSN` i pozostałe z `deploy/.env.example`.
 
 ## 5. iOS natywnie — co i jak
 

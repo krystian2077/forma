@@ -1,6 +1,6 @@
 # Architecture diagrams (C4)
 
-These show the target system. Built so far: the mobile app shell and the design tokens.
+These show the target system. Built so far: the mobile app shell, the design tokens, the API and its client. See also the [threat model](threat-model.md).
 
 ## System context
 
@@ -47,3 +47,35 @@ C4Container
 ```
 
 Apple Health data and body photos have no arrow to the server on purpose.
+
+## Synchronization
+
+```mermaid
+sequenceDiagram
+  participant App as App (SQLite, outbox)
+  participant API
+  participant DB as PostgreSQL
+  App->>App: change and outbox entry in one transaction
+  App->>API: push (up to 200 changes)
+  API->>DB: lock the user row
+  API->>DB: load the records and parents once per table
+  Note over API: newer or equal wins, future clocks are cut,<br/>a bad record is rejected alone
+  API->>DB: upsert with the next server_seq
+  API->>DB: commit (releases the lock)
+  API-->>App: accepted and rejected ids
+  App->>App: remove accepted entries from the outbox
+  loop until has_more is false
+    App->>API: pull (since, epoch)
+    API->>DB: read the counter, then rows up to it
+    alt the epoch changed (restored backup)
+      API-->>App: 410 server_restored
+      App->>App: queue everything, delete nothing
+    else tombstones this device missed were purged
+      API-->>App: 410 cursor_expired
+      App->>App: pull everything, remove what the server no longer has
+    else
+      API-->>App: changes, cursor, epoch
+      App->>App: save changes and cursor in one transaction
+    end
+  end
+```

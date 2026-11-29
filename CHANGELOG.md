@@ -10,4 +10,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Architecture boundaries enforced and tested.
 - Domain value objects, Polish number and date formatting, haptics.
 - Design tokens, UI components and a development-only component gallery.
+- API: Sign in with Apple, account deletion, sync, content, shared plans.
+- TypeScript client generated from OpenAPI.
+- Production image, encrypted backups, runbooks, threat model.
 - Workout, Plan and History tabs with empty states.
