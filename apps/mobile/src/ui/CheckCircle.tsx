@@ -18,7 +18,7 @@ import { useTheme } from './theme/ThemeProvider';
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
 const SIZE = 34;
-const LENGTH = 24;
+const LENGTH = 14;
 const DRAW_MS = 350;
 const WAVE_MS = 600;
 const SMALL = 0.86;
@@ -78,9 +78,9 @@ export function CheckCircle({ isChecked }: { readonly isChecked: boolean }) {
         <Svg width={SIZE} height={SIZE} viewBox="0 0 34 34">
           <AnimatedPath
             animatedProps={mark}
-            d="M10.5 17.5 L15 22 L23.5 12.5"
+            d="M12.3 17.3 L15.3 20.3 L21.7 14"
             stroke={colors.onAccent}
-            strokeWidth={2.8}
+            strokeWidth={2}
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeDasharray={LENGTH}

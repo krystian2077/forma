@@ -1,7 +1,7 @@
 import { spacing } from '@forma/design';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
 import { Slot } from '@/composition/modules';
 import { formatClock, formatDayMonth } from '@/platform/format/format';
@@ -13,6 +13,8 @@ import { useSummary } from './HistoryContext';
 import { useHistoryTexts, volumeText } from './useHistoryTexts';
 
 const ARROW = 14;
+/** Three tiles in a row do not fit a word of this size. */
+const LARGE_TEXT = 1.3;
 
 /** A section owns the space above it: one that is empty must not leave a gap. */
 export function Section({ children }: { readonly children: ReactNode }) {
@@ -23,6 +25,8 @@ export function Section({ children }: { readonly children: ReactNode }) {
 function Tiles({ tiles }: { readonly tiles: readonly TileId[] }) {
   const { t } = useTranslation();
   const styles = useStyles();
+  const { fontScale } = useWindowDimensions();
+  const isStacked = fontScale > LARGE_TEXT;
   const { workout } = useSummary();
   const values: Record<TileId, { value: string; unit?: string }> = {
     time: { value: formatClock(workout.seconds) },
@@ -30,14 +34,14 @@ function Tiles({ tiles }: { readonly tiles: readonly TileId[] }) {
     sets: { value: String(workout.sets) },
   };
   return (
-    <View style={styles.tiles}>
+    <View style={[styles.tiles, isStacked && styles.stacked]}>
       {tiles.map((tile) => (
         <StatTile
           key={tile}
           label={t(`summary.sections.${tile}`)}
           {...values[tile]}
           isRolling
-          style={styles.tile}
+          style={isStacked ? styles.tileStacked : styles.tile}
         />
       ))}
     </View>
@@ -143,7 +147,10 @@ export function FirstNote() {
 
 const useStyles = makeStyles(() => ({
   tiles: { flexDirection: 'row', gap: spacing.x8 },
+  stacked: { flexDirection: 'column' },
   tile: { flex: 1 },
+  // A basis of zero would be a height of zero here.
+  tileStacked: { flexGrow: 0 },
   section: { marginTop: spacing.x12 },
   week: { gap: spacing.x10, marginTop: spacing.x18 },
   row: {

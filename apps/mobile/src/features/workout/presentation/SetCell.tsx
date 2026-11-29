@@ -21,6 +21,8 @@ const BLINK_MS = 500;
 const CURSOR_HEIGHT = 24;
 const EMPTY = '–';
 
+const variantOf = (isSide: boolean) => (isSide ? 'setValueSide' : 'setValue');
+
 function Cursor() {
   const styles = useStyles();
   const opacity = useSharedValue(1);
@@ -61,10 +63,10 @@ export const DraftCell = memo(function DraftCell({ cell, label, isSide }: DraftC
       onPress={() => store.focus(cell)}
       style={[styles.cell, isSide && styles.side, isActive && styles.active]}
     >
-      {text ? <Text variant="setValue">{text}</Text> : null}
+      {text ? <Text variant={variantOf(isSide)}>{text}</Text> : null}
       {!text && isActive ? <Cursor /> : null}
       {!text && !isActive ? (
-        <Text variant="setValue" color="textQuaternary">
+        <Text variant={variantOf(isSide)} color="fill2">
           {EMPTY}
         </Text>
       ) : null}
@@ -85,10 +87,10 @@ export const StillCell = memo(function StillCell({ text, isSide }: StillCellProp
     <View style={[styles.cell, isSide && styles.side]}>
       {text ? (
         <Animated.View {...(isFull ? { entering: FadeInDown.duration(150) } : {})}>
-          <Text variant="setValue">{text}</Text>
+          <Text variant={variantOf(isSide)}>{text}</Text>
         </Animated.View>
       ) : (
-        <Text variant="setValue" color="textQuaternary">
+        <Text variant={variantOf(isSide)} color="fill2">
           {EMPTY}
         </Text>
       )}

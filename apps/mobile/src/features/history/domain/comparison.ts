@@ -23,7 +23,9 @@ export function compare(
   const reps = now.reps - then.reps;
   if (reps !== 0) return { kind: 'reps', difference: reps };
   const total = totalReps(today) - totalReps(before);
-  return total === 0 ? { kind: 'same' } : { kind: 'total', difference: total };
+  // Fewer repetitions in fewer sets say only that the workout was shorter.
+  const isShorter = today.length < before.length && total < 0;
+  return total === 0 || isShorter ? { kind: 'same' } : { kind: 'total', difference: total };
 }
 
 export interface Target {

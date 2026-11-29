@@ -50,6 +50,7 @@ jest.mock('expo-router', () => ({
     back: () => undefined,
     push: () => undefined,
     replace: () => undefined,
+    navigate: () => undefined,
     dismissTo: () => undefined,
   }),
 }));

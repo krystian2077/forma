@@ -72,6 +72,10 @@ _(wpisuj tutaj, z datą)_
 
 **Podgląd w przeglądarce (30.11.2026)** znalazł trzy błędy, których nie widziało 1559 testów: przy L/P kolejne serie chowały się pod klawiaturą (lista przewija się teraz do aktywnej serii), nieaktywny przycisk nie był wygaszony przy ograniczonym ruchu, a zwolnienie blokady wygaszania mogło zgłosić nieobsłużony błąd. Do tego wiersze L/P mają 52 pt jak na makiecie, a zwinięta przerwa nie zasłania paska postępu.
 
+**Przegląd całej apki w podglądzie (30.11.2026):** iPhone 16 Pro i SE, tekst ×1,6 i ×2, 8 akcentów × 3 tła, animacje wyłączone i pełne, każdy ekran obok makiety.
+Poprawione: miejsce na serie na SE i przy dużym tekście, „Cofnij” wypychające „+ Seria”, „−21 powt. łącznie” po krótszym treningu, łamanie „Objętość” i „8–12”, napisy wychodzące poza przycisk, martwy przycisk w Historii; zgodność z makietą: kreski w pustych polach, etykiety i cyfry L/P, pierścień i cyfry przerwy, ✓.
+Znane, nieruszone: martwe przyciski „Ułóż plan”, „Wybierz gotowy plan” i „Pusty trening” (Sesje 7 i 10); zakładka Plan mówi „Zacznijmy od planu” także z planem (Sesja 7), Historia jest pusta także po treningach (część 3); kontrast tekstu drugorzędnego w jasnym motywie 2,9–3,3 (Sesja 15); arkusz Wyboru ma tytuł 22 wg docs/03, a makieta 26.
+
 **Scenariusz na iPhonie:**
 1. Zrób trening z jedną serią i „Zakończ”: „Pierwszy trening za Tobą” (jeśli na koncie są już treningi, zobaczysz zwykłe podsumowanie).
 2. Zrób ten sam trening drugi raz z większym ciężarem: rekord z błyskiem i jedną wibracją, strzałka „+2,5 kg”.

@@ -1,7 +1,7 @@
 import { ScrollView } from 'react-native';
 import type * as KeepAwakeModule from 'expo-keep-awake';
 import { contentItems } from '@/platform/db/schema/content';
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen, within } from '@testing-library/react-native';
 
 import {
   ChooseScreen,
@@ -139,6 +139,12 @@ describe('the screen that stays on', () => {
 describe('the list of sets', () => {
   const layout = (y: number, height: number) => ({
     nativeEvent: { layout: { x: 0, y, width: 300, height } },
+  });
+
+  it('scrolls together with the name of the exercise, so a small phone has room for sets', async () => {
+    await show(started(), <WorkoutScreen />);
+    const list = screen.getByTestId('sets');
+    expect(within(list).getByText('Lat pulldown')).toBeTruthy();
   });
 
   it('brings the set being typed above the keypad', async () => {
