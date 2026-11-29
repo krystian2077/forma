@@ -6,7 +6,7 @@
     "node": ">=24.3.0 <25"
   },
   "scripts": {
-    "dev": "pnpm --parallel \"/^dev:(mobile|api)$/\"",
+    "dev": "pnpm run \"/^dev:(mobile|api)$/\"",
     "dev:mobile": "pnpm --filter mobile start",
     "dev:go": "pnpm --filter mobile start --go",
     "dev:api": "node scripts/run-backend.mjs",
