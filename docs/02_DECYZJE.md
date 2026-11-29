@@ -1,0 +1,86 @@
+# 02 — Decyzje (ADR)
+
+Każda decyzja: co, dlaczego, konsekwencje. Nowe decyzje dopisuj na końcu. Decyzje robocze (podjęte przez Claude Code bez Krystiana) oznaczaj **[robocza]**.
+
+## Produkt
+
+**D-01. Nazwa robocza „Forma”.** W App Store i znakach towarowych jest kilka produktów o nazwie Forma (m.in. FORMA Reps, Forma: Recovery Gym Tracker, Forma: Workout & Nutrition, Forma Pilates). Konsekwencja: w kodzie i w apce zostaje „Forma”, ale **nazwa w sklepie musi być wyróżniająca** (np. „Forma — dziennik siłowni” albo inna marka). Decyzja przed publikacją; sprawdzić App Store Connect i bazę EUIPO. Bundle ID nie zawiera nazwy marketingowej (np. `pl.krystianpotaczek.forma`).
+
+**D-02. Apka darmowa.** Bez reklam, premium, limitów. Konsekwencja: koszty serwera minimalne, brak modułu płatności.
+
+**D-03. Zakaz popupów i sugestii.** Wymaganie z badań. Propozycje tylko w Plan → Propozycje. Puste stany zamiast samouczków. Zgody systemowe proszone dopiero przy włączaniu funkcji.
+
+**D-04. Start treningu.** „Rozpocznij trening” od razu otwiera dzisiejszy trening z planu. „Inny trening” na karcie Dziś. W Ustawienia → Trening → „Po otwarciu apki”: Dziś / Wybór.
+
+**D-05. „Jak seria 1” zostaje** (decyzja z testów makiety) jako moduł „Szybkie powtórzenie serii”, domyślnie włączony. Pola dalej są puste; przycisk wypełnia je jednym dotknięciem wartościami z serii 1 (albo poprzedniej serii — patrz docs/09).
+
+**D-06. Ekran nie gaśnie w trakcie treningu**, domyślnie włączone, do wyłączenia.
+
+**D-07. Przerwa domyślna 6:00**, timer przerwy jako moduł (domyślnie wyłączony), koniec przerwy = wibracja.
+
+**D-08. Moduły.** Każdy dodatek to moduł z flagą. 19 modułów (lista w docs/06). Wyłączony nie renderuje się nigdzie, dane zostają. Nowe moduły trafiają do apki wyłączone. Zestawy: Prosty (5), Na siłownię (11), Wszystko (19).
+
+**D-09. Domyślnie włączone moduły (zestaw „Prosty”):** Szybkie powtórzenie serii, Ustawienie maszyny, Rekordy i odznaki, Bilans tygodnia, Apple Watch i Zdrowie. Apple Watch jest „włączony”, ale nie prosi o zgody, dopóki użytkownik nie sparuje zegarka / nie otworzy funkcji zdrowia.
+
+**D-10. Personalizacja ekranów kartami.** Ekran główny, Historia i Plan mają dodatkowe karty/sekcje. Jeden sposób edycji w całej apce: przycisk „Dostosuj” albo przytrzymanie karty → tryb edycji (kolejność, rozmiar Mała/Duża, usuwanie) → galeria. Najwyżej 4 dodatkowe karty na zakładkę. Karta bez danych się nie pokazuje. Karta wymagająca modułu włącza go razem z nią (z informacją w galerii). Nowych modułów dla kart nie tworzymy. Elementy stałe: na ekranie głównym karta „Dziś” (zawsze na górze), w Historii kalendarz i lista, w Planie lista dni.
+
+**D-11. Plan: 6 sekcji do wyboru** (Następny trening, Propozycje, Bilans planu, Mapa mięśni, Czas tygodnia, Postęp planu), najwyżej 4 naraz. Postęp planu tylko przy gotowym planie z określoną długością. Widok Lista / Tydzień.
+
+**D-12. Zakładki:** Trening, Plan, Historia; czwarta „Suplementy” tylko gdy moduł włączony. „Ja” (profil) przez ikonę w prawym górnym rogu ekranu Trening. Najwyżej 2 poziomy w głąb od zakładki.
+
+**D-13. Wygląd:** ciemny motyw domyślny (tło czarne albo grafitowe), 8 kolorów akcentu, Inter. Jasny motyw i „Jak system” jako opcja. Kolor akcentu przenosi się wszędzie (wykresy, widżety, zegarek, Live Activity). Opcjonalnie ikona apki w kolorze akcentu (alternatywne ikony).
+
+**D-14. Logowanie tylko przez „Zaloguj się przez Apple”.** Jedno dotknięcie zakłada konto i loguje; apka jest tylko na iOS, więc to wystarczy. Logowanie to pierwszy krok onboardingu, bo konto daje kopię danych. Dane i tak zapisują się najpierw lokalnie. Jeśli Apple w recenzji zażąda korzystania bez konta, dodajemy „Kontynuuj bez konta” (kopia tylko na telefonie, konto można podpiąć później).
+
+**D-15. Pierwsze uruchomienie: trzy ścieżki** — Zacznę od razu / Wybiorę gotowy plan / Wpiszę swój plan (ręcznie, wklej tekst, zdjęcie kartki). Szczegóły w docs/04.
+
+**D-16. Plany gotowe są nasze własne**, pod opisowymi nazwami, oparte na wytycznych naukowych (ACSM 2026: każda duża partia ≥ 2×/tydz.; ≥ 10 serii/partię/tydz. dla hipertrofii). Nie kopiujemy cudzych opisów ani nazw handlowych. Przed App Store konsultacja z trenerem.
+
+**D-17. Baza ćwiczeń: free-exercise-db** (licencja Unlicense, domena publiczna) jako podstawa, ok. 300 ćwiczeń na start, polskie nazwy i własne opisy. 15 ćwiczeń przykładowego planu jako pierwsze, ręcznie. wger tylko pomocniczo (licencje per ćwiczenie).
+
+**D-18. Inteligencja oparta na regułach, nie czarna skrzynka.** Generator planu, progresja, zastoje, bilans — deterministyczne reguły na telefonie. AI (Apple Intelligence na urządzeniu) najwyżej do napisania krótkiego zdania „dlaczego” albo podsumowania, z szablonem jako zapasem.
+
+**D-19. Inteligentne podpowiedzi (każda do wyłączenia w Ustawienia → Trening → Podpowiedzi):** powrót po przerwie (lżej ok. 15% po ≥ 14 dniach), opuszczony dzień („przesunąć?” na karcie tygodnia), wykres ostatnich 5 treningów przy ćwiczeniu. Lżejszy tydzień tylko w Propozycjach (moduł Inteligentny plan).
+
+**D-20. Wpis głosem bez Siri.** Siri nie obsługuje polskiego. Rozpoznawanie mowy na urządzeniu + własny parser liczb. Zawsze z potwierdzeniem. Start przez Przycisk czynności (App Intents). Wybór silnika po spike'u (docs/08).
+
+## Technika
+
+**T-01. Expo (React Native) + TypeScript, nie natywny SwiftUI.** Powody: Krystian pracuje na Windowsie (SwiftUI wymaga Maca do codziennej pracy), zna TypeScript/Next.js, Expo daje buildy iOS w chmurze (EAS) i natywne moduły (widżety, App Intents, @expo/ui ze SwiftUI). Wygląd premium osiągamy przez wierne odwzorowanie makiety, natywne kontrolki tam, gdzie mają znaczenie (przełączniki, segmenty, menu kontekstowe, arkusze), SF Symbols, Reanimated i haptykę. Zegarek, widżety i Live Activity piszemy w SwiftUI (wymagają tego technicznie).
+
+**T-02. Offline-first z SQLite na telefonie.** Telefon jest źródłem prawdy. Synchronizacja z serwerem w tle (outbox + pobieranie zmian). Konflikty: ostatni zapis wygrywa na poziomie rekordu (z wyjątkiem serii, które są tylko dopisywane/edytowane przez właściciela na jednym urządzeniu naraz). Szczegóły w docs/07.
+
+**T-03. Backend: Django 5 + Django Ninja + PostgreSQL.** Krystian to programista Python/Django. Ninja daje typowane API i OpenAPI, z którego generujemy typy dla apki i panelu web.
+
+**T-04. Serwer w UE** (region europejski: Railway EU albo Hetzner w Niemczech). RODO.
+
+**T-05. Treści jako wersjonowane JSON w repo** (`content/exercises`, `content/programs`), ładowane do bazy komendami Django, udostępniane przez API, zapisywane na telefonie. Nowy plan bez aktualizacji apki.
+
+**T-06. Monorepo** z pnpm workspaces: `apps/mobile`, `apps/web` (później), `backend`, `packages/design` (tokeny), `packages/api` (wygenerowany klient), `content`.
+
+**T-07. Ikony: SF Symbols** przez `expo-symbols`. Makieta ma szkice ikon; dobieramy najbliższy SF Symbol.
+
+**T-08. Wykresy: własne komponenty na Skia** (`@shopify/react-native-skia`) albo `react-native-svg` dla prostych. Nie używamy ciężkich bibliotek wykresów z domyślnym wyglądem.
+
+**T-09. Zgłaszanie awarii: Sentry** bez danych osobowych: bez e-maila, imienia, danych zdrowotnych i treści treningów; tylko stos błędu, wersja apki, model urządzenia, anonimowy identyfikator instalacji. Wyłączalne w Ustawienia → Konto i prywatność.
+
+**T-10. Apple Watch: natywny SwiftUI + HealthKit (HKWorkoutSession) + WatchConnectivity**, dodany przez `@bacons/apple-targets`. Wymaga Maca do wygodnego debugowania (Etap 2).
+
+**T-11. Tokeny autoryzacji:** access JWT 15 min, refresh 60 dni z rotacją, przechowywane w `expo-secure-store`. Backend weryfikuje identity token Apple (JWKS Apple), tworzy konto przy pierwszym logowaniu.
+
+**T-12. Język i18n od pierwszego dnia** (i18next, pliki `pl.json`, `en.json`). Polski domyślny.
+
+**T-13. Clean Architecture z pionowymi wycinkami** (docs/17 §2): warstwy domain/application/infrastructure/presentation wewnątrz funkcjonalności, wspólne `core`, korzeń kompozycji bez kontenera DI. Granice egzekwowane w CI. Powód: testowalność logiki (TDD), niezależność od Expo/SQLite, czytelność dla przyszłych sesji i rekruterów.
+
+**T-14. Wagi jako całkowite gramy** (`Weight` w domenie, kolumny `*_g`). Powód: brak błędów zmiennoprzecinkowych przy sumowaniu objętości i porównaniach rekordów; SQLite nie ma typu decimal.
+
+**T-15. ADR w formacie MADR** w `docs/adr/` od Sesji 1 (ten plik zostaje spisem i decyzjami produktowymi); diagramy C4 w Mermaid w `docs/architecture/`.
+
+**T-16. Repozytorium jako portfolio** (docs/17 §15): README po angielsku jako strona projektu, CI z odznakami, CHANGELOG, studium przypadku; brak sekretów (gitleaks) i danych osobowych w repo (plan seedowy anonimowy).
+
+## Otwarte (do rozstrzygnięcia w trakcie)
+
+- O-01. Nazwa w App Store (D-01).
+- O-02. Silnik rozpoznawania mowy po polsku (spike w Etapie 2, docs/08).
+- O-03. `expo-widgets` (React) czy SwiftUI przez `@bacons/apple-targets` dla widżetów i Live Activity — sprawdzić dojrzałość `expo-widgets` w chwili implementacji.
+- O-04. Hosting: Railway EU vs Hetzner.

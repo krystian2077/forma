@@ -1,0 +1,586 @@
+[
+ [
+  "01_Trening",
+  "Trening",
+  [
+   [
+    "Main",
+    "Start"
+   ],
+   [
+    "Wybor",
+    "Wybór treningu"
+   ],
+   [
+    "Seria",
+    "Wpisywanie serii"
+   ],
+   [
+    "SeriaLP",
+    "Seria L / P"
+   ],
+   [
+    "Timer",
+    "Timer (opcja)"
+   ],
+   [
+    "Podsumowanie",
+    "Podsumowanie"
+   ],
+   [
+    "Dostosuj",
+    "Dostosuj podsumowanie"
+   ]
+  ]
+ ],
+ [
+  "02_Plan",
+  "Plan",
+  [
+   [
+    "Plan",
+    "Plan: mój plan + odkrywaj"
+   ],
+   [
+    "EdycjaTreningu",
+    "Edycja treningu"
+   ],
+   [
+    "DodajCwiczenie",
+    "Dodaj ćwiczenie"
+   ],
+   [
+    "Cwiczenie",
+    "Ćwiczenie i technika"
+   ]
+  ]
+ ],
+ [
+  "03_Historia-i-postepy",
+  "Historia i postępy",
+  [
+   [
+    "Historia",
+    "Historia"
+   ],
+   [
+    "SzczegolyTreningu",
+    "Szczegóły treningu"
+   ],
+   [
+    "Rekordy",
+    "Rekordy i odznaki"
+   ],
+   [
+    "Pomiary",
+    "Waga i zdjęcia"
+   ]
+  ]
+ ],
+ [
+  "04_Ustawienia",
+  "Ustawienia",
+  [
+   [
+    "Ustawienia",
+    "Ustawienia"
+   ],
+   [
+    "Wyglad",
+    "Wygląd (kliknij kolory)"
+   ],
+   [
+    "Przypomnienia",
+    "Przypomnienia"
+   ],
+   [
+    "Moduly",
+    "Moduły: każdy dodatek do włączenia"
+   ],
+   [
+    "Ja",
+    "Ja: profil, moje dane i moje rzeczy"
+   ],
+   [
+    "WagaEdycja",
+    "Zmiana wagi (arkusz)"
+   ]
+  ]
+ ],
+ [
+  "05_Apple-Watch",
+  "Apple Watch",
+  [
+   [
+    "WatchSeria",
+    "Zegarek: seria"
+   ],
+   [
+    "WatchPrzeglad",
+    "Zegarek: przegląd"
+   ],
+   [
+    "WatchStart",
+    "Zegarek: start treningu"
+   ],
+   [
+    "WatchPrzerwa",
+    "Zegarek: przerwa z tętnem"
+   ],
+   [
+    "WatchKoniec",
+    "Zegarek: koniec treningu"
+   ],
+   [
+    "WatchTarcza",
+    "Zegarek: tarcza i Smart Stack"
+   ]
+  ]
+ ],
+ [
+  "06_Inteligencja-i-poza-apka",
+  "Inteligencja i poza apką",
+  [
+   [
+    "PozaApka",
+    "Poza apką: Dynamic Island, widżety, skróty"
+   ],
+   [
+    "Bilans",
+    "Bilans tygodnia i spostrzeżenia"
+   ],
+   [
+    "Widzety",
+    "Widżety na ekranie domowym"
+   ],
+   [
+    "EkranBlokady",
+    "Ekran blokady i Live Activity"
+   ]
+  ]
+ ],
+ [
+  "07_Wszystkie-moduly-wlaczone",
+  "Wszystkie moduły włączone",
+  [
+   [
+    "ModulyWszystkie",
+    "Moduły — wszystkie włączone"
+   ],
+   [
+    "SeriaPelna",
+    "Seria: talerze na sztangę i wpis głosem"
+   ],
+   [
+    "Glos",
+    "Wpis głosem po polsku"
+   ],
+   [
+    "PodsumowaniePelne",
+    "Podsumowanie: zegarek, odznaka, notatka, waga"
+   ],
+   [
+    "Miesiac",
+    "Miesiąc w skrócie"
+   ]
+  ]
+ ],
+ [
+  "08_Rejestracja-pierwsze-uruchomienie-i-konto",
+  "Rejestracja, pierwsze uruchomienie i konto",
+  [
+   [
+    "Powitanie",
+    "Powitanie: rejestracja i logowanie z Apple"
+   ],
+   [
+    "OnbImie",
+    "Start 1/3: imię i opcjonalne dane"
+   ],
+   [
+    "OnbPlan",
+    "Start 2/3: jak zacząć"
+   ],
+   [
+    "OnbSzablony",
+    "Gotowe plany"
+   ],
+   [
+    "OnbKolor",
+    "Start 3/3: kolor"
+   ],
+   [
+    "Konto",
+    "Konto i dane: eksport, wylogowanie, usunięcie konta"
+   ]
+  ]
+ ],
+ [
+  "09_Biblioteka-gotowe-plany-i-plan-dla-mnie",
+  "Biblioteka, gotowe plany i plan dla mnie",
+  [
+   [
+    "Biblioteka",
+    "Biblioteka ćwiczeń: wyszukiwarka, filtry, „w planie”"
+   ],
+   [
+    "CwiczenieBiblioteka",
+    "Ćwiczenie: mapa mięśni, technika, „Dodaj do planu”"
+   ],
+   [
+    "DodajDoPlanu",
+    "Dodaj do planu: wybór dnia, serie"
+   ],
+   [
+    "KatalogPlanow",
+    "Gotowe plany: „Dobrane dla Ciebie”"
+   ],
+   [
+    "PlanSzczegoly",
+    "Szczegóły planu: cały plan albo jeden dzień"
+   ],
+   [
+    "PlanDlaMnie",
+    "Ułóż plan dla mnie: pytania"
+   ],
+   [
+    "PlanGotowy",
+    "Plan gotowy: dni, serie, dlaczego"
+   ],
+   [
+    "Propozycje",
+    "Propozycje do planu (moduł Inteligentny plan)"
+   ],
+   [
+    "WlasneCwiczenie",
+    "Własne ćwiczenie"
+   ]
+  ]
+ ],
+ [
+  "10_Typy-serii-i-superserie",
+  "Typy serii i superserie",
+  [
+   [
+    "SeriaCzas",
+    "Seria na czas (deska)"
+   ],
+   [
+    "SeriaMasaCiala",
+    "Masa ciała, obciążenie albo guma"
+   ],
+   [
+    "Cardio",
+    "Cardio: czas, dystans, tętno"
+   ],
+   [
+    "Superseria",
+    "Superseria A1 + A2"
+   ],
+   [
+    "ZamienCwiczenie",
+    "Zamiana ćwiczenia w trakcie (maszyna zajęta)"
+   ]
+  ]
+ ],
+ [
+  "11_Stany-puste-i-bledy",
+  "Stany puste i błędy",
+  [
+   [
+    "StartBezPlanu",
+    "Start bez planu"
+   ],
+   [
+    "HistoriaPusta",
+    "Pusta historia"
+   ],
+   [
+    "PierwszyTrening",
+    "Pierwszy trening"
+   ],
+   [
+    "Offline",
+    "Brak internetu w trakcie treningu"
+   ],
+   [
+    "SyncBlad",
+    "Nieudana synchronizacja"
+   ]
+  ]
+ ],
+ [
+  "12_Personalizacja-kazdy-ustawia-pod-siebie",
+  "Personalizacja: każdy ustawia pod siebie",
+  [
+   [
+    "WibracjeRuch",
+    "Wibracje i ruch"
+   ],
+   [
+    "MainJasny",
+    "Jasny motyw"
+   ],
+   [
+    "DuzyTekst",
+    "Duży tekst (Dynamic Type)"
+   ],
+   [
+    "MainEN",
+    "English"
+   ],
+   [
+    "UdostepnijPlan",
+    "Udostępnij plan linkiem"
+   ],
+   [
+    "WatchSolo",
+    "Zegarek bez telefonu"
+   ]
+  ]
+ ],
+ [
+  "13_Panel-w-przegladarce",
+  "Panel w przeglądarce",
+  [
+   [
+    "PanelWeb",
+    "Panel w przeglądarce: edycja planu i historia"
+   ]
+  ]
+ ],
+ [
+  "14_Start-Zaczne-od-razu",
+  "Start · Zacznę od razu",
+  [
+   [
+    "OnbSzybki",
+    "Zacznę od razu: co dziś trenujesz"
+   ],
+   [
+    "OnbSzybkiTrening",
+    "Trening na teraz, każde ćwiczenie do zamiany"
+   ],
+   [
+    "OnbZapiszJakoPlan",
+    "Po treningu: zapisz jako dzień planu"
+   ]
+  ]
+ ],
+ [
+  "15_Start-Gotowy-plan",
+  "Start · Gotowy plan",
+  [
+   [
+    "OnbPlanPodglad",
+    "Podgląd planu i dopasowanie"
+   ],
+   [
+    "OnbPlanDni",
+    "Kiedy trenujesz: dni ułożone same"
+   ]
+  ]
+ ],
+ [
+  "16_Start-Moj-plan",
+  "Start · Mój plan",
+  [
+   [
+    "OnbWlasnyStart",
+    "Jak wpisać plan: ręcznie, tekst, zdjęcie"
+   ],
+   [
+    "OnbWlasnyDni",
+    "Twoje dni i nazwy"
+   ],
+   [
+    "OnbWlasnyCwiczenia",
+    "Ćwiczenia z podpowiedziami"
+   ],
+   [
+    "OnbWklej",
+    "Wklej plan: rozpoznane ćwiczenia"
+   ],
+   [
+    "OnbWlasnyGotowe",
+    "Plan gotowy i sprawdzony"
+   ]
+  ]
+ ],
+ [
+  "17_Ustawienia-i-moduly-szukanie-zestawy-podglad",
+  "Ustawienia i moduły: szukanie, zestawy, podgląd",
+  [
+   [
+    "UstawieniaTrening",
+    "Ustawienia › Trening"
+   ],
+   [
+    "UstawieniaSzukaj",
+    "Szukaj w ustawieniach, przełączaj od razu"
+   ],
+   [
+    "ModulSzczegoly",
+    "Moduł: podgląd i jego ustawienia"
+   ],
+   [
+    "UstawieniaZegarek",
+    "Apple Watch i Zdrowie: co czytamy i zapisujemy"
+   ],
+   [
+    "UstawieniaDostepnosc",
+    "Dostępność"
+   ]
+  ]
+ ],
+ [
+  "18_Ekran-glowny-po-swojemu",
+  "Ekran główny po swojemu",
+  [
+   [
+    "MainEdycja",
+    "Edycja ekranu: kolejność, rozmiar, usuwanie"
+   ],
+   [
+    "MainDodajKarte",
+    "Dodaj kartę: polecane"
+   ],
+   [
+    "MainWlasny",
+    "Ekran główny po personalizacji"
+   ]
+  ]
+ ],
+ [
+  "19_Suplementy-i-Moje-przepisy",
+  "Suplementy i Moje przepisy",
+  [
+   [
+    "Suplementy",
+    "Suplementy: dziś według pory"
+   ],
+   [
+    "SuplementSzczegoly",
+    "Suplement: seria, kalendarz, zapas"
+   ],
+   [
+    "SuplementDodaj",
+    "Nowy suplement"
+   ],
+   [
+    "Przepisy",
+    "Moje przepisy"
+   ],
+   [
+    "PrzepisSzczegoly",
+    "Przepis: makro, składniki, porcje"
+   ],
+   [
+    "PrzepisGotowanie",
+    "Tryb gotowania"
+   ],
+   [
+    "PrzepisDodaj",
+    "Nowy przepis"
+   ]
+  ]
+ ],
+ [
+  "20_Poprawki-pomoc-i-konto",
+  "Poprawki, pomoc i konto",
+  [
+   [
+    "TreningPoprawka",
+    "Poprawianie zakończonego treningu"
+   ],
+   [
+    "BibliotekaBrak",
+    "Brak w bazie: dodaj własne"
+   ],
+   [
+    "UsunKonto",
+    "Usuwanie konta"
+   ],
+   [
+    "Pomoc",
+    "Pomoc i kontakt"
+   ]
+  ]
+ ],
+ [
+  "21_Inteligentne-podpowiedzi-kazda-do-wylaczenia",
+  "Inteligentne podpowiedzi (każda do wyłączenia)",
+  [
+   [
+    "MainPowrot",
+    "Powrót po przerwie: lżej na start"
+   ],
+   [
+    "MainPrzesun",
+    "Opuszczony dzień: przesunąć?"
+   ],
+   [
+    "SeriaWykres",
+    "Wykres postępu w trakcie serii"
+   ],
+   [
+    "PropozycjaLzejszy",
+    "Lżejszy tydzień w Propozycjach"
+   ]
+  ]
+ ],
+ [
+  "22_Animacje-i-haptyka",
+  "Animacje i haptyka",
+  [
+   [
+    "AnimacjeSpec",
+    "Animacje Formy (na żywo w makiecie)"
+   ]
+  ]
+ ],
+ [
+  "23_Historia-po-swojemu",
+  "Historia po swojemu",
+  [
+   [
+    "HistoriaWlasna",
+    "Historia z dodatkowymi kartami"
+   ],
+   [
+    "HistoriaEdycja",
+    "Edycja Historii: 3 z 4 kart"
+   ],
+   [
+    "HistoriaDodajKarte",
+    "Karty Historii: polecane"
+   ],
+   [
+    "PrzypnijCwiczenia",
+    "Przypięte ćwiczenia: do 3"
+   ]
+  ]
+ ],
+ [
+  "24_Plan-sekcje-i-widok-tygodnia",
+  "Plan: sekcje i widok tygodnia",
+  [
+   [
+    "PlanWlasny",
+    "Plan z sekcjami: następny trening, bilans, mapa"
+   ],
+   [
+    "PlanTydzien",
+    "Widok tygodnia: przeciągnij trening"
+   ],
+   [
+    "PlanEdycja",
+    "Sekcje Planu"
+   ],
+   [
+    "PlanGotowySekcje",
+    "Gotowy plan: postęp „tydzień 4 z 8”"
+   ]
+  ]
+ ]
+]
