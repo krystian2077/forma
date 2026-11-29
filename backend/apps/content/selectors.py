@@ -10,6 +10,10 @@ def versions() -> dict[str, int]:
     return {kind: stored.get(kind, 0) for kind in KINDS}
 
 
+def published_exercises() -> dict[str, Any]:
+    return dict(Exercise.objects.filter(is_retired=False).values_list("key", "data"))
+
+
 def changed_since(kind: str, since_version: int) -> dict[str, Any]:
     # The version is read first: items of an import in progress come again next time.
     version = versions()[kind]

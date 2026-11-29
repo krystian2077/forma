@@ -4,7 +4,8 @@ from typing import Any
 
 from django.core.management.base import BaseCommand, CommandError, CommandParser
 
-from apps.content.services import ContentError, Report
+from apps.content.library import ContentError
+from apps.content.services import Report
 
 
 class ImportCommand(BaseCommand):
