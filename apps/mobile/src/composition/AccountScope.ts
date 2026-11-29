@@ -1,6 +1,7 @@
 import { createApi, type ApiClient } from '@forma/api';
 
 import type { Clock } from '@/core/application/Clock';
+import type { IdGenerator } from '@/core/application/IdGenerator';
 import { createAuthorizedFetch, type AuthSession } from '@/features/account';
 import {
   appBundle,
@@ -16,13 +17,20 @@ import {
   type ProfileReader,
 } from '@/features/settings';
 import { createApiSyncGateway, createSqliteSyncStore, Synchronizer } from '@/features/sync';
-import { createSqliteSessionRepository, type SessionRepository } from '@/features/workout';
+import {
+  createSqliteSessionRepository,
+  createSqliteWorkoutRepository,
+  WorkoutStore,
+  type SessionRepository,
+  type WorkoutRepository,
+} from '@/features/workout';
 import { LocalDatabase } from '@/platform/db/LocalDatabase';
 import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
 
 export interface ScopeDependencies {
   readonly session: AuthSession;
   readonly clock: Clock;
+  readonly ids: IdGenerator;
   readonly baseUrl: string;
   readonly open: (userId: string) => OpenDatabase;
   readonly send: (request: Request) => Promise<Response>;
@@ -44,6 +52,8 @@ export interface AccountScope {
   readonly profile: ProfileReader;
   readonly sessions: SessionRepository;
   readonly exercises: ExerciseCatalog;
+  readonly workouts: WorkoutRepository;
+  readonly workout: WorkoutStore;
   readonly sync: Synchronizer;
   /** Begins talking to the server; called after the first frame. */
   start(): void;
@@ -87,12 +97,20 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     now: () => clock.now().getTime(),
   });
   const updateContent = () => void content.run().catch(deps.onCrash);
+  const workouts = createSqliteWorkoutRepository(local);
+  const workout = new WorkoutStore({
+    repository: workouts,
+    clock,
+    ids: deps.ids,
+    defer: (work) => void deps.timers.after(0, work),
+  });
   let stopWatching: (() => void) | null = null;
 
   const release = () => {
     sync.stop();
     content.stop();
     settings.close();
+    workout.close();
     stopWatching?.();
   };
 
@@ -103,6 +121,8 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     profile: createSqliteProfileReader(local),
     sessions: createSqliteSessionRepository(local),
     exercises: library.exercises,
+    workouts,
+    workout,
     sync,
     start() {
       if (stopWatching) return;

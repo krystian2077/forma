@@ -352,4 +352,8 @@ CREATE TABLE \`content_state\` (
 	\`version\` integer DEFAULT 0 NOT NULL,
 	\`bundle\` text DEFAULT '' NOT NULL
 );`,
+  `CREATE TABLE \`workout_progress\` (
+	\`session_id\` text PRIMARY KEY NOT NULL,
+	\`data\` text NOT NULL
+);`,
 ];

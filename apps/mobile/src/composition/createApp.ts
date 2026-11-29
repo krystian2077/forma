@@ -16,6 +16,7 @@ import { API_URL, SENTRY_DSN } from '@/platform/config/config';
 import { openDatabase } from '@/platform/db/openDatabase';
 import { createHaptics, type HapticEvent } from '@/platform/haptics/createHaptics';
 import { expoHapticEngine } from '@/platform/haptics/expoHapticEngine';
+import { uuidGenerator } from '@/platform/ids/ids';
 import { createSentryReporter } from '@/platform/sentry/createSentryReporter';
 import { phoneTimers } from '@/platform/timers/phoneTimers';
 
@@ -63,6 +64,7 @@ export function createApp(): App {
       session,
       baseUrl,
       clock: systemClock,
+      ids: uuidGenerator,
       open: openDatabase,
       send: (request) => fetch(request),
       timers: phoneTimers,

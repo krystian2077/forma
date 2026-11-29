@@ -30,6 +30,7 @@ function setUp() {
   const deps: ScopeDependencies = {
     session,
     clock: { now: () => new Date(now) },
+    ids: { next: () => `id-${Math.random()}` },
     baseUrl: 'https://api.example',
     open: (userId) => {
       events.push(`open ${userId === ADA ? 'ada' : 'bob'}`);

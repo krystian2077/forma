@@ -85,6 +85,12 @@ export function createSqliteSessionRepository(local: LocalDatabase): SessionRepo
       .all()
       .map(({ entry }) => toEntry(entry));
 
+  const refreshTotals = (exercise: SessionExerciseId): void => {
+    const { id, updated_at, deleted_at, version, ...session } = ownerOf(exercise);
+    const { volume, sets: count } = sessionTotals(setsOf(createId(id)));
+    local.save('sessions', id, { ...session, total_volume_g: volume.grams, total_sets: count });
+  };
+
   return {
     start({ id, name, date, startedAt }) {
       local.save('sessions', id, {
@@ -115,14 +121,14 @@ export function createSqliteSessionRepository(local: LocalDatabase): SessionRepo
 
     saveSet(entry) {
       local.transaction(() => {
-        const { id, updated_at, deleted_at, version, ...session } = ownerOf(
-          entry.sessionExerciseId,
-        );
+        // First the owner: a set without a session must not be written at all.
+        ownerOf(entry.sessionExerciseId);
         local.save('sets', entry.id, toSetPayload(entry));
-        const { volume, sets: count } = sessionTotals(setsOf(createId(id)));
-        local.save('sessions', id, { ...session, total_volume_g: volume.grams, total_sets: count });
+        refreshTotals(entry.sessionExerciseId);
       });
     },
+
+    refreshTotals,
 
     find(id) {
       const row = rowOf(id);

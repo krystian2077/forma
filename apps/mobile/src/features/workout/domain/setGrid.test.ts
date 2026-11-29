@@ -63,6 +63,15 @@ describe('the rows', () => {
   });
 });
 
+describe('the order of saved rows', () => {
+  it('is the order of positions, not of storage', () => {
+    const second = set(4, { values: { both: { grams: 1, reps: 1 } } });
+    const rows = rowsOf(grid({ saved: [second, set(2)] }));
+    expect(rows.map(({ values }) => values?.both?.reps)).toEqual([12, 1, undefined]);
+    expect(quickRepeat(grid({ saved: [second, set(2)] }), null)?.values).toEqual(second.values);
+  });
+});
+
 describe('warm-up sets', () => {
   it('come before the working ones, without a number', () => {
     const input = grid({ saved: [set(0), warmup(0)] });
@@ -140,6 +149,12 @@ describe('deleting', () => {
   it('of a warm-up set takes its row away', () => {
     const after = withoutSlot(grid({ saved: [warmup(0)] }), { isWarmup: true, position: 0 });
     expect(labels(after)).toEqual(['1 active', '2 future', '3 future']);
+  });
+
+  it('of a warm-up set keeps the added working row', () => {
+    const before = grid({ planned: 1, extra: 1, saved: [warmup(0)] });
+    const after = withoutSlot(before, { isWarmup: true, position: 0 });
+    expect(labels(after)).toEqual(['1 active', '2 future']);
   });
 
   it('ends editing of the deleted set', () => {

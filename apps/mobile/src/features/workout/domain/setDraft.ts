@@ -46,6 +46,9 @@ const fieldsOf = ({ kind }: DraftShape): readonly Field[] =>
 const cellsOf = (shape: DraftShape): readonly CellKey[] =>
   sidesOf(shape).flatMap((side) => fieldsOf(shape).map((field) => `${side}.${field}` as const));
 
+const firstCell = ({ kind, isUnilateral }: DraftShape): CellKey =>
+  `${isUnilateral ? 'left' : 'both'}.${kind === 'weight_reps' ? 'kg' : 'reps'}`;
+
 const orderOf = (draft: SetDraft): readonly CellKey[] => Object.keys(draft.cells) as CellKey[];
 const textOf = (draft: SetDraft, cell: CellKey): string => draft.cells[cell] ?? '';
 const fieldOf = (cell: CellKey): Field => (cell.endsWith('kg') ? 'kg' : 'reps');
@@ -61,7 +64,7 @@ export function emptyDraft(shape: DraftShape): SetDraft {
   const cells = cellsOf(shape);
   return {
     cells: Object.fromEntries(cells.map((cell) => [cell, ''])),
-    active: cells[0] ?? 'both.reps',
+    active: firstCell(shape),
     isFresh: true,
   };
 }
@@ -151,7 +154,7 @@ export function valuesOf(draft: SetDraft): SetValues | null {
 export function fill(draft: SetDraft, texts: SetTexts): SetDraft {
   const cells = orderOf(draft);
   const filled = cells.map((cell) => {
-    const side = texts[sideOf(cell)];
+    const side = texts[sideOf(cell)] ?? texts.both ?? texts.left;
     return [cell, (fieldOf(cell) === 'kg' ? side?.kg : side?.reps) ?? ''] as const;
   });
   return { cells: Object.fromEntries(filled), active: cells[0] ?? draft.active, isFresh: true };
