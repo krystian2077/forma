@@ -7,7 +7,8 @@
     "start": "expo start",
     "typecheck": "tsc --noEmit && tsc --noEmit -p architecture",
     "db:generate": "drizzle-kit generate && node scripts/pack-migrations.mjs",
-    "test": "jest"
+    "test": "jest",
+    "test:e2e": "jest --config jest.e2e.config.cjs"
   },
   "dependencies": {
     "@expo/ui": "~58.0.30",

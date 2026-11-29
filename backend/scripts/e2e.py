@@ -1,6 +1,9 @@
 """Signs in, synchronizes two devices and deletes the account on a live server with a fake Apple.
 
-Usage: uv run python scripts/e2e.py   (PostgreSQL has to run; the database forma_e2e is recreated)
+Usage: uv run python scripts/e2e.py [COMMAND...]
+
+With a command, the command is run against the server instead of the built-in scenario.
+PostgreSQL has to run; the database forma_e2e is recreated.
 """
 
 import base64
@@ -23,6 +26,7 @@ import psycopg
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from jwt.algorithms import RSAAlgorithm
+from psycopg import sql
 
 BACKEND = Path(__file__).parents[1]
 APPLE_PORT, API_PORT = 8765, 8766
@@ -48,6 +52,15 @@ def identity_token(nonce: str | None = None) -> str:
 
 class FakeApple(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
+        url = urlsplit(self.path)
+        # The last two are not Apple: they let a test command sign in and break the server.
+        if url.path == "/identity":
+            self._send(identity_token(parse_qs(url.query)["nonce"][0]).encode())
+            return
+        if url.path == "/control/restore-empty":
+            restore_empty_backup()
+            self._answer(None)
+            return
         key = {**json.loads(RSAAlgorithm.to_jwk(KEY.public_key())), "kid": "e2e"}
         self._answer({"keys": [key]})
 
@@ -67,7 +80,9 @@ class FakeApple(BaseHTTPRequestHandler):
             self._answer({"refresh_token": "apple-refresh", "id_token": identity_token()})
 
     def _answer(self, body: Any) -> None:
-        data = json.dumps(body).encode() if body else b""
+        self._send(json.dumps(body).encode() if body else b"")
+
+    def _send(self, data: bytes) -> None:
         self.send_response(200)
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
@@ -77,8 +92,29 @@ class FakeApple(BaseHTTPRequestHandler):
         pass
 
 
+def e2e_database() -> str:
+    return urlunsplit(urlsplit(DATABASE)._replace(path="/forma_e2e"))
+
+
+def restore_empty_backup() -> None:
+    """The server as it was before the first push, the way the restore instructions leave it."""
+    with psycopg.connect(e2e_database(), autocommit=True) as connection:
+        connection.execute("TRUNCATE plans, sessions, supplements CASCADE")
+        for table in ("settings", "records", "badges", "recipes", "exercises", "proposals"):
+            connection.execute(sql.SQL("TRUNCATE {}").format(sql.Identifier(table)))
+        connection.execute("UPDATE sync_syncstate SET last_seq = 0")
+    environment = {**os.environ, "DATABASE_URL": e2e_database()}
+    command = [sys.executable, "manage.py", "start_new_sync_epoch"]
+    subprocess.run(
+        command,
+        cwd=BACKEND,
+        env={**environment, "DJANGO_SETTINGS_MODULE": "config.settings.dev"},
+        check=True,
+    )
+
+
 def recreate_database() -> str:
-    target = urlunsplit(urlsplit(DATABASE)._replace(path="/forma_e2e"))
+    target = e2e_database()
     with psycopg.connect(DATABASE, autocommit=True) as connection:
         connection.execute("DROP DATABASE IF EXISTS forma_e2e")
         connection.execute("CREATE DATABASE forma_e2e")
@@ -174,11 +210,21 @@ def main() -> None:
     )
     try:
         wait_until_ready()
-        scenario()
+        run(sys.argv[1:]) if sys.argv[1:] else scenario()
     finally:
         server.terminate()
         server.wait()
     sys.stdout.write("End-to-end scenario passed\n")
+
+
+def run(command: list[str]) -> None:
+    env = {
+        **os.environ,
+        "FORMA_E2E_API": f"http://127.0.0.1:{API_PORT}",
+        "FORMA_E2E_APPLE": f"http://127.0.0.1:{APPLE_PORT}",
+    }
+    # On Windows pnpm is a script, which only the shell can start.
+    subprocess.run(command, env=env, check=True, shell=os.name == "nt", cwd=BACKEND.parent)
 
 
 def wait_until_ready() -> None:
