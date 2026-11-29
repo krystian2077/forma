@@ -22,6 +22,8 @@ export * from './TabBar';
 export * from './Text';
 export * from './Toggle';
 export * from './Touchable';
+export * from './body/BodyMap';
+export * from './body/ExerciseThumb';
 export * from './charts/BarChart';
 export * from './charts/MiniChart';
 export * from './charts/Ring';

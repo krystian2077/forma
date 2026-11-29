@@ -43,3 +43,4 @@ Format: [MADR](https://adr.github.io/madr/). Product decisions stay in [docs/02]
 | 0037 | [NetInfo for connectivity](0037-netinfo.md) | accepted |
 | 0038 | [Modules fill slots](0038-modules-through-slots.md) | accepted |
 | 0039 | [Sentry with an allowlist](0039-sentry-with-an-allowlist.md) | accepted |
+| 0040 | [SVG map of muscles](0040-svg-body-map.md) | accepted |

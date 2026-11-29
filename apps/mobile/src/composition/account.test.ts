@@ -23,11 +23,13 @@ function setUp() {
   const events: string[] = [];
   const requests: (string | null)[] = [];
   const delays: number[] = [];
+  const contentRequests: string[] = [];
+  let now = 1_000;
   const opportunities: (() => void)[] = [];
   let refused = '';
   const deps: ScopeDependencies = {
     session,
-    clock: { now: () => new Date(1_000) },
+    clock: { now: () => new Date(now) },
     baseUrl: 'https://api.example',
     open: (userId) => {
       events.push(`open ${userId === ADA ? 'ada' : 'bob'}`);
@@ -43,6 +45,9 @@ function setUp() {
       };
     },
     send: (request) => {
+      if (request.url.includes('/content/')) contentRequests.push(request.url);
+      if (request.url.includes('/content/'))
+        return Promise.resolve(Response.json({ exercises: 0, programs: 0 }));
       const token = request.headers.get('Authorization');
       requests.push(token);
       if (token === refused) return Promise.resolve(new Response('{}', { status: 401 }));
@@ -59,13 +64,19 @@ function setUp() {
       opportunities.push(onOpportunity);
       return () => events.push('unwatch');
     },
+    bundle: () => ({ hash: 'none', items: () => [{ id: 'x', data: { version: 1 } }] }),
     onCrash: (error) => events.push(String(error)),
   };
   const createActive = () => new ActiveAccount(session, (userId) => openAccountScope(userId, deps));
   const refuse = (token: string) => {
     refused = token;
   };
+  const setNow = (time: number) => {
+    now = time;
+  };
   return {
+    contentRequests,
+    setNow,
     refuse,
     delays,
     opportunities,
@@ -200,6 +211,28 @@ describe('the active account', () => {
     expect(requests).toHaveLength(1);
     closed?.local.save('settings', 'x', { created_at: 1, key: 'k', value: 1 });
     expect(heard).not.toHaveBeenCalled();
+  });
+
+  it('looks for new content at the start and when the app comes back much later', async () => {
+    const { active, session, contentRequests, opportunities, setNow } = setUp();
+    session.start(signedIn(ADA));
+    active.start();
+    await settle();
+    expect(contentRequests).toHaveLength(1);
+    setNow(24 * 3_600_000);
+    opportunities[0]?.();
+    await settle();
+    expect(contentRequests).toHaveLength(2);
+  });
+
+  it('stops working on content when the account is closed', async () => {
+    const { active, session, contentRequests } = setUp();
+    session.start(signedIn(ADA));
+    active.start();
+    // Before the first slice of the copy was unpacked.
+    void session.end();
+    await settle();
+    expect(contentRequests).toEqual([]);
   });
 
   it('erases only this phone, then is nobody', async () => {

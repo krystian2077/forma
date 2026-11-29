@@ -142,6 +142,9 @@ Robocze:
 - **R-24. Szkice z free-exercise-db nie są w repo** [robocza]: skrypt odtwarza je z ustalonego commita. Teksty tej bazy nie są kopiowane.
 - **R-25. Plan 5-dniowy ma 4 dni planu**: „Góra” w poniedziałek i środę to jeden trening (docs/07). Ćwiczenia niewidoczne w makiecie dobrałem sam [robocza].
 
+- **R-26. Miniatura ćwiczenia to zbliżenie** na górę ciała, dół albo łydki [robocza]: cała sylwetka w 40 pt nie pokazuje mięśnia.
+- **R-27. Wbudowana kopia nie nadpisuje treści w tej samej lub nowszej wersji**, a wycofane przez serwer zostaje wycofane [robocza]. Dlatego każda zmiana pliku w `content/` podnosi jego `version`.
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

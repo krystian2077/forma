@@ -14,3 +14,4 @@ packages/api/src/schema.ts
 backend/.venv
 apps/mobile/src/platform/db/migrations
 content
+apps/mobile/src/platform/content/bundled.json
