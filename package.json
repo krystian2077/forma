@@ -11,7 +11,7 @@
     "dev:go": "pnpm --filter mobile start --go",
     "dev:api": "node scripts/run-backend.mjs",
     "api:generate": "uv run --directory backend python scripts/export_openapi.py && pnpm --filter @forma/api generate",
-    "check:api": "cd backend && uv run ruff format --check . && uv run ruff check . && uv run mypy . && uv run lint-imports && uv run pytest --cov",
+    "check:api": "cd backend && uv run ruff format --check . && uv run ruff check . && uv run mypy . && uv run lint-imports && uv run pytest --cov && uv run python scripts/e2e.py",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",

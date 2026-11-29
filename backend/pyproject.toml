@@ -28,7 +28,7 @@ select = ["E", "F", "I", "B", "UP", "SIM", "DJ", "PT", "RUF", "N", "S", "C90", "
 ignore = ["RUF001", "RUF012"]
 
 [tool.ruff.lint.per-file-ignores]
-"scripts/*" = ["E402"]
+"scripts/*" = ["E402", "N802", "S310", "S603"]
 "**/tests/**" = ["S101", "S105", "S106", "ARG"]
 "conftest.py" = ["S101", "S105", "S106", "ARG"]
 # Ninja requires a parameter named exactly "request".

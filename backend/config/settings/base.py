@@ -60,6 +60,12 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Also used while the image is built, which is when the manifest is written.
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.InMemoryStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+}
+
 # Throttling counters have to be shared by all workers.
 CACHES: dict[str, dict[str, object]] = {
     "default": {

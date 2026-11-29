@@ -1,0 +1,12 @@
+{$DOMAIN} {
+	# Empty on the server (Let's Encrypt); "tls internal" for a local try-out.
+	{$TLS}
+	encode zstd gzip
+	request_body {
+		max_size 4MB
+	}
+	reverse_proxy api:8000 {
+		header_up X-Forwarded-For {remote_host}
+	}
+	# No access log: addresses are personal data, and Django logs every request without them.
+}

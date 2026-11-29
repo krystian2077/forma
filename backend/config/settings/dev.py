@@ -1,3 +1,5 @@
+from base64 import b64decode
+
 from config.settings.base import *  # noqa: F403
 from config.settings.base import env
 
@@ -10,7 +12,7 @@ APPLE_EXPO_GO_AUDIENCE = "host.exp.Exponent"
 APPLE_BASE_URL = env("APPLE_BASE_URL", default="https://appleid.apple.com")
 APPLE_TEAM_ID = env("APPLE_TEAM_ID", default="")
 APPLE_KEY_ID = env("APPLE_KEY_ID", default="")
-APPLE_PRIVATE_KEY = env("APPLE_PRIVATE_KEY", default="")
+APPLE_PRIVATE_KEY = b64decode(env("APPLE_PRIVATE_KEY_BASE64", default="")).decode()
 ALLOWED_HOSTS = ["*"]
 DATABASES = {
     "default": env.db("DATABASE_URL", default="postgres://forma:forma@127.0.0.1:5434/forma")

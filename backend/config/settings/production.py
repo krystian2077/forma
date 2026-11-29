@@ -1,7 +1,10 @@
 """Every secret is read without a default, so a missing one stops the process at start."""
 
+from base64 import b64decode
+
 import sentry_sdk
 from cryptography.fernet import Fernet
+from cryptography.hazmat.primitives.serialization import load_pem_private_key
 
 from apps.common.sentry import scrub_event
 from config.settings.base import *  # noqa: F403
@@ -17,7 +20,7 @@ DATABASES = {"default": {**env.db("DATABASE_URL"), "CONN_MAX_AGE": 60, "CONN_HEA
 APPLE_BUNDLE_ID = env("APPLE_BUNDLE_ID")
 APPLE_TEAM_ID = env("APPLE_TEAM_ID")
 APPLE_KEY_ID = env("APPLE_KEY_ID")
-APPLE_PRIVATE_KEY = env.str("APPLE_PRIVATE_KEY", multiline=True)
+APPLE_PRIVATE_KEY = b64decode(env("APPLE_PRIVATE_KEY_BASE64")).decode()
 APPLE_TOKEN_ENCRYPTION_KEYS = env.list("APPLE_TOKEN_ENCRYPTION_KEYS")
 
 for name, value in {
@@ -25,13 +28,13 @@ for name, value in {
     "APPLE_BUNDLE_ID": APPLE_BUNDLE_ID,
     "APPLE_TEAM_ID": APPLE_TEAM_ID,
     "APPLE_KEY_ID": APPLE_KEY_ID,
-    "APPLE_PRIVATE_KEY": APPLE_PRIVATE_KEY,
     "APPLE_TOKEN_ENCRYPTION_KEYS": APPLE_TOKEN_ENCRYPTION_KEYS,
 }.items():
     if not value:
         raise RuntimeError(f"{name} must not be empty")
 if min(len(SECRET_KEY), len(JWT_SIGNING_KEY)) < 50:
     raise RuntimeError("SECRET_KEY and JWT_SIGNING_KEY need at least 50 characters")
+load_pem_private_key(APPLE_PRIVATE_KEY.encode(), password=None)
 for key in APPLE_TOKEN_ENCRYPTION_KEYS:
     Fernet(key)
 
@@ -45,10 +48,6 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
-STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.InMemoryStorage"},
-    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
-}
 
 if dsn := env("SENTRY_DSN", default=""):
     sentry_sdk.init(
