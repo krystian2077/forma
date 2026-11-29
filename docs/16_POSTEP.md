@@ -11,7 +11,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 2 | Backend | 🟡 kod gotowy; czeka: staging na Hetznerze, prawdziwe Apple (konto) |
 | 3 | Dane w apce, logowanie, rejestry | 🟡 kod gotowy; czeka: sprawdzenie na iPhonie (lista we wpisie) |
 | 4 | Treści: ćwiczenia, mapa mięśni, plany | 🟡 kod gotowy; czeka: ocena na iPhonie, przegląd opisów przez trenera |
-| 5 | Trening (rdzeń) | ⬜ |
+| 5 | Trening (rdzeń) | 🟡 część 1 z 2 (logika i dane); ekrany w części 2 |
 | 6 | Podsumowanie i Historia | ⬜ |
 | 7 | Plan i biblioteka | ⬜ |
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | ⬜ |
@@ -56,6 +56,19 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 29.11.2026 — Sesja 5, część 1: logika i dane treningu
+**Zrobione:** wpis serii, siatka ćwiczenia, odczyt ekranu głównego, trwający trening z wznowieniem po zabiciu apki, zamiana i pominięcie, „Jak seria N” i „Jak ostatnio”, krótkie nazwy ćwiczeń. Ekranów jeszcze nie ma.
+
+**Test przed kodem:** setDraft (70), setGrid i overview (54), magazyn treningu (68, potem więcej) powstały jako czerwone testy. Przegląd własnego kodu dał trzy kolejne czerwone testy; najważniejszy: zabicie apki między zapisem serii a zapisem postępu zostawiłoby stare liczby w polach.
+
+**Sprawdzone:** zabicie po każdym z 18 kroków, 96 celowych mutacji (pierwszy przebieg wykrył 81, po dopisaniu testów wszystkie). Próg pokrycia wykrył jeszcze jeden błąd: „Jak ostatnio” czyściło pola, gdy ćwiczenie zmieniło się z obustronnego na L/P.
+**Nie sprawdzone:** cokolwiek na iPhonie, w tym czas zapisu (budżet 50 ms) i migracja bazy do wersji 3.
+
+**Do zrozumienia:**
+- **Stan wyliczany zamiast przechowywanego.** Wiersze siatki nie są zapisane nigdzie: wynikają z serii i planu, więc nie mogą się z nimi rozjechać.
+- **Jedna transakcja na dwie rzeczy, które muszą się zgadzać.** Dwa osobne zapisy zawsze mają chwilę pomiędzy.
+- **Tekst zamiast liczby w polu.** Liczba nie odróżni „22” od „22,”, a 16,15 × 1000 w liczbach zmiennoprzecinkowych nie jest równe 16150.
 
 ### 29.11.2026 — Sesja 4: treści
 **Zrobione:** 163 ćwiczenia z opisami, 10 planów, reguły jakości w Pythonie i TS, JSON Schema, import szkiców (714 z 876), `seed_user_plan`; w apce treści w SQLite (wbudowane + z serwera), wyszukiwarka, `BodyMap`, `ExerciseThumb`, galeria „Mapa mięśni” i „Ćwiczenia”.
