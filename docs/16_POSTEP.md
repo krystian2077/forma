@@ -36,6 +36,7 @@ _(wpisuj tutaj, z datą)_
 | niski | Kontrast poniżej 4,5:1. Biały na akcencie: niebieski 3,84, różowy 3,11, fioletowy 3,15, czerwony 3,41. Indygo jako tekst: 4,15 na czarnym, 3,73 na grafitowym. Jasny motyw: wszystkie poza indygo | kolory zostają (D-21); test w `packages/design` pilnuje listy, przegląd w Sesji 15 |
 | niski | Jasny motyw: przycisk drugorzędny (`fill1`) prawie zlewa się z tłem (wartości z docs/03) | Sesja 15 |
 | niski | Pasek z 4 zakładkami ma ok. 353 pt, więc na telefonie 375 pt zostaje 11 pt z każdej strony, a przy większym tekście może się nie zmieścić | przed Sesją 11 |
+| średni | Rysunki Skia (pierścienie, wykres, pusta Historia) znikały po powrocie z tła; poprawka w `SkiaCanvas` czeka na potwierdzenie na iPhonie | Krystian: wyjść z apki na 10 s i wrócić |
 | niski | Kolor ikon SF i poświaty przycisku zmienia się skokowo, nie przez 250 ms (docs/10 #11) | ocenić na iPhonie |
 | niski | ESLint 9 (ADR 0017), `expo-updates` nieobecne (R-07) | przy najbliższej okazji |
 

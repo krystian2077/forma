@@ -1,5 +1,5 @@
 import { duration } from '@forma/design';
-import { Canvas, Path, Skia } from '@shopify/react-native-skia';
+import { Path, Skia } from '@shopify/react-native-skia';
 import { useEffect, useMemo } from 'react';
 import { View } from 'react-native';
 import { useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
@@ -7,6 +7,8 @@ import { useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-
 import { gentleSpring } from '../motion/presets';
 import { useAnimatedColor } from '../motion/useAnimatedColor';
 import { useTheme } from '../theme/ThemeProvider';
+
+import { SkiaCanvas } from './SkiaCanvas';
 
 interface RingProps {
   readonly diameter: number;
@@ -49,7 +51,7 @@ export function Ring({ diameter, thickness, progress, accessibilityLabel }: Ring
       accessibilityLabel={accessibilityLabel}
       accessibilityValue={{ min: 0, max: 100, now: Math.round(clamp(progress) * 100) }}
     >
-      <Canvas style={{ width: diameter, height: diameter }}>
+      <SkiaCanvas style={{ width: diameter, height: diameter }}>
         <Path path={path} style="stroke" strokeWidth={thickness} color={colors.fill2} />
         <Path
           path={path}
@@ -60,7 +62,7 @@ export function Ring({ diameter, thickness, progress, accessibilityLabel }: Ring
           end={end}
           color={accent}
         />
-      </Canvas>
+      </SkiaCanvas>
     </View>
   );
 }

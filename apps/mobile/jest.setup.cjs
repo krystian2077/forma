@@ -20,6 +20,7 @@ jest.mock('@shopify/react-native-skia', () => ({
   DashPathEffect: 'DashPathEffect',
   Line: 'Line',
   Path: 'Path',
+  useCanvasRef: () => ({ current: null }),
   vec: (x, y) => ({ x, y }),
 }));
 jest.mock('react-native-safe-area-context', () => ({

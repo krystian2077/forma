@@ -119,6 +119,24 @@ export default defineConfig([
     },
   },
   {
+    files: ['apps/mobile/{app,src}/**/*.{ts,tsx}'],
+    ignores: ['apps/mobile/src/ui/charts/SkiaCanvas.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@shopify/react-native-skia',
+              importNames: ['Canvas'],
+              message: 'Use SkiaCanvas: a bare Canvas stays empty after a return from background.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['apps/mobile/app/**/*.tsx'],
     rules: { 'no-restricted-syntax': ['error', COLOR_LITERAL] },
   },

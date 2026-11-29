@@ -1,5 +1,5 @@
 import { duration, easing } from '@forma/design';
-import { Canvas, Circle, Path, Skia } from '@shopify/react-native-skia';
+import { Circle, Path, Skia } from '@shopify/react-native-skia';
 import { useEffect, useMemo } from 'react';
 import { View } from 'react-native';
 import { Easing, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -8,6 +8,7 @@ import { useAnimatedColor } from '../motion/useAnimatedColor';
 import { useTheme } from '../theme/ThemeProvider';
 
 import { linePoints, type Point } from './chartGeometry';
+import { SkiaCanvas } from './SkiaCanvas';
 
 interface MiniChartProps {
   readonly values: readonly number[];
@@ -57,7 +58,7 @@ export function MiniChart({ values, width, height, accessibilityLabel }: MiniCha
 
   return (
     <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
-      <Canvas style={{ width, height }}>
+      <SkiaCanvas style={{ width, height }}>
         <Path path={area} color={colors.accentChartFill} opacity={drawn} />
         <Path
           path={line}
@@ -72,7 +73,7 @@ export function MiniChart({ values, width, height, accessibilityLabel }: MiniCha
         {last ? (
           <Circle cx={last.x} cy={last.y} r={DOT_RADIUS} color={accent} opacity={drawn} />
         ) : null}
-      </Canvas>
+      </SkiaCanvas>
     </View>
   );
 }

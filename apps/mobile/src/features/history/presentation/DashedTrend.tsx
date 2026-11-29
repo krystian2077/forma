@@ -1,6 +1,6 @@
-import { Canvas, Circle, DashPathEffect, Line, Path, vec } from '@shopify/react-native-skia';
+import { Circle, DashPathEffect, Line, Path, vec } from '@shopify/react-native-skia';
 
-import { useTheme } from '@/ui';
+import { SkiaCanvas, useTheme } from '@/ui';
 
 // Drawn in the mockup's own 150×90 coordinates (HistoriaPusta.html).
 const TREND = 'M14 70 L44 60 L74 62 L104 40 L136 18';
@@ -10,7 +10,7 @@ const DASH = [6, 8];
 export function DashedTrend() {
   const { colors } = useTheme();
   return (
-    <Canvas style={{ width: 150, height: 90 }} accessibilityElementsHidden>
+    <SkiaCanvas style={{ width: 150, height: 90 }} accessibilityElementsHidden>
       <Line
         p1={vec(8, 78)}
         p2={vec(142, 78)}
@@ -30,6 +30,6 @@ export function DashedTrend() {
         <DashPathEffect intervals={DASH} />
       </Path>
       <Circle cx={136} cy={18} r={6} color={colors.accent} />
-    </Canvas>
+    </SkiaCanvas>
   );
 }

@@ -24,6 +24,7 @@ export * from './Touchable';
 export * from './charts/BarChart';
 export * from './charts/MiniChart';
 export * from './charts/Ring';
+export * from './charts/SkiaCanvas';
 export * from './feedback/HapticsProvider';
 export * from './theme/ThemeProvider';
 export * from './theme/makeStyles';
