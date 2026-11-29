@@ -1,0 +1,77 @@
+import { act, screen } from '@testing-library/react-native';
+
+import { ChooseScreen, FinishSheet, MainScreen, MenuSheet, SwapSheet } from '@/features/workout';
+import { setUp, started } from '@/features/workout/testing/setUpWorkout';
+import { show, tap } from './testing/showWorkout';
+
+jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
+jest.mock('expo-crypto', () => ({}));
+
+// There is no host tree here that Reanimated could search for the view of an updated component.
+jest.mock('react-native/Libraries/Renderer/shims/ReactFabric', () => ({
+  __esModule: true,
+  default: { findHostInstance_DEPRECATED: () => ({ __nativeTag: 1 }) },
+}));
+
+describe('the menu and the end', () => {
+  it('skips an exercise and takes it up again', async () => {
+    const world = started();
+    await show(world, <MenuSheet />);
+    await tap('Pomiń ćwiczenie');
+    expect(world.store.view()?.index).toBe(1);
+    await act(async () => world.store.go(0));
+    await tap('Wróć do ćwiczenia');
+    expect(world.store.view()?.exercise.isSkipped).toBe(false);
+  });
+
+  it('swaps the exercise for a substitute', async () => {
+    const world = started();
+    await show(world, <SwapSheet />);
+    await tap('Przysiad, cable');
+    expect(world.store.view()?.exercise.exerciseId).toBe('squat');
+  });
+
+  it('chooses another workout', async () => {
+    const world = setUp();
+    await show(world, <ChooseScreen />);
+    await tap('poniedziałek, Góra, 3 ćwiczenia · 4 serie, Dziś wg planu');
+    expect(world.store.view()?.name).toBe('Góra');
+  });
+
+  it('drops an empty workout, saying so before', async () => {
+    const world = started();
+    await show(world, <FinishSheet />);
+    expect(screen.getByText(/nie trafi do historii/)).toBeTruthy();
+    await tap('Zakończ');
+    expect(world.session()?.status).toBe('discarded');
+  });
+
+  it('keeps a workout with a set', async () => {
+    const world = started();
+    world.save('45', '12');
+    await show(world, <FinishSheet />);
+    await tap('Zakończ');
+    expect(world.session()?.status).toBe('finished');
+  });
+});
+
+describe('the main screen', () => {
+  it('shows the workout of today and starts it', async () => {
+    const world = setUp();
+    await show(world, <MainScreen />);
+    expect(screen.getByText('3 ćwiczenia · 4 serie')).toBeTruthy();
+    await tap('Rozpocznij trening');
+    expect(world.store.view()?.name).toBe('Góra');
+    expect(screen.getByText('Trwa trening')).toBeTruthy();
+  });
+
+  it('counts the week and does not offer a workout that is done', async () => {
+    const world = started();
+    world.save('45', '12');
+    world.store.finish();
+    await show(world, <MainScreen />);
+    expect(screen.getByText('1 z 2')).toBeTruthy();
+    expect(screen.getByText('Zrobione dziś')).toBeTruthy();
+    expect(screen.queryByText('Rozpocznij trening')).toBeNull();
+  });
+});

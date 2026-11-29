@@ -162,8 +162,8 @@ export function FinishSheet() {
   const haptics = useHaptics();
   const isEmpty = useWorkout((view) => view?.isEmpty ?? true);
   const finish = () => {
+    // The screen below sees that the workout ended and leads back to the main screen.
     if (store.finish() === 'finished') haptics.workoutEnd();
-    router.dismissTo('/');
   };
   return (
     <Sheet title={t('workout.finishTitle')} closeLabel={t('close')} onClose={() => router.back()}>

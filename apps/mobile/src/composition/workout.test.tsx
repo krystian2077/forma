@@ -1,27 +1,21 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import type { ReactNode } from 'react';
+import { act, fireEvent, screen } from '@testing-library/react-native';
+import { AppState } from 'react-native';
 
+import { WorkoutScreen } from '@/features/workout';
+import { started } from '@/features/workout/testing/setUpWorkout';
+import { MachineSettingLine, MachineSettingSheet } from '@/modules/machineSetting/MachineSetting';
 import {
-  createMemorySettingsRepository,
-  SettingsProvider,
-  SettingsStore,
-} from '@/features/settings';
-import {
-  createAgenda,
-  FinishSheet,
-  MainScreen,
-  MenuSheet,
-  WorkoutProvider,
-  WorkoutScreen,
-} from '@/features/workout';
-import { START, setUp, started } from '@/features/workout/testing/setUpWorkout';
-import { Modules } from '@/modules/contract/Modules';
-import { MANIFESTS, RELEASED_STAGES } from '@/modules/registry';
-import '@/platform/i18n/i18n';
-
-import type { Container } from './container';
-import { ContainerProvider } from './ContainerProvider';
-import { ModulesProvider } from './modules';
+  container,
+  field,
+  hidden,
+  key,
+  resting,
+  saveSet,
+  show,
+  tap,
+  typeKeys,
+  uuidKey,
+} from './testing/showWorkout';
 
 jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
 jest.mock('expo-crypto', () => ({}));
@@ -31,66 +25,6 @@ jest.mock('react-native/Libraries/Renderer/shims/ReactFabric', () => ({
   __esModule: true,
   default: { findHostInstance_DEPRECATED: () => ({ __nativeTag: 1 }) },
 }));
-
-const silent = () => undefined;
-const container: Container = {
-  clock: { now: () => new Date(START) },
-  errors: { report: silent },
-  haptics: {
-    press: silent,
-    selection: silent,
-    setSaved: silent,
-    record: silent,
-    restEnd: silent,
-    workoutEnd: silent,
-    error: silent,
-  },
-};
-
-type World = ReturnType<typeof setUp>;
-
-async function show(world: World, page: ReactNode, saved: Record<string, unknown> = {}) {
-  const settings = new SettingsStore(createMemorySettingsRepository(saved));
-  const modules = new Modules({
-    manifests: MANIFESTS,
-    released: RELEASED_STAGES,
-    flags: settings,
-  });
-  const agenda = createAgenda({
-    local: world.local,
-    repository: world.repository,
-    onContent: silent,
-  });
-  const view = await render(
-    <ContainerProvider container={container}>
-      <SettingsProvider store={settings}>
-        <ModulesProvider modules={modules}>
-          <WorkoutProvider services={{ workout: world.store, agenda }}>{page}</WorkoutProvider>
-        </ModulesProvider>
-      </SettingsProvider>
-    </ContainerProvider>,
-  );
-  const turn = (id: 'quickRepeat', isOn: boolean) => act(async () => modules.setOn(id, isOn));
-  return { ...view, turn };
-}
-
-const resting = { 'modules.restTimer': true };
-
-// The time is spoken by the ring, so a screen reader does not meet these.
-const hidden = { includeHiddenElements: true };
-
-const key = (label: string) => fireEvent(screen.getByLabelText(label), 'pressIn');
-const tap = (name: string) => fireEvent.press(screen.getByRole('button', { name }));
-const typeKeys = async (text: string) => {
-  for (const digit of text) await key(digit);
-};
-const saveSet = async (kg: string, reps: string) => {
-  await typeKeys(kg);
-  await tap('Dalej: powtórzenia');
-  await typeKeys(reps);
-  await tap('Zapisz serię');
-};
-const field = (label: string) => screen.getByLabelText(label).props['accessibilityValue'].text;
 
 describe('the screen of a set', () => {
   beforeEach(() => jest.useFakeTimers());
@@ -154,6 +88,70 @@ describe('the screen of a set', () => {
     expect(screen.queryByText('z 6:00', hidden)).toBeNull();
   });
 
+  it('rests as long as the plan says', async () => {
+    await show(started([{ key: 'pulldown', rest: 120 }]), <WorkoutScreen />, resting);
+    await saveSet('45', '12');
+    expect(screen.getByText('z 2:00', hidden)).toBeTruthy();
+  });
+
+  it('vibrates at the end of the rest', async () => {
+    const restEnd = jest.spyOn(container.haptics, 'restEnd');
+    AppState.currentState = 'active';
+    await show(started([{ key: 'pulldown', rest: 1 }]), <WorkoutScreen />, resting);
+    await saveSet('45', '12');
+    await act(async () => void jest.advanceTimersByTime(1000));
+    expect(restEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not rest after a warm-up, nor after the last set of the workout', async () => {
+    const world = started([{ key: 'pulldown', sets: 1 }]);
+    await show(world, <WorkoutScreen />, resting);
+    await tap('Dodaj serię rozgrzewkową');
+    await saveSet('20', '12');
+    expect(screen.queryByText('Pomiń', hidden)).toBeNull();
+    await saveSet('45', '12');
+    expect(world.storedSets()).toHaveLength(2);
+    expect(screen.queryByText('Pomiń', hidden)).toBeNull();
+  });
+
+  it('a workout that ended takes its rest with it', async () => {
+    const world = started();
+    const first = await show(world, <WorkoutScreen />, resting);
+    await saveSet('45', '12');
+    await act(async () => void world.store.finish());
+    expect(world.store.start('day')).toBe('Started');
+    await first.unmount();
+    await show(world, <WorkoutScreen />, resting);
+    expect(screen.queryByText('Pomiń', hidden)).toBeNull();
+  });
+
+  it('offers the previous workout only to somebody who turned that on', async () => {
+    const world = started();
+    world.save('45', '12');
+    world.store.finish();
+    world.advance(60_000);
+    world.store.start('day');
+    const first = await show(world, <WorkoutScreen />, { 'training.firstSetFromLast': false });
+    expect(screen.queryByText(/Jak ostatnio/)).toBeNull();
+    await first.unmount();
+    await show(world, <WorkoutScreen />, { 'training.firstSetFromLast': true });
+    expect(screen.getByText(/Jak ostatnio/)).toBeTruthy();
+  });
+
+  it('remembers how the machine was set', async () => {
+    const world = started([{ key: uuidKey }]);
+    await show(
+      world,
+      <>
+        <MachineSettingLine />
+        <MachineSettingSheet />
+      </>,
+    );
+    await fireEvent.changeText(screen.getByPlaceholderText(/siedzisko/), 'Siedzisko 4');
+    await tap('Zapisz');
+    expect(screen.getByText('Siedzisko 4')).toBeTruthy();
+  });
+
   it('moves on by itself after the last set', async () => {
     const world = started();
     await show(world, <WorkoutScreen />);
@@ -190,6 +188,7 @@ describe('the screen of a set', () => {
     await typeKeys('20');
     await tap('Dalej: powtórzenia');
     await typeKeys('10');
+    expect(field('Seria 1, lewa strona, kilogramy')).toBe('20');
     await tap('Dalej: prawa strona');
     expect(field('Seria 1, prawa strona, kilogramy')).toBe('puste');
     await typeKeys('20');
@@ -225,54 +224,5 @@ describe('the screen of a set', () => {
   it('shows how long the workout takes', async () => {
     await show(started(), <WorkoutScreen />);
     expect(screen.getByText('0:00')).toBeTruthy();
-  });
-});
-
-describe('the menu and the end', () => {
-  it('skips an exercise and takes it up again', async () => {
-    const world = started();
-    await show(world, <MenuSheet />);
-    await tap('Pomiń ćwiczenie');
-    expect(world.store.view()?.index).toBe(1);
-    await act(async () => world.store.go(0));
-    await tap('Wróć do ćwiczenia');
-    expect(world.store.view()?.exercise.isSkipped).toBe(false);
-  });
-
-  it('drops an empty workout, saying so before', async () => {
-    const world = started();
-    await show(world, <FinishSheet />);
-    expect(screen.getByText(/nie trafi do historii/)).toBeTruthy();
-    await tap('Zakończ');
-    expect(world.session()?.status).toBe('discarded');
-  });
-
-  it('keeps a workout with a set', async () => {
-    const world = started();
-    world.save('45', '12');
-    await show(world, <FinishSheet />);
-    await tap('Zakończ');
-    expect(world.session()?.status).toBe('finished');
-  });
-});
-
-describe('the main screen', () => {
-  it('shows the workout of today and starts it', async () => {
-    const world = setUp();
-    await show(world, <MainScreen />);
-    expect(screen.getByText('3 ćwiczenia · 4 serie')).toBeTruthy();
-    await tap('Rozpocznij trening');
-    expect(world.store.view()?.name).toBe('Góra');
-    expect(screen.getByText('Trwa trening')).toBeTruthy();
-  });
-
-  it('counts the week and does not offer a workout that is done', async () => {
-    const world = started();
-    world.save('45', '12');
-    world.store.finish();
-    await show(world, <MainScreen />);
-    expect(screen.getByText('1 z 2')).toBeTruthy();
-    expect(screen.getByText('Zrobione dziś')).toBeTruthy();
-    expect(screen.queryByText('Rozpocznij trening')).toBeNull();
   });
 });
