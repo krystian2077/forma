@@ -126,8 +126,8 @@ Skala: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 32, 34, 44.
 | Element | Wartość |
 |---|---|
 | Margines boczny ekranu | 20 |
-| Górny odstęp treści na ekranie zakładki (pod paskiem statusu) | 62 od góry ekranu (w RN: safe area top + 8) |
-| Górny odstęp na ekranie push (z przyciskiem wstecz) | 52 od góry (safe area top − 2) |
+| Górny odstęp treści na ekranie zakładki (pod paskiem statusu) | 62 od góry ekranu (w RN: safe area top + 0; na iPhonie 16 Pro safe area = 62) |
+| Górny odstęp na ekranie push (z przyciskiem wstecz) | 52 od góry (safe area top − 10) |
 | Odstęp między kartami | 10–12 |
 | Odstęp przed nagłówkiem sekcji | 18–22 |
 | Nagłówek sekcji → treść | 8–10 |
@@ -203,7 +203,7 @@ Naciśnięcie: skala 0.96–0.97, sprężyna (docs/10), haptyka lekka.
 `height 56, radius 18, background fill1 (#1C1C1E), tekst 16/600 #FFF`. Wariant „szkło”: tło Glass, wysokość 34–46.
 
 ### 6.6 Przycisk tekstowy
-Akcent, 15–16/600. Destrukcyjny: `danger`.
+Akcent, 15–16/600. Destrukcyjny: `danger` z ikoną kosza (`trash`), bo czerwony akcent ma ten sam kolor (D-22).
 
 ### 6.7 Poświata (glow)
 Za ważnymi elementami (karta Dziś, karta suplementów, rekord): elipsa w kolorze akcentu, opacity 0.16–0.25, blur 50–60. W RN: Skia `BlurMask` albo obraz PNG z gradientem radialnym.

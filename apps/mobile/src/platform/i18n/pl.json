@@ -1,0 +1,16 @@
+{
+  "tabs": { "workout": "Trening", "plan": "Plan", "history": "Historia" },
+  "noPlan": {
+    "title": "Zacznijmy od planu",
+    "description": "Ułóż plan w minutę, wybierz gotowy albo zrób trening od razu.",
+    "createPlan": "Ułóż plan dla mnie",
+    "browsePrograms": "Wybierz gotowy plan",
+    "emptyWorkout": "Pusty trening"
+  },
+  "emptyPlan": { "description": "Ułóż plan w minutę albo wybierz gotowy." },
+  "emptyHistory": {
+    "title": "Tu pojawi się Twój progres",
+    "description": "Po pierwszym treningu zobaczysz kalendarz, rekordy i wykresy ciężaru oraz powtórzeń.",
+    "start": "Rozpocznij pierwszy trening"
+  }
+}

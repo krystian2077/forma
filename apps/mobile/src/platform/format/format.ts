@@ -1,0 +1,80 @@
+import type { Duration } from '@/core/domain/Duration';
+import type { LocalDate } from '@/core/domain/LocalDate';
+import type { Reps } from '@/core/domain/Reps';
+import type { Weight } from '@/core/domain/Weight';
+
+const NBSP = ' ';
+const MINUS = '−';
+const DECIMAL_COMMA = ',';
+const DEFAULT_MAX_DECIMALS = 2;
+const POUND_DECIMALS = 1;
+
+const WEEKDAYS = [
+  'Poniedziałek',
+  'Wtorek',
+  'Środa',
+  'Czwartek',
+  'Piątek',
+  'Sobota',
+  'Niedziela',
+] as const;
+const MONTHS_GENITIVE = [
+  'stycznia',
+  'lutego',
+  'marca',
+  'kwietnia',
+  'maja',
+  'czerwca',
+  'lipca',
+  'sierpnia',
+  'września',
+  'października',
+  'listopada',
+  'grudnia',
+] as const;
+
+export type WeightUnit = 'kg' | 'lb';
+
+// Shifting the decimal exponent avoids 1.005 * 100 = 100.49999.
+const roundTo = (value: number, decimals: number): number =>
+  Number(`${Math.round(Number(`${value}e${decimals}`))}e-${decimals}`);
+
+export function formatNumber(
+  value: number,
+  options: { readonly maxDecimals?: number } = {},
+): string {
+  const rounded = roundTo(Math.abs(value), options.maxDecimals ?? DEFAULT_MAX_DECIMALS);
+  const [whole = '', fraction] = String(rounded).split('.');
+  const grouped = whole.replace(/\B(?=(\d{3})+$)/g, NBSP);
+  const sign = value < 0 && rounded !== 0 ? MINUS : '';
+  return sign + grouped + (fraction ? DECIMAL_COMMA + fraction : '');
+}
+
+export function formatWeight(weight: Weight, unit: WeightUnit = 'kg'): string {
+  const text =
+    unit === 'kg'
+      ? formatNumber(weight.toKilograms())
+      : formatNumber(weight.toPounds(), { maxDecimals: POUND_DECIMALS });
+  return `${text}${NBSP}${unit}`;
+}
+
+export const formatSets = (sets: number, reps: Reps): string =>
+  `${sets}${NBSP}×${NBSP}${reps.count}`;
+
+export const formatRange = (from: number, to: number): string =>
+  from === to ? formatNumber(from) : `${formatNumber(from)}–${formatNumber(to)}`;
+
+export function formatDuration(duration: Duration): string {
+  const { hours, minutes, seconds } = duration.toParts();
+  const padded = (part: number): string => String(part).padStart(2, '0');
+  return hours > 0
+    ? `${hours}:${padded(minutes)}:${padded(seconds)}`
+    : `${minutes}:${padded(seconds)}`;
+}
+
+/** Names are listed by hand: Hermes on iOS does not guarantee Polish genitive month names. */
+export function formatLongDate(date: LocalDate): string {
+  const weekday = WEEKDAYS[date.isoWeekday - 1];
+  const month = MONTHS_GENITIVE[date.month - 1];
+  return `${weekday}, ${date.day} ${month}`;
+}

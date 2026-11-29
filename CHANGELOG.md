@@ -1,0 +1,13 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow semantic versioning.
+
+## [Unreleased]
+
+### Added
+
+- pnpm monorepo with strict TypeScript, linting, git hooks and CI.
+- Architecture boundaries enforced and tested.
+- Domain value objects, Polish number and date formatting, haptics.
+- Design tokens, UI components and a development-only component gallery.
+- Workout, Plan and History tabs with empty states.

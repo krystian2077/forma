@@ -1,0 +1,169 @@
+import boundaries from 'eslint-plugin-boundaries';
+import expoConfig from 'eslint-config-expo/flat.js';
+import prettier from 'eslint-config-prettier';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import { plugin as typescript } from 'typescript-eslint';
+
+const layer = (type, pattern) => ({ type, pattern });
+const allow = (from, to) => ({
+  from: { element: { type: from } },
+  allow: { to: { element: { types: to } } },
+});
+
+const CORE = ['core-domain', 'core-application'];
+const FEATURE_LAYERS = ['feature-domain', 'feature-application'];
+
+const COLOR_LITERAL = {
+  selector: 'Literal[value=/^(#[0-9a-fA-F]{3,8}$|rgba?\\()/]',
+  message: 'Colors come from @forma/design tokens.',
+};
+
+export default defineConfig([
+  globalIgnores([
+    '**/node_modules',
+    '**/dist',
+    '**/coverage',
+    '**/.expo',
+    'makieta',
+    'docs',
+    'apps/mobile/architecture/fixtures',
+  ]),
+  ...expoConfig,
+  {
+    files: ['**/*.{ts,tsx}'],
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+    settings: {
+      react: { version: '19.3' },
+      'import/resolver': {
+        typescript: {
+          noWarnOnMultipleProjects: true,
+          project: ['apps/mobile/tsconfig.json', 'packages/design/tsconfig.json'],
+        },
+      },
+    },
+    plugins: { '@typescript-eslint': typescript },
+    rules: {
+      complexity: ['error', 10],
+      'max-params': ['error', 3],
+      'max-lines': ['error', 300],
+      'max-depth': ['error', 3],
+      'no-console': 'error',
+      'import/no-cycle': 'error',
+      'react-hooks/exhaustive-deps': 'error',
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/switch-exhaustiveness-check': 'error',
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-non-null-assertion': 'error',
+      '@typescript-eslint/ban-ts-comment': [
+        'error',
+        { 'ts-expect-error': 'allow-with-description' },
+      ],
+      '@typescript-eslint/consistent-type-imports': 'error',
+    },
+  },
+  {
+    files: ['apps/mobile/src/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}', '**/testing/**'],
+    plugins: { boundaries },
+    settings: {
+      'boundaries/elements': [
+        layer('core-domain', 'src/core/domain'),
+        layer('core-application', 'src/core/application'),
+        layer('feature-domain', 'src/features/*/domain'),
+        layer('feature-application', 'src/features/*/application'),
+        layer('feature-infrastructure', 'src/features/*/infrastructure'),
+        layer('feature-presentation', 'src/features/*/presentation'),
+        layer('feature', 'src/features/*'),
+        layer('module', 'src/modules/*'),
+        layer('platform', 'src/platform'),
+        layer('ui', 'src/ui'),
+        layer('composition', 'src/composition'),
+      ],
+    },
+    rules: {
+      'boundaries/dependencies': [
+        'error',
+        {
+          default: 'disallow',
+          policies: [
+            allow('core-domain', ['core-domain']),
+            allow('core-application', CORE),
+            allow('feature-domain', ['core-domain', 'feature-domain']),
+            allow('feature-application', [...CORE, ...FEATURE_LAYERS]),
+            allow('feature-infrastructure', [
+              ...CORE,
+              ...FEATURE_LAYERS,
+              'feature-infrastructure',
+              'platform',
+            ]),
+            allow('feature-presentation', [
+              ...CORE,
+              ...FEATURE_LAYERS,
+              'feature-presentation',
+              'feature',
+              'ui',
+              'platform',
+              'composition',
+            ]),
+            allow('feature', [...FEATURE_LAYERS, 'feature-infrastructure', 'feature-presentation']),
+            allow('module', [...CORE, 'feature', 'ui', 'platform', 'module']),
+            allow('platform', [...CORE, 'platform']),
+            allow('ui', ['core-application', 'ui']),
+            allow('composition', [...CORE, 'feature', 'module', 'platform', 'ui', 'composition']),
+          ],
+        },
+      ],
+      'no-restricted-syntax': ['error', COLOR_LITERAL],
+    },
+  },
+  {
+    files: ['apps/mobile/{app,src}/**/*.{ts,tsx}'],
+    ignores: ['apps/mobile/src/ui/charts/SkiaCanvas.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@shopify/react-native-skia',
+              importNames: ['Canvas'],
+              message: 'Use SkiaCanvas: a bare Canvas stays empty after a return from background.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['apps/mobile/app/**/*.tsx'],
+    rules: { 'no-restricted-syntax': ['error', COLOR_LITERAL] },
+  },
+  {
+    // Dev-only routes need a require inside a dead branch to stay out of production bundles.
+    files: ['apps/mobile/app/(dev)/*.tsx'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
+    files: ['apps/mobile/src/**/domain/**/*.ts'],
+    ignores: ['**/*.test.ts'],
+    rules: {
+      'no-restricted-properties': [
+        'error',
+        { object: 'Date', property: 'now', message: 'Use the Clock port.' },
+        { object: 'Math', property: 'random', message: 'Use the IdGenerator port.' },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        COLOR_LITERAL,
+        {
+          selector: 'NewExpression[callee.name="Date"][arguments.length=0]',
+          message: 'Use the Clock port.',
+        },
+      ],
+    },
+  },
+  { settings: { react: { version: '19.3' } } },
+  prettier,
+]);

@@ -1,0 +1,116 @@
+import {
+  ACCENT_NAMES,
+  MIN_FONT_SIZE,
+  accentColors,
+  contrast,
+  createTheme,
+  darken,
+  palettes,
+  recordColor,
+  typography,
+  withAlpha,
+  type AccentName,
+} from './index';
+
+const BACKGROUNDS = ['black', 'graphite', 'light'] as const;
+const TEXT_CONTRAST = 4.5;
+const GRAPHIC_CONTRAST = 3;
+
+describe('color math', () => {
+  it('writes opacity the way the mockup does', () => {
+    expect(withAlpha('#3D7BFF', 0.15)).toBe('#3D7BFF26');
+  });
+
+  it('matches the WCAG reference values', () => {
+    expect(contrast('#FFFFFF', '#000000')).toBeCloseTo(21, 5);
+    expect(contrast('#777777', '#FFFFFF')).toBeCloseTo(4.48, 2);
+  });
+
+  it('darkens proportionally', () => {
+    expect(darken('#FF8000', 0.25)).toBe('#BF6000');
+  });
+});
+
+describe('themes', () => {
+  it('define the same tokens in every background', () => {
+    const keys = Object.keys(palettes.black).sort();
+    for (const name of BACKGROUNDS) expect(Object.keys(palettes[name]).sort()).toEqual(keys);
+  });
+
+  it.each(BACKGROUNDS)('%s resolves every accent', (background) => {
+    for (const accent of ACCENT_NAMES) {
+      const { colors } = createTheme({ accent, background });
+      expect(Object.values(colors).every(Boolean)).toBe(true);
+    }
+  });
+
+  it('only darkens bright accents, and only in the light theme', () => {
+    expect(accentColors('orange', 'dark').accent).toBe('#FF9F0A');
+    expect(accentColors('orange', 'light').accent).toBe('#BF7708');
+    expect(accentColors('blue', 'light').accent).toBe('#3D7BFF');
+  });
+
+  it('keeps records distinguishable from a pink accent', () => {
+    expect(recordColor('pink')).toBe('#FF9F0A');
+    expect(recordColor('blue')).toBe('#FF4F8B');
+  });
+});
+
+describe('contrast', () => {
+  it.each(ACCENT_NAMES)('%s is a legible graphic on both dark backgrounds', (name) => {
+    const { accent } = accentColors(name, 'dark');
+    expect(contrast(accent, palettes.black.bg)).toBeGreaterThanOrEqual(GRAPHIC_CONTRAST);
+    expect(contrast(accent, palettes.graphite.bg)).toBeGreaterThanOrEqual(GRAPHIC_CONTRAST);
+  });
+
+  // Known gaps in the approved palette. A new gap, or a fixed one, must update this list.
+  it('lists accents that miss 4.5:1, so the palette cannot get worse unnoticed', () => {
+    const misses = (check: (name: AccentName) => number) =>
+      ACCENT_NAMES.filter((name) => check(name) < TEXT_CONTRAST);
+    const dark = (name: AccentName) => accentColors(name, 'dark');
+    const light = (name: AccentName) => accentColors(name, 'light');
+
+    expect({
+      accentOnBlack: misses((n) => contrast(dark(n).accent, palettes.black.bg)),
+      accentOnGraphite: misses((n) => contrast(dark(n).accent, palettes.graphite.bg)),
+      labelOnAccent: misses((n) => contrast(dark(n).onAccent, dark(n).accent)),
+      accentOnLight: misses((n) => contrast(light(n).accent, palettes.light.bg)),
+    }).toMatchInlineSnapshot(`
+      {
+        "accentOnBlack": [
+          "indigo",
+        ],
+        "accentOnGraphite": [
+          "indigo",
+        ],
+        "accentOnLight": [
+          "blue",
+          "pink",
+          "purple",
+          "mint",
+          "green",
+          "orange",
+          "red",
+        ],
+        "labelOnAccent": [
+          "blue",
+          "pink",
+          "purple",
+          "red",
+        ],
+      }
+    `);
+  });
+});
+
+describe('typography', () => {
+  it.each(Object.entries(typography))('%s is never smaller than the minimum', (_, token) => {
+    expect(token.fontSize).toBeGreaterThanOrEqual(MIN_FONT_SIZE);
+    expect(token.lineHeight).toBeGreaterThanOrEqual(token.fontSize);
+  });
+
+  it('converts tracking from em to points', () => {
+    expect(typography.largeTitle.letterSpacing).toBe(-1.02);
+    expect(typography.title1.letterSpacing).toBe(-0.9);
+  });
+});

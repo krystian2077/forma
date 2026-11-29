@@ -117,8 +117,33 @@ pnpm dev:mobile       # Metro + QR; otwórz apkę Forma (development build) na i
 ```
 Albo jedną komendą `pnpm dev` (oba naraz). Zmiany w kodzie pojawiają się na telefonie po zapisaniu pliku (Fast Refresh).
 
-**iPhone musi widzieć komputer:** ta sama sieć Wi-Fi. Jeśli nie łączy się (sieć firmowa, zapora) — `pnpm dev:mobile -- --tunnel`.
+**iPhone musi widzieć komputer:** ta sama sieć Wi-Fi. Jeśli nie łączy się (sieć firmowa, zapora) — `pnpm dev:mobile --tunnel`.
 **Backend z telefonu:** `localhost` na iPhonie to telefon, nie komputer. W `apps/mobile/.env.local` ustaw `EXPO_PUBLIC_API_URL=http://<IP-komputera>:8000` (IP z `ipconfig`) i zezwól w Zaporze Windows na port 8000 w sieci prywatnej. Albo używaj backendu staging w UE.
+
+### Pierwszy podgląd bez kont (Sesja 1)
+
+1. Zainstaluj **Expo Go** z App Store (wersja dla SDK 58).
+2. `pnpm install`, potem `pnpm dev:go`, i zeskanuj QR aparatem iPhone'a.
+3. Galeria komponentów: przytrzymaj dowolną zakładkę.
+
+### Pierwszy development build (gdy są konta Apple Developer i Expo)
+
+```powershell
+cd D:\forma\apps\mobile
+pnpm dlx eas-cli login
+pnpm dlx eas-cli init
+pnpm dlx eas-cli device:create
+pnpm dlx eas-cli build -p ios --profile development
+```
+
+`eas init` poda identyfikator projektu. Przy dynamicznym `app.config.ts` trzeba go tam wpisać ręcznie (`extra.eas.projectId`). Po instalacji buildu włącz Tryb dewelopera na iPhonie i uruchom `pnpm dev:mobile`.
+
+### Telefon nie łączy się z komputerem
+
+1. Ta sama sieć Wi-Fi, bez sieci dla gości i VPN.
+2. Zapora Windows: zezwól Node.js w sieci prywatnej (port 8081).
+3. iPhone: Ustawienia → Prywatność → Sieć lokalna → włącz dla Expo Go albo Formy.
+4. Nadal nic: `pnpm dev:go --tunnel` albo `pnpm dev:mobile --tunnel` (Expo zaproponuje instalację `@expo/ngrok`).
 
 ### Podgląd poza apką
 - **Galeria komponentów** (Ustawienia deweloperskie w apce) — wszystkie przyciski, karty, kolory w każdym stanie.
