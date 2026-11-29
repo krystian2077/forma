@@ -2,6 +2,7 @@ import logging
 from http import HTTPStatus
 
 import sentry_sdk
+from django.core.exceptions import RequestDataTooBig
 from django.db import connection
 from django.http import HttpRequest, HttpResponse
 from ninja import NinjaAPI, Schema
@@ -9,6 +10,9 @@ from ninja.errors import AuthenticationError, HttpError, Throttled, ValidationEr
 
 from apps.accounts.api import router as accounts
 from apps.common.errors import ApiError
+from apps.content.api import router as content
+from apps.sharing.api import router as sharing
+from apps.sync.api import router as sync
 
 logger = logging.getLogger("forma.api")
 CODES = {400: "invalid_request", 404: "not_found", 413: "too_large", 429: "too_many_requests"}
@@ -20,6 +24,9 @@ class HealthOut(Schema):
 
 api = NinjaAPI(title="Forma API", version="1.0.0", urls_namespace="api-v1")
 api.add_router("", accounts)
+api.add_router("/sync", sync)
+api.add_router("/content", content)
+api.add_router("/plans", sharing)
 
 
 def error(request: HttpRequest, status: int, code: str, message: str) -> HttpResponse:
@@ -51,6 +58,11 @@ def on_http_error(request: HttpRequest, exc: HttpError) -> HttpResponse:
     if isinstance(exc, Throttled) and exc.wait:
         response["Retry-After"] = str(int(exc.wait) + 1)
     return response
+
+
+@api.exception_handler(RequestDataTooBig)
+def on_too_large(request: HttpRequest, _exc: RequestDataTooBig) -> HttpResponse:
+    return error(request, 413, "too_large", "Send less at once.")
 
 
 @api.exception_handler(Exception)

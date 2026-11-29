@@ -39,9 +39,14 @@ Pull czyta najpierw licznik (`high`) i bierze tylko `since < server_seq <= high`
 - Strona pull może mieć dziecko przed rodzicem: FK w SQLite odroczone albo wyłączone na czas pull.
 - Pull oddaje też własne zmiany. Rekord mający wpis w outboxie nie jest nadpisywany starszą wersją.
 - Usuwając rodzica, klient wysyła też usunięcia dzieci.
-- `410 cursor_expired` → pull od zera; rekordy, których serwer nie zwrócił i których nie ma w outboxie, klient usuwa.
+- Pull wysyła z kursorem `epoch` z poprzedniej odpowiedzi.
+- `410 server_restored` (odtworzona kopia, nowe konto) → serwer wie **mniej** niż telefon: klient wkłada do outboxa wszystkie swoje rekordy, wysyła je, a potem pobiera od zera. **Niczego nie usuwa.**
+- `410 cursor_expired` (telefon przegapił czyszczenie) → pull od zera; rekordy, których serwer nie zwrócił i których nie ma w outboxie, klient usuwa.
 - `rejected: stale` → wpis znika z outboxa, nowsza wersja przyjdzie w pull. Pozostałe kody → wpis odkładany i raportowany, nie ponawiany w pętli.
 - `version` nadaje serwer.
+
+## Epoch
+Sam numer nie wystarcza do wykrycia odtworzonej kopii: kopia ma `server_seq` 100, telefon kursor 120, a inne urządzenie zdążyło wysłać zmiany do 130. Dlatego kursor jest parą z `epoch`, które `start_new_sync_epoch` zmienia po każdym odtworzeniu. Bez tego pełny pull usunąłby z telefonu treningi, których serwer nie pamięta.
 
 ## Ryzyka
 - Last-write-wins gubi starszą z dwóch równoczesnych edycji jednego rekordu (ADR 0002).

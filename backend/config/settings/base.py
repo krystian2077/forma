@@ -67,7 +67,8 @@ CACHES: dict[str, dict[str, object]] = {
         "LOCATION": "cache",
     }
 }
-DATA_UPLOAD_MAX_MEMORY_SIZE = 1_048_576
+# 200 changes fit easily; a client that gets 413 sends smaller batches.
+DATA_UPLOAD_MAX_MEMORY_SIZE = 4 * 1024 * 1024
 
 APPLE_BUNDLE_ID = "pl.krystianpotaczek.forma"
 # Expo Go signs in with its own identifier; only the development settings accept it.
