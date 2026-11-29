@@ -129,7 +129,7 @@ Albo jedną komendą `pnpm dev` (oba naraz). Zmiany w kodzie pojawiają się na 
 ### Pierwszy development build (gdy są konta Apple Developer i Expo)
 
 ```powershell
-cd D:ormapps\mobile
+cd D:\forma\apps\mobile
 pnpm dlx eas-cli login
 pnpm dlx eas-cli init
 pnpm dlx eas-cli device:create
