@@ -14,6 +14,7 @@ import {
   StatTile,
   TabBar,
   Text,
+  TextButton,
   ThemeProvider,
   useTheme,
   useThemeControls,
@@ -57,6 +58,21 @@ describe('PrimaryButton', () => {
     const button = screen.getByRole('button', { name: 'Zapisz serię', disabled: true });
     await fireEvent.press(button);
     expect(onPress).not.toHaveBeenCalled();
+  });
+});
+
+describe('TextButton', () => {
+  const symbols = () => JSON.stringify(screen.toJSON()).match(/"name":"[^"]+"/g) ?? [];
+
+  it('marks a destructive action with a trash, since a red accent has the same color', async () => {
+    await render(<TextButton label="Usuń trening" isDestructive />);
+    expect(symbols()).toEqual(['"name":"trash"']);
+    expect(screen.getByRole('button', { name: 'Usuń trening' })).toBeTruthy();
+  });
+
+  it('keeps an ordinary action free of it', async () => {
+    await render(<TextButton label="Pusty trening" />);
+    expect(symbols()).toEqual([]);
   });
 });
 

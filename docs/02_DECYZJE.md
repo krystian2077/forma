@@ -92,6 +92,8 @@ Decyzje techniczne T-01…T-16 i nowe mają pełne wersje w [docs/adr/](adr/READ
 
 **D-21. Paleta akcentów zostaje bez zmian** (decyzja Krystiana, 29.11.2026), mimo że część par nie spełnia kontrastu 4,5:1 z docs/03 §2.1 (biały na niebieskim 3,84, różowym 3,11, fioletowym 3,15, czerwonym 3,41; indygo jako tekst na czarnym 4,15; jasny motyw: wszystkie poza indygo). Konsekwencja: słabsza czytelność dla części osób; temat wraca w audycie dostępności (Sesja 15). Test w `packages/design` pilnuje, żeby lista się nie zmieniła niezauważenie.
 
+**D-22. Przyciski usuwania mają ikonę kosza** (decyzja Krystiana, 29.11.2026). Czerwony akcent i `danger` to ten sam kolor, a kolor nie może być jedyną informacją (docs/03 §10). `TextButton` dodaje ikonę sam.
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

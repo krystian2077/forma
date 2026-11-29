@@ -99,6 +99,7 @@ export function GlassButton(props: ButtonProps) {
 }
 
 interface TextButtonProps extends ButtonProps {
+  /** Adds a trash: color alone fails with the red accent and for color-blind people. */
   readonly isDestructive?: boolean;
 }
 
@@ -106,13 +107,14 @@ export function TextButton(props: TextButtonProps) {
   const { label, onPress, symbol, isDisabled = false, isDestructive = false, style } = props;
   const styles = useStyles();
   const color = isDestructive ? 'danger' : 'accent';
+  const icon = symbol ?? (isDestructive ? 'trash' : undefined);
   return (
     <Touchable
       {...accessibility(label, isDisabled)}
       onPress={onPress}
       style={[styles.text, styles.center, isDisabled && styles.disabled, style]}
     >
-      <ButtonContent label={label} symbol={symbol} color={color} variant="bodyRowStrong" />
+      <ButtonContent label={label} symbol={icon} color={color} variant="bodyRowStrong" />
     </Touchable>
   );
 }

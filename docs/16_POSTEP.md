@@ -36,7 +36,6 @@ _(wpisuj tutaj, z datą)_
 | wysoki | Brak konta Apple Developer, więc brak development buildu (konto Expo jest) | komendy w docs/00 §8 |
 | niski | Kontrast poniżej 4,5:1. Biały na akcencie: niebieski 3,84, różowy 3,11, fioletowy 3,15, czerwony 3,41. Indygo jako tekst: 4,15 na czarnym, 3,73 na grafitowym. Jasny motyw: wszystkie poza indygo | kolory zostają (D-21); test w `packages/design` pilnuje listy, przegląd w Sesji 15 |
 | średni | Przed upublicznieniem repo: sprawdzić dane osobowe w docs i makiecie | osobne zadanie, wymaga zgody na przepisanie historii |
-| średni | Akcent czerwony ma ten sam kolor co `danger`, więc „Usuń” wygląda jak zwykły link | decyzja Krystiana |
 | niski | Jasny motyw: przycisk drugorzędny (`fill1`) prawie zlewa się z tłem (wartości z docs/03) | Sesja 15 |
 | niski | Kolor ikon SF i poświaty przycisku zmienia się skokowo, nie przez 250 ms (docs/10 #11) | ocenić na iPhonie |
 | niski | ESLint 9 (ADR 0017), `expo-updates` nieobecne (R-07) | przy najbliższej okazji |

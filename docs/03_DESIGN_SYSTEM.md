@@ -203,7 +203,7 @@ Naciśnięcie: skala 0.96–0.97, sprężyna (docs/10), haptyka lekka.
 `height 56, radius 18, background fill1 (#1C1C1E), tekst 16/600 #FFF`. Wariant „szkło”: tło Glass, wysokość 34–46.
 
 ### 6.6 Przycisk tekstowy
-Akcent, 15–16/600. Destrukcyjny: `danger`.
+Akcent, 15–16/600. Destrukcyjny: `danger` z ikoną kosza (`trash`), bo czerwony akcent ma ten sam kolor (D-22).
 
 ### 6.7 Poświata (glow)
 Za ważnymi elementami (karta Dziś, karta suplementów, rekord): elipsa w kolorze akcentu, opacity 0.16–0.25, blur 50–60. W RN: Skia `BlurMask` albo obraz PNG z gradientem radialnym.
