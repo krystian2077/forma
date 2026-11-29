@@ -6,7 +6,7 @@
 
 - **Telefon (SQLite) jest źródłem prawdy** dla danych użytkownika. Serwer (PostgreSQL) przechowuje kopię i synchronizuje między urządzeniami (iPhone, zegarek przez iPhone'a, panel web).
 - Identyfikatory: **UUID v7** generowane na urządzeniu (sortowalne w czasie). Dzięki temu rekordy powstają offline bez kolizji.
-- Każda tabela danych użytkownika ma: `id`, `user_id`, `created_at`, `updated_at` (ms, zegar urządzenia + korekta serwera), `deleted_at` (miękkie usuwanie), `version` (int, rośnie przy zmianie).
+- Każda tabela danych użytkownika ma: `id`, `user_id`, `created_at`, `updated_at` (ms, `max(zegar, poprzedni + 1)`; serwer przycina czas z przyszłości), `deleted_at` (miękkie usuwanie), `version` (int, rośnie przy zmianie).
 - Treści wspólne (ćwiczenia bazowe, szablony planów) mają osobne tabele tylko do odczytu, z wersją zestawu (`content_version`).
 - Wagi przechowujemy **jako liczby całkowite gramów** (`*_g`, INTEGER w SQLite i PostgreSQL) — bez błędów zmiennoprzecinkowych (22,5 kg = 22500). Dystans w metrach, czas w sekundach. Jednostki wyświetlania (kg/lb) to ustawienie i konwersja tylko na granicy UI (ADR: wagi jako całkowite gramy).
 - Dane zdrowotne z HealthKit (tętno, kroki, waga z Apple Zdrowie) **nie są zapisywane w bazie synchronizowanej**. Tętno/kalorie treningu przechowujemy lokalnie w tabeli `local_health_samples` (nie synchronizowanej). Zdjęcia sylwetki: tylko pliki lokalne + rekord lokalny.
@@ -104,10 +104,10 @@ content_meta                kind ('exercises'|'programs'), version, updated_at
 
 ## SQLite na telefonie (Drizzle)
 
-- Schemat w `apps/mobile/src/db/schema.ts` (Drizzle ORM, `drizzle-orm/expo-sqlite`), migracje generowane `drizzle-kit` i uruchamiane przy starcie (`useMigrations`).
-- Dostęp do danych tylko przez repozytoria w `src/db/repos/*` (np. `sessionsRepo.addSet()`), nigdy SQL w komponentach.
+- Schemat w `apps/mobile/src/platform/db/schema/` (Drizzle ORM). Po zmianie: `pnpm --filter mobile db:generate`. Migracje idą przed pierwszą klatką (design/003).
+- Dostęp do danych tylko przez repozytoria w `features/<x>/infrastructure`, zapis tylko przez `LocalDatabase` (wiersz i outbox w jednej transakcji). Nigdy SQL w komponentach.
 - Reaktywność: `useLiveQuery` (Drizzle) dla ekranów.
-- Indeksy: `sets(session_exercise_id, position)`, `session_exercises(exercise_id)`, `sessions(user_id, started_at)`, `records(user_id, exercise_id, kind)`.
+- Indeksy: `sets(session_exercise_id, position)`, `session_exercises(exercise_id)`, `sessions(started_at)`, `records(exercise_id, kind)` (baza jest osobna na konto, więc bez `user_id`).
 - WAL włączony. Zapis serii w jednej transakcji (seria + aktualizacja sumy sesji).
 
 ## Synchronizacja

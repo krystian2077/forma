@@ -109,6 +109,21 @@ Techniczne: ADR 0025–0031 ([spis](adr/README.md)). Zaakceptowane w planie, poz
 - **R-13. Link do planu** ważny 90 dni, najwyżej 50 aktywnych [robocza].
 - **R-14. PostgreSQL deweloperski na porcie 5434**, bo na 5432 działa lokalna instalacja [robocza].
 
+## Decyzje z Sesji 3 (29.11.2026)
+
+Techniczne: ADR 0032–0037 ([spis](adr/README.md)). Decyzje Krystiana:
+
+- **D-24. Osobny plik bazy na konto**; wylogowanie niczego nie kasuje.
+- **D-25. Zdanie o regulaminie i prywatności na Powitaniu jest ukryte do Sesji 8**, bo dokumentów jeszcze nie ma.
+- **D-26. Zgłaszanie awarii domyślnie włączone, z możliwością wyłączenia.** Podstawa: uzasadniony interes, do potwierdzenia prawnego.
+
+Robocze:
+
+- **R-16. Adres API w trybie deweloperskim wynika z adresu Metro** [robocza]: brakujący `.env.local` zatrzymał pierwszą próbę na iPhonie.
+- **R-17. Serwer nie rozumie całej paczki (400, 413, 422)** [robocza, poza planem]: paczka jest połowiona, aż zostanie jedna błędna zmiana, która zostaje odłożona. Inaczej jeden rekord zatrzymałby sync na zawsze.
+- **R-18. Rekord z nowszego serwera, którego apka nie umie zapisać, jest pomijany** [robocza]. Migracja dodająca jego tabelę musi wyzerować kursor.
+- **R-19. Token jest zawsze pytany o konkretne konto** [robocza, poza planem]: żądanie wysłane tuż przed zmianą konta nie może pójść z tokenem następnej osoby.
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

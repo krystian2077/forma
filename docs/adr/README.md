@@ -35,3 +35,9 @@ Format: [MADR](https://adr.github.io/madr/). Product decisions stay in [docs/02]
 | 0029 | [Hetzner with Docker Compose](0029-hetzner-docker-compose.md) | accepted |
 | 0030 | [Django 5.2 LTS](0030-django-52-lts.md) | accepted |
 | 0031 | [Encrypt Apple refresh tokens](0031-encrypted-apple-tokens.md) | accepted |
+| 0032 | [Synchronous expo-sqlite with Drizzle](0032-synchronous-sqlite.md) | accepted |
+| 0033 | [One outbox row per record](0033-coalescing-outbox.md) | accepted |
+| 0034 | [One database file per account](0034-database-per-account.md) | accepted |
+| 0035 | [Tokens in the Keychain with an installation marker](0035-tokens-in-keychain.md) | accepted |
+| 0036 | [uuid for identifiers](0036-uuid-library.md) | accepted |
+| 0037 | [NetInfo for connectivity](0037-netinfo.md) | accepted |

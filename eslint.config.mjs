@@ -29,6 +29,7 @@ export default defineConfig([
     'backend',
     'packages/api/src/schema.ts',
     'apps/mobile/architecture/fixtures',
+    'apps/mobile/src/platform/db/migrations',
   ]),
   ...expoConfig,
   {

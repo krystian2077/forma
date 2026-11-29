@@ -126,9 +126,9 @@ Albo jedną komendą `pnpm dev` (oba naraz). Zmiany w kodzie pojawiają się na 
    ```powershell
    New-NetFirewallRule -DisplayName "Forma API" -Direction Inbound -Protocol TCP -LocalPort 8000 -Profile Private -Action Allow
    ```
-   Sieć Wi-Fi musi być ustawiona jako prywatna (Ustawienia → Sieć → Wi-Fi → Właściwości).
+   Reguła działa tylko w sieci prywatnej (Ustawienia → Sieć → Właściwości). W publicznej Windows pyta o zgodę osobno dla Pythona i Node.
 4. Sprawdź w Safari na iPhonie: `http://<IP-komputera>:8000/api/docs`.
-5. W `apps/mobile/.env.local` ustaw `EXPO_PUBLIC_API_URL=http://<IP-komputera>:8000` (potrzebne od Sesji 3).
+5. Adres API apka bierze z adresu Metro, więc lokalnie nic nie ustawiasz. Wyjątek: przy `--tunnel` podaj `EXPO_PUBLIC_API_URL` w `apps/mobile/.env.local`.
 
 ### Pierwszy podgląd bez kont (Sesja 1)
 

@@ -12,3 +12,4 @@ apps/mobile/architecture/fixtures
 packages/api/openapi.json
 packages/api/src/schema.ts
 backend/.venv
+apps/mobile/src/platform/db/migrations

@@ -85,6 +85,36 @@ jobs:
       - name: The image refuses to start without secrets
         run: "! docker run --rm forma-api python -c 'import config.settings.production'"
 
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: forma
+          POSTGRES_PASSWORD: forma
+          POSTGRES_DB: forma
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U forma" --health-interval 2s --health-retries 30
+    env:
+      DATABASE_URL: postgres://forma:forma@127.0.0.1:5432/forma
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: 0.13.10
+      - run: pnpm install --frozen-lockfile
+      - run: uv sync --locked --directory backend
+      - name: The client of the phone on a live server
+        run: pnpm e2e:mobile
+
   security:
     runs-on: ubuntu-latest
     timeout-minutes: 10
