@@ -1,0 +1,2453 @@
+{
+ "exercises": {
+  "press": {
+   "equipment": "barbell",
+   "primary_muscles": [
+    "chest"
+   ],
+   "secondary_muscles": [
+    "triceps"
+   ]
+  },
+  "row": {
+   "equipment": "cable",
+   "primary_muscles": [
+    "upper_back"
+   ],
+   "secondary_muscles": [
+    "biceps"
+   ]
+  },
+  "pulldown": {
+   "equipment": "cable",
+   "primary_muscles": [
+    "lats"
+   ],
+   "secondary_muscles": [
+    "upper_back"
+   ]
+  },
+  "shoulders": {
+   "equipment": "dumbbell",
+   "primary_muscles": [
+    "shoulders_front"
+   ],
+   "secondary_muscles": []
+  },
+  "raises": {
+   "equipment": "dumbbell",
+   "primary_muscles": [
+    "shoulders_side"
+   ],
+   "secondary_muscles": []
+  },
+  "squat": {
+   "equipment": "barbell",
+   "primary_muscles": [
+    "quads"
+   ],
+   "secondary_muscles": [
+    "glutes"
+   ]
+  },
+  "thrust": {
+   "equipment": "machine",
+   "primary_muscles": [
+    "glutes"
+   ],
+   "secondary_muscles": [
+    "hamstrings"
+   ]
+  },
+  "abductor": {
+   "equipment": "machine",
+   "primary_muscles": [
+    "abductors"
+   ],
+   "secondary_muscles": []
+  },
+  "extension": {
+   "equipment": "bodyweight",
+   "primary_muscles": [
+    "lower_back"
+   ],
+   "secondary_muscles": []
+  },
+  "curl": {
+   "equipment": "cable",
+   "primary_muscles": [
+    "biceps"
+   ],
+   "secondary_muscles": []
+  },
+  "crunch": {
+   "equipment": "machine",
+   "primary_muscles": [
+    "abs"
+   ],
+   "secondary_muscles": []
+  },
+  "face_pull": {
+   "equipment": "cable",
+   "primary_muscles": [
+    "shoulders_rear"
+   ],
+   "secondary_muscles": []
+  },
+  "hinge": {
+   "equipment": "barbell",
+   "primary_muscles": [
+    "hamstrings"
+   ],
+   "secondary_muscles": [
+    "lower_back"
+   ]
+  },
+  "pushdown": {
+   "equipment": "cable",
+   "primary_muscles": [
+    "triceps"
+   ],
+   "secondary_muscles": []
+  }
+ },
+ "cases": [
+  {
+   "name": "a good program",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": []
+  },
+  {
+   "name": "an exercise nobody knows hides every other problem",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "magic",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "unknown_exercise:magic"
+   ]
+  },
+  {
+   "name": "two exercises in a day",
+   "program": {
+    "goal": "fitness",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "day_size:a",
+    "push_pull"
+   ]
+  },
+  {
+   "name": "three exercises in a day are enough",
+   "program": {
+    "goal": "fitness",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": []
+  },
+  {
+   "name": "seven exercises in a day",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "crunch",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "day_size:a"
+   ]
+  },
+  {
+   "name": "a range of reps that does not grow",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         8
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "reps:press"
+   ]
+  },
+  {
+   "name": "no reps at all (timed sets) are fine",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": null
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": []
+  },
+  {
+   "name": "equipment the program does not list",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "equipment:cable"
+   ]
+  },
+  {
+   "name": "a part trained once a week",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 10,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "frequency:chest"
+   ]
+  },
+  {
+   "name": "a part trained once a week is fine without the goal of a physique",
+   "program": {
+    "goal": "strength",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 10,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": []
+  },
+  {
+   "name": "nine sets of a part",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 4,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "volume:chest"
+   ]
+  },
+  {
+   "name": "nine and a half round up to ten",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 4,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "curl",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "curl",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "hinge",
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": []
+  },
+  {
+   "name": "nine and a quarter round down",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 4,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "curl",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "curl",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "hinge",
+        "sets": 1,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "volume:back"
+   ]
+  },
+  {
+   "name": "a set counts once per part",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 4,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "curl",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "curl",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "volume:back"
+   ]
+  },
+  {
+   "name": "sets through helping muscles count for half",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": []
+  },
+  {
+   "name": "abductors belong to the glutes",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "abductor",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pulldown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "abductor",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": []
+  },
+  {
+   "name": "too much pushing",
+   "program": {
+    "goal": "physique",
+    "days_per_week": 2,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "pushdown",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "shoulders",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "curl",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "push_pull"
+   ]
+  },
+  {
+   "name": "a ratio of exactly 1.25 is allowed",
+   "program": {
+    "goal": "fitness",
+    "days_per_week": 1,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 4,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": []
+  },
+  {
+   "name": "a ratio just above 1.25",
+   "program": {
+    "goal": "fitness",
+    "days_per_week": 1,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 4,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "push_pull"
+   ]
+  },
+  {
+   "name": "a ratio of exactly 0.8 is allowed",
+   "program": {
+    "goal": "fitness",
+    "days_per_week": 1,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 4,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": []
+  },
+  {
+   "name": "a ratio just below 0.8",
+   "program": {
+    "goal": "fitness",
+    "days_per_week": 1,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 3,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 4,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "push_pull"
+   ]
+  },
+  {
+   "name": "only legs: nothing to balance",
+   "program": {
+    "goal": "fitness",
+    "days_per_week": 1,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "thrust",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "crunch",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": []
+  },
+  {
+   "name": "the back of the shoulders pulls",
+   "program": {
+    "goal": "fitness",
+    "days_per_week": 1,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 4,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 4,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "face_pull",
+        "sets": 4,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "push_pull"
+   ]
+  },
+  {
+   "name": "fewer days than trainings repeat: A, B, A",
+   "program": {
+    "goal": "fitness",
+    "days_per_week": 3,
+    "equipment": [
+     "barbell",
+     "cable",
+     "dumbbell",
+     "machine"
+    ],
+    "days": [
+     {
+      "key": "a",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 6,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     },
+     {
+      "key": "b",
+      "items": [
+       {
+        "exercise": "press",
+        "sets": 2,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "row",
+        "sets": 6,
+        "reps": [
+         8,
+         12
+        ]
+       },
+       {
+        "exercise": "squat",
+        "sets": 5,
+        "reps": [
+         8,
+         12
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expected": [
+    "push_pull"
+   ]
+  }
+ ]
+}

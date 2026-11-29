@@ -1,0 +1,46 @@
+{
+  "base_key": "plank",
+  "name_pl": "Deska",
+  "name_en": "Plank",
+  "aliases": [
+    "deska",
+    "plank"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "abs"
+  ],
+  "secondary_muscles": [
+    "obliques",
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "time",
+  "popularity": 88,
+  "technique_pl": {
+    "start": "Podeprzyj się na przedramionach i palcach stóp.",
+    "steps": [
+      "Ustaw ciało w jednej linii.",
+      "Napnij brzuch i pośladki.",
+      "Oddychaj spokojnie do końca czasu."
+    ],
+    "mistakes": [
+      "Opadające biodra",
+      "Wypinanie pośladków"
+    ]
+  },
+  "substitutes": [
+    "crunch",
+    "hanging_knee_raise",
+    "lying_leg_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

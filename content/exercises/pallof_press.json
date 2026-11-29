@@ -1,0 +1,45 @@
+{
+  "base_key": "pallof_press",
+  "name_pl": "Wypychanie Pallofa",
+  "name_en": "Pallof press",
+  "aliases": [
+    "pallof",
+    "pallof press"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg",
+  "primary_muscles": [
+    "obliques"
+  ],
+  "secondary_muscles": [
+    "abs"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 56,
+  "technique_pl": {
+    "start": "Stań bokiem do wyciągu, uchwyt trzymaj przy mostku.",
+    "steps": [
+      "Wypchnij uchwyt przed siebie.",
+      "Nie daj się obrócić.",
+      "Wróć do mostka."
+    ],
+    "mistakes": [
+      "Skręcanie tułowia",
+      "Zbyt duży ciężar"
+    ]
+  },
+  "substitutes": [
+    "woodchopper",
+    "side_plank",
+    "russian_twist"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

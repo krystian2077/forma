@@ -1,0 +1,45 @@
+{
+  "base_key": "machine_lateral_raise",
+  "name_pl": "Wznosy bokiem na maszynie",
+  "name_en": "Machine lateral raise",
+  "aliases": [
+    "wznosy bokiem maszyna",
+    "boki maszyna"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "shoulders_side"
+  ],
+  "secondary_muscles": [
+    "traps"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 72,
+  "technique_pl": {
+    "start": "Usiądź i oprzyj łokcie o poduszki po bokach.",
+    "steps": [
+      "Unieś łokcie do wysokości barków.",
+      "Zatrzymaj.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Unoszenie barków",
+      "Zbyt duży ciężar"
+    ]
+  },
+  "substitutes": [
+    "lateral_raise",
+    "cable_lateral_raise",
+    "wall_lateral_hold"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

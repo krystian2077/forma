@@ -1,0 +1,363 @@
+{
+  "$defs": {
+    "ProgramDay": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[a-z][a-z0-9_]{0,99}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "name_pl": {
+          "maxLength": 200,
+          "pattern": "^[^\\x00]*$",
+          "title": "Name Pl",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ProgramItem"
+          },
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "key",
+        "name_pl",
+        "items"
+      ],
+      "title": "ProgramDay",
+      "type": "object"
+    },
+    "ProgramItem": {
+      "additionalProperties": false,
+      "properties": {
+        "exercise": {
+          "pattern": "^[a-z][a-z0-9_]{0,99}$",
+          "title": "Exercise",
+          "type": "string"
+        },
+        "sets": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Sets",
+          "type": "integer"
+        },
+        "reps": {
+          "anyOf": [
+            {
+              "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reps"
+        },
+        "duration_s": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration S"
+        },
+        "rest_s": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rest S"
+        },
+        "unilateral": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unilateral"
+        }
+      },
+      "required": [
+        "exercise",
+        "sets"
+      ],
+      "title": "ProgramItem",
+      "type": "object"
+    },
+    "Progression": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "double",
+          "title": "Type",
+          "type": "string"
+        },
+        "rule": {
+          "maxLength": 200,
+          "pattern": "^[^\\x00]*$",
+          "title": "Rule",
+          "type": "string"
+        },
+        "increment": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "barbell",
+              "dumbbell",
+              "machine",
+              "cable",
+              "smith",
+              "ez_bar",
+              "bodyweight",
+              "band",
+              "kettlebell",
+              "cardio_machine",
+              "other"
+            ]
+          },
+          "title": "Increment",
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "rule",
+        "increment"
+      ],
+      "title": "Progression",
+      "type": "object"
+    },
+    "WeeklyChange": {
+      "additionalProperties": false,
+      "properties": {
+        "from_week": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "From Week",
+          "type": "integer"
+        },
+        "change": {
+          "maxLength": 200,
+          "pattern": "^[^\\x00]*$",
+          "title": "Change",
+          "type": "string"
+        },
+        "text_pl": {
+          "maxLength": 200,
+          "pattern": "^[^\\x00]*$",
+          "title": "Text Pl",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_week",
+        "change",
+        "text_pl"
+      ],
+      "title": "WeeklyChange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "key": {
+      "pattern": "^[a-z][a-z0-9_]{0,99}$",
+      "title": "Key",
+      "type": "string"
+    },
+    "version": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "name_pl": {
+      "maxLength": 200,
+      "pattern": "^[^\\x00]*$",
+      "title": "Name Pl",
+      "type": "string"
+    },
+    "name_en": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "pattern": "^[^\\x00]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Name En"
+    },
+    "subtitle_pl": {
+      "maxLength": 200,
+      "pattern": "^[^\\x00]*$",
+      "title": "Subtitle Pl",
+      "type": "string"
+    },
+    "description_pl": {
+      "maxLength": 4000,
+      "pattern": "^[^\\x00]*$",
+      "title": "Description Pl",
+      "type": "string"
+    },
+    "why_pl": {
+      "maxLength": 4000,
+      "pattern": "^[^\\x00]*$",
+      "title": "Why Pl",
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "title": "Level",
+      "type": "string"
+    },
+    "goal": {
+      "enum": [
+        "strength",
+        "physique",
+        "fitness"
+      ],
+      "title": "Goal",
+      "type": "string"
+    },
+    "days_per_week": {
+      "maximum": 7,
+      "minimum": 1,
+      "title": "Days Per Week",
+      "type": "integer"
+    },
+    "length_weeks": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Length Weeks",
+      "type": "integer"
+    },
+    "equipment": {
+      "items": {
+        "enum": [
+          "barbell",
+          "dumbbell",
+          "machine",
+          "cable",
+          "smith",
+          "ez_bar",
+          "bodyweight",
+          "band",
+          "kettlebell",
+          "cardio_machine",
+          "other"
+        ],
+        "type": "string"
+      },
+      "title": "Equipment",
+      "type": "array"
+    },
+    "suggested_weekdays": {
+      "items": {
+        "maximum": 7,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "maxItems": 7,
+      "title": "Suggested Weekdays",
+      "type": "array"
+    },
+    "days": {
+      "items": {
+        "$ref": "#/$defs/ProgramDay"
+      },
+      "minItems": 1,
+      "title": "Days",
+      "type": "array"
+    },
+    "progression": {
+      "$ref": "#/$defs/Progression"
+    },
+    "weekly_changes": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/WeeklyChange"
+      },
+      "title": "Weekly Changes",
+      "type": "array"
+    },
+    "variants": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Variants",
+      "type": "object"
+    },
+    "safety_pl": {
+      "maxLength": 4000,
+      "pattern": "^[^\\x00]*$",
+      "title": "Safety Pl",
+      "type": "string"
+    },
+    "tags": {
+      "default": [],
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{0,99}$",
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Tags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "key",
+    "version",
+    "name_pl",
+    "subtitle_pl",
+    "description_pl",
+    "why_pl",
+    "level",
+    "goal",
+    "days_per_week",
+    "length_weeks",
+    "equipment",
+    "suggested_weekdays",
+    "days",
+    "progression",
+    "safety_pl"
+  ],
+  "title": "ProgramFile",
+  "type": "object"
+}

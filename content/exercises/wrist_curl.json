@@ -1,0 +1,43 @@
+{
+  "base_key": "wrist_curl",
+  "name_pl": "Uginanie nadgarstków",
+  "name_en": "Wrist curl",
+  "aliases": [
+    "nadgarstki",
+    "przedramiona",
+    "wrist curl"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle",
+  "primary_muscles": [
+    "forearms"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 46,
+  "technique_pl": {
+    "start": "Oprzyj przedramiona o uda, dłonie wystają za kolana.",
+    "steps": [
+      "Ugnij nadgarstki w górę.",
+      "Zatrzymaj.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Odrywanie przedramion",
+      "Zbyt duży ciężar"
+    ]
+  },
+  "substitutes": [
+    "reverse_curl",
+    "farmers_walk"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,46 @@
+{
+  "base_key": "pistol_squat_box",
+  "name_pl": "Przysiad na jednej nodze do ławki",
+  "name_en": "Single-leg box squat",
+  "aliases": [
+    "pistolet do ławki",
+    "przysiad jednonóż"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "ławka",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "reps_only",
+  "popularity": 54,
+  "technique_pl": {
+    "start": "Stań tyłem do ławki na jednej nodze, drugą wyciągnij w przód.",
+    "steps": [
+      "Usiądź powoli na ławkę.",
+      "Nie odkładaj pełnego ciężaru.",
+      "Wstań na tej samej nodze."
+    ],
+    "mistakes": [
+      "Opadanie na ławkę",
+      "Uciekające kolano"
+    ]
+  },
+  "substitutes": [
+    "bodyweight_squat",
+    "bodyweight_bulgarian_split_squat",
+    "burpee"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

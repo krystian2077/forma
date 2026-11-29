@@ -1,0 +1,46 @@
+{
+  "base_key": "assisted_dip",
+  "name_pl": "Dipy z odciążeniem",
+  "name_en": "Assisted dip",
+  "aliases": [
+    "dipy na maszynie",
+    "assisted dips"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna z przeciwwagą",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "bodyweight",
+  "popularity": 66,
+  "technique_pl": {
+    "start": "Ustaw odciążenie, uklęknij na platformie i oprzyj się na uchwytach.",
+    "steps": [
+      "Opuść się powoli.",
+      "Zatrzymaj przy kącie prostym w łokciach.",
+      "Wypchnij się."
+    ],
+    "mistakes": [
+      "Unoszenie barków",
+      "Odbijanie"
+    ]
+  },
+  "substitutes": [
+    "machine_chest_press",
+    "bench_press",
+    "push_up"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

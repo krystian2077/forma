@@ -1,0 +1,49 @@
+{
+  "base_key": "overhead_press",
+  "name_pl": "Wyciskanie sztangi nad głowę (OHP)",
+  "name_en": "Overhead press",
+  "aliases": [
+    "ohp",
+    "wyciskanie żołnierskie",
+    "military press",
+    "wyciskanie nad głowę"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga",
+  "primary_muscles": [
+    "shoulders_front"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_side",
+    "abs"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 90,
+  "technique_pl": {
+    "start": "Stań ze sztangą na barkach, dłonie tuż za barkami, pośladki napięte.",
+    "steps": [
+      "Wypchnij sztangę prosto w górę.",
+      "Przesuń głowę pod gryf.",
+      "Opuść sztangę na barki."
+    ],
+    "mistakes": [
+      "Odchylanie pleców",
+      "Wysuwanie gryfu do przodu"
+    ]
+  },
+  "substitutes": [
+    "landmine_press",
+    "machine_shoulder_press",
+    "dumbbell_shoulder_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,47 @@
+{
+  "base_key": "decline_push_up",
+  "name_pl": "Pompki z nogami na podwyższeniu",
+  "name_en": "Decline push-up",
+  "aliases": [
+    "pompki trudniejsze",
+    "nogi na ławce pompki"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "ławka",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front",
+    "triceps",
+    "abs"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 58,
+  "technique_pl": {
+    "start": "Oprzyj stopy o ławkę, dłonie ustaw szerzej niż barki.",
+    "steps": [
+      "Napnij brzuch.",
+      "Opuść klatkę nad podłogę.",
+      "Odepchnij się do wyprostu."
+    ],
+    "mistakes": [
+      "Opadające lędźwie",
+      "Zbyt szybkie tempo"
+    ]
+  },
+  "substitutes": [
+    "push_up",
+    "dip",
+    "incline_push_up"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

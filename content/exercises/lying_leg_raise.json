@@ -1,0 +1,45 @@
+{
+  "base_key": "lying_leg_raise",
+  "name_pl": "Unoszenie nóg leżąc",
+  "name_en": "Lying leg raise",
+  "aliases": [
+    "unoszenie nóg leżąc",
+    "dolny brzuch"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "abs"
+  ],
+  "secondary_muscles": [
+    "obliques"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 70,
+  "technique_pl": {
+    "start": "Połóż się na plecach, dłonie wzdłuż ciała.",
+    "steps": [
+      "Dociśnij lędźwie do podłogi.",
+      "Unieś nogi do pionu.",
+      "Opuść tak nisko, jak utrzymasz lędźwie."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Zbyt szybkie opuszczanie"
+    ]
+  },
+  "substitutes": [
+    "plank",
+    "crunch",
+    "hanging_knee_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,47 @@
+{
+  "base_key": "landmine_press",
+  "name_pl": "Wyciskanie półsztangi jednorącz",
+  "name_en": "Landmine press",
+  "aliases": [
+    "landmine",
+    "półsztanga barki"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "półsztanga",
+  "primary_muscles": [
+    "shoulders_front"
+  ],
+  "secondary_muscles": [
+    "chest",
+    "triceps",
+    "abs"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 56,
+  "technique_pl": {
+    "start": "Chwyć koniec sztangi jedną ręką przy barku, stań stabilnie.",
+    "steps": [
+      "Wypchnij sztangę w górę i przód.",
+      "Wyprostuj rękę.",
+      "Opuść do barku."
+    ],
+    "mistakes": [
+      "Skręcanie tułowia",
+      "Przeprost w plecach"
+    ]
+  },
+  "substitutes": [
+    "overhead_press",
+    "machine_shoulder_press",
+    "dumbbell_shoulder_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

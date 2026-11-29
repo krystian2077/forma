@@ -1,0 +1,46 @@
+{
+  "base_key": "band_pull_apart",
+  "name_pl": "Rozciąganie gumy przed klatką",
+  "name_en": "Band pull-apart",
+  "aliases": [
+    "pull apart",
+    "rozciąganie gumy"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "guma",
+  "primary_muscles": [
+    "shoulders_rear"
+  ],
+  "secondary_muscles": [
+    "upper_back",
+    "traps"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 62,
+  "technique_pl": {
+    "start": "Stań prosto, trzymaj gumę przed sobą na prostych rękach.",
+    "steps": [
+      "Rozciągnij gumę na boki.",
+      "Ściśnij łopatki.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Uginanie łokci",
+      "Unoszenie barków"
+    ]
+  },
+  "substitutes": [
+    "face_pull",
+    "reverse_pec_deck",
+    "dumbbell_reverse_fly"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

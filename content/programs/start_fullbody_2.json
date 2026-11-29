@@ -1,0 +1,139 @@
+{
+  "key": "start_fullbody_2",
+  "version": 1,
+  "name_pl": "Start: całe ciało 2×",
+  "name_en": "Start: full body 2×",
+  "subtitle_pl": "2× w tygodniu · pierwsze kroki",
+  "description_pl": "Dwa krótkie treningi całego ciała na maszynach i wyciągach. Dla osób, które zaczynają albo mają mało czasu.",
+  "why_pl": "Na początku najwięcej daje regularność. Dwa treningi tygodniowo wystarczą, żeby nauczyć się ruchów i zacząć się wzmacniać.",
+  "level": "beginner",
+  "goal": "fitness",
+  "days_per_week": 2,
+  "length_weeks": 8,
+  "equipment": [
+    "bodyweight",
+    "cable",
+    "dumbbell",
+    "machine"
+  ],
+  "suggested_weekdays": [
+    1,
+    4
+  ],
+  "days": [
+    {
+      "key": "full_a",
+      "name_pl": "Całe ciało A",
+      "items": [
+        {
+          "exercise": "leg_press",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_chest_press",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "lat_pulldown",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "leg_curl",
+          "sets": 2,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "plank",
+          "sets": 2,
+          "duration_s": 30,
+          "rest_s": 60
+        }
+      ]
+    },
+    {
+      "key": "full_b",
+      "name_pl": "Całe ciało B",
+      "items": [
+        {
+          "exercise": "goblet_squat",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_shoulder_press",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_row",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "glute_bridge",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "crunch",
+          "sets": 2,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        }
+      ]
+    }
+  ],
+  "progression": {
+    "type": "double",
+    "rule": "all_sets_at_top",
+    "increment": {
+      "cable": 1,
+      "dumbbell": 1,
+      "machine": 2.5
+    }
+  },
+  "weekly_changes": [],
+  "variants": {},
+  "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "tags": [
+    "popular"
+  ]
+}

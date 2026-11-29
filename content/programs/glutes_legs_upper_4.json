@@ -1,0 +1,297 @@
+{
+  "key": "glutes_legs_upper_4",
+  "version": 1,
+  "name_pl": "Pośladki i nogi + góra",
+  "name_en": "Glutes and legs + upper",
+  "subtitle_pl": "4× w tygodniu · nacisk na dół ciała",
+  "description_pl": "Dwa dni pośladków i nóg oraz dwa dni góry.",
+  "why_pl": "Pośladki dostają najwięcej serii, a góra tyle, ile potrzeba do wzrostu. Każda partia dwa razy w tygodniu.",
+  "level": "intermediate",
+  "goal": "physique",
+  "days_per_week": 4,
+  "length_weeks": 8,
+  "equipment": [
+    "barbell",
+    "cable",
+    "dumbbell",
+    "ez_bar",
+    "machine",
+    "smith"
+  ],
+  "suggested_weekdays": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "days": [
+    {
+      "key": "glutes_a",
+      "name_pl": "Pośladki + nogi A",
+      "items": [
+        {
+          "exercise": "machine_hip_thrust",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "smith_bulgarian_split_squat",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "romanian_deadlift",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "hip_abduction",
+          "sets": 3,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "cable_kickback",
+          "sets": 3,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "leg_curl",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "upper_a",
+      "name_pl": "Góra A",
+      "items": [
+        {
+          "exercise": "lat_pulldown",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_chest_press",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_shoulder_press",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "seated_cable_row_v",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "lateral_raise",
+          "sets": 3,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "face_pull",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "glutes_b",
+      "name_pl": "Pośladki + nogi B",
+      "items": [
+        {
+          "exercise": "barbell_hip_thrust",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "leg_press",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "reverse_lunge",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "hip_adduction",
+          "sets": 3,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "leg_extension",
+          "sets": 3,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "machine_kickback",
+          "sets": 3,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "upper_b",
+      "name_pl": "Góra B",
+      "items": [
+        {
+          "exercise": "incline_dumbbell_press",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "chest_supported_row",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "pec_deck",
+          "sets": 3,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "close_grip_pulldown",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_lateral_raise",
+          "sets": 3,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "ez_bar_curl",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 75
+        }
+      ]
+    }
+  ],
+  "progression": {
+    "type": "double",
+    "rule": "all_sets_at_top",
+    "increment": {
+      "barbell": 2.5,
+      "cable": 1,
+      "dumbbell": 1,
+      "ez_bar": 2.5,
+      "machine": 2.5,
+      "smith": 2.5
+    }
+  },
+  "weekly_changes": [
+    {
+      "from_week": 5,
+      "change": "+1 set on main lifts",
+      "text_pl": "Od 5. tygodnia +1 seria w głównych ćwiczeniach"
+    }
+  ],
+  "variants": {
+    "accent": {
+      "glutes": {}
+    }
+  },
+  "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "tags": [
+    "popular"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "base_key": "trap_bar_deadlift",
+  "name_pl": "Martwy ciąg z gryfem heksagonalnym",
+  "name_en": "Trap bar deadlift",
+  "aliases": [
+    "trap bar",
+    "hex bar",
+    "martwy ciąg hex"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "gryf heksagonalny",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "hamstrings",
+    "traps",
+    "lower_back"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 68,
+  "technique_pl": {
+    "start": "Stań w środku gryfu, ugnij nogi i chwyć uchwyty.",
+    "steps": [
+      "Wyprostuj plecy i napnij brzuch.",
+      "Wstań, odpychając podłogę.",
+      "Odstaw ciężar pod kontrolą."
+    ],
+    "mistakes": [
+      "Garbienie się",
+      "Odrywanie pięt"
+    ]
+  },
+  "substitutes": [
+    "back_squat",
+    "front_squat",
+    "leg_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,45 @@
+{
+  "base_key": "side_lying_abduction",
+  "name_pl": "Unoszenie nogi leżąc bokiem",
+  "name_en": "Side-lying hip abduction",
+  "aliases": [
+    "unoszenie nogi bokiem",
+    "odwodzenie leżąc"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "abductors"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "reps_only",
+  "popularity": 54,
+  "technique_pl": {
+    "start": "Połóż się na boku, nogi wyprostowane.",
+    "steps": [
+      "Unieś górną nogę.",
+      "Zatrzymaj na chwilę.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Obracanie biodra",
+      "Wymach"
+    ]
+  },
+  "substitutes": [
+    "hip_abduction",
+    "cable_hip_abduction",
+    "band_lateral_walk"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

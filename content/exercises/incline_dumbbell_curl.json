@@ -1,0 +1,45 @@
+{
+  "base_key": "incline_dumbbell_curl",
+  "name_pl": "Uginanie ramion na ławce skośnej",
+  "name_en": "Incline dumbbell curl",
+  "aliases": [
+    "biceps skos",
+    "incline curl"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle i ławka skośna",
+  "primary_muscles": [
+    "biceps"
+  ],
+  "secondary_muscles": [
+    "forearms"
+  ],
+  "mechanic": "isolation",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 70,
+  "technique_pl": {
+    "start": "Oprzyj plecy o skośną ławkę, hantle zwisają po bokach.",
+    "steps": [
+      "Ugnij łokcie, nie ruszając ramion.",
+      "Napnij biceps.",
+      "Opuść do rozciągnięcia."
+    ],
+    "mistakes": [
+      "Wysuwanie łokci",
+      "Odrywanie pleców"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_curl",
+    "hammer_curl",
+    "concentration_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

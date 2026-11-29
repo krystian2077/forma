@@ -1,0 +1,47 @@
+{
+  "base_key": "push_up",
+  "name_pl": "Pompki",
+  "name_en": "Push-up",
+  "aliases": [
+    "pompki",
+    "push up"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front",
+    "abs"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 93,
+  "technique_pl": {
+    "start": "Podeprzyj się na dłoniach szerzej niż barki, ciało w jednej linii.",
+    "steps": [
+      "Napnij brzuch i pośladki.",
+      "Opuść klatkę nad podłogę.",
+      "Odepchnij się do wyprostu."
+    ],
+    "mistakes": [
+      "Opadające biodra",
+      "Łokcie na boki"
+    ]
+  },
+  "substitutes": [
+    "dip",
+    "incline_push_up",
+    "knee_push_up"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

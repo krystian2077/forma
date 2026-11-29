@@ -1,0 +1,45 @@
+{
+  "base_key": "preacher_curl",
+  "name_pl": "Uginanie ramion na modlitewniku",
+  "name_en": "Preacher curl",
+  "aliases": [
+    "modlitewnik",
+    "preacher curl"
+  ],
+  "equipment": "ez_bar",
+  "equipment_detail_pl": "modlitewnik",
+  "primary_muscles": [
+    "biceps"
+  ],
+  "secondary_muscles": [
+    "forearms"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 76,
+  "technique_pl": {
+    "start": "Oprzyj ramiona o modlitewnik i chwyć sztangę podchwytem.",
+    "steps": [
+      "Ugnij łokcie.",
+      "Zatrzymaj przed pionem.",
+      "Opuść prawie do wyprostu."
+    ],
+    "mistakes": [
+      "Odrywanie łokci",
+      "Gwałtowny wyprost"
+    ]
+  },
+  "substitutes": [
+    "ez_bar_curl",
+    "dumbbell_curl",
+    "hammer_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

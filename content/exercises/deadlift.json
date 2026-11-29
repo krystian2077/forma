@@ -1,0 +1,52 @@
+{
+  "base_key": "deadlift",
+  "name_pl": "Martwy ciąg klasyczny",
+  "name_en": "Deadlift",
+  "aliases": [
+    "martwy ciąg",
+    "deadlift",
+    "klasyk"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "lower_back",
+    "traps",
+    "quads",
+    "forearms"
+  ],
+  "mechanic": "compound",
+  "level": "advanced",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 92,
+  "technique_pl": {
+    "start": "Stań ze stopami pod sztangą, ugnij nogi, chwyć gryf i wyprostuj plecy.",
+    "steps": [
+      "Napnij brzuch i plecy.",
+      "Odepchnij podłogę nogami, prowadząc sztangę przy ciele.",
+      "Wyprostuj biodra.",
+      "Odstaw sztangę tą samą drogą."
+    ],
+    "mistakes": [
+      "Zaokrąglanie pleców",
+      "Szarpanie z podłogi",
+      "Oddalanie gryfu"
+    ]
+  },
+  "substitutes": [
+    "romanian_deadlift",
+    "good_morning",
+    "dumbbell_rdl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

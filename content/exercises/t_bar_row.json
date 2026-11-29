@@ -1,0 +1,48 @@
+{
+  "base_key": "t_bar_row",
+  "name_pl": "Wiosłowanie półsztangą (T-bar)",
+  "name_en": "T-bar row",
+  "aliases": [
+    "t-bar",
+    "półsztanga",
+    "wiosłowanie półsztangą"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "półsztanga",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps",
+    "lower_back"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 76,
+  "technique_pl": {
+    "start": "Stań okrakiem nad sztangą, chwyć uchwyt i pochyl proste plecy.",
+    "steps": [
+      "Napnij brzuch.",
+      "Przyciągnij uchwyt do brzucha.",
+      "Opuść ciężar bez zmiany kąta tułowia."
+    ],
+    "mistakes": [
+      "Garbienie się",
+      "Prostowanie nóg dla rozpędu"
+    ]
+  },
+  "substitutes": [
+    "barbell_row",
+    "seated_cable_row_v",
+    "one_arm_dumbbell_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

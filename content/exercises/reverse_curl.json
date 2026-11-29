@@ -1,0 +1,44 @@
+{
+  "base_key": "reverse_curl",
+  "name_pl": "Uginanie ramion nachwytem",
+  "name_en": "Reverse curl",
+  "aliases": [
+    "uginanie nachwytem",
+    "reverse curl"
+  ],
+  "equipment": "ez_bar",
+  "equipment_detail_pl": "sztanga łamana",
+  "primary_muscles": [
+    "forearms"
+  ],
+  "secondary_muscles": [
+    "biceps"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 50,
+  "technique_pl": {
+    "start": "Stań prosto, chwyć sztangę nachwytem.",
+    "steps": [
+      "Ugnij łokcie.",
+      "Trzymaj nadgarstki prosto.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Zginanie nadgarstków",
+      "Bujanie"
+    ]
+  },
+  "substitutes": [
+    "wrist_curl",
+    "farmers_walk"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

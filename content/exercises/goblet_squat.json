@@ -1,0 +1,48 @@
+{
+  "base_key": "goblet_squat",
+  "name_pl": "Przysiad goblet",
+  "name_en": "Goblet squat",
+  "aliases": [
+    "goblet",
+    "przysiad z hantlem",
+    "przysiad z kettlem"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantel",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors",
+    "abs"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 84,
+  "technique_pl": {
+    "start": "Trzymaj hantel pionowo przy klatce, stopy szerzej niż biodra.",
+    "steps": [
+      "Zejdź między kolana.",
+      "Trzymaj tułów prosto.",
+      "Wstań, odpychając podłogę."
+    ],
+    "mistakes": [
+      "Pochylanie się",
+      "Odrywanie pięt"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_bulgarian_split_squat",
+    "walking_lunge",
+    "split_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -37,3 +37,4 @@ backend/.mypy_cache/
 .hypothesis/
 .coverage
 backend/staticfiles/
+content/drafts/

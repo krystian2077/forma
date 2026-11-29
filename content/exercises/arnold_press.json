@@ -1,0 +1,46 @@
+{
+  "base_key": "arnold_press",
+  "name_pl": "Wyciskanie Arnolda",
+  "name_en": "Arnold press",
+  "aliases": [
+    "arnoldki",
+    "arnold press"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle",
+  "primary_muscles": [
+    "shoulders_front"
+  ],
+  "secondary_muscles": [
+    "shoulders_side",
+    "triceps"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 68,
+  "technique_pl": {
+    "start": "Usiądź z hantlami przed barkami, dłonie skierowane do siebie.",
+    "steps": [
+      "Wypychaj hantle, obracając dłonie na zewnątrz.",
+      "Wyprostuj ręce nad głową.",
+      "Wróć tą samą drogą."
+    ],
+    "mistakes": [
+      "Pośpiech w obrocie",
+      "Odchylanie pleców"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_shoulder_press",
+    "machine_shoulder_press",
+    "overhead_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,46 @@
+{
+  "base_key": "towel_row",
+  "name_pl": "Wiosłowanie z ręcznikiem przy drzwiach",
+  "name_en": "Towel door row",
+  "aliases": [
+    "wiosłowanie ręcznik",
+    "wiosłowanie w domu"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "ręcznik i solidne drzwi",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 50,
+  "technique_pl": {
+    "start": "Owiń ręcznik wokół stabilnej klamki z obu stron i odchyl się z prostymi rękami.",
+    "steps": [
+      "Przyciągnij klatkę do dłoni.",
+      "Ściśnij łopatki.",
+      "Wróć powoli."
+    ],
+    "mistakes": [
+      "Niestabilne mocowanie",
+      "Garbienie się"
+    ]
+  },
+  "substitutes": [
+    "inverted_row",
+    "seated_cable_row_v",
+    "barbell_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

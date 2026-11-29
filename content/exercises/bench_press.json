@@ -1,0 +1,50 @@
+{
+  "base_key": "bench_press",
+  "name_pl": "Wyciskanie sztangi leżąc",
+  "name_en": "Barbell bench press",
+  "aliases": [
+    "wyciskanie",
+    "ławka",
+    "bench press",
+    "klata",
+    "wyciskanie na ławce"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga i ławka",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 97,
+  "technique_pl": {
+    "start": "Połóż się na ławce, ściągnij łopatki, stopy oprzyj o podłogę i chwyć gryf szerzej niż barki.",
+    "steps": [
+      "Opuść sztangę do dolnej części klatki.",
+      "Prowadź łokcie pod skosem do tułowia.",
+      "Wypchnij sztangę nad barki."
+    ],
+    "mistakes": [
+      "Odbijanie od klatki",
+      "Odrywanie bioder",
+      "Łokcie na boki pod kątem prostym"
+    ]
+  },
+  "substitutes": [
+    "incline_bench_press",
+    "push_up",
+    "dumbbell_bench_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

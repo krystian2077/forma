@@ -1,0 +1,293 @@
+{
+  "$defs": {
+    "Technique": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "maxLength": 4000,
+          "pattern": "^[^\\x00]*$",
+          "title": "Start",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "maxLength": 4000,
+            "pattern": "^[^\\x00]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Steps",
+          "type": "array"
+        },
+        "mistakes": {
+          "items": {
+            "maxLength": 4000,
+            "pattern": "^[^\\x00]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Mistakes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "start",
+        "steps",
+        "mistakes"
+      ],
+      "title": "Technique",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "base_key": {
+      "pattern": "^[a-z][a-z0-9_]{0,99}$",
+      "title": "Base Key",
+      "type": "string"
+    },
+    "name_pl": {
+      "maxLength": 200,
+      "pattern": "^[^\\x00]*$",
+      "title": "Name Pl",
+      "type": "string"
+    },
+    "name_en": {
+      "maxLength": 200,
+      "pattern": "^[^\\x00]*$",
+      "title": "Name En",
+      "type": "string"
+    },
+    "aliases": {
+      "default": [],
+      "items": {
+        "maxLength": 4000,
+        "pattern": "^[^\\x00]*$",
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Aliases",
+      "type": "array"
+    },
+    "equipment": {
+      "enum": [
+        "barbell",
+        "dumbbell",
+        "machine",
+        "cable",
+        "smith",
+        "ez_bar",
+        "bodyweight",
+        "band",
+        "kettlebell",
+        "cardio_machine",
+        "other"
+      ],
+      "title": "Equipment",
+      "type": "string"
+    },
+    "equipment_detail_pl": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "pattern": "^[^\\x00]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Equipment Detail Pl"
+    },
+    "primary_muscles": {
+      "items": {
+        "enum": [
+          "chest",
+          "shoulders_front",
+          "shoulders_side",
+          "shoulders_rear",
+          "biceps",
+          "triceps",
+          "forearms",
+          "abs",
+          "obliques",
+          "lats",
+          "traps",
+          "upper_back",
+          "lower_back",
+          "glutes",
+          "quads",
+          "hamstrings",
+          "adductors",
+          "abductors",
+          "calves"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Primary Muscles",
+      "type": "array"
+    },
+    "secondary_muscles": {
+      "default": [],
+      "items": {
+        "enum": [
+          "chest",
+          "shoulders_front",
+          "shoulders_side",
+          "shoulders_rear",
+          "biceps",
+          "triceps",
+          "forearms",
+          "abs",
+          "obliques",
+          "lats",
+          "traps",
+          "upper_back",
+          "lower_back",
+          "glutes",
+          "quads",
+          "hamstrings",
+          "adductors",
+          "abductors",
+          "calves"
+        ],
+        "type": "string"
+      },
+      "title": "Secondary Muscles",
+      "type": "array"
+    },
+    "mechanic": {
+      "enum": [
+        "compound",
+        "isolation"
+      ],
+      "title": "Mechanic",
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "title": "Level",
+      "type": "string"
+    },
+    "unilateral": {
+      "title": "Unilateral",
+      "type": "boolean"
+    },
+    "default_set_type": {
+      "enum": [
+        "weight_reps",
+        "reps_only",
+        "bodyweight",
+        "time",
+        "cardio"
+      ],
+      "title": "Default Set Type",
+      "type": "string"
+    },
+    "popularity": {
+      "default": 0,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Popularity",
+      "type": "integer"
+    },
+    "technique_pl": {
+      "$ref": "#/$defs/Technique"
+    },
+    "technique_en": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Technique"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "substitutes": {
+      "default": [],
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{0,99}$",
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Substitutes",
+      "type": "array"
+    },
+    "image": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "pattern": "^[^\\x00]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Image"
+    },
+    "source": {
+      "maxLength": 200,
+      "pattern": "^[^\\x00]*$",
+      "title": "Source",
+      "type": "string"
+    },
+    "license": {
+      "maxLength": 200,
+      "pattern": "^[^\\x00]*$",
+      "title": "License",
+      "type": "string"
+    },
+    "reviewed_by": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "pattern": "^[^\\x00]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reviewed By"
+    },
+    "draft": {
+      "default": false,
+      "title": "Draft",
+      "type": "boolean"
+    },
+    "version": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "base_key",
+    "name_pl",
+    "name_en",
+    "equipment",
+    "primary_muscles",
+    "mechanic",
+    "level",
+    "unilateral",
+    "default_set_type",
+    "technique_pl",
+    "source",
+    "license",
+    "version"
+  ],
+  "title": "ExerciseFile",
+  "type": "object"
+}

@@ -1,0 +1,48 @@
+{
+  "base_key": "kettlebell_swing",
+  "name_pl": "Swing z kettlem",
+  "name_en": "Kettlebell swing",
+  "aliases": [
+    "swing",
+    "kettlebell swing",
+    "wymachy kettlem"
+  ],
+  "equipment": "kettlebell",
+  "equipment_detail_pl": "kettlebell",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings",
+    "lower_back",
+    "abs"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 74,
+  "technique_pl": {
+    "start": "Stań szeroko, kettla postaw przed sobą, chwyć go oburącz.",
+    "steps": [
+      "Cofnij biodra i zamachnij kettla między nogi.",
+      "Wypchnij biodra dynamicznie.",
+      "Pozwól kettlowi opaść i powtórz."
+    ],
+    "mistakes": [
+      "Unoszenie rękami",
+      "Zamiana w przysiad"
+    ]
+  },
+  "substitutes": [
+    "machine_hip_thrust",
+    "barbell_hip_thrust",
+    "reverse_lunge"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

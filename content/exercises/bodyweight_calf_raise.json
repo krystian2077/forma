@@ -1,0 +1,42 @@
+{
+  "base_key": "bodyweight_calf_raise",
+  "name_pl": "Wspięcia na palce bez obciążenia",
+  "name_en": "Bodyweight calf raise",
+  "aliases": [
+    "łydki bez ciężaru"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "stopień",
+  "primary_muscles": [
+    "calves"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 64,
+  "technique_pl": {
+    "start": "Stań przednią częścią stóp na stopniu.",
+    "steps": [
+      "Opuść pięty.",
+      "Wspnij się wysoko.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Odbijanie",
+      "Skracanie ruchu"
+    ]
+  },
+  "substitutes": [
+    "standing_calf_raise",
+    "seated_calf_raise",
+    "leg_press_calf_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

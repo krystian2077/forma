@@ -1,0 +1,46 @@
+{
+  "base_key": "band_lat_pulldown",
+  "name_pl": "Ściąganie gumy z góry",
+  "name_en": "Band lat pulldown",
+  "aliases": [
+    "ściąganie gumy",
+    "pulldown guma"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "guma",
+  "primary_muscles": [
+    "lats"
+  ],
+  "secondary_muscles": [
+    "biceps",
+    "upper_back"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 56,
+  "technique_pl": {
+    "start": "Zaczep gumę wysoko, uklęknij i chwyć końce.",
+    "steps": [
+      "Ściągnij łokcie w dół.",
+      "Napnij plecy.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Odchylanie się",
+      "Unoszenie barków"
+    ]
+  },
+  "substitutes": [
+    "lat_pulldown",
+    "pull_up",
+    "pull_up_assisted"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,45 @@
+{
+  "base_key": "wall_sit",
+  "name_pl": "Krzesełko przy ścianie",
+  "name_en": "Wall sit",
+  "aliases": [
+    "krzesełko",
+    "wall sit"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "ściana",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "time",
+  "popularity": 56,
+  "technique_pl": {
+    "start": "Oprzyj plecy o ścianę i zejdź do kąta prostego w kolanach.",
+    "steps": [
+      "Dociśnij plecy.",
+      "Oddychaj spokojnie.",
+      "Trzymaj do końca czasu."
+    ],
+    "mistakes": [
+      "Opieranie rąk o uda",
+      "Zbyt wysoka pozycja"
+    ]
+  },
+  "substitutes": [
+    "sissy_squat",
+    "leg_extension",
+    "bodyweight_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

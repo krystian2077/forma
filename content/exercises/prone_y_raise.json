@@ -1,0 +1,46 @@
+{
+  "base_key": "prone_y_raise",
+  "name_pl": "Unoszenie ramion w Y leżąc",
+  "name_en": "Prone Y raise",
+  "aliases": [
+    "y raise",
+    "litera y"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "shoulders_rear"
+  ],
+  "secondary_muscles": [
+    "upper_back",
+    "traps"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 46,
+  "technique_pl": {
+    "start": "Połóż się na brzuchu, ręce wyciągnij po skosie nad głowę.",
+    "steps": [
+      "Unieś ręce z kciukami w górę.",
+      "Ściśnij łopatki.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Zadzieranie głowy",
+      "Unoszenie barków do uszu"
+    ]
+  },
+  "substitutes": [
+    "face_pull",
+    "reverse_pec_deck",
+    "dumbbell_reverse_fly"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

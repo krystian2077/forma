@@ -1,0 +1,47 @@
+{
+  "base_key": "hack_squat",
+  "name_pl": "Hack przysiad na maszynie",
+  "name_en": "Hack squat",
+  "aliases": [
+    "hack squat",
+    "hack przysiad",
+    "hack maszyna"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "hack maszyna",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 82,
+  "technique_pl": {
+    "start": "Oprzyj plecy i barki o poduszki, stopy ustaw na platformie.",
+    "steps": [
+      "Odblokuj wózek.",
+      "Zejdź do kąta prostego lub niżej.",
+      "Wypchnij się całą stopą."
+    ],
+    "mistakes": [
+      "Odrywanie pięt",
+      "Uciekające kolana"
+    ]
+  },
+  "substitutes": [
+    "leg_press",
+    "back_squat",
+    "smith_bulgarian_split_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

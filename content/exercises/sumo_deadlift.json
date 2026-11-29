@@ -1,0 +1,48 @@
+{
+  "base_key": "sumo_deadlift",
+  "name_pl": "Martwy ciąg sumo",
+  "name_en": "Sumo deadlift",
+  "aliases": [
+    "sumo",
+    "martwy ciąg sumo"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "quads",
+    "hamstrings",
+    "adductors",
+    "lower_back"
+  ],
+  "mechanic": "compound",
+  "level": "advanced",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 76,
+  "technique_pl": {
+    "start": "Stań szeroko z palcami na zewnątrz, chwyć gryf między nogami, plecy wyprostuj.",
+    "steps": [
+      "Rozepchnij kolana na boki.",
+      "Wypchnij podłogę i wyprostuj biodra.",
+      "Opuść sztangę przy ciele."
+    ],
+    "mistakes": [
+      "Uciekające kolana",
+      "Unoszenie bioder jako pierwszych"
+    ]
+  },
+  "substitutes": [
+    "barbell_hip_thrust",
+    "machine_hip_thrust",
+    "reverse_lunge"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,356 @@
+{
+  "key": "ppl_6",
+  "version": 1,
+  "name_pl": "Push / Pull / Legs 6×",
+  "name_en": "Push / Pull / Legs 6×",
+  "subtitle_pl": "6× w tygodniu · dużo objętości",
+  "description_pl": "Wypychanie, przyciąganie i nogi po dwa razy w tygodniu. Dla osób z dużym stażem i dobrą regeneracją.",
+  "why_pl": "Sześć krótszych treningów pozwala zrobić dużo serii na partię, a każda i tak ma czas na odpoczynek.",
+  "level": "advanced",
+  "goal": "physique",
+  "days_per_week": 6,
+  "length_weeks": 8,
+  "equipment": [
+    "barbell",
+    "bodyweight",
+    "cable",
+    "dumbbell",
+    "ez_bar",
+    "machine"
+  ],
+  "suggested_weekdays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "days": [
+    {
+      "key": "push_a",
+      "name_pl": "Push A",
+      "items": [
+        {
+          "exercise": "bench_press",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "incline_dumbbell_press",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "lateral_raise",
+          "sets": 3,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "triceps_pushdown",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "pull_a",
+      "name_pl": "Pull A",
+      "items": [
+        {
+          "exercise": "pull_up",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "barbell_row",
+          "sets": 4,
+          "reps": [
+            8,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "close_grip_pulldown",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "face_pull",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "ez_bar_curl",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "legs_a",
+      "name_pl": "Legs A",
+      "items": [
+        {
+          "exercise": "back_squat",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "romanian_deadlift",
+          "sets": 3,
+          "reps": [
+            8,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_hip_thrust",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "leg_extension",
+          "sets": 3,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "standing_calf_raise",
+          "sets": 4,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "push_b",
+      "name_pl": "Push B",
+      "items": [
+        {
+          "exercise": "overhead_press",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_chest_press",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "cable_fly",
+          "sets": 3,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "cable_lateral_raise",
+          "sets": 3,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "rope_pushdown",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "pull_b",
+      "name_pl": "Pull B",
+      "items": [
+        {
+          "exercise": "lat_pulldown",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "seated_cable_row_v",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "chest_supported_row",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "reverse_pec_deck",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "hammer_curl",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "legs_b",
+      "name_pl": "Legs B",
+      "items": [
+        {
+          "exercise": "leg_press",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "barbell_hip_thrust",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "lying_leg_curl",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "walking_lunge",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "seated_calf_raise",
+          "sets": 3,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        }
+      ]
+    }
+  ],
+  "progression": {
+    "type": "double",
+    "rule": "all_sets_at_top",
+    "increment": {
+      "barbell": 2.5,
+      "cable": 1,
+      "dumbbell": 1,
+      "ez_bar": 2.5,
+      "machine": 2.5
+    }
+  },
+  "weekly_changes": [],
+  "variants": {
+    "days": {
+      "3": "ppl_3"
+    }
+  },
+  "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "tags": []
+}

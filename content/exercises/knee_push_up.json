@@ -1,0 +1,46 @@
+{
+  "base_key": "knee_push_up",
+  "name_pl": "Pompki na kolanach",
+  "name_en": "Knee push-up",
+  "aliases": [
+    "pompki damskie",
+    "pompki kolana"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 70,
+  "technique_pl": {
+    "start": "Podeprzyj się na dłoniach i kolanach, tułów w linii z udami.",
+    "steps": [
+      "Opuść klatkę nad podłogę.",
+      "Trzymaj brzuch napięty.",
+      "Odepchnij się."
+    ],
+    "mistakes": [
+      "Zginanie w biodrach",
+      "Wysuwanie głowy"
+    ]
+  },
+  "substitutes": [
+    "push_up",
+    "dip",
+    "incline_push_up"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

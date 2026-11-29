@@ -1,0 +1,45 @@
+{
+  "base_key": "swiss_ball_leg_curl",
+  "name_pl": "Uginanie nóg na piłce",
+  "name_en": "Swiss ball leg curl",
+  "aliases": [
+    "piłka dwugłowe",
+    "leg curl piłka"
+  ],
+  "equipment": "other",
+  "equipment_detail_pl": "piłka gimnastyczna",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 52,
+  "technique_pl": {
+    "start": "Połóż się na plecach, pięty oprzyj na piłce i unieś biodra.",
+    "steps": [
+      "Przyciągnij piłkę do pośladków.",
+      "Trzymaj biodra wysoko.",
+      "Odsuń piłkę powoli."
+    ],
+    "mistakes": [
+      "Opadanie bioder",
+      "Uciekanie piłki"
+    ]
+  },
+  "substitutes": [
+    "leg_curl",
+    "lying_leg_curl",
+    "sliding_leg_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

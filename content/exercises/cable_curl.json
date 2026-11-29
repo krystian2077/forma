@@ -1,0 +1,45 @@
+{
+  "base_key": "cable_curl",
+  "name_pl": "Uginanie ramion na wyciągu",
+  "name_en": "Cable curl",
+  "aliases": [
+    "biceps wyciąg",
+    "cable curl"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "biceps"
+  ],
+  "secondary_muscles": [
+    "forearms"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 78,
+  "technique_pl": {
+    "start": "Stań przodem do wyciągu i chwyć drążek podchwytem.",
+    "steps": [
+      "Ugnij łokcie przy tułowiu.",
+      "Napnij biceps.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Cofanie łokci",
+      "Odchylanie tułowia"
+    ]
+  },
+  "substitutes": [
+    "ez_bar_curl",
+    "dumbbell_curl",
+    "hammer_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

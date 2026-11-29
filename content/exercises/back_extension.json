@@ -1,0 +1,48 @@
+{
+  "base_key": "back_extension",
+  "name_pl": "Wyprosty tułowia na ławce",
+  "name_en": "Back extension",
+  "aliases": [
+    "wyprosty",
+    "prostowniki grzbietu",
+    "ławka rzymska",
+    "hyperextension"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "ławka rzymska",
+  "primary_muscles": [
+    "lower_back"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "hamstrings"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 75,
+  "technique_pl": {
+    "start": "Ustaw oparcie pod biodrami, zablokuj stopy i skrzyżuj ręce na klatce.",
+    "steps": [
+      "Opuść tułów z prostymi plecami.",
+      "Unieś go do jednej linii z nogami.",
+      "Napnij pośladki na górze."
+    ],
+    "mistakes": [
+      "Przeprost na górze",
+      "Zaokrąglanie pleców"
+    ]
+  },
+  "substitutes": [
+    "bird_dog",
+    "superman",
+    "rack_pull"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

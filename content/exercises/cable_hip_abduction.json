@@ -1,0 +1,45 @@
+{
+  "base_key": "cable_hip_abduction",
+  "name_pl": "Odwodzenie nogi bokiem na wyciągu",
+  "name_en": "Cable hip abduction",
+  "aliases": [
+    "odwodzenie wyciąg",
+    "odwodziciele wyciąg"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "abductors"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 64,
+  "technique_pl": {
+    "start": "Stań bokiem do wyciągu z opaską na dalszej nodze.",
+    "steps": [
+      "Odprowadź nogę w bok.",
+      "Zatrzymaj ruch.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Pochylanie tułowia",
+      "Wymach"
+    ]
+  },
+  "substitutes": [
+    "hip_abduction",
+    "band_lateral_walk",
+    "side_lying_abduction"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

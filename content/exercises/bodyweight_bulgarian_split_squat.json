@@ -1,0 +1,45 @@
+{
+  "base_key": "bodyweight_bulgarian_split_squat",
+  "name_pl": "Przysiad bułgarski bez obciążenia",
+  "name_en": "Bodyweight Bulgarian split squat",
+  "aliases": [
+    "bułgary bez ciężaru"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "ławka lub krzesło",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "reps_only",
+  "popularity": 66,
+  "technique_pl": {
+    "start": "Oprzyj tylną stopę o krzesło, przednią wysuń.",
+    "steps": [
+      "Zejdź w dół.",
+      "Trzymaj piętę na ziemi.",
+      "Wstań przednią nogą."
+    ],
+    "mistakes": [
+      "Zbyt krótki krok",
+      "Uciekające kolano"
+    ]
+  },
+  "substitutes": [
+    "bodyweight_squat",
+    "burpee",
+    "pistol_squat_box"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,49 @@
+{
+  "base_key": "machine_shoulder_press",
+  "name_pl": "Wyciskanie na barki na maszynie (shoulder press)",
+  "name_en": "Machine shoulder press",
+  "aliases": [
+    "shoulder press",
+    "wycisk na barki",
+    "wyciskanie na barki",
+    "maszyna na barki"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "shoulders_front"
+  ],
+  "secondary_muscles": [
+    "shoulders_side",
+    "triceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 92,
+  "technique_pl": {
+    "start": "Ustaw siedzisko tak, żeby uchwyty były na wysokości barków, i oprzyj plecy.",
+    "steps": [
+      "Napnij brzuch i dociśnij łopatki do oparcia.",
+      "Wypchnij uchwyty w górę prawie do wyprostu łokci.",
+      "Opuszczaj powoli, aż uchwyty wrócą na wysokość barków."
+    ],
+    "mistakes": [
+      "Odrywanie lędźwi od oparcia",
+      "Blokowanie łokci z rozpędu",
+      "Zbyt niskie siedzisko"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_shoulder_press",
+    "overhead_press",
+    "arnold_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

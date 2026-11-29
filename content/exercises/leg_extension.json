@@ -1,0 +1,46 @@
+{
+  "base_key": "leg_extension",
+  "name_pl": "Prostowanie nóg na maszynie (leg extension)",
+  "name_en": "Leg extension",
+  "aliases": [
+    "leg extension",
+    "prostowanie nóg",
+    "wyprosty nóg",
+    "maszyna na czworogłowe"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 91,
+  "technique_pl": {
+    "start": "Usiądź z kolanami w osi obrotu maszyny, wałek ułóż tuż nad stopami.",
+    "steps": [
+      "Chwyć uchwyty i dociśnij plecy do oparcia.",
+      "Wyprostuj nogi i napnij uda na górze.",
+      "Opuszczaj powoli do kąta, w którym kolana są wygodnie ugięte."
+    ],
+    "mistakes": [
+      "Wyrzucanie nóg z rozpędu",
+      "Odrywanie bioder od siedziska",
+      "Opuszczanie ciężaru bez kontroli"
+    ]
+  },
+  "substitutes": [
+    "step_up",
+    "sissy_squat",
+    "leg_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

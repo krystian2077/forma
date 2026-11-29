@@ -1,0 +1,48 @@
+{
+  "base_key": "chest_supported_row",
+  "name_pl": "Wiosłowanie w podparciu klatki",
+  "name_en": "Chest-supported row",
+  "aliases": [
+    "wiosłowanie na ławce",
+    "seal row",
+    "t-bar z podparciem"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna lub ławka",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps",
+    "shoulders_rear"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 80,
+  "technique_pl": {
+    "start": "Oprzyj klatkę o podparcie i chwyć uchwyty na prostych rękach.",
+    "steps": [
+      "Przyciągnij łokcie do tyłu.",
+      "Ściśnij łopatki.",
+      "Opuść ciężar powoli."
+    ],
+    "mistakes": [
+      "Odrywanie klatki",
+      "Unoszenie barków"
+    ]
+  },
+  "substitutes": [
+    "machine_row",
+    "seated_cable_row_v",
+    "barbell_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

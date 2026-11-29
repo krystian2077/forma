@@ -1,0 +1,50 @@
+{
+  "base_key": "romanian_deadlift",
+  "name_pl": "Martwy ciąg rumuński (RDL)",
+  "name_en": "Romanian deadlift",
+  "aliases": [
+    "rdl",
+    "martwy ciąg rumuński",
+    "rumuński",
+    "romanian deadlift"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "lower_back",
+    "forearms"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 96,
+  "technique_pl": {
+    "start": "Stań na szerokość bioder ze sztangą przy udach, kolana lekko ugięte, plecy proste.",
+    "steps": [
+      "Cofnij biodra, prowadząc sztangę tuż przy nogach.",
+      "Schodź, aż poczujesz rozciągnięcie tylnej strony ud, zwykle do połowy goleni.",
+      "Napnij pośladki i wypchnij biodra do przodu, wracając do wyprostu."
+    ],
+    "mistakes": [
+      "Zaokrąglanie pleców",
+      "Zamiana ruchu w przysiad",
+      "Oddalanie sztangi od nóg"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_rdl",
+    "good_morning",
+    "lying_leg_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

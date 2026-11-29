@@ -1,0 +1,47 @@
+{
+  "base_key": "ab_wheel",
+  "name_pl": "Kółko do brzucha",
+  "name_en": "Ab wheel rollout",
+  "aliases": [
+    "kółko",
+    "ab wheel",
+    "rollout"
+  ],
+  "equipment": "other",
+  "equipment_detail_pl": "kółko",
+  "primary_muscles": [
+    "abs"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "obliques"
+  ],
+  "mechanic": "isolation",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 64,
+  "technique_pl": {
+    "start": "Uklęknij i chwyć kółko oburącz pod barkami.",
+    "steps": [
+      "Napnij brzuch.",
+      "Wytocz kółko w przód.",
+      "Wróć, nie wyginając pleców."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Zbyt daleki zasięg"
+    ]
+  },
+  "substitutes": [
+    "plank",
+    "machine_crunch",
+    "crunch"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

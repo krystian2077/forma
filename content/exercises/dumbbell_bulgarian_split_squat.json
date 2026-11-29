@@ -1,0 +1,47 @@
+{
+  "base_key": "dumbbell_bulgarian_split_squat",
+  "name_pl": "Przysiad bułgarski z hantlami",
+  "name_en": "Dumbbell Bulgarian split squat",
+  "aliases": [
+    "bułgary z hantlami",
+    "przysiad bułgarski hantle"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle i ławka",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors",
+    "hamstrings"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 87,
+  "technique_pl": {
+    "start": "Oprzyj tylną stopę o ławkę, hantle trzymaj po bokach.",
+    "steps": [
+      "Zejdź, prowadząc kolano nad palce.",
+      "Trzymaj tułów stabilnie.",
+      "Wypchnij się przednią nogą."
+    ],
+    "mistakes": [
+      "Odpychanie się tylną nogą",
+      "Uciekające kolano"
+    ]
+  },
+  "substitutes": [
+    "goblet_squat",
+    "walking_lunge",
+    "split_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

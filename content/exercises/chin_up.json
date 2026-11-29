@@ -1,0 +1,46 @@
+{
+  "base_key": "chin_up",
+  "name_pl": "Podciąganie podchwytem",
+  "name_en": "Chin-up",
+  "aliases": [
+    "podciąganie podchwytem",
+    "chin up"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "drążek",
+  "primary_muscles": [
+    "lats"
+  ],
+  "secondary_muscles": [
+    "biceps",
+    "upper_back"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "bodyweight",
+  "popularity": 82,
+  "technique_pl": {
+    "start": "Złap drążek podchwytem na szerokość barków i zawiśnij.",
+    "steps": [
+      "Napnij brzuch i ściągnij łopatki.",
+      "Podciągnij klatkę w stronę drążka.",
+      "Opuść się do pełnego zwisu."
+    ],
+    "mistakes": [
+      "Wysuwanie brody zamiast ruchu ciała",
+      "Szarpanie"
+    ]
+  },
+  "substitutes": [
+    "pull_up",
+    "lat_pulldown",
+    "pull_up_assisted"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

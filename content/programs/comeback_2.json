@@ -1,0 +1,137 @@
+{
+  "key": "comeback_2",
+  "version": 1,
+  "name_pl": "Powrót po przerwie",
+  "name_en": "Comeback",
+  "subtitle_pl": "2× w tygodniu · spokojny powrót",
+  "description_pl": "Cztery tygodnie lekkich treningów przed powrotem do zwykłego planu.",
+  "why_pl": "Po przerwie mięśnie wracają szybciej niż ścięgna. Zaczynasz lekko, robisz mało serii i zostawiasz 3–4 powtórzenia w zapasie.",
+  "level": "beginner",
+  "goal": "fitness",
+  "days_per_week": 2,
+  "length_weeks": 4,
+  "equipment": [
+    "bodyweight",
+    "cable",
+    "dumbbell",
+    "machine"
+  ],
+  "suggested_weekdays": [
+    1,
+    4
+  ],
+  "days": [
+    {
+      "key": "back_a",
+      "name_pl": "Powrót A",
+      "items": [
+        {
+          "exercise": "leg_press",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_chest_press",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_row",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "leg_curl",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "dead_bug",
+          "sets": 2,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "back_b",
+      "name_pl": "Powrót B",
+      "items": [
+        {
+          "exercise": "goblet_squat",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_shoulder_press",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "lat_pulldown",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "glute_bridge",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "plank",
+          "sets": 2,
+          "duration_s": 20,
+          "rest_s": 40
+        }
+      ]
+    }
+  ],
+  "progression": {
+    "type": "double",
+    "rule": "all_sets_at_top",
+    "increment": {
+      "cable": 1,
+      "dumbbell": 1,
+      "machine": 2.5
+    }
+  },
+  "weekly_changes": [],
+  "variants": {},
+  "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "tags": []
+}

@@ -1,0 +1,46 @@
+{
+  "base_key": "incline_push_up",
+  "name_pl": "Pompki na podwyższeniu",
+  "name_en": "Incline push-up",
+  "aliases": [
+    "pompki na ławce",
+    "pompki łatwiejsze"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "ławka lub podwyższenie",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 72,
+  "technique_pl": {
+    "start": "Oprzyj dłonie o ławkę, ciało ustaw w jednej linii.",
+    "steps": [
+      "Opuść klatkę do krawędzi.",
+      "Zatrzymaj na chwilę.",
+      "Odepchnij się."
+    ],
+    "mistakes": [
+      "Wypinanie bioder",
+      "Skracanie ruchu"
+    ]
+  },
+  "substitutes": [
+    "push_up",
+    "dip",
+    "knee_push_up"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

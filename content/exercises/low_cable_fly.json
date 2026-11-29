@@ -1,0 +1,45 @@
+{
+  "base_key": "low_cable_fly",
+  "name_pl": "Rozpiętki na wyciągu od dołu",
+  "name_en": "Low-to-high cable fly",
+  "aliases": [
+    "rozpiętki od dołu",
+    "low cable fly"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 66,
+  "technique_pl": {
+    "start": "Stań między dolnymi wyciągami z uchwytami przy biodrach.",
+    "steps": [
+      "Unieś ramiona łukiem do wysokości oczu.",
+      "Napnij górną klatkę.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Uginanie łokci",
+      "Pomoc tułowiem"
+    ]
+  },
+  "substitutes": [
+    "cable_fly",
+    "pec_deck",
+    "dumbbell_fly"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

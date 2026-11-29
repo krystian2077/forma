@@ -1,0 +1,46 @@
+{
+  "base_key": "single_arm_lat_pulldown",
+  "name_pl": "Ściąganie uchwytu jednorącz",
+  "name_en": "Single-arm lat pulldown",
+  "aliases": [
+    "ściąganie jednorącz",
+    "single arm pulldown"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg górny",
+  "primary_muscles": [
+    "lats"
+  ],
+  "secondary_muscles": [
+    "biceps",
+    "upper_back"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 70,
+  "technique_pl": {
+    "start": "Uklęknij lub usiądź bokiem pod wyciągiem i chwyć uchwyt jedną ręką.",
+    "steps": [
+      "Opuść bark i napnij brzuch.",
+      "Ściągnij łokieć w dół do boku.",
+      "Wyprostuj rękę powoli."
+    ],
+    "mistakes": [
+      "Skręcanie tułowia",
+      "Unoszenie barku"
+    ]
+  },
+  "substitutes": [
+    "lat_pulldown",
+    "close_grip_pulldown",
+    "pull_up"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

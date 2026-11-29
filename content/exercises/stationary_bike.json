@@ -1,0 +1,48 @@
+{
+  "base_key": "stationary_bike",
+  "name_pl": "Rower stacjonarny",
+  "name_en": "Stationary bike",
+  "aliases": [
+    "rower",
+    "rowerek",
+    "spinning"
+  ],
+  "equipment": "cardio_machine",
+  "equipment_detail_pl": "rower",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "calves",
+    "hamstrings",
+    "glutes"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "cardio",
+  "popularity": 82,
+  "technique_pl": {
+    "start": "Ustaw siodełko na wysokości biodra.",
+    "steps": [
+      "Zacznij spokojnie.",
+      "Utrzymuj równy rytm.",
+      "Zwalniaj stopniowo."
+    ],
+    "mistakes": [
+      "Zbyt niskie siodełko",
+      "Garbienie się"
+    ]
+  },
+  "substitutes": [
+    "treadmill",
+    "elliptical",
+    "stair_climber"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

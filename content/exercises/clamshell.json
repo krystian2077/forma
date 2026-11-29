@@ -1,0 +1,45 @@
+{
+  "base_key": "clamshell",
+  "name_pl": "Muszelki",
+  "name_en": "Clamshell",
+  "aliases": [
+    "muszelki",
+    "clamshell"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "guma mini band",
+  "primary_muscles": [
+    "abductors"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "reps_only",
+  "popularity": 50,
+  "technique_pl": {
+    "start": "Połóż się na boku z ugiętymi kolanami i gumą nad nimi.",
+    "steps": [
+      "Unieś górne kolano.",
+      "Trzymaj stopy razem.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Obracanie tułowia",
+      "Zbyt szybki ruch"
+    ]
+  },
+  "substitutes": [
+    "band_lateral_walk",
+    "hip_abduction",
+    "cable_hip_abduction"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

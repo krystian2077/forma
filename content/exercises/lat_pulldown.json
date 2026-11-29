@@ -1,0 +1,52 @@
+{
+  "base_key": "lat_pulldown",
+  "name_pl": "Ściąganie drążka (lat pulldown)",
+  "name_en": "Lat pulldown",
+  "aliases": [
+    "lat pulldown",
+    "ściąganie drążka",
+    "ściąganie drążka wyciągu górnego",
+    "przyciąganie drążka do klatki",
+    "pulldown"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg górny",
+  "primary_muscles": [
+    "lats"
+  ],
+  "secondary_muscles": [
+    "biceps",
+    "upper_back",
+    "shoulders_rear"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 98,
+  "technique_pl": {
+    "start": "Usiądź, zablokuj uda pod wałkami i chwyć drążek szerzej niż barki.",
+    "steps": [
+      "Ściągnij łopatki w dół i lekko odchyl tułów.",
+      "Przyciągnij drążek do górnej części klatki, prowadząc łokcie w dół.",
+      "Zatrzymaj ruch na chwilę, gdy plecy są napięte.",
+      "Wracaj powoli do pełnego wyprostu ramion."
+    ],
+    "mistakes": [
+      "Ciągnięcie drążka za kark",
+      "Bujanie tułowiem",
+      "Skracanie ruchu na górze"
+    ]
+  },
+  "substitutes": [
+    "pull_up_assisted",
+    "single_arm_lat_pulldown",
+    "straight_arm_pulldown"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

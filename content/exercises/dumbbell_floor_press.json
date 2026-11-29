@@ -1,0 +1,46 @@
+{
+  "base_key": "dumbbell_floor_press",
+  "name_pl": "Wyciskanie hantli z podłogi",
+  "name_en": "Dumbbell floor press",
+  "aliases": [
+    "floor press",
+    "wyciskanie z podłogi"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 68,
+  "technique_pl": {
+    "start": "Połóż się na podłodze z hantlami nad klatką.",
+    "steps": [
+      "Opuść ręce, aż łokcie dotkną podłogi.",
+      "Zatrzymaj.",
+      "Wypchnij w górę."
+    ],
+    "mistakes": [
+      "Uderzanie łokciami",
+      "Łokcie na boki"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_bench_press",
+    "incline_dumbbell_press",
+    "bench_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

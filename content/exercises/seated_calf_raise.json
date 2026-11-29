@@ -1,0 +1,43 @@
+{
+  "base_key": "seated_calf_raise",
+  "name_pl": "Wspięcia na palce siedząc",
+  "name_en": "Seated calf raise",
+  "aliases": [
+    "łydki siedząc",
+    "seated calf"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "calves"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 76,
+  "technique_pl": {
+    "start": "Usiądź z poduszką na udach, przednie części stóp na podeście.",
+    "steps": [
+      "Opuść pięty.",
+      "Wspnij się na palce.",
+      "Zatrzymaj i opuść."
+    ],
+    "mistakes": [
+      "Odbijanie",
+      "Skracanie ruchu"
+    ]
+  },
+  "substitutes": [
+    "standing_calf_raise",
+    "leg_press_calf_raise",
+    "dumbbell_calf_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

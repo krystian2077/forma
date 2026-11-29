@@ -1,0 +1,50 @@
+{
+  "base_key": "leg_press",
+  "name_pl": "Wypychanie nogami na suwnicy (leg press)",
+  "name_en": "Leg press",
+  "aliases": [
+    "leg press",
+    "suwnica",
+    "prasa",
+    "wypychanie nogami"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "suwnica",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors",
+    "hamstrings"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 97,
+  "technique_pl": {
+    "start": "Usiądź z plecami i biodrami przy oparciu, stopy ustaw na platformie na szerokość bioder.",
+    "steps": [
+      "Odblokuj platformę i ugnij kolana w kierunku palców stóp.",
+      "Opuszczaj, dopóki biodra nie odrywają się od oparcia.",
+      "Wypchnij platformę całymi stopami, zostawiając lekko ugięte kolana."
+    ],
+    "mistakes": [
+      "Odrywanie bioder od siedziska",
+      "Schodzenie kolan do środka",
+      "Blokowanie kolan w wyproście"
+    ]
+  },
+  "substitutes": [
+    "hack_squat",
+    "goblet_squat",
+    "back_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,46 @@
+{
+  "base_key": "jump_rope",
+  "name_pl": "Skakanka",
+  "name_en": "Jump rope",
+  "aliases": [
+    "skakanka",
+    "skakanie"
+  ],
+  "equipment": "other",
+  "equipment_detail_pl": "skakanka",
+  "primary_muscles": [
+    "calves"
+  ],
+  "secondary_muscles": [
+    "quads",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "time",
+  "popularity": 66,
+  "technique_pl": {
+    "start": "Stań prosto, łokcie blisko ciała, skakanka za piętami.",
+    "steps": [
+      "Kręć nadgarstkami.",
+      "Skacz nisko na przedniej części stóp.",
+      "Ląduj miękko."
+    ],
+    "mistakes": [
+      "Zbyt wysokie skoki",
+      "Kręcenie całymi ramionami"
+    ]
+  },
+  "substitutes": [
+    "standing_calf_raise",
+    "seated_calf_raise",
+    "leg_press_calf_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

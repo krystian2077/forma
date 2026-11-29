@@ -1,0 +1,47 @@
+{
+  "base_key": "stair_climber",
+  "name_pl": "Schody (stepper)",
+  "name_en": "Stair climber",
+  "aliases": [
+    "schody",
+    "stepper",
+    "stairmaster"
+  ],
+  "equipment": "cardio_machine",
+  "equipment_detail_pl": "schody",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "quads",
+    "calves"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "cardio",
+  "popularity": 76,
+  "technique_pl": {
+    "start": "Wejdź na stopnie i chwyć lekko poręcze.",
+    "steps": [
+      "Wchodź całą stopą.",
+      "Trzymaj tułów prosto.",
+      "Zwalniaj stopniowo."
+    ],
+    "mistakes": [
+      "Wieszanie się na poręczach",
+      "Krótkie kroki"
+    ]
+  },
+  "substitutes": [
+    "treadmill",
+    "stationary_bike",
+    "elliptical"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

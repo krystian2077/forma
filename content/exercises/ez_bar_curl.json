@@ -1,0 +1,49 @@
+{
+  "base_key": "ez_bar_curl",
+  "name_pl": "Uginanie ramion sztangą łamaną",
+  "name_en": "EZ-bar curl",
+  "aliases": [
+    "biceps uginanie",
+    "uginanie ramion",
+    "uginanie sztangi łamanej",
+    "biceps sztanga łamana",
+    "ez curl"
+  ],
+  "equipment": "ez_bar",
+  "equipment_detail_pl": "sztanga łamana",
+  "primary_muscles": [
+    "biceps"
+  ],
+  "secondary_muscles": [
+    "forearms"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 93,
+  "technique_pl": {
+    "start": "Stań prosto, chwyć sztangę łamaną podchwytem na skośnych odcinkach, łokcie trzymaj przy tułowiu.",
+    "steps": [
+      "Ugnij łokcie i unieś sztangę w stronę barków.",
+      "Napnij biceps na górze, nie wysuwając łokci do przodu.",
+      "Opuszczaj sztangę powoli do prawie pełnego wyprostu."
+    ],
+    "mistakes": [
+      "Bujanie biodrami",
+      "Odrywanie łokci od tułowia",
+      "Opuszczanie ciężaru bez kontroli"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_curl",
+    "cable_curl",
+    "hammer_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

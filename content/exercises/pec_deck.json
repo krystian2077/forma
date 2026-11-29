@@ -1,0 +1,47 @@
+{
+  "base_key": "pec_deck",
+  "name_pl": "Rozpiętki na maszynie (butterfly)",
+  "name_en": "Pec deck",
+  "aliases": [
+    "butterfly",
+    "motylek",
+    "pec deck",
+    "rozpiętki maszyna"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna butterfly",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 86,
+  "technique_pl": {
+    "start": "Usiądź z plecami przy oparciu, łokcie na wysokości klatki.",
+    "steps": [
+      "Złącz ramiona przed sobą.",
+      "Napnij klatkę.",
+      "Wracaj powoli do rozciągnięcia."
+    ],
+    "mistakes": [
+      "Unoszenie barków",
+      "Zbyt duży zakres w tył"
+    ]
+  },
+  "substitutes": [
+    "cable_fly",
+    "dumbbell_fly",
+    "low_cable_fly"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

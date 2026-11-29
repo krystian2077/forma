@@ -1,0 +1,44 @@
+{
+  "base_key": "copenhagen_plank",
+  "name_pl": "Deska kopenhaska",
+  "name_en": "Copenhagen plank",
+  "aliases": [
+    "kopenhaska",
+    "copenhagen"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "ławka",
+  "primary_muscles": [
+    "adductors"
+  ],
+  "secondary_muscles": [
+    "obliques"
+  ],
+  "mechanic": "isolation",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "time",
+  "popularity": 44,
+  "technique_pl": {
+    "start": "Podeprzyj się bokiem na przedramieniu, górną nogę oprzyj o ławkę.",
+    "steps": [
+      "Unieś biodra.",
+      "Ustaw ciało w linii.",
+      "Trzymaj do końca czasu."
+    ],
+    "mistakes": [
+      "Opadanie bioder",
+      "Skręcanie tułowia"
+    ]
+  },
+  "substitutes": [
+    "hip_adduction",
+    "cable_hip_adduction"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

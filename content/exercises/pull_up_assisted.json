@@ -1,0 +1,47 @@
+{
+  "base_key": "pull_up_assisted",
+  "name_pl": "Podciąganie z odciążeniem",
+  "name_en": "Assisted pull-up",
+  "aliases": [
+    "podciąganie na maszynie",
+    "podciąganie z gumą",
+    "assisted pull up"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna z przeciwwagą",
+  "primary_muscles": [
+    "lats"
+  ],
+  "secondary_muscles": [
+    "biceps",
+    "upper_back"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "bodyweight",
+  "popularity": 84,
+  "technique_pl": {
+    "start": "Ustaw odciążenie, uklęknij na platformie i chwyć uchwyty szerzej niż barki.",
+    "steps": [
+      "Ściągnij łopatki w dół.",
+      "Podciągnij się do brody nad uchwytami.",
+      "Opuść się pod kontrolą."
+    ],
+    "mistakes": [
+      "Zbyt duże odciążenie",
+      "Odbijanie się od dołu"
+    ]
+  },
+  "substitutes": [
+    "lat_pulldown",
+    "pull_up",
+    "chin_up"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}
