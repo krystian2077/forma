@@ -3,21 +3,12 @@ from datetime import datetime
 from typing import Annotated
 
 from ninja import Schema
-from pydantic import AfterValidator, ConfigDict, Field
+from pydantic import Field
 
+from apps.common.fields import Text
+from apps.common.schemas import StrictSchema
 
-def _storable(value: str) -> str:
-    if "\x00" in value:  # PostgreSQL cannot store it.
-        raise ValueError("NUL character")
-    return value
-
-
-Text = Annotated[str, AfterValidator(_storable)]
 Token = Annotated[str, Field(min_length=1, max_length=8192)]
-
-
-class StrictSchema(Schema):
-    model_config = ConfigDict(extra="forbid")
 
 
 class AppleSignInIn(StrictSchema):

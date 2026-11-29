@@ -17,7 +17,7 @@ user_limit = UserThrottle("120/m")
 
 @router.post(
     "/auth/apple",
-    response={200: SignInOut, **errors(401, 422, 429, 503)},
+    response={200: SignInOut, **errors(400, 401, 413, 422, 429, 503)},
     operation_id="signInWithApple",
     throttle=sign_in_limit,
 )
@@ -33,7 +33,7 @@ def sign_in_with_apple(request: HttpRequest, body: AppleSignInIn) -> SignInOut:
 
 @router.post(
     "/auth/refresh",
-    response={200: TokensOut, **errors(401, 422, 429)},
+    response={200: TokensOut, **errors(400, 401, 413, 422, 429)},
     operation_id="refreshTokens",
     throttle=sign_in_limit,
 )

@@ -29,3 +29,11 @@ venv/
 
 .DS_Store
 .claude/settings.local.json
+
+backend/.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.import_linter_cache/
+.hypothesis/
+.coverage
+backend/staticfiles/

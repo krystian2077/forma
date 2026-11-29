@@ -1,4 +1,5 @@
 import logging
+import uuid
 from dataclasses import dataclass
 from http import HTTPStatus
 
@@ -147,6 +148,11 @@ def _take(current: RefreshToken) -> bool:
 def _revoke(device: Device) -> None:
     device.revoked_at = timezone.now()
     device.save(update_fields=["revoked_at"])
+
+
+def lock_user(user_id: uuid.UUID) -> bool:
+    """Serializes writes of one person until the end of the transaction. False if they are gone."""
+    return User.objects.select_for_update(no_key=True).filter(id=user_id).exists()
 
 
 def sign_out(auth: Auth) -> None:

@@ -25,9 +25,10 @@ extend-exclude = ["tests/architecture_fixtures"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "DJ", "PT", "RUF", "N", "S", "C90", "ARG", "DTZ", "T20", "PTH"]
-ignore = ["RUF012"]
+ignore = ["RUF001", "RUF012"]
 
 [tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]
 "**/tests/**" = ["S101", "S105", "S106", "ARG"]
 "conftest.py" = ["S101", "S105", "S106", "ARG"]
 # Ninja requires a parameter named exactly "request".
@@ -73,13 +74,13 @@ include_external_packages = true
 id = "apps"
 name = "Applications depend downwards"
 type = "layers"
-layers = ["config", "apps.sync", "apps.training : apps.sharing", "apps.accounts : apps.content", "apps.common"]
+layers = ["config", "apps.sync", "apps.training | apps.sharing | apps.content", "apps.accounts", "apps.common"]
 
 [[tool.importlinter.contracts]]
 id = "layers"
 name = "api -> services -> selectors -> models"
 type = "layers"
-layers = ["(api)", "(services)", "(selectors)", "(models)"]
+layers = ["(admin) : (api)", "(services)", "(selectors)", "(models)"]
 containers = ["apps.accounts", "apps.training", "apps.sync", "apps.content", "apps.sharing"]
 
 [[tool.importlinter.contracts]]
