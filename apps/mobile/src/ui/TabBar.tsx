@@ -148,12 +148,18 @@ const useStyles = makeStyles(({ colors }) => ({
     padding: spacing.x6,
     borderRadius: radius.tabBar,
     borderCurve: 'continuous',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.tabBarBorder,
-    boxShadow: `${dropShadow(effects.tabBarShadow, colors.tabBarShadow)}, ${topHighlight(colors.tabBarHighlight)}`,
+    boxShadow: dropShadow(effects.tabBarShadow, colors.tabBarShadow),
   },
   clip: { overflow: 'hidden', borderRadius: radius.tabBar, borderCurve: 'continuous' },
-  tint: { backgroundColor: colors.tabBar },
+  // The edge belongs to the top layer: on the container the blur would paint over it.
+  tint: {
+    backgroundColor: colors.tabBar,
+    borderRadius: radius.tabBar,
+    borderCurve: 'continuous',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.tabBarBorder,
+    boxShadow: topHighlight(colors.tabBarHighlight),
+  },
   highlight: {
     position: 'absolute',
     left: 0,

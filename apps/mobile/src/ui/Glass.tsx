@@ -18,10 +18,10 @@ export function Glass({ cornerRadius, children, style }: GlassProps) {
   const styles = useStyles();
   const shape: ViewStyle = { borderRadius: cornerRadius, borderCurve: 'continuous' };
   return (
-    <View style={[styles.glass, shape, style]}>
+    <View style={[shape, style]}>
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, shape, styles.clip]}>
         <BlurView tint={scheme} intensity={effects.blur.glass} style={StyleSheet.absoluteFill} />
-        <View style={[StyleSheet.absoluteFill, styles.tint]} />
+        <View style={[StyleSheet.absoluteFill, shape, styles.tint]} />
       </View>
       {children}
     </View>
@@ -29,11 +29,12 @@ export function Glass({ cornerRadius, children, style }: GlassProps) {
 }
 
 const useStyles = makeStyles(({ colors }) => ({
-  glass: {
+  clip: { overflow: 'hidden' },
+  // The edge belongs to the top layer: on the container the blur would paint over it.
+  tint: {
+    backgroundColor: colors.glass,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.glassBorder,
     boxShadow: topHighlight(colors.glassHighlight),
   },
-  clip: { overflow: 'hidden' },
-  tint: { backgroundColor: colors.glass },
 }));

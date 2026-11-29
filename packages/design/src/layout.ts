@@ -20,9 +20,9 @@ export const spacing = {
 
 export const layout = {
   screenMargin: 20,
-  /** Added to the safe area (54 pt in the mockup): content starts at 62 and 52. */
-  tabScreenTopInset: 8,
-  pushScreenTopInset: -2,
+  /** Added to the safe area, 62 pt on the 402×874 reference iPhone: content starts at 62 and 52. */
+  tabScreenTopInset: 0,
+  pushScreenTopInset: -10,
   titleInset: 4,
   settingsLabelInset: 16,
   tabScreenBottomPadding: 120,
