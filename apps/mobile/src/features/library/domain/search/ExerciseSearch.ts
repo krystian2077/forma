@@ -1,6 +1,6 @@
 import type { Exercise } from '../Exercise';
 import { compact, normalize } from './normalize';
-import { distance, overlap, trigrams } from './similarity';
+import { isWithin, overlap, trigrams } from './similarity';
 
 interface Term {
   readonly text: string;
@@ -37,26 +37,48 @@ const allowedTypos = (word: string): number => {
   return word.length < SHORTEST_FOR_TWO_TYPOS ? 1 : 2;
 };
 
-const isNear = (typed: string, word: string): boolean => {
-  const allowed = allowedTypos(typed);
-  // Two words of very different lengths cannot be near: skip the expensive comparison.
-  if (Math.abs(typed.length - word.length) > allowed) return false;
-  return distance(typed, word) <= allowed;
-};
+type Near = (typed: string, word: string) => boolean;
 
-const everyWord = (query: Term, term: Term, matches: (typed: string, word: string) => boolean) =>
+/** Names repeat the same words ("wyciskanie"), so each pair is compared once per query. */
+function createMemory(): Near {
+  const answers = new Map<string, boolean>();
+  return (typed, word) => {
+    const limit = allowedTypos(typed);
+    // Most words differ too much in length to be worth remembering.
+    if (Math.abs(typed.length - word.length) > limit) return false;
+    const pair = `${typed} ${word}`;
+    const known = answers.get(pair);
+    if (known !== undefined) return known;
+    const answer = isWithin(typed, word, limit);
+    answers.set(pair, answer);
+    return answer;
+  };
+}
+
+const everyWord = (query: Term, term: Term, matches: Near) =>
   query.words.every((typed) => term.words.some((word) => matches(typed, word)));
 
-function scoreTerm(query: Term, term: Term): number {
+const startsWith: Near = (typed, word) => word.startsWith(typed);
+
+function scoreLiteral(query: Term, term: Term): number {
   if (term.text === query.text) return EXACT;
   if (term.text.startsWith(query.text)) return STARTS;
-  if (everyWord(query, term, (typed, word) => word.startsWith(typed))) return ALL_WORDS;
-  if (term.compact.includes(query.compact)) return INSIDE;
-  if (isNear(query.compact, term.compact)) return TYPO;
-  if (everyWord(query, term, (typed, word) => word.startsWith(typed) || isNear(typed, word)))
+  if (everyWord(query, term, startsWith)) return ALL_WORDS;
+  return term.compact.includes(query.compact) ? INSIDE : 0;
+}
+
+function scoreTypos(query: Term, term: Term, near: Near): number {
+  if (near(query.compact, term.compact)) return TYPO;
+  if (everyWord(query, term, (typed, word) => startsWith(typed, word) || near(typed, word)))
     return TYPO;
   const similarity = overlap(query.trigrams, term.trigrams);
   return similarity >= SIMILAR_ENOUGH ? SIMILAR + similarity * 100 : 0;
+}
+
+/** Typos are looked for only where nothing matches as it is written. */
+function scoreEntry(query: Term, terms: readonly Term[], near: Near): number {
+  const literal = Math.max(...terms.map((term) => scoreLiteral(query, term)));
+  return literal > 0 ? literal : Math.max(...terms.map((term) => scoreTypos(query, term, near)));
 }
 
 /** Prepared once for the whole library, so a keystroke costs only comparisons. */
@@ -73,9 +95,10 @@ export class ExerciseSearch {
   /** The best first. An empty query lists everything, the most popular first. */
   find(text: string): readonly Exercise[] {
     const query = toTerm(text);
+    const near = createMemory();
     const scored = this.entries.map(({ exercise, terms }) => ({
       exercise,
-      score: Math.max(...terms.map((term) => scoreTerm(query, term))),
+      score: scoreEntry(query, terms, near),
     }));
     return scored
       .filter(({ score }) => score > 0)

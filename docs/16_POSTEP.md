@@ -65,7 +65,7 @@ _(wpisuj tutaj, z datą)_
 
 **Odstępstwa:** testy powstały razem z kodem (docs/17 §8). Odrzucone jedno ćwiczenie: unoszenie palców stóp trenuje piszczel, którego nie ma na liście mięśni.
 
-**Scenariusz na iPhonie:** galeria → „Mapa mięśni”: przewiń chipy, obejrzyj 120, 70 i 40 pt. „Ćwiczenia”: wpisz `latpuldown`, `wycisk na barki`, `pszysiad`; pod polem jest czas (budżet 8 ms). Zabij apkę, włącz tryb samolotowy przed otwarciem galerii: ćwiczenia są. Seria testowa z Sesji 3 ma zostać po migracji.
+**Scenariusz na iPhonie:** galeria → „Mapa mięśni”: przewiń chipy, obejrzyj 120, 70 i 40 pt. „Ćwiczenia”: wpisz `latpuldown`, `wycisk na barki`, `pszysiad`; pod polem jest czas (budżet 8 ms; na komputerze w Jest 4–5 ms, przed przyspieszeniem 16–23 ms). Zabij apkę, włącz tryb samolotowy przed otwarciem galerii: ćwiczenia są. Seria testowa z Sesji 3 ma zostać po migracji.
 
 **Nowy build EAS:** niepotrzebny (`react-native-svg` jest w Expo Go).
 

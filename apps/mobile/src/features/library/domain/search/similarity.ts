@@ -1,33 +1,33 @@
-interface Rows {
-  readonly beforeLast: readonly number[];
-  readonly last: readonly number[];
-}
+const FAR = 1_000;
 
-const at = (row: readonly number[], index: number): number => row[index] ?? Infinity;
+const get = (row: readonly number[], index: number): number => row[index] ?? FAR;
 
-function nextRow(a: string, b: string, { beforeLast, last }: Rows): number[] {
-  const i = at(last, 0) + 1;
-  const row = [i];
-  for (let j = 1; j <= b.length; j += 1) {
-    const isSame = a[i - 1] === b[j - 1];
-    const isSwap = a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1];
-    const replaced = at(last, j - 1) + (isSame ? 0 : 1);
-    const swapped = isSwap ? at(beforeLast, j - 2) + 1 : Infinity;
-    row.push(Math.min(replaced, swapped, at(last, j) + 1, at(row, j - 1) + 1));
+const areSwapped = (a: string, b: string, [i, j]: readonly [number, number]): boolean =>
+  i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1];
+
+/**
+ * Whether at most `limit` letters have to change; a swap of neighbors is one change, as in typing.
+ * Only the cells near the diagonal are computed, and it gives up at the first hopeless row.
+ */
+export function isWithin(a: string, b: string, limit: number): boolean {
+  if (Math.abs(a.length - b.length) > limit) return false;
+  let beforeLast: number[] = [];
+  let last: number[] = Array.from({ length: Math.min(b.length, limit) + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i += 1) {
+    const row: number[] = i <= limit ? [i] : [];
+    let best = get(row, 0);
+    for (let j = Math.max(1, i - limit); j <= Math.min(b.length, i + limit); j += 1) {
+      const same = get(last, j - 1) + (a[i - 1] === b[j - 1] ? 0 : 1);
+      const swap = areSwapped(a, b, [i, j]) ? get(beforeLast, j - 2) + 1 : FAR;
+      const cost = Math.min(same, swap, get(last, j) + 1, get(row, j - 1) + 1);
+      row[j] = cost;
+      best = Math.min(best, cost);
+    }
+    if (best > limit) return false;
+    beforeLast = last;
+    last = row;
   }
-  return row;
-}
-
-/** How many letters have to change; a swap of neighbors is one change, as in typing. */
-export function distance(a: string, b: string): number {
-  let rows: Rows = {
-    beforeLast: [],
-    last: Array.from({ length: b.length + 1 }, (_, index) => index),
-  };
-  for (let i = 0; i < a.length; i += 1) {
-    rows = { beforeLast: rows.last, last: nextRow(a, b, rows) };
-  }
-  return at(rows.last, b.length);
+  return get(last, b.length) <= limit;
 }
 
 export function trigrams(text: string): ReadonlySet<string> {

@@ -2,7 +2,8 @@ import { bundledExercises } from '../testing/bundledExercises';
 import type { Exercise } from '../domain/Exercise';
 import { ExerciseSearch } from '../domain/search/ExerciseSearch';
 import { compact, normalize } from '../domain/search/normalize';
-import { distance, overlap, trigrams } from '../domain/search/similarity';
+import * as similarity from '../domain/search/similarity';
+import { isWithin, overlap, trigrams } from '../domain/search/similarity';
 
 const exercises = bundledExercises();
 const search = new ExerciseSearch(exercises);
@@ -22,7 +23,7 @@ describe('normalize', () => {
   it('can drop the spaces', () => expect(compact('lat pull down')).toBe('latpulldown'));
 });
 
-describe('distance', () => {
+describe('isWithin', () => {
   it.each([
     ['', 'abc', 3],
     ['abc', 'abc', 0],
@@ -31,8 +32,14 @@ describe('distance', () => {
     ['kot', 'pies', 4],
     ['ca', 'abc', 3],
   ])('%s → %s is %s', (a, b, expected) => {
-    expect(distance(a, b)).toBe(expected);
-    expect(distance(b, a)).toBe(expected);
+    for (const [one, two] of [
+      [a, b],
+      [b, a],
+    ] as const) {
+      expect(isWithin(one, two, expected)).toBe(true);
+      expect(isWithin(one, two, expected + 1)).toBe(true);
+      expect(isWithin(one, two, expected - 1)).toBe(false);
+    }
   });
 });
 
@@ -99,11 +106,16 @@ describe('searching the real library', () => {
     }
   });
 
-  it('answers quickly', () => {
-    const started = performance.now();
-    for (let i = 0; i < 20; i += 1) search.find('wyciskaine hantli na skosei');
-    // The budget of a frame is 8 ms on the phone; this only guards against disasters.
-    expect((performance.now() - started) / 20).toBeLessThan(30);
+  // A clock would measure the machine, so the work is counted instead.
+  it('compares each pair of words once and only where nothing matches literally', () => {
+    const compare = jest.spyOn(similarity, 'isWithin');
+    search.find('wyciskaine hantli na skosei');
+    const pairs = compare.mock.calls.map(([typed, word]) => `${typed} ${word}`);
+    expect(new Set(pairs).size).toBe(pairs.length);
+    compare.mockClear();
+    new ExerciseSearch(exercises.filter(({ key }) => key === 'lat_pulldown')).find('lat');
+    expect(compare).not.toHaveBeenCalled();
+    compare.mockRestore();
   });
 });
 
