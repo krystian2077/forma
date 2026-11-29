@@ -20,6 +20,7 @@ module.exports = {
   ],
   coverageThreshold: {
     './src/core/domain/': { lines: 95, branches: 95, functions: 95, statements: 95 },
+    './src/features/history/domain/': { lines: 95, branches: 95, functions: 95 },
     './src/features/workout/domain/': { lines: 95, branches: 95, functions: 95 },
     './src/features/sync/application/': { lines: 90, branches: 90, functions: 90 },
     './src/features/account/application/': { lines: 90, branches: 90, functions: 90 },

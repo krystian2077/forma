@@ -50,6 +50,18 @@ describe('LocalDate', () => {
     expect(date('2026-11-30').daysUntil(date('2026-11-23'))).toBe(-7);
   });
 
+  it.each([
+    ['2026-11-30', 1, '2026-12-30'],
+    ['2026-11-30', 3, '2027-02-28'],
+    ['2028-01-31', 1, '2028-02-29'],
+    ['2026-12-01', 1, '2027-01-01'],
+    ['2026-01-15', -1, '2025-12-15'],
+    ['2026-05-31', 12, '2027-05-31'],
+  ])('%s and %i months is %s', (from, months, to) => {
+    expect(date(from).plusMonths(months).toString()).toBe(to);
+    expect(date(from).year).toBe(Number(from.slice(0, 4)));
+  });
+
   it('compares and equals by value', () => {
     expect(date('2026-01-01').isBefore(date('2026-01-02'))).toBe(true);
     expect(date('2026-01-02').isBefore(date('2026-01-02'))).toBe(false);

@@ -235,9 +235,12 @@ export class WorkoutStore {
 
   private end(status: 'finished' | 'discarded'): void {
     if (!this.running) return;
-    this.deps.repository.close(this.running.workout.id, status, this.deps.clock.now());
+    const { id } = this.running.workout;
+    this.deps.repository.close(id, status, this.deps.clock.now());
     this.running = null;
     this.undoable = null;
+    // Before the screens hear of it: what they show next is already counted.
+    if (status === 'finished') this.deps.onFinished?.(id);
     this.announce();
   }
 

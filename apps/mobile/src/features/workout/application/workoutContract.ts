@@ -1,6 +1,7 @@
 import type { Clock } from '@/core/application/Clock';
 import type { IdGenerator } from '@/core/application/IdGenerator';
 
+import type { SessionId } from '../domain/Session';
 import type { StoredSet, WorkoutRepository } from './workout';
 
 export type PrimaryResult =
@@ -13,6 +14,8 @@ export interface WorkoutDependencies {
   readonly ids: IdGenerator;
   /** Runs later, after the frame that answers the touch. */
   readonly defer: (work: () => void) => void;
+  /** The workout is stored as finished. */
+  readonly onFinished?: (id: SessionId) => void;
 }
 
 /** A set was done; what reacts to it (the rest timer) does not have to watch every change. */

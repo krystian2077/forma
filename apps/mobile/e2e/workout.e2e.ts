@@ -1,13 +1,13 @@
 import { createApi } from '@forma/api';
 
-import { openAccountScope } from '@/composition/AccountScope';
+import { openAccountScope, type AccountScope } from '@/composition/AccountScope';
 import { ok } from '@/core/domain/Result';
 import { AuthSession, createApiAccountGateway, createSignIn } from '@/features/account';
 import { createFakeStore } from '@/features/account/testing/fakes';
 import type { WorkoutStore } from '@/features/workout';
 import type { Key } from '@/features/workout/domain/setDraft';
 import type { PlannedDay } from '@/features/workout/domain/overview';
-import { sessions, sets } from '@/platform/db/schema/training';
+import { badges, sessions, sets } from '@/platform/db/schema/training';
 import { outbox } from '@/platform/db/schema/sync';
 import { createLocalDatabase } from '@/platform/db/testing/createTestDatabase';
 import { phoneTimers } from '@/platform/timers/phoneTimers';
@@ -126,6 +126,9 @@ function doEverything(store: WorkoutStore): void {
   }
 }
 
+const recordsOfAll = ({ history }: AccountScope, session = '') =>
+  history.repository.exercisesOf(session).map(({ exerciseId }) => history.records.of(exerciseId));
+
 describe('a whole workout', () => {
   // A failed test leaves apps that would try to reach the server for ever.
   afterEach(() => running.forEach((kill) => kill()));
@@ -163,19 +166,34 @@ describe('a whole workout', () => {
     expect(storedSets().some(({ side }) => side === 'left')).toBe(true);
     expect(total).toBeGreaterThan(0);
 
+    const kindsOf = ({ db }: Awaited<ReturnType<typeof createPhone>>) =>
+      db
+        .select()
+        .from(badges)
+        .all()
+        .map(({ kind, level }) => `${kind} ${level}`)
+        .sort();
+    const [session] = app.history.repository.workouts();
+    expect(kindsOf(phone)).toContain('start null');
+    expect(recordsOfAll(app, session?.id).every(({ events }) => events.length === 0)).toBe(true);
+
     phone.setOnline(true);
     app.start();
     await until(() => phone.db.select().from(outbox).all().length === 0);
     await until(() => storedSets().every(({ version }) => version > 0));
     // Read after the server gave every row its version.
     const stored = storedSets();
-    app.close();
 
     const second = await createPhone();
     const tablet = second.launch();
     tablet.start();
     await until(() => tablet.agenda.get().sessions.length === 1);
+    // Records do not travel: the second phone counts them from the same sets.
+    await tablet.history.records.refresh();
+    expect(recordsOfAll(tablet, session?.id)).toEqual(recordsOfAll(app, session?.id));
+    expect(kindsOf(second)).toEqual(kindsOf(phone));
     tablet.close();
+    app.close();
     const byId = (rows: typeof stored) => [...rows].sort((a, b) => (a.id < b.id ? -1 : 1));
     expect(byId(second.db.select().from(sets).all())).toEqual(byId(stored));
     expect(totalOf(second)).toBe(total);

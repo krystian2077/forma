@@ -12,3 +12,5 @@ export { useWorkout, useWorkoutStore, WorkoutProvider } from './presentation/Wor
 export { WorkoutScreen } from './presentation/WorkoutScreen';
 export { FinishSheet, MenuSheet, SwapSheet, TechniqueSheet } from './presentation/WorkoutSheets';
 export { NoPlanScreen } from './presentation/NoPlanScreen';
+export { overviewOf, type PlannedDay } from './domain/overview';
+export { describeExercise } from './infrastructure/exercisePlans';

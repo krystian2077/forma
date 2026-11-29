@@ -12,7 +12,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 3 | Dane w apce, logowanie, rejestry | 🟡 kod gotowy; czeka: sprawdzenie na iPhonie (lista we wpisie) |
 | 4 | Treści: ćwiczenia, mapa mięśni, plany | 🟡 kod gotowy; czeka: ocena na iPhonie, przegląd opisów przez trenera |
 | 5 | Trening (rdzeń) | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
-| 6 | Podsumowanie i Historia | ⬜ |
+| 6 | Podsumowanie i Historia | 🟡 część 1 z 3 (silnik); ekrany w częściach 2 i 3 |
 | 7 | Plan i biblioteka | ⬜ |
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | ⬜ |
 | 9 | Personalizacja i typy serii | ⬜ |
@@ -58,6 +58,17 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 29.11.2026 — Sesja 6, część 1: rekordy, porównania, odznaki
+**Zrobione:** rekordy (ciężar, powtórzenia, L/P), porównanie z poprzednim treningiem, „3 × 12”, „najmocniejsza od N tygodni”, 10 rodzajów odznak, lokalna tabela rekordów (migracja 0003), przeliczanie po zakończeniu, pobraniu zmian i starcie. Ekranów jeszcze nie ma.
+
+**Sprawdzone:** ok. 200 testów silnika, w tym losowe historie (krok po kroku = od zera), 82 celowe mutacje (pierwsze przebiegi przepuściły 17; po testach i dwóch uproszczeniach wszystkie wykryte), E2E na żywym Django: drugi telefon liczy te same rekordy i ma te same odznaki. Mutacje znalazły błąd: odświeżenie wywołane ze środka odświeżania uruchamiało drugie równolegle. Pomiar na komputerze, 3 lata i 11,7 tys. serii: od zera 70 ms w kawałkach, po treningu 7 ms, podsumowanie 16 ms.
+**Nie sprawdzone:** cokolwiek na iPhonie, w tym migracja bazy do wersji 4 i czasy.
+
+**Do zrozumienia:**
+- **Odcisk zamiast oznaczania zmian.** Nie trzeba pamiętać o każdej drodze, którą zmienia się seria; wystarczy porównać dwie liczby.
+- **Idempotencja.** Przyznanie odznaki dwa razy nic nie zmienia, więc po zabiciu apki wystarczy przyznać jeszcze raz.
+- **Funkcjonalności się nie znają.** Historia nie importuje treningu; łączy je `composition/createHistory.ts`.
 
 ### 29.11.2026 — Sesja 5, część 2: ekrany treningu
 **Zrobione:** Main, Wybór, Seria z L/P, menu, zamiana, technika, zakończenie, moduły „Szybkie powtórzenie”, „Ustawienie maszyny” i „Timer przerwy” jako wtyczki, animacje serii i ✓, wibracje, VoiceOver, niewygaszany ekran (ADR 0042). Przykładowy plan jest na lokalnym koncie.
