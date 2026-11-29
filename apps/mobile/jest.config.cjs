@@ -8,6 +8,7 @@ const transformIgnorePatterns = [packages.replace('(?!', '(?!uuid/|'), ...otherP
 module.exports = {
   preset: 'jest-expo/ios',
   setupFiles: ['<rootDir>/jest.setup.cjs'],
+  setupFilesAfterEnv: ['<rootDir>/jest.setupAfterEnv.cjs'],
   resolver: '<rootDir>/jest.resolver.cjs',
   transformIgnorePatterns,
   roots: ['<rootDir>/src', '<rootDir>/architecture'],

@@ -119,7 +119,7 @@ describe('the screen of a set', () => {
     const first = await show(world, <WorkoutScreen />, resting);
     await saveSet('45', '12');
     await act(async () => void world.store.finish());
-    expect(world.store.start('day')).toBe('Started');
+    await act(async () => void world.store.start('day'));
     await first.unmount();
     await show(world, <WorkoutScreen />, resting);
     expect(screen.queryByText('Pomiń', hidden)).toBeNull();

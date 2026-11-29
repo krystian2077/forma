@@ -74,7 +74,7 @@ function Week() {
       <SectionHeader title={t('summary.sections.week')} detail={detail} />
       <ListGroup>
         {rows.map((row) => (
-          <WeekRow key={row.name} row={row} />
+          <WeekRow key={row.exerciseId} row={row} />
         ))}
       </ListGroup>
     </View>

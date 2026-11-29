@@ -136,15 +136,15 @@ export function TechniqueSheet() {
           </View>
           <Text variant="paragraph">{exercise.technique.start}</Text>
           {exercise.technique.steps.map((step, index) => (
-            <Text key={step} variant="paragraph">
+            <Text key={index} variant="paragraph">
               {`${index + 1}. ${step}`}
             </Text>
           ))}
           <Text variant="subheadStrong" accessibilityRole="header">
             {t('workout.mistakes')}
           </Text>
-          {exercise.technique.mistakes.map((mistake) => (
-            <Text key={mistake} variant="paragraph" color="textSecondary">
+          {exercise.technique.mistakes.map((mistake, index) => (
+            <Text key={index} variant="paragraph" color="textSecondary">
               {`· ${mistake}`}
             </Text>
           ))}

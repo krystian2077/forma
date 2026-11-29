@@ -1,5 +1,8 @@
 import type { IsoWeekday, LocalDate } from '@/core/domain/LocalDate';
 
+/** Instead of a name the library does not know, or not yet. */
+export const UNKNOWN_EXERCISE = '–';
+
 export interface PlannedDay {
   readonly id: string;
   readonly name: string;

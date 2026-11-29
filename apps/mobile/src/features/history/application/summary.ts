@@ -12,11 +12,13 @@ import { recordsOf, type RecordEvent } from '../domain/records';
 import type { EarnedBadge, HistoryRepository, PastExercise, PastWorkout } from './ports';
 
 export interface SummaryRecord {
+  readonly exerciseId: string;
   readonly name: string;
   readonly event: RecordEvent;
 }
 
 export interface SummaryRow {
+  readonly exerciseId: string;
   readonly name: string;
   readonly comparison: Comparison;
 }
@@ -107,12 +109,14 @@ export function summaryOf(repository: HistoryRepository, id: string): Summary | 
     isFirst: earlier.length === 0,
     records: done.flatMap((exercise) => {
       const event = [...eventsIn(historyOf(exercise), workout)].sort(order)[0];
-      return event ? [{ name: exercise.name, event }] : [];
+      return event ? [{ exerciseId: exercise.exerciseId, name: exercise.name, event }] : [];
     }),
     comparedWith: previous?.date ?? null,
     rows: done.flatMap((exercise) => {
       const comparison = compare(exercise.sets, performances(setsBefore(exercise)));
-      return comparison ? [{ name: exercise.name, comparison }] : [];
+      return comparison
+        ? [{ exerciseId: exercise.exerciseId, name: exercise.name, comparison }]
+        : [];
     }),
     ready: done.flatMap(({ name, target, sets }) =>
       target && isReadyForMore(sets, target) ? [{ name, target }] : [],

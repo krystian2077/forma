@@ -163,6 +163,24 @@ describe('after a workout', () => {
     await screen.unmount();
   };
 
+  it('two exercises of the same name are two rows', async () => {
+    const same = ['a', 'b'].map((key) => ({ key, shortName: 'Wiosłowanie', sets: 1 }));
+    const world = setUp(same);
+    const both = (kg: string) => {
+      world.store.start('day');
+      world.save(kg, '10');
+      world.store.go(1);
+      world.save(kg, '10');
+    };
+    both('40');
+    world.store.finish();
+    world.advance(WEEK);
+    both('45');
+    await finishNow(world);
+    expect(screen.getAllByLabelText('Wiosłowanie, +5 kg')).toHaveLength(2);
+    expect(screen.getAllByLabelText('Wiosłowanie, 45 kg')).toHaveLength(2);
+  });
+
   it('does not compare with nothing', async () => {
     const world = setUp([{ key: 'pulldown' }]);
     await doFirst(world);
@@ -217,7 +235,7 @@ describe('after a workout', () => {
     const world = setUp();
     await show(world, <WorkoutRoute />);
     await act(async () => void world.store.start('day'));
-    world.save('45', '10');
+    await act(async () => void world.save('45', '10'));
     await act(async () => void world.store.finish());
     expect(screen.getByText('Pierwszy trening za Tobą')).toBeTruthy();
   });

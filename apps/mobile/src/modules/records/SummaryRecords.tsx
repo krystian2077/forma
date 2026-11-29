@@ -29,9 +29,9 @@ export function SummaryRecords() {
           {newRecords(count)}
         </Text>
       </View>
-      {records.map(({ name, event }) => (
+      {records.map(({ exerciseId, name, event }) => (
         <View
-          key={name}
+          key={exerciseId}
           accessible
           accessibilityLabel={`${name}, ${record(event)}`}
           style={styles.row}

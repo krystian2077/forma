@@ -26,7 +26,11 @@ describe('the summary', () => {
     const { comparedWith, rows } = summary('c');
     expect(comparedWith?.toString()).toBe('2026-11-16');
     expect(rows).toEqual([
-      { name: 'name of row', comparison: { kind: 'weight', difference: 2500 } },
+      {
+        exerciseId: 'row',
+        name: 'name of row',
+        comparison: { kind: 'weight', difference: 2500 },
+      },
     ]);
   });
 

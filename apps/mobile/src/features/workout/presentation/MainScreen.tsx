@@ -39,7 +39,7 @@ function ExerciseChips({ day }: { readonly day: PlannedDay }) {
   return (
     <View style={styles.chips} accessibilityElementsHidden>
       {chips(day.exercises).map((label, index) => (
-        <View key={label} style={styles.chip}>
+        <View key={index} style={styles.chip}>
           <Text variant="footnote" color={index < 2 ? 'textOnCardDim' : 'textSecondary'}>
             {label}
           </Text>

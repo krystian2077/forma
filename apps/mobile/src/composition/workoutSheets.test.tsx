@@ -1,8 +1,9 @@
+import { contentItems } from '@/platform/db/schema/content';
 import { act, screen } from '@testing-library/react-native';
 
 import { ChooseScreen, FinishSheet, MainScreen, MenuSheet, SwapSheet } from '@/features/workout';
 import { setUp, started } from '@/features/workout/testing/setUpWorkout';
-import { show, tap } from './testing/showWorkout';
+import { hidden, show, tap } from './testing/showWorkout';
 
 jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
 jest.mock('expo-crypto', () => ({}));
@@ -70,6 +71,21 @@ describe('the main screen', () => {
     await show(setUp(keys.map((key) => ({ key, shortName: key }))), <MainScreen />);
     expect(screen.getAllByText('a, b, c').length).toBeGreaterThan(0);
     expect(screen.getAllByText('+2').length).toBeGreaterThan(0);
+  });
+
+  it('before the names of the exercises arrive shows none, instead of dashes', async () => {
+    const world = setUp();
+    world.db.delete(contentItems).run();
+    await show(world, <MainScreen />);
+    expect(screen.getByText('3 ćwiczenia · 4 serie')).toBeTruthy();
+    expect(screen.queryAllByText(/–/, hidden)).toEqual([]);
+    expect(screen.queryAllByText(/^\+/, hidden)).toEqual([]);
+  });
+
+  it('two exercises may have the same name', async () => {
+    const same = ['a', 'b', 'c'].map((key) => ({ key, shortName: 'Wiosłowanie' }));
+    await show(setUp(same), <MainScreen />);
+    expect(screen.getAllByText('Wiosłowanie', hidden)).toHaveLength(2);
   });
 
   it('counts the week and does not offer a workout that is done', async () => {
