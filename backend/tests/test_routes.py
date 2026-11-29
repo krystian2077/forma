@@ -7,11 +7,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from conftest import Api
 from django.core.management import call_command
 
 from apps.sharing.models import SharedPlan
 from config.api import api as ninja_api
+from conftest import Api
 from tests.samples import payload
 
 SCHEMA: dict[str, Any] = ninja_api.get_openapi_schema()

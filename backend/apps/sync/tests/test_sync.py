@@ -3,11 +3,9 @@ import uuid
 from typing import Any
 
 import pytest
-from conftest import Api
 from django.core.management import call_command
 from django.db import connection, transaction
 from django.test.utils import CaptureQueriesContext
-from tests.samples import PARENT_IDS, payload
 
 from apps.accounts.models import User
 from apps.accounts.services import delete_account
@@ -21,6 +19,8 @@ from apps.sync.schemas import PullOut
 from apps.sync.selectors import Cursor
 from apps.training import models as m
 from apps.training.tables import BY_NAME, TABLES
+from conftest import Api
+from tests.samples import PARENT_IDS, payload
 
 NOW = 1_800_000_000_000
 DAY = 24 * 3600 * 1000
