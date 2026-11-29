@@ -44,8 +44,9 @@ function relativeLuminance(hex: Hex): number {
 
 /** WCAG 2 contrast ratio, from 1 to 21. */
 export function contrast(a: Hex, b: Hex): number {
-  const [lighter = 0, darker = 0] = [relativeLuminance(a), relativeLuminance(b)].sort(
-    (x, y) => y - x,
-  );
+  const first = relativeLuminance(a);
+  const second = relativeLuminance(b);
+  const lighter = Math.max(first, second);
+  const darker = Math.min(first, second);
   return (lighter + 0.05) / (darker + 0.05);
 }

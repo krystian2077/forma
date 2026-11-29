@@ -16,7 +16,7 @@
     "test": "pnpm -r test",
     "arch": "depcruise --config .dependency-cruiser.cjs apps/mobile/src apps/mobile/app packages/design/src",
     "bundle:check": "node apps/mobile/scripts/check-production-bundle.mjs",
-    "check": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm arch && pnpm test",
+    "check": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm arch && pnpm test --coverage",
     "prepare": "husky"
   },
   "devDependencies": {

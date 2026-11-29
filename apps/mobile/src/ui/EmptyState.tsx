@@ -50,7 +50,12 @@ export function EmptyState(props: EmptyStateProps) {
         <Text variant={isHero ? 'title2' : 'title2Small'} align="center" accessibilityRole="header">
           {title}
         </Text>
-        <Text variant="paragraph" color="textSecondary" align="center" style={styles.description}>
+        <Text
+          variant="paragraph"
+          color="textSecondary"
+          align="center"
+          style={isHero ? styles.heroDescription : styles.description}
+        >
           {description}
         </Text>
       </View>
@@ -65,5 +70,6 @@ const useStyles = makeStyles(() => ({
   glow: { position: 'absolute', top: -90, alignSelf: 'center', width: 360, height: 300 },
   hero: { width: 84, height: 84, alignItems: 'center', justifyContent: 'center' },
   description: { maxWidth: layout.emptyStateTextWidth },
+  heroDescription: { maxWidth: layout.emptyStateHeroTextWidth },
   actions: { marginTop: 30, gap: spacing.x10 },
 }));

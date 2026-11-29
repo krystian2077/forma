@@ -32,6 +32,7 @@ export const layout = {
   rowMinHeight: 50,
   minTouchTarget: 44,
   emptyStateTextWidth: 300,
+  emptyStateHeroTextWidth: 290,
 } as const;
 
 export const radius = {

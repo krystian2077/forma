@@ -146,5 +146,6 @@ export default defineConfig([
       ],
     },
   },
+  { settings: { react: { version: '19.3' } } },
   prettier,
 ]);
