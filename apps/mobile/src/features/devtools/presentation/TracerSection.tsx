@@ -10,11 +10,10 @@ import { useState } from 'react';
 import { v5 } from 'uuid';
 
 import { createApiAccountGateway, createSignIn, expoAppleSignIn } from '@/features/account';
+import { API_URL } from '@/platform/config/config';
 import { Text, useThemeControls } from '@/ui';
 
 import { GallerySection } from './GallerySection';
-
-const BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? '';
 
 function storeLocally(userId: string, accent: string): string {
   const db = openDatabaseSync(`tracer-${userId}.db`);
@@ -48,9 +47,10 @@ async function readBack(api: ApiClient): Promise<string> {
 
 /** Session 3, stage 1: the thinnest path through every layer. Replaced by the real screens. */
 async function trace(accent: string, report: (line: string) => void): Promise<void> {
-  if (!BASE_URL) return report('Brak EXPO_PUBLIC_API_URL w apps/mobile/.env.local');
+  if (!API_URL) return report('Brak adresu API: ustaw EXPO_PUBLIC_API_URL');
+  report(`API: ${API_URL}`);
   let token: string | undefined;
-  const api = createApi({ baseUrl: BASE_URL, accessToken: () => token });
+  const api = createApi({ baseUrl: API_URL, accessToken: () => token });
   const signIn = createSignIn({ apple: expoAppleSignIn, gateway: createApiAccountGateway(api) });
   const result = await signIn();
   if (!result.ok) return report(`Logowanie: ${result.error}`);
