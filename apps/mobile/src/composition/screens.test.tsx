@@ -10,12 +10,17 @@ import '@/platform/i18n/i18n';
 import type { Container } from './container';
 import { ContainerProvider } from './ContainerProvider';
 
+let mockIsOffline = false;
+jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => mockIsOffline }));
+jest.mock('expo-crypto', () => ({}));
+
 const silent = () => undefined;
 
 const createFixedContainer = (start: Date) => {
   let now = start;
   const container: Container = {
     clock: { now: () => now },
+    errors: { report: silent },
     haptics: {
       press: silent,
       selection: silent,
@@ -61,6 +66,21 @@ describe('empty states', () => {
       for (const [event, notify] of listen.mock.calls) if (event === 'change') notify('active');
     });
     expect(screen.getByText('Wtorek, 1 grudnia')).toBeTruthy();
+  });
+
+  it('workout says that nothing is lost without a connection', async () => {
+    const { container } = createFixedContainer(monday);
+    const pill = 'Offline · wszystko zapisuje się na telefonie';
+    const view = await renderWith(container, <NoPlanScreen />);
+    expect(screen.queryByText(pill)).toBeNull();
+    mockIsOffline = true;
+    await view.rerender(
+      <ContainerProvider container={container}>
+        <NoPlanScreen />
+      </ContainerProvider>,
+    );
+    expect(screen.getByText(pill)).toBeTruthy();
+    mockIsOffline = false;
   });
 
   it('plan has no date and no empty workout', async () => {

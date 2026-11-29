@@ -3,6 +3,8 @@ packages:
   - packages/*
 # Dependency build scripts run third-party code at install time: deny by default, allow explicitly.
 allowBuilds:
+  # Uploads source maps, which needs a Sentry account; until then nothing has to be downloaded.
+  '@sentry/cli': false
   '@parcel/watcher': false
   # The binary comes from an optional dependency; the script only verifies it.
   esbuild: false

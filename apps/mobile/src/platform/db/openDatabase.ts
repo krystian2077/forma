@@ -1,13 +1,13 @@
 import { drizzle } from 'drizzle-orm/expo-sqlite';
-import { backupDatabaseSync, openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
+import {
+  backupDatabaseSync,
+  deleteDatabaseSync,
+  openDatabaseSync,
+  type SQLiteDatabase,
+} from 'expo-sqlite';
 
-import type { Database } from './Database';
 import { migrate } from './migrate';
-
-export interface OpenDatabase {
-  readonly db: Database;
-  close(): void;
-}
+import type { OpenDatabase } from './DatabaseHandle';
 
 function copyTo(name: string, source: SQLiteDatabase): void {
   const destination = openDatabaseSync(name);
@@ -18,6 +18,14 @@ function copyTo(name: string, source: SQLiteDatabase): void {
   }
 }
 
+function removeIfPresent(name: string): void {
+  try {
+    deleteDatabaseSync(name);
+  } catch {
+    // A backup exists only after a migration.
+  }
+}
+
 /** One file per account (ADR 0034): data of two people on one phone cannot mix. */
 export function openDatabase(userId: string): OpenDatabase {
   const name = `forma-${userId}`;
@@ -25,5 +33,13 @@ export function openDatabase(userId: string): OpenDatabase {
   client.execSync('PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;');
   const db = drizzle(client);
   migrate(db, () => copyTo(`${name}.backup.db`, client));
-  return { db, close: () => client.closeSync() };
+  return {
+    db,
+    close: () => client.closeSync(),
+    erase() {
+      client.closeSync();
+      deleteDatabaseSync(`${name}.db`);
+      removeIfPresent(`${name}.backup.db`);
+    },
+  };
 }

@@ -3,15 +3,18 @@ import { useEffect } from 'react';
 import {
   interpolateColor,
   useDerivedValue,
-  useReducedMotion,
   useSharedValue,
   withTiming,
   type DerivedValue,
 } from 'react-native-reanimated';
 
+import { useMotion } from './MotionProvider';
+
+const CROSSFADE = { full: duration.base, calm: duration.crossfade, none: 0 };
+
 /** Follows a theme color and cross-fades to the new one when it changes (docs/10 #11). */
 export function useAnimatedColor(color: string): DerivedValue<string> {
-  const isReduced = useReducedMotion();
+  const motion = useMotion();
   const from = useSharedValue(color);
   const to = useSharedValue(color);
   const progress = useSharedValue(1);
@@ -21,9 +24,8 @@ export function useAnimatedColor(color: string): DerivedValue<string> {
     from.set(interpolateColor(progress.get(), [0, 1], [from.get(), to.get()]));
     to.set(color);
     progress.set(0);
-    const time = isReduced ? duration.crossfade : duration.base;
-    progress.set(withTiming(1, { duration: time }));
-  }, [color, from, to, progress, isReduced]);
+    progress.set(withTiming(1, { duration: CROSSFADE[motion] }));
+  }, [color, from, to, progress, motion]);
 
   return useDerivedValue(() => interpolateColor(progress.get(), [0, 1], [from.get(), to.get()]));
 }

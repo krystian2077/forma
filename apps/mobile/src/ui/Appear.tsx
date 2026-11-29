@@ -1,7 +1,9 @@
 import { duration, enterOffset } from '@forma/design';
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+
+import { useMotion } from './motion/MotionProvider';
 
 interface AppearProps {
   /** Position in the cascade: every step starts 30 ms after the previous one. */
@@ -12,14 +14,15 @@ interface AppearProps {
 
 /** Content settling in on the first visit to a screen (docs/10). */
 export function Appear({ index = 0, children, style }: AppearProps) {
-  const isReduced = useReducedMotion();
-  const entering = isReduced
-    ? FadeIn.duration(duration.crossfade)
-    : FadeInDown.duration(duration.base)
-        .delay(index * duration.cascade)
-        .withInitialValues({ opacity: 0, transform: [{ translateY: enterOffset }] });
+  const motion = useMotion();
+  const entering =
+    motion === 'calm'
+      ? FadeIn.duration(duration.crossfade)
+      : FadeInDown.duration(duration.base)
+          .delay(index * duration.cascade)
+          .withInitialValues({ opacity: 0, transform: [{ translateY: enterOffset }] });
   return (
-    <Animated.View entering={entering} style={style}>
+    <Animated.View {...(motion === 'none' ? {} : { entering })} style={style}>
       {children}
     </Animated.View>
   );

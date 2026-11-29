@@ -63,7 +63,14 @@ module.exports = {
       name: 'feature-public-api-only',
       severity: 'error',
       from: { path: `(^|/)app/|${SRC}/(modules|composition)/` },
-      to: { path: `${SRC}/features/[^/]+/[^/]+/` },
+      // Fakes are internals too, but tests of the composition need them; see the rule below.
+      to: { path: `${SRC}/features/[^/]+/[^/]+/`, pathNot: `${SRC}/features/[^/]+/testing/` },
+    },
+    {
+      name: 'fakes-are-for-tests',
+      severity: 'error',
+      from: { pathNot: '(\.test\.tsx?$|/testing/)' },
+      to: { path: `${SRC}/.*/testing/` },
     },
     {
       name: 'core-does-not-know-modules',

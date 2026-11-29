@@ -2,8 +2,9 @@ import { duration } from '@forma/design';
 import { Path, Skia } from '@shopify/react-native-skia';
 import { useEffect, useMemo } from 'react';
 import { View } from 'react-native';
-import { useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
+import { useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 
+import { useMotion } from '../motion/MotionProvider';
 import { gentleSpring } from '../motion/presets';
 import { useAnimatedColor } from '../motion/useAnimatedColor';
 import { useTheme } from '../theme/ThemeProvider';
@@ -25,7 +26,7 @@ const FULL_TURN = 359.999;
 export function Ring({ diameter, thickness, progress, accessibilityLabel }: RingProps) {
   const { colors } = useTheme();
   const accent = useAnimatedColor(colors.accent);
-  const isReduced = useReducedMotion();
+  const isReduced = useMotion() !== 'full';
   const end = useSharedValue(clamp(progress));
   useEffect(() => {
     const target = clamp(progress);

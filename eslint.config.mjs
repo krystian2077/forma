@@ -18,6 +18,14 @@ const COLOR_LITERAL = {
   message: 'Colors come from @forma/design tokens.',
 };
 
+const LETTERS = '/\\p{L}{2}/u';
+const TEXT_PROPS = '/^(label|title|description|eyebrow|accessibilityLabel|backLabel)$/';
+// Texts come from i18n. The gallery is development-only and stays Polish.
+const HARD_CODED_TEXT = [
+  `JSXText[value=${LETTERS}]`,
+  `JSXAttribute[name.name=${TEXT_PROPS}] > Literal[value=${LETTERS}]`,
+].map((selector) => ({ selector, message: 'Texts come from i18n (pl.json, en.json).' }));
+
 export default defineConfig([
   globalIgnores([
     '**/node_modules',
@@ -124,6 +132,11 @@ export default defineConfig([
       ],
       'no-restricted-syntax': ['error', COLOR_LITERAL],
     },
+  },
+  {
+    files: ['apps/mobile/src/{features,modules,ui,composition}/**/*.tsx'],
+    ignores: ['**/*.test.tsx', 'apps/mobile/src/features/devtools/**'],
+    rules: { 'no-restricted-syntax': ['error', COLOR_LITERAL, ...HARD_CODED_TEXT] },
   },
   {
     files: ['apps/mobile/{app,src}/**/*.{ts,tsx}'],

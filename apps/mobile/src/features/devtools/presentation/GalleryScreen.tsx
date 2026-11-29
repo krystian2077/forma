@@ -5,10 +5,10 @@ import { View } from 'react-native';
 
 import { ControlsSection } from './ControlsSection';
 import { DataSection } from './DataSection';
+import { DevPanelSection } from './DevPanelSection';
 import { ListsSection } from './ListsSection';
 import { SurfacesSection } from './SurfacesSection';
 import { ThemePicker } from './ThemePicker';
-import { TracerSection } from './TracerSection';
 import { TypographySection } from './TypographySection';
 import { GallerySection } from './GallerySection';
 
@@ -41,7 +41,7 @@ export function GalleryScreen() {
   return (
     <ScreenPush title="Galeria" backLabel="Wstecz: Trening">
       <ThemePicker />
-      <TracerSection />
+      <DevPanelSection />
       <ControlsSection />
       <SurfacesSection />
       <ListsSection />
