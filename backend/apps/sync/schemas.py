@@ -26,6 +26,8 @@ class PushIn(StrictSchema):
 
 
 class ChangeRef(Schema):
+    # The place in the request: one push may contain several edits of one record.
+    index: int
     table: str
     id: uuid.UUID
 
@@ -59,7 +61,6 @@ AnyRecord: Any = Annotated[Union[RECORDS], Field(discriminator="table")]  # noqa
 
 class PullOut(Schema):
     changes: list[AnyRecord]
-    cursor: int
-    # Sent back together with the cursor. Null until the first push.
-    epoch: uuid.UUID | None
+    # Sent back as it is. Null until the first push.
+    cursor: str | None
     has_more: bool

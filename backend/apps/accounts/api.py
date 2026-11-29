@@ -12,7 +12,7 @@ from apps.common.throttling import AuthThrottle, UserThrottle
 
 router = Router(tags=["account"])
 sign_in_limit = AuthThrottle("30/m")
-user_limit = UserThrottle("120/m")
+user_limit = UserThrottle("account", "120/m")
 
 
 @router.post(

@@ -10,7 +10,7 @@ from apps.content import selectors
 from apps.content.schemas import ExercisesOut, MetaOut, ProgramsOut
 
 router = Router(tags=["content"], auth=signed_in)
-limit = UserThrottle("240/m")
+limit = UserThrottle("content", "240/m")
 Since = Annotated[int, Query(ge=0, le=2_147_483_647)]
 
 

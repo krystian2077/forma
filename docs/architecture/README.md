@@ -65,7 +65,7 @@ sequenceDiagram
   API-->>App: accepted and rejected ids
   App->>App: remove accepted entries from the outbox
   loop until has_more is false
-    App->>API: pull (since, epoch)
+    App->>API: pull (cursor)
     API->>DB: read the counter, then rows up to it
     alt the epoch changed (restored backup)
       API-->>App: 410 server_restored
@@ -74,7 +74,7 @@ sequenceDiagram
       API-->>App: 410 cursor_expired
       App->>App: pull everything, remove what the server no longer has
     else
-      API-->>App: changes, cursor, epoch
+      API-->>App: changes, cursor
       App->>App: save changes and cursor in one transaction
     end
   end

@@ -41,6 +41,7 @@ _(wpisuj tutaj, z datą)_
 | wysoki | Brak stagingu, więc kopie, Sentry i TLS od Let's Encrypt nie działały jeszcze na prawdziwym serwerze | `backend/README.md`, gdy będzie konto Hetzner |
 | średni | Limit zapytań jest przybliżony (Ninja, liczniki nieatomowe), a Caddy bez wtyczki go nie ma | zapora Hetznera; ocenić przed publicznym wydaniem |
 | średni | Brak monitoringu, czy kopia z dziś istnieje | przy wdrożeniu |
+| niski | `minimatch` (umiarkowana podatność) przez narzędzia Expo | przy aktualizacji Expo |
 | niski | Brak Dependabota (docs/12 §4); `pip-audit` i `pnpm audit` są w CI | Sesja 8 |
 | niski | Brak zdalnej flagi awaryjnej (docs/17 §16) | Sesja 8 |
 | niski | ESLint 9 (ADR 0017), `expo-updates` nieobecne (R-07) | przy najbliższej okazji |
@@ -48,6 +49,29 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 29.11.2026 — Sesja 2: przegląd po scaleniu
+Pierwszy PR scalono bez pełnego `/przeglad-kodu`. W przeglądzie każdy z ośmiu błędów backendu najpierw dostał czerwony test:
+
+| Plik | Problem | Zasada | Poprawka |
+|---|---|---|---|
+| `sync/selectors.py` | pełny pull powyżej 500 rekordów po czyszczeniu kończył się 410 w nieskończoność | §10 | próg `floor` w kursorze |
+| `sync/api.py` | dwie edycje rekordu w paczce: nie wiadomo, która odrzucona, więc klient mógł zgubić zmianę | §10 | `index` |
+| `accounts/apple.py` | zegar serwera sekundę za Apple blokował logowanie | §16 | tolerancja 60 s |
+| `accounts/apple.py` | klucz innego typu w JWKS blokował logowanie wszystkim | §6 | pomijanie kluczy innych niż RSA |
+| `accounts/services.py` | nonce kasowany, zanim token przestanie być przyjmowany | §16 | zapas 1 h |
+| `common/throttling.py` | stan limitu współdzielony między wątkami: żądanie jednej osoby liczone drugiej | §16 | kopia na żądanie |
+| `common/throttling.py` | jeden licznik na wszystkie trasy: sync zużywał limit konta | §16 | osobne zakresy |
+| `config/settings/base.py` | cache powyżej 300 wpisów wyrzucał żywe liczniki | §16 | 100 000 wpisów |
+| `package.json` | `pnpm dev` nie działał (błąd `--parallel`) | — | `pnpm run` z wzorcem; sprawdzone, uruchamia oba procesy |
+
+404 testy; 39 mutacji, 38 wykrytych (pozostała jak poprzednio). Kontrakt pull się zmienił (R-15).
+
+**Odstępstwa Sesji 2 od zasad:** testy powstawały razem z kodem, nie przed nim (docs/17 §8). `training` nie ma serwisów ani selektorów, bo zapisuje przez `sync`; `sharing` nie ma selektorów, bo otwarcie linku zwiększa licznik, czyli jest zapisem (§14).
+
+**Do zrozumienia:**
+- Pokrycie mówi, które linie się wykonały, a nie które kombinacje stanów. Błąd pętli leżał na styku dwóch poprawnych reguł: stronicowania i wygasania kursora.
+- Nieprzezroczysty kursor: serwer może zmienić jego zawartość bez zmiany klienta.
 
 ### 29.11.2026 — Sesja 2: backend
 **Zrobione:**

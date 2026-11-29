@@ -1,5 +1,6 @@
 import threading
 import uuid
+from dataclasses import replace
 from typing import Any
 
 import pytest
@@ -14,9 +15,9 @@ from apps.common.auth import Auth
 from apps.common.errors import UnauthorizedError
 from apps.sync import selectors, services
 from apps.sync.changes import Change
+from apps.sync.cursor import Cursor
 from apps.sync.models import SyncState
 from apps.sync.schemas import PullOut
-from apps.sync.selectors import Cursor
 from apps.training import models as m
 from apps.training.tables import BY_NAME, TABLES
 from conftest import Api
@@ -59,17 +60,16 @@ def push(api: Api, *changes: dict[str, Any]) -> list[str]:
     response = api.post("/sync/push", {"changes": changes})
     assert response.status_code == 200, response.content
     body = response.json()
-    codes = {(item["table"], item["id"]): item["code"] for item in body["rejected"]}
-    return [codes.get((change["table"], change["id"]), "ok") for change in changes]
+    codes = {item["index"]: item["code"] for item in body["rejected"]}
+    return [codes.get(index, "ok") for index in range(len(changes))]
 
 
-def raw_pull(api: Api, since: int) -> Any:
-    epoch = api.get("/sync/pull").json()["epoch"]
-    return api.get(f"/sync/pull?since={since}" + (f"&epoch={epoch}" if epoch else ""))
+def raw_pull(api: Api, cursor: str | None = None) -> Any:
+    return api.get("/sync/pull" + (f"?cursor={cursor}" if cursor else ""))
 
 
-def pull(api: Api, since: int = 0) -> Any:
-    response = raw_pull(api, since)
+def pull(api: Api, cursor: str | None = None) -> Any:
+    response = raw_pull(api, cursor)
     assert response.status_code == 200, response.content
     return response.json()
 
@@ -242,6 +242,14 @@ class TestPush:
         assert anna.post("/sync/push", {"changes": many}).status_code == 422
         assert push(anna, *many[:200]) == ["ok"] * 200
 
+    def test_outcomes_of_two_edits_of_one_record_can_be_told_apart(self, anna: Api) -> None:
+        changes = [upsert("plans"), upsert("plans", name="a\x00b")]
+
+        body = anna.post("/sync/push", {"changes": changes}).json()
+
+        assert [item["index"] for item in body["accepted"]] == [0]
+        assert [item["index"] for item in body["rejected"]] == [1]
+
     def test_an_empty_push(self, anna: Api) -> None:
         assert push(anna) == []
 
@@ -261,7 +269,7 @@ class TestPush:
 @pytest.mark.django_db
 class TestPull:
     def test_nothing_yet(self, anna: Api) -> None:
-        assert pull(anna) == {"changes": [], "cursor": 0, "epoch": None, "has_more": False}
+        assert pull(anna) == {"changes": [], "cursor": None, "has_more": False}
 
     def test_only_what_changed_since(self, anna: Api) -> None:
         push(anna, upsert("plans"))
@@ -280,28 +288,30 @@ class TestPull:
 
         user_id = uuid.UUID(anna.user_id)
         seen: list[int] = []
-        page = selectors.pull(user_id, Cursor(), limit=3)
+        page = selectors.pull(user_id, None, limit=3)
         while True:
             assert len(page.changes) <= 3
             seen += [change["server_seq"] for change in page.changes]
             if not page.has_more:
                 break
-            page = selectors.pull(user_id, Cursor(page.cursor, page.epoch), limit=3)
+            page = selectors.pull(user_id, page.cursor, limit=3)
 
         assert seen == list(range(1, 17))
-        assert page.cursor == 16
+        assert page.cursor
+        assert page.cursor.seq == 16
 
     def test_a_page_that_is_exactly_full_is_the_last_one(self, anna: Api) -> None:
         push(anna, *[upsert("plans", str(uuid.uuid4())) for _ in range(3)])
 
-        assert selectors.pull(uuid.UUID(anna.user_id), Cursor(), limit=3).has_more is False
+        assert selectors.pull(uuid.UUID(anna.user_id), None, limit=3).has_more is False
 
     def test_one_record_more_than_a_page_is_noticed(self, anna: Api) -> None:
         push(anna, *[upsert("plans", str(uuid.uuid4())) for _ in range(4)])
 
-        page = selectors.pull(uuid.UUID(anna.user_id), Cursor(), limit=3)
+        page = selectors.pull(uuid.UUID(anna.user_id), None, limit=3)
 
-        assert (page.has_more, page.cursor) == (True, 3)
+        assert page.cursor
+        assert (page.has_more, page.cursor.seq) == (True, 3)
 
     def test_the_number_of_queries_is_constant(self, anna: Api) -> None:
         with CaptureQueriesContext(connection) as empty:
@@ -324,28 +334,26 @@ class TestPull:
             return list(original(table, *args))
 
         monkeypatch.setattr(selectors, "_rows", rows)
-        first = selectors.pull(user_id, Cursor())
+        first = selectors.pull(user_id, None)
         monkeypatch.undo()
-        second = selectors.pull(user_id, Cursor(first.cursor, first.epoch))
+        second = selectors.pull(user_id, first.cursor)
 
-        assert (first.changes, first.cursor) == ([], 0)
+        assert (first.changes, first.cursor) == ([], None)
         assert len(second.changes) == 2
 
-    @pytest.mark.parametrize("since", ["-1", "x", "1.5", str(2**64)])
-    def test_rejects_a_bad_cursor(self, anna: Api, since: str) -> None:
-        assert anna.get(f"/sync/pull?since={since}").status_code == 422
+    @pytest.mark.parametrize("cursor", ["1", "x.1.0", f"{uuid.uuid4()}.-1.0", "a" * 36 + ".1.0"])
+    def test_rejects_a_malformed_cursor(self, anna: Api, cursor: str) -> None:
+        assert raw_pull(anna, cursor).status_code == 422
 
-    def test_a_cursor_from_the_future_starts_over(self, anna: Api) -> None:
+    @pytest.mark.parametrize("change", [{"seq": 99}, {"epoch": uuid.uuid4()}])
+    def test_a_cursor_the_server_never_gave_out(self, anna: Api, change: dict[str, Any]) -> None:
         push(anna, upsert("plans"))
-        response = raw_pull(anna, 5)
+        cursor = replace(Cursor.parse(pull(anna)["cursor"]), **change)
+
+        response = raw_pull(anna, str(cursor))
 
         assert response.status_code == 410
         assert response.json()["error"]["code"] == "server_restored"
-
-    def test_a_cursor_without_its_epoch_is_worthless(self, anna: Api) -> None:
-        push(anna, upsert("plans"))
-
-        assert anna.get("/sync/pull?since=1").status_code == 410
 
     def test_after_a_restore_devices_push_everything_again(self, anna: Api) -> None:
         push(anna, upsert("plans"), upsert("sessions"))
@@ -354,7 +362,7 @@ class TestPull:
         # Another device has pushed since, so the number alone looks fine.
         push(anna, upsert("plans", str(uuid.uuid4())))
 
-        response = anna.get(f"/sync/pull?since={before['cursor']}&epoch={before['epoch']}")
+        response = raw_pull(anna, before["cursor"])
 
         assert response.status_code == 410
         assert response.json()["error"]["code"] == "server_restored"
@@ -362,6 +370,30 @@ class TestPull:
 
 @pytest.mark.django_db
 class TestPurge:
+    def test_reading_everything_after_a_purge_comes_to_an_end(self, anna: Api, time: Clock) -> None:
+        push(anna, *[upsert("plans", str(uuid.uuid4())) for _ in range(7)], upsert("plans"))
+        push(anna, delete("plans", PLAN))
+        time.now += 31 * DAY
+        call_command("purge_deleted")
+
+        user_id = uuid.UUID(anna.user_id)
+        page = selectors.pull(user_id, None, limit=3)
+        count = len(page.changes)
+        while page.has_more:
+            page = selectors.pull(user_id, page.cursor, limit=3)
+            count += len(page.changes)
+
+        assert count == 7
+
+    def test_a_purge_between_two_pages_starts_over(self, anna: Api, time: Clock) -> None:
+        push(anna, *[upsert("plans", str(uuid.uuid4())) for _ in range(3)], upsert("plans"))
+        first = selectors.pull(uuid.UUID(anna.user_id), None, limit=2)
+        push(anna, delete("plans", PLAN))
+        time.now += 31 * DAY
+        call_command("purge_deleted")
+
+        assert raw_pull(anna, str(first.cursor)).json()["error"]["code"] == "cursor_expired"
+
     def test_removes_old_tombstones_only(self, anna: Api, time: Clock) -> None:
         other = str(uuid.uuid4())
         push(anna, upsert("plans"), upsert("plans", other))
@@ -410,7 +442,7 @@ class TestPurge:
             return original(table, *args)
 
         monkeypatch.setattr(selectors, "_rows", rows)
-        response = anna.get(f"/sync/pull?since={before['cursor']}&epoch={before['epoch']}")
+        response = raw_pull(anna, before["cursor"])
 
         assert response.status_code == 410
         assert response.json()["error"]["code"] == "cursor_expired"
@@ -449,7 +481,7 @@ class TestIsolation:
         time.now += 31 * DAY
         call_command("purge_deleted")
 
-        assert len(pull(bob, 0)["changes"]) == 1
+        assert len(pull(bob)["changes"]) == 1
         assert SyncState.objects.get(user_id=bob.user_id).purged_seq == 0
 
     def test_deleting_an_account_removes_every_row_of_that_person_only(
@@ -502,7 +534,7 @@ class TestConcurrency:
         thread.join(timeout=5)
 
         assert results == [[None]]
-        page = selectors.pull(user_id, Cursor())
+        page = selectors.pull(user_id, None)
         assert [item["payload"]["name"] for item in page.changes] == ["first", "second"]
 
     def test_parallel_pushes_never_share_a_number(self, user_id: uuid.UUID) -> None:
@@ -514,7 +546,7 @@ class TestConcurrency:
             thread.join(timeout=20)
 
         assert all(results == [[None] * 20] for _, results in runs)
-        page = selectors.pull(user_id, Cursor())
+        page = selectors.pull(user_id, None)
         assert [item["server_seq"] for item in page.changes] == list(range(1, 121))
 
     def test_a_push_cannot_outlive_the_account(self, user_id: uuid.UUID) -> None:

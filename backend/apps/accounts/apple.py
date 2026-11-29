@@ -17,6 +17,8 @@ from django.utils.module_loading import import_string
 ISSUER = "https://appleid.apple.com"
 TIMEOUT_S = 10
 CLIENT_SECRET_LIFETIME_S = 300
+# The server clock may differ from Apple's by this much.
+LEEWAY_S = 60
 JWKS_LIFETIME_S = 24 * 3600
 # An unknown key id triggers a download; without a pause, forged tokens could flood Apple.
 JWKS_MIN_REFRESH_S = 30
@@ -113,7 +115,8 @@ class _KeyCache:
         age = time.monotonic() - self._fetched_at
         is_missing = key_id not in self._keys and age > JWKS_MIN_REFRESH_S
         if is_missing or age > JWKS_LIFETIME_S:
-            keys = [jwt.PyJWK(key, algorithm="RS256") for key in gateway().fetch_keys()]
+            fetched = gateway().fetch_keys()
+            keys = [jwt.PyJWK(key, algorithm="RS256") for key in fetched if key.get("kty") == "RSA"]
             self._keys = {str(key.key_id): key for key in keys}
             self._fetched_at = time.monotonic()
         try:
@@ -159,6 +162,7 @@ def _decode(token: str) -> dict[str, Any]:
             algorithms=["RS256"],
             audience=audiences,
             issuer=ISSUER,
+            leeway=LEEWAY_S,
             options={"require": ["exp", "iat", "aud", "iss", "sub"]},
         )
     except jwt.PyJWTError as error:

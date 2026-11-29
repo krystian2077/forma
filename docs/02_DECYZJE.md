@@ -102,6 +102,7 @@ Techniczne: ADR 0025–0031 ([spis](adr/README.md)). Zaakceptowane w planie, poz
 
 - **R-08. Klucz `(user_id, id)`** zamiast globalnego UUID [robocza, zmiana względem planu]: baza sama wyklucza nadpisanie cudzego rekordu (ADR 0026).
 - **R-09. `epoch` przy kursorze** [robocza, poza planem]: bez niego odtworzenie starszej kopii usunęłoby treningi z telefonów (design/001).
+- **R-15. Nieprzezroczysty kursor i `index` w wyniku push** [robocza, po przeglądzie]: zmiana kontraktu, zanim powstał klient.
 - **R-10. Ułamki jako liczby całkowite** [robocza]: `recovery_adjustment` w procentach, `dose_value` i `qty` składnika w tysięcznych, `rpe` i `incline` w dziesiątych. Ten sam powód co T-14.
 - **R-11. `days` suplementu** to `daily`/`training`/`weekdays` i osobna lista `weekdays` [robocza]: jedno pole o dwóch typach nie da się ograniczyć w bazie.
 - **R-12. Pomiary ciała** mają tylko `weight_g` i `waist_mm` [robocza]: tylko te są w docs/07.

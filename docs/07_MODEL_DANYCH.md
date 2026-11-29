@@ -118,7 +118,7 @@ content_meta                kind ('exercises'|'programs'), version, updated_at
 - Serwer: dla każdego rekordu `if min(incoming.updated_at, teraz) >= stored.updated_at → zapisz` (last-write-wins per rekord), zwraca zaakceptowane id + ewentualne konflikty (rekord nowszy na serwerze → klient pobiera go w pull).
 
 ### Pobieranie
-- `GET /api/v1/sync/pull?since=<cursor>&epoch=<epoch>` zwraca zmienione rekordy wszystkich tabel od kursora (kursor = `server_seq` z licznika użytkownika pod blokadą, ADR 0025; `epoch` zmienia się po odtworzeniu kopii). Klient zapisuje i przesuwa kursor.
+- `GET /api/v1/sync/pull?cursor=<kursor>` zwraca zmienione rekordy wszystkich tabel od kursora (nieprzezroczysty kursor: `epoch`, `server_seq` z licznika użytkownika pod blokadą i próg czyszczenia; design/001). Klient zapisuje i przesuwa kursor.
 - Pierwsze logowanie na nowym urządzeniu: pełny pull.
 
 ### Zasady konfliktów
@@ -139,8 +139,8 @@ POST /api/auth/refresh          {refresh} → {access, refresh}
 POST /api/auth/logout
 DELETE /api/account             → usuwa konto i dane, unieważnia token Apple (revoke)
 GET  /api/me                    profil
-POST /api/sync/push             {changes: [...]} → {accepted, rejected}
-GET  /api/sync/pull?since=      → {changes, cursor, has_more}
+POST /api/sync/push             {changes: [...]} → {accepted, rejected} z `index` zmiany
+GET  /api/sync/pull?cursor=     → {changes, cursor, has_more}
 GET  /api/content/meta          wersje treści
 GET  /api/content/exercises?since_version=
 GET  /api/content/programs?since_version=

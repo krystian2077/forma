@@ -50,12 +50,13 @@ describe('createApi', () => {
     const record = { table: 'plans', id: 'a', server_seq: 1, version: 1, updated_at: 1 };
     const { api } = setUp(200, {
       changes: [{ ...record, deleted_at: null, payload: plan }],
-      cursor: 1,
-      epoch: 'e',
+      cursor: 'opaque',
       has_more: false,
     });
 
-    const { data } = await api.GET('/api/v1/sync/pull', { params: { query: { since: 0 } } });
+    const { data } = await api.GET('/api/v1/sync/pull', {
+      params: { query: { cursor: 'before' } },
+    });
 
     const change = data?.changes[0];
     expect(change?.table === 'plans' ? change.payload?.name : undefined).toBe('Plan');

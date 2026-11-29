@@ -39,14 +39,18 @@ Pull czyta najpierw licznik (`high`) i bierze tylko `since < server_seq <= high`
 - Strona pull może mieć dziecko przed rodzicem: FK w SQLite odroczone albo wyłączone na czas pull.
 - Pull oddaje też własne zmiany. Rekord mający wpis w outboxie nie jest nadpisywany starszą wersją.
 - Usuwając rodzica, klient wysyła też usunięcia dzieci.
-- Pull wysyła z kursorem `epoch` z poprzedniej odpowiedzi.
+- Kursor to nieprzezroczysty napis: klient zapisuje go i odsyła bez zaglądania do środka. `null` oznacza, że serwer nie ma jeszcze danych.
+- Wynik push wskazuje zmianę przez `index` w paczce, bo jeden rekord może wystąpić w niej kilka razy.
 - `410 server_restored` (odtworzona kopia, nowe konto) → serwer wie **mniej** niż telefon: klient wkłada do outboxa wszystkie swoje rekordy, wysyła je, a potem pobiera od zera. **Niczego nie usuwa.**
 - `410 cursor_expired` (telefon przegapił czyszczenie) → pull od zera; rekordy, których serwer nie zwrócił i których nie ma w outboxie, klient usuwa.
 - `rejected: stale` → wpis znika z outboxa, nowsza wersja przyjdzie w pull. Pozostałe kody → wpis odkładany i raportowany, nie ponawiany w pętli.
 - `version` nadaje serwer.
 
 ## Epoch
-Sam numer nie wystarcza do wykrycia odtworzonej kopii: kopia ma `server_seq` 100, telefon kursor 120, a inne urządzenie zdążyło wysłać zmiany do 130. Dlatego kursor jest parą z `epoch`, które `start_new_sync_epoch` zmienia po każdym odtworzeniu. Bez tego pełny pull usunąłby z telefonu treningi, których serwer nie pamięta.
+Sam numer nie wystarcza do wykrycia odtworzonej kopii: kopia ma `server_seq` 100, telefon kursor 120, a inne urządzenie zdążyło wysłać zmiany do 130. Dlatego kursor zawiera `epoch`, które `start_new_sync_epoch` zmienia po każdym odtworzeniu. Bez tego pełny pull usunąłby z telefonu treningi, których serwer nie pamięta.
+
+## Próg czyszczenia
+Kursor niesie też `floor`: ile było wyczyszczone, gdy czytanie się zaczęło. Bez niego pełny pull dłuższy niż jedna strona nigdy by się nie skończył: po pierwszej stronie kursor (500) jest mniejszy niż najwyższy wyczyszczony numer (np. 2900), więc serwer odpowiadałby `cursor_expired` w kółko. Urządzenie czytające od zera niczego nie traci, nie widząc usunięć sprzed startu.
 
 ## Ryzyka
 - Last-write-wins gubi starszą z dwóch równoczesnych edycji jednego rekordu (ADR 0002).

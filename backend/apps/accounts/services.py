@@ -1,6 +1,7 @@
 import logging
 import uuid
 from dataclasses import dataclass
+from datetime import timedelta
 from http import HTTPStatus
 
 from django.conf import settings
@@ -14,6 +15,8 @@ from apps.common.auth import Auth
 from apps.common.errors import ApiError, UnauthorizedError
 
 logger = logging.getLogger("forma.accounts")
+
+NONCE_MARGIN = timedelta(hours=1)
 
 
 @dataclass(frozen=True)
@@ -201,7 +204,8 @@ def retry_revocations() -> tuple[int, int]:
 
 def forget_expired() -> None:
     now = timezone.now()
-    UsedNonce.objects.filter(expires_at__lt=now).delete()
+    # A token is accepted a little past its expiry, so its nonce has to outlive it.
+    UsedNonce.objects.filter(expires_at__lt=now - NONCE_MARGIN).delete()
     RefreshToken.objects.filter(expires_at__lt=now).delete()
     devices = Device.objects.filter(revoked_at__lt=now - tokens.REFRESH_LIFETIME)
     devices.delete()

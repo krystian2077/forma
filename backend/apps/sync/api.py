@@ -1,5 +1,3 @@
-import uuid
-from dataclasses import asdict
 from typing import Annotated
 
 from django.http import HttpRequest, JsonResponse
@@ -11,10 +9,11 @@ from apps.common.responses import errors
 from apps.common.throttling import UserThrottle
 from apps.sync import selectors, services
 from apps.sync.changes import Change
+from apps.sync.cursor import PATTERN, Cursor
 from apps.sync.schemas import ChangeRef, PullOut, PushIn, PushOut, RejectedChange
 
 router = Router(tags=["sync"], auth=signed_in)
-limit = UserThrottle("240/m")
+limit = UserThrottle("sync", "240/m")
 
 
 @router.post(
@@ -27,11 +26,12 @@ def push(request: HttpRequest, body: PushIn) -> PushOut:
     changes = [Change(**item.model_dump()) for item in body.changes]
     outcomes = services.push(auth_of(request).user_id, changes)
     result = PushOut(accepted=[], rejected=[])
-    for change, code in zip(changes, outcomes, strict=True):
+    for index, (change, code) in enumerate(zip(changes, outcomes, strict=True)):
+        ref = ChangeRef(index=index, table=change.table, id=change.id)
         if code is None:
-            result.accepted.append(ChangeRef(table=change.table, id=change.id))
+            result.accepted.append(ref)
         else:
-            result.rejected.append(RejectedChange(table=change.table, id=change.id, code=code))
+            result.rejected.append(RejectedChange(**ref.model_dump(), code=code))
     return result
 
 
@@ -43,9 +43,10 @@ def push(request: HttpRequest, body: PushIn) -> PushOut:
 )
 def pull(
     request: HttpRequest,
-    since: Annotated[int, Query(ge=0, le=2**53)] = 0,
-    epoch: uuid.UUID | None = None,
+    cursor: Annotated[str | None, Query(pattern=PATTERN)] = None,
 ) -> JsonResponse:
     # Sent as stored: a schema tightened later must not make old rows unreadable.
-    page = selectors.pull(auth_of(request).user_id, selectors.Cursor(since, epoch))
-    return JsonResponse(asdict(page))
+    start = Cursor.parse(cursor) if cursor else None
+    page = selectors.pull(auth_of(request).user_id, start)
+    end = str(page.cursor) if page.cursor else None
+    return JsonResponse({"changes": page.changes, "cursor": end, "has_more": page.has_more})
