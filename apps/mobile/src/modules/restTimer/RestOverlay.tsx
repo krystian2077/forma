@@ -24,7 +24,7 @@ import {
 
 import { RestTimer } from './RestTimer';
 
-const DIAMETER = 280;
+const DIAMETER = 264;
 const THICKNESS = 12;
 const MORE_SECONDS = 30;
 const TICK_MS = 250;
@@ -203,14 +203,14 @@ const useStyles = makeStyles(({ colors }) => ({
   },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   balance: { width: 40 },
-  ring: { marginTop: 48, alignSelf: 'center' },
+  ring: { marginTop: 56, alignSelf: 'center' },
   time: {
     ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.x6,
   },
-  buttons: { marginTop: 36, flexDirection: 'row', gap: spacing.x10 },
+  buttons: { marginTop: 44, flexDirection: 'row', gap: spacing.x10 },
   button: { flex: 1 },
   next: {
     marginTop: spacing.x14,
@@ -222,6 +222,6 @@ const useStyles = makeStyles(({ colors }) => ({
     gap: spacing.x8,
   },
   nextTexts: { flexShrink: 1, gap: spacing.x2 },
-  pill: { position: 'absolute', alignSelf: 'center', marginTop: 44 },
+  pill: { position: 'absolute', alignSelf: 'center', marginTop: 68 },
   pillContent: { paddingHorizontal: spacing.x14, paddingVertical: spacing.x6 },
 }));

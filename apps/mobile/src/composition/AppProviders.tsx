@@ -12,6 +12,7 @@ import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AccountProvider } from '@/features/account';
+import { HistoryProvider } from '@/features/history';
 import { LibraryProvider } from '@/features/library';
 import { languageFor, SettingsProvider } from '@/features/settings';
 import { WorkoutProvider } from '@/features/workout';
@@ -71,9 +72,11 @@ export function AppProviders({ children }: AppProvidersProps) {
                 <AccountProvider enter={app.enter}>
                   <AccountScopeProvider active={app.active} scope={scope}>
                     <LibraryProvider library={scope}>
-                      <WorkoutProvider services={scope}>
-                        <Appearance>{children(scope !== null)}</Appearance>
-                      </WorkoutProvider>
+                      <HistoryProvider history={scope?.history ?? null}>
+                        <WorkoutProvider services={scope}>
+                          <Appearance>{children(scope !== null)}</Appearance>
+                        </WorkoutProvider>
+                      </HistoryProvider>
                     </LibraryProvider>
                   </AccountScopeProvider>
                 </AccountProvider>

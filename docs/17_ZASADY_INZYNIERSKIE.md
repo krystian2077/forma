@@ -69,7 +69,7 @@ apps/mobile/app/                  # trasy Expo Router — cienkie: renderują ek
 - Bez bibliotek DI — proste funkcje-fabryki wystarczą (YAGNI).
 
 ### 2.4 Moduły jako wtyczki (zasada otwarte-zamknięte)
-- Rdzeń definiuje **sloty** (punkty rozszerzeń): `workout.belowHeader`, `workout.keypadShortcut`, `summary.sections`, `home.cards`, `history.cards`, `plan.sections`, `settings.moduleScreens`, `tabbar.tabs`.
+- Rdzeń definiuje **sloty** (punkty rozszerzeń): `workout.belowHeader`, `workout.keypadShortcut`, `summary.records`, `summary.badges`, `home.cards`, `history.cards`, `plan.sections`, `settings.moduleScreens`, `tabbar.tabs`.
 - Moduł dostarcza manifest + komponenty dla slotów + własną logikę (w swoim folderze, z tymi samymi warstwami). **Rdzeń nie importuje żadnego modułu.** Dodanie modułu = nowy folder + wpis w rejestrze.
 - Moduł może zależeć od `core` i od publicznego API innej funkcjonalności (`features/<x>/index.ts`), nigdy od jej wnętrza.
 

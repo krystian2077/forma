@@ -45,10 +45,12 @@ jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 54, right: 0, bottom: 34, left: 0 }),
 }));
 jest.mock('expo-router', () => ({
+  useFocusEffect: (effect) => require('react').useEffect(effect, [effect]),
   useRouter: () => ({
     back: () => undefined,
     push: () => undefined,
     replace: () => undefined,
+    navigate: () => undefined,
     dismissTo: () => undefined,
   }),
 }));

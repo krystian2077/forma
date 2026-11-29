@@ -30,6 +30,9 @@ interface ContentProps {
 }
 
 const ICON_SIZE = 15;
+/** A label of the largest text still has to fit its button. */
+const SMALLEST_LABEL = 0.6;
+const FITTING = { flexShrink: 1 } as const;
 const GLASS_HEIGHT = 40;
 
 function ButtonContent({ label, symbol, color, variant }: ContentProps) {
@@ -37,7 +40,14 @@ function ButtonContent({ label, symbol, color, variant }: ContentProps) {
   return (
     <View style={styles.content}>
       {symbol ? <Symbol name={symbol} size={ICON_SIZE} color={color} /> : null}
-      <Text variant={variant} color={color} numberOfLines={1}>
+      <Text
+        variant={variant}
+        color={color}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={SMALLEST_LABEL}
+        style={FITTING}
+      >
         {label}
       </Text>
     </View>
@@ -69,6 +79,23 @@ export function PrimaryButton(props: PrimaryButtonProps) {
       >
         <ButtonContent label={label} symbol={symbol} color="onAccent" variant="body" />
       </AccentSurface>
+    </Touchable>
+  );
+}
+
+/** White on black, or black on white: the way out of a screen that is over. */
+export function InvertedButton(props: ButtonProps) {
+  const { label, onPress, symbol, isDisabled = false, style } = props;
+  const styles = useStyles();
+  return (
+    <Touchable
+      {...accessibility(label, isDisabled)}
+      onPress={onPress}
+      scale="primary"
+      feedback="press"
+      style={[styles.inverted, styles.center, isDisabled && styles.disabled, style]}
+    >
+      <ButtonContent label={label} symbol={symbol} color="bg" variant="body" />
     </Touchable>
   );
 }
@@ -123,7 +150,7 @@ export function TextButton(props: TextButtonProps) {
 }
 
 const useStyles = makeStyles(({ colors }) => ({
-  content: { flexDirection: 'row', alignItems: 'center', gap: spacing.x8 },
+  content: { flexDirection: 'row', alignItems: 'center', gap: spacing.x8, maxWidth: '100%' },
   center: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.x16 },
   disabled: { opacity: effects.disabledOpacity },
   secondary: {
@@ -131,6 +158,12 @@ const useStyles = makeStyles(({ colors }) => ({
     borderRadius: radius.button,
     borderCurve: 'continuous',
     backgroundColor: colors.fill1,
+  },
+  inverted: {
+    minHeight: size.primaryButton,
+    borderRadius: radius.button,
+    borderCurve: 'continuous',
+    backgroundColor: colors.text,
   },
   glass: { minHeight: GLASS_HEIGHT },
   text: { minHeight: size.primaryButton },

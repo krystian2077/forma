@@ -7,6 +7,7 @@ import { contentItems } from '@/platform/db/schema/content';
 import type { planItems } from '@/platform/db/schema/plan';
 
 import type { ExercisePlan } from '../application/workout';
+import { UNKNOWN_EXERCISE } from '../domain/overview';
 import type { DraftShape } from '../domain/setDraft';
 
 type PlanItem = typeof planItems.$inferSelect;
@@ -28,7 +29,7 @@ interface ContentData {
   readonly default_set_type?: SetType;
 }
 
-const UNKNOWN: Description = { name: '–', equipment: '', isUnilateral: false };
+const UNKNOWN: Description = { name: UNKNOWN_EXERCISE, equipment: '', isUnilateral: false };
 
 /** From the library, or an exercise of the person's own. */
 export function describeExercise(db: Database, id: string): Description {

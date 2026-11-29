@@ -72,9 +72,10 @@ export const typography = {
   captionCaps: style({ size: 12, family: f.semiBold, em: 0.06 }),
   eyebrowCaps: style({ size: 12, family: f.semiBold, em: 0.08 }),
   micro: style({ size: 11, family: f.semiBold }),
+  setValueSide: style({ size: 20, family: f.displaySemiBold, maxScale: LARGE_TEXT_MAX_SCALE }),
   setValue: style({ size: 22, family: f.displaySemiBold, maxScale: LARGE_TEXT_MAX_SCALE }),
   keypad: style({ size: 22, family: f.medium }),
-  timer: style({ size: 54, family: f.displayBold, maxScale: LARGE_TEXT_MAX_SCALE }),
+  timer: style({ size: 64, family: f.displayBold, maxScale: LARGE_TEXT_MAX_SCALE }),
 } as const satisfies Record<string, TextStyleToken>;
 
 export type TextVariant = keyof typeof typography;

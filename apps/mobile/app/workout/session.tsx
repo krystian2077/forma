@@ -1,2 +1,2 @@
 export { ScreenErrorBoundary as ErrorBoundary } from '@/composition/ScreenErrorBoundary';
-export { WorkoutScreen as default } from '@/features/workout';
+export { WorkoutRoute as default } from '@/composition/WorkoutRoute';

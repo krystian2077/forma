@@ -246,6 +246,79 @@
       "then": "Dalej",
       "next": "{{name}} · seria {{number}}",
       "vibration": "wibracja na koniec"
+    },
+    "unfinished": "Niedokończony trening",
+    "finishAndSave": "Zakończ i zapisz",
+    "discard": "Usuń trening",
+    "discardTitle": "Usunąć ten trening?",
+    "discardNote": "Jego serie znikną z telefonu i z kopii. Tego nie da się cofnąć.",
+    "keep": "Zostaw"
+  },
+  "done": "Gotowe",
+  "back": "Wstecz",
+  "reorder": {
+    "handle": "Kolejność",
+    "up": "Przesuń w górę",
+    "down": "Przesuń w dół"
+  },
+  "summary": {
+    "sections": {
+      "time": "Czas",
+      "volume": "Objętość",
+      "sets": "Serie",
+      "records": "Nowe rekordy",
+      "week": "Tydzień do tygodnia",
+      "badges": "Odznaki",
+      "ready": "„3 × 12 we wszystkich seriach”"
+    },
+    "title": "Trening zakończony",
+    "firstTitle": "Pierwszy trening za Tobą",
+    "minutes": "{{count}} min",
+    "customize": "Dostosuj",
+    "customizeTitle": "Dostosuj podsumowanie",
+    "customizeLead": "Włącz, co chcesz widzieć po treningu. Przeciągnij, żeby zmienić kolejność.",
+    "customizeNote": "Podsumowanie pokazuje się tylko po treningu. W trakcie treningu nic nie wyskakuje.",
+    "newRecords": {
+      "one": "{{count}} nowy rekord",
+      "few": "{{count}} nowe rekordy",
+      "many": "{{count}} nowych rekordów"
+    },
+    "same": "bez zmian",
+    "inTotal": "{{text}} łącznie",
+    "comparedWith": "vs {{date}}",
+    "comparedWithLast": "vs ostatni raz",
+    "strongest": {
+      "one": "Najmocniejszy trening „{{name}}” od {{count}} tygodnia.",
+      "few": "Najmocniejszy trening „{{name}}” od {{count}} tygodni.",
+      "many": "Najmocniejszy trening „{{name}}” od {{count}} tygodni."
+    },
+    "ready": "{{name}}: {{sets}} × {{reps}} we wszystkich seriach — następnym razem możesz podnieść ciężar.",
+    "firstNote": "Od następnego razu zobaczysz tu porównanie z poprzednim treningiem i strzałki postępu. Dzisiejsze wyniki to Twój punkt startowy."
+  },
+  "badges": {
+    "first": "Pierwsza odznaka",
+    "new": "Nowa odznaka",
+    "start": "Początek drogi",
+    "workouts": "Treningi",
+    "tons": "Tony",
+    "months": "Miesiąc z Formą",
+    "record": "Nowy rekord",
+    "repsRecord": "Rekord powtórzeń",
+    "fullWeek": "Pełny tydzień",
+    "weeks": "Seria tygodni",
+    "levelUp": "Poziom wyżej",
+    "balance": "Równowaga L/P",
+    "mark": {
+      "start": "1",
+      "workouts": "{{level}}",
+      "tons": "{{level}} t",
+      "months": "{{level}} m",
+      "record": "PR",
+      "repsRecord": "×",
+      "fullWeek": "7",
+      "weeks": "{{level}}",
+      "levelUp": "↑",
+      "balance": "L=P"
     }
   }
 }

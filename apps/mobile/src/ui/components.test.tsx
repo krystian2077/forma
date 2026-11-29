@@ -1,6 +1,8 @@
-import type { ThemeChoice } from '@forma/design';
+import { effects, type ThemeChoice } from '@forma/design';
 import { useState, type ReactNode } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import { StyleSheet } from 'react-native';
 
 import type { Haptics } from '@/core/application/Haptics';
 
@@ -11,6 +13,7 @@ import {
   HapticsProvider,
   ListGroup,
   ListRow,
+  MotionProvider,
   PrimaryButton,
   ProgressSegments,
   Segmented,
@@ -47,6 +50,21 @@ const createRecordingHaptics = () => {
   };
   return { haptics, played };
 };
+
+describe('a disabled button', () => {
+  it.each(['full', 'calm', 'none'] as const)('is dimmed with %s animations', async (level) => {
+    await render(
+      <MotionProvider level={level}>
+        <PrimaryButton label="Zapisz" isDisabled />
+      </MotionProvider>,
+    );
+    const style = StyleSheet.flatten(screen.getByRole('button').props['style']);
+    const { jestAnimatedStyle } = screen.getByRole('button').props as {
+      jestAnimatedStyle?: { value: { opacity?: number } };
+    };
+    expect(jestAnimatedStyle?.value.opacity ?? style.opacity).toBe(effects.disabledOpacity);
+  });
+});
 
 describe('PrimaryButton', () => {
   it('acts and vibrates once when pressed', async () => {

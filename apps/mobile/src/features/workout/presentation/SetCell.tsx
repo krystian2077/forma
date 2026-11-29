@@ -21,6 +21,8 @@ const BLINK_MS = 500;
 const CURSOR_HEIGHT = 24;
 const EMPTY = '–';
 
+const variantOf = (isSide: boolean) => (isSide ? 'setValueSide' : 'setValue');
+
 function Cursor() {
   const styles = useStyles();
   const opacity = useSharedValue(1);
@@ -41,10 +43,12 @@ interface DraftCellProps {
   readonly cell: CellKey;
   /** Spoken, for example "Seria 2, kilogramy". */
   readonly label: string;
+  /** One side of a set is drawn a little smaller. */
+  readonly isSide: boolean;
 }
 
 /** The only part of the screen that a digit draws again. */
-export const DraftCell = memo(function DraftCell({ cell, label }: DraftCellProps) {
+export const DraftCell = memo(function DraftCell({ cell, label, isSide }: DraftCellProps) {
   const { t } = useTranslation();
   const styles = useStyles();
   const store = useWorkoutStore();
@@ -57,12 +61,12 @@ export const DraftCell = memo(function DraftCell({ cell, label }: DraftCellProps
       accessibilityState={{ selected: isActive }}
       scale="none"
       onPress={() => store.focus(cell)}
-      style={[styles.cell, isActive && styles.active]}
+      style={[styles.cell, isSide && styles.side, isActive && styles.active]}
     >
-      {text ? <Text variant="setValue">{text}</Text> : null}
+      {text ? <Text variant={variantOf(isSide)}>{text}</Text> : null}
       {!text && isActive ? <Cursor /> : null}
       {!text && !isActive ? (
-        <Text variant="setValue" color="textQuaternary">
+        <Text variant={variantOf(isSide)} color="fill2">
           {EMPTY}
         </Text>
       ) : null}
@@ -70,18 +74,23 @@ export const DraftCell = memo(function DraftCell({ cell, label }: DraftCellProps
   );
 });
 
+interface StillCellProps {
+  readonly text: string | undefined;
+  readonly isSide: boolean;
+}
+
 /** A saved value snaps into its place; an empty one waits for its turn. */
-export const StillCell = memo(function StillCell({ text }: { readonly text: string | undefined }) {
+export const StillCell = memo(function StillCell({ text, isSide }: StillCellProps) {
   const styles = useStyles();
   const isFull = useMotion() === 'full';
   return (
-    <View style={styles.cell}>
+    <View style={[styles.cell, isSide && styles.side]}>
       {text ? (
         <Animated.View {...(isFull ? { entering: FadeInDown.duration(150) } : {})}>
-          <Text variant="setValue">{text}</Text>
+          <Text variant={variantOf(isSide)}>{text}</Text>
         </Animated.View>
       ) : (
-        <Text variant="setValue" color="textQuaternary">
+        <Text variant={variantOf(isSide)} color="fill2">
           {EMPTY}
         </Text>
       )}
@@ -99,6 +108,7 @@ const useStyles = makeStyles(({ colors }) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  side: { minHeight: size.setCellSide },
   active: { boxShadow: `0px 0px 0px 2px ${colors.accent}` },
   cursor: { width: 2, height: CURSOR_HEIGHT, backgroundColor: colors.accent },
 }));

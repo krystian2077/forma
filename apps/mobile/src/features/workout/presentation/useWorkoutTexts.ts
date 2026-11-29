@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { IsoWeekday } from '@/core/domain/LocalDate';
 import { pluralForm } from '@/platform/format/plural';
 
+import { UNKNOWN_EXERCISE } from '../domain/overview';
 import { textsOf, type SetValues } from '../domain/setDraft';
 
 const FIRST_CHIPS = 2;
@@ -14,6 +15,14 @@ export function valuesText(values: SetValues): string {
     .map((side) => [side?.kg, side?.reps].filter(Boolean).join(`${NBSP}×${NBSP}`))
     .join(' / ');
 }
+
+/** A plan may arrive before the library that names its exercises. */
+const known = (names: readonly string[]) => names.filter((name) => name !== UNKNOWN_EXERCISE);
+
+const moreText = (names: readonly string[], shown: readonly string[]): string => {
+  const rest = names.length - shown.length;
+  return shown.length > 0 && rest > 0 ? `+${rest}` : '';
+};
 
 /** Texts of a workout that depend on numbers. */
 export function useWorkoutTexts() {
@@ -33,12 +42,12 @@ export function useWorkoutTexts() {
     weekdayLong: (weekday: IsoWeekday) => t(`weekday.long.${weekday}`),
     /** "RDL, leg press, leg extension" and "+2", apart: only the names may be cut. */
     list: (names: readonly string[], shown: number) => {
-      const rest = names.length - shown;
-      return { names: names.slice(0, shown).join(', '), more: rest > 0 ? `+${rest}` : '' };
+      const first = known(names).slice(0, shown);
+      return { names: first.join(', '), more: moreText(names, first) };
     },
     chips: (names: readonly string[]) => {
-      const rest = names.length - FIRST_CHIPS;
-      return [...names.slice(0, FIRST_CHIPS), ...(rest > 0 ? [`+${rest}`] : [])];
+      const first = known(names).slice(0, FIRST_CHIPS);
+      return [...first, moreText(names, first)].filter(Boolean);
     },
   };
 }

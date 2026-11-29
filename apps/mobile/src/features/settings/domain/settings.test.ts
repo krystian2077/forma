@@ -57,3 +57,16 @@ describe('the language', () => {
     expect(languageFor(locale, system)).toBe(expected);
   });
 });
+
+describe('a list in the settings', () => {
+  it.each([
+    ['week,-time', true],
+    ['', true],
+    ['week', false],
+    ['week,,time', false],
+    ['week, time', false],
+    [Array.from({ length: 50 }, () => 'abcd').join(','), false],
+  ])('%s: %s', (stored, isAccepted) => {
+    expect(valueOf('summary.sections', stored)).toBe(isAccepted ? stored : '');
+  });
+});

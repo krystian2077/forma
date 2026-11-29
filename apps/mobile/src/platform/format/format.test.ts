@@ -5,6 +5,8 @@ import type { Result } from '@/core/domain/Result';
 import { Weight } from '@/core/domain/Weight';
 
 import {
+  formatClock,
+  formatDayMonth,
   formatDuration,
   formatLongDate,
   formatNumber,
@@ -85,5 +87,21 @@ describe('formatLongDate', () => {
     ['2026-05-06', 'Środa, 6 maja'],
   ])('%s becomes %p in Polish', (iso, expected) => {
     expect(formatLongDate(unwrap(LocalDate.parse(iso)))).toBe(expected);
+  });
+});
+
+describe('the length of a workout', () => {
+  it.each([
+    [0, '0:00'],
+    [59, '0:00'],
+    [299, '0:04'],
+    [3120, '0:52'],
+    [6459, '1:47'],
+    [36_000, '10:00'],
+  ])('%i seconds are %s', (seconds, expected) => expect(formatClock(seconds)).toBe(expected));
+
+  it('a day and a month', () => {
+    const date = LocalDate.parse('2026-11-23');
+    expect(date.ok && formatDayMonth(date.value)).toBe('23 listopada');
   });
 });

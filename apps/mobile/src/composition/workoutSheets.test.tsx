@@ -1,8 +1,20 @@
-import { act, screen } from '@testing-library/react-native';
+import { ScrollView } from 'react-native';
+import type * as KeepAwakeModule from 'expo-keep-awake';
+import { contentItems } from '@/platform/db/schema/content';
+import { act, fireEvent, screen, within } from '@testing-library/react-native';
 
-import { ChooseScreen, FinishSheet, MainScreen, MenuSheet, SwapSheet } from '@/features/workout';
+import {
+  ChooseScreen,
+  FinishSheet,
+  MainScreen,
+  MenuSheet,
+  SwapSheet,
+  WorkoutScreen,
+} from '@/features/workout';
 import { setUp, started } from '@/features/workout/testing/setUpWorkout';
-import { show, tap } from './testing/showWorkout';
+import { MachineSettingLine, MachineSettingSheet } from '@/modules/machineSetting/MachineSetting';
+
+import { exerciseId, hidden, show, tap } from './testing/showWorkout';
 
 jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
 jest.mock('expo-crypto', () => ({}));
@@ -72,6 +84,21 @@ describe('the main screen', () => {
     expect(screen.getAllByText('+2').length).toBeGreaterThan(0);
   });
 
+  it('before the names of the exercises arrive shows none, instead of dashes', async () => {
+    const world = setUp();
+    world.db.delete(contentItems).run();
+    await show(world, <MainScreen />);
+    expect(screen.getByText('3 ćwiczenia · 4 serie')).toBeTruthy();
+    expect(screen.queryAllByText(/–/, hidden)).toEqual([]);
+    expect(screen.queryAllByText(/^\+/, hidden)).toEqual([]);
+  });
+
+  it('two exercises may have the same name', async () => {
+    const same = ['a', 'b', 'c'].map((key) => ({ key, shortName: 'Wiosłowanie' }));
+    await show(setUp(same), <MainScreen />);
+    expect(screen.getAllByText('Wiosłowanie', hidden)).toHaveLength(2);
+  });
+
   it('counts the week and does not offer a workout that is done', async () => {
     const world = started();
     world.save('45', '12');
@@ -80,5 +107,84 @@ describe('the main screen', () => {
     expect(screen.getByText('1 z 2')).toBeTruthy();
     expect(screen.getByText('Zrobione dziś')).toBeTruthy();
     expect(screen.queryByText('Rozpocznij trening')).toBeNull();
+  });
+});
+
+describe('the screen that stays on', () => {
+  it('is let go only after it was really held, and quietly when that fails', async () => {
+    const KeepAwake = jest.requireMock<typeof KeepAwakeModule>('expo-keep-awake');
+    const order: string[] = [];
+    let hold: () => void = () => undefined;
+    jest.spyOn(KeepAwake, 'activateKeepAwakeAsync').mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          hold = () => {
+            order.push('held');
+            resolve();
+          };
+        }),
+    );
+    jest.spyOn(KeepAwake, 'deactivateKeepAwake').mockImplementation(() => {
+      order.push('let go');
+      return Promise.reject(new Error('not activated yet'));
+    });
+    const view = await show(started(), <WorkoutScreen />);
+    await view.unmount();
+    expect(order).toEqual([]);
+    await act(async () => hold());
+    expect(order).toEqual(['held', 'let go']);
+  });
+});
+
+describe('the list of sets', () => {
+  const layout = (y: number, height: number) => ({
+    nativeEvent: { layout: { x: 0, y, width: 300, height } },
+  });
+
+  it('scrolls together with the name of the exercise, so a small phone has room for sets', async () => {
+    await show(started(), <WorkoutScreen />);
+    const list = screen.getByTestId('sets');
+    expect(within(list).getByText('Lat pulldown')).toBeTruthy();
+  });
+
+  it('brings the set being typed above the keypad', async () => {
+    const world = started([{ key: 'squat', isUnilateral: true, sets: 3 }]);
+    const scrollTo = jest.spyOn(ScrollView.prototype, 'scrollTo').mockImplementation();
+    await show(world, <WorkoutScreen />);
+    await fireEvent(screen.getByTestId('sets'), 'layout', layout(0, 280));
+    const rows = screen.container.queryAll(({ props }) => props['testID'] === 'row');
+    for (const [index, row] of rows.entries()) {
+      await fireEvent(row, 'layout', layout(40 + index * 124, 124));
+    }
+    expect(scrollTo).not.toHaveBeenCalled();
+    await act(async () => void world.save('20', '10'));
+    await act(async () => void world.save('20', '10'));
+    expect(scrollTo).toHaveBeenLastCalledWith(
+      expect.objectContaining({ y: 40 + 124 + 124 + 12 - 280 }),
+    );
+  });
+});
+
+describe('the setting of a machine', () => {
+  it.each([
+    ['pulldown', true],
+    ['bench', false],
+  ])('asks how the machine was set only where there is one: %s', async (key, isAsked) => {
+    await show(started([{ key }]), <WorkoutScreen />);
+    expect(screen.queryAllByText('Ustawienie maszyny')).toHaveLength(isAsked ? 1 : 0);
+  });
+
+  it('remembers how the machine was set', async () => {
+    const world = started([{ key: exerciseId }]);
+    await show(
+      world,
+      <>
+        <MachineSettingLine />
+        <MachineSettingSheet />
+      </>,
+    );
+    await fireEvent.changeText(screen.getByPlaceholderText(/siedzisko/), 'Siedzisko 4');
+    await tap('Zapisz');
+    expect(screen.getByText('Siedzisko 4')).toBeTruthy();
   });
 });

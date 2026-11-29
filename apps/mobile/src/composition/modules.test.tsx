@@ -18,7 +18,7 @@ const records: ModuleManifest = {
   isOnByDefault: true,
   presets: ['simple'],
   stage: 'mvp',
-  slots: { 'summary.sections': () => <Text>from the slot</Text> },
+  slots: { 'summary.records': () => <Text>from the slot</Text> },
 };
 
 async function setUp() {
@@ -31,7 +31,7 @@ async function setUp() {
         <ModuleGate id="records">
           <Text>behind the gate</Text>
         </ModuleGate>
-        <Slot name="summary.sections" />
+        <Slot name="summary.records" />
         <Slot name="home.cards" />
       </ModulesProvider>
     </SettingsProvider>,

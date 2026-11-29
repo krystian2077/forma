@@ -90,5 +90,7 @@ export const size = {
   progressHeight: 4,
   setRow: 60,
   setCell: 48,
+  setRowSide: 52,
+  setCellSide: 44,
   key: 44,
 } as const;

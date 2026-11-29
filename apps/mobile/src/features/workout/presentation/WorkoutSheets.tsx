@@ -15,6 +15,7 @@ import {
   SecondaryButton,
   Sheet,
   Text,
+  TextButton,
   useHaptics,
   type SymbolName,
 } from '@/ui';
@@ -135,15 +136,15 @@ export function TechniqueSheet() {
           </View>
           <Text variant="paragraph">{exercise.technique.start}</Text>
           {exercise.technique.steps.map((step, index) => (
-            <Text key={step} variant="paragraph">
+            <Text key={index} variant="paragraph">
               {`${index + 1}. ${step}`}
             </Text>
           ))}
           <Text variant="subheadStrong" accessibilityRole="header">
             {t('workout.mistakes')}
           </Text>
-          {exercise.technique.mistakes.map((mistake) => (
-            <Text key={mistake} variant="paragraph" color="textSecondary">
+          {exercise.technique.mistakes.map((mistake, index) => (
+            <Text key={index} variant="paragraph" color="textSecondary">
               {`· ${mistake}`}
             </Text>
           ))}
@@ -157,7 +158,28 @@ export function TechniqueSheet() {
   );
 }
 
-/** A sheet, not an alert (docs/05). The summary takes over in Session 6. */
+/** Throwing away cannot be undone, so it is asked once more. */
+export function DiscardSheet() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const styles = useStyles();
+  const store = useWorkoutStore();
+  const discard = () => {
+    router.back();
+    store.discard();
+  };
+  return (
+    <Sheet title={t('workout.discardTitle')} closeLabel={t('close')} onClose={() => router.back()}>
+      <Text variant="paragraph" color="textSecondary" style={styles.note}>
+        {t('workout.discardNote')}
+      </Text>
+      <TextButton label={t('workout.discard')} isDestructive onPress={discard} />
+      <SecondaryButton label={t('workout.keep')} onPress={() => router.back()} />
+    </Sheet>
+  );
+}
+
+/** A sheet, not an alert (docs/05). */
 export function FinishSheet() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -166,8 +188,11 @@ export function FinishSheet() {
   const haptics = useHaptics();
   const isEmpty = useWorkout((view) => view?.isEmpty ?? true);
   const finish = () => {
-    // The screen below sees that the workout ended and leads back to the main screen.
-    if (store.finish() === 'finished') haptics.workoutEnd();
+    // The screen below sees that the workout ended and shows the summary in its place. After an
+    // empty workout there is nothing to show, and it leads back to the main screen by itself.
+    if (store.finish() !== 'finished') return;
+    haptics.workoutEnd();
+    router.back();
   };
   return (
     <Sheet title={t('workout.finishTitle')} closeLabel={t('close')} onClose={() => router.back()}>

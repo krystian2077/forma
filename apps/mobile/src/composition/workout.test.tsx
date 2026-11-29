@@ -3,7 +3,6 @@ import { AppState } from 'react-native';
 
 import { WorkoutScreen } from '@/features/workout';
 import { started } from '@/features/workout/testing/setUpWorkout';
-import { MachineSettingLine, MachineSettingSheet } from '@/modules/machineSetting/MachineSetting';
 import {
   container,
   field,
@@ -14,7 +13,6 @@ import {
   show,
   tap,
   typeKeys,
-  exerciseId,
 } from './testing/showWorkout';
 
 jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
@@ -119,7 +117,7 @@ describe('the screen of a set', () => {
     const first = await show(world, <WorkoutScreen />, resting);
     await saveSet('45', '12');
     await act(async () => void world.store.finish());
-    expect(world.store.start('day')).toBe('Started');
+    await act(async () => void world.store.start('day'));
     await first.unmount();
     await show(world, <WorkoutScreen />, resting);
     expect(screen.queryByText('Pomiń', hidden)).toBeNull();
@@ -136,20 +134,6 @@ describe('the screen of a set', () => {
     await first.unmount();
     await show(world, <WorkoutScreen />, { 'training.firstSetFromLast': true });
     expect(screen.getByText(/Jak ostatnio/)).toBeTruthy();
-  });
-
-  it('remembers how the machine was set', async () => {
-    const world = started([{ key: exerciseId }]);
-    await show(
-      world,
-      <>
-        <MachineSettingLine />
-        <MachineSettingSheet />
-      </>,
-    );
-    await fireEvent.changeText(screen.getByPlaceholderText(/siedzisko/), 'Siedzisko 4');
-    await tap('Zapisz');
-    expect(screen.getByText('Siedzisko 4')).toBeTruthy();
   });
 
   it('moves on by itself after the last set', async () => {
@@ -224,6 +208,8 @@ describe('the screen of a set', () => {
     await tap('Seria 1, 45 × 12');
     await tap('Usuń serię');
     expect(world.storedSets()).toHaveLength(0);
+    // In the place of the next exercise: an extra line would push "+ Seria" under the keypad.
+    expect(screen.queryByText(/^Dalej: /)).toBeNull();
     await tap('Cofnij');
     expect(world.storedSets()).toHaveLength(1);
     await tap('Seria 1, 45 × 12');

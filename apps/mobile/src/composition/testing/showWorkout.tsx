@@ -5,8 +5,10 @@ import {
   createMemorySettingsRepository,
   SettingsProvider,
   SettingsStore,
+  type SettingKey,
 } from '@/features/settings';
 import { createExerciseNotes, LibraryProvider, type Exercise } from '@/features/library';
+import { HistoryProvider } from '@/features/history';
 import { createAgenda, WorkoutProvider } from '@/features/workout';
 import type { setUp } from '@/features/workout/testing/setUpWorkout';
 import { START } from '@/features/workout/testing/setUpWorkout';
@@ -16,6 +18,7 @@ import '@/platform/i18n/i18n';
 
 import { HapticsProvider } from '@/ui';
 
+import { createHistory } from '../createHistory';
 import type { Container } from '../container';
 import { ContainerProvider } from '../ContainerProvider';
 import { ModulesProvider } from '../modules';
@@ -47,15 +50,33 @@ const other = {
   secondaryMuscles: [],
 } as unknown as Exercise;
 
+/** What the library knows; anything else is unknown to it. */
+const MACHINES = { pulldown: 'cable', bench: 'barbell', [exerciseId]: 'machine' };
+
+const known = new Map<string, Exercise>();
+const machine = (id: string): Exercise => {
+  const equipment = MACHINES[id as keyof typeof MACHINES];
+  const found = known.get(id) ?? ({ ...other, id, equipment } as unknown as Exercise);
+  known.set(id, found);
+  return found;
+};
+
 const exercises: readonly Exercise[] = [other];
+
+const USER = '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b21';
 
 function libraryOf({ local }: World) {
   const all = () => exercises;
   return {
-    exercises: { all, find: () => null, substitutesOf: all, subscribe: () => silent },
+    exercises: {
+      all,
+      find: (id: string) => (id in MACHINES ? machine(id) : null),
+      substitutesOf: all,
+      subscribe: () => silent,
+    },
     notes: createExerciseNotes({
       local,
-      userId: '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b21',
+      userId: USER,
       clock: container.clock,
     }),
   };
@@ -73,13 +94,28 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     repository: world.repository,
     onContent: silent,
   });
+  const history = createHistory({
+    local: world.local,
+    userId: USER,
+    workouts: world.repository,
+    isWorkingOut: () => world.store.view() !== null,
+    breathe: () => Promise.resolve(),
+    onCrash: (error) => {
+      throw error;
+    },
+  });
+  world.setOnFinished(history.onFinished);
   const view = await render(
     <ContainerProvider container={container}>
       <SettingsProvider store={settings}>
         <ModulesProvider modules={modules}>
           <HapticsProvider haptics={container.haptics}>
             <LibraryProvider library={libraryOf(world)}>
-              <WorkoutProvider services={{ workout: world.store, agenda }}>{page}</WorkoutProvider>
+              <HistoryProvider history={history.store}>
+                <WorkoutProvider services={{ workout: world.store, agenda }}>
+                  {page}
+                </WorkoutProvider>
+              </HistoryProvider>
             </LibraryProvider>
           </HapticsProvider>
         </ModulesProvider>
@@ -87,7 +123,8 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     </ContainerProvider>,
   );
   const turn = (id: 'quickRepeat', isOn: boolean) => act(async () => modules.setOn(id, isOn));
-  return { ...view, turn };
+  const setting = (key: SettingKey) => settings.get(key);
+  return { ...view, turn, setting };
 }
 
 export const resting = { 'modules.restTimer': true };

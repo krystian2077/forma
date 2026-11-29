@@ -8,9 +8,12 @@ import { Card, CheckCircle, makeStyles, Text, Touchable, useMotion } from '@/ui'
 
 import { textsOf, type DraftShape, type Field, type Side } from '../domain/setDraft';
 import type { Row } from '../domain/setGrid';
+import { rowKey, useGridPlace, useRowPlace } from './RowScroll';
 import { DraftCell, StillCell } from './SetCell';
 import { useWorkout, useWorkoutStore } from './WorkoutContext';
 
+/** The columns are narrow, and the fields below say the same to a screen reader. */
+const HEADING_SCALE = 1.2;
 const FUTURE_OPACITY = 0.5;
 
 const fieldsOf = ({ kind }: DraftShape): readonly Field[] =>
@@ -29,7 +32,13 @@ function Heading({ shape }: { readonly shape: DraftShape }) {
     <View style={styles.heading} accessibilityElementsHidden>
       {labels.map((label, index) => (
         <View key={label} style={index === 0 ? styles.edge : styles.middle}>
-          <Text variant="captionCaps" color="textTertiary" align="center" isUppercase>
+          <Text
+            variant="captionCaps"
+            color="textTertiary"
+            align="center"
+            isUppercase
+            maxFontSizeMultiplier={HEADING_SCALE}
+          >
             {label}
           </Text>
         </View>
@@ -56,11 +65,11 @@ function Line({ row, shape, side }: LineProps) {
   const spoken = [t('workout.setNumber', { number: row.label })];
   if (side !== 'both') spoken.push(t(`workout.spoken.${side}`));
   return (
-    <View style={styles.line}>
+    <View style={[styles.line, side !== 'both' && styles.sideLine]}>
       <View style={styles.edge}>
         <Text
-          variant="body"
-          color={isTyped ? 'text' : 'textSecondary'}
+          variant={side === 'both' ? 'body' : 'footnoteStrong'}
+          color={isTyped && side === 'both' ? 'text' : 'textSecondary'}
           align="center"
           accessibilityElementsHidden
         >
@@ -72,10 +81,11 @@ function Line({ row, shape, side }: LineProps) {
           <DraftCell
             key={field}
             cell={`${side}.${field}`}
+            isSide={side !== 'both'}
             label={[...spoken, t(`workout.spoken.${field}`)].join(', ')}
           />
         ) : (
-          <StillCell key={field} text={texts?.[field]} />
+          <StillCell key={field} isSide={side !== 'both'} text={texts?.[field]} />
         ),
       )}
       <View style={styles.edge}>
@@ -89,6 +99,7 @@ const SetRow = memo(function SetRow({ row, shape }: Pick<LineProps, 'row' | 'sha
   const { t } = useTranslation();
   const styles = useStyles();
   const store = useWorkoutStore();
+  const onLayout = useRowPlace(rowKey(row));
   const isFull = useMotion() === 'full';
   const texts = row.values ? Object.values(textsOf(row.values)) : [];
   const spoken = texts.map((side) => [side?.kg, side?.reps].filter(Boolean).join(' × ')).join(', ');
@@ -112,7 +123,7 @@ const SetRow = memo(function SetRow({ row, shape }: Pick<LineProps, 'row' | 'sha
     ? { entering: FadeInUp, exiting: FadeOut, layout: LinearTransition.springify() }
     : {};
   return (
-    <Animated.View {...animation}>
+    <Animated.View {...animation} testID="row" onLayout={onLayout}>
       <View style={row.state === 'future' ? styles.future : undefined}>
         {row.state === 'saved' ? (
           <Touchable
@@ -133,24 +144,24 @@ const SetRow = memo(function SetRow({ row, shape }: Pick<LineProps, 'row' | 'sha
 
 export function SetGrid() {
   const styles = useStyles();
+  const onLayout = useGridPlace();
   const rows = useWorkout((view) => view?.rows);
   const shape = useWorkout((view) => view?.exercise.shape ?? null);
   if (!rows || !shape) return null;
   return (
-    <Card cornerRadius={radius.setGrid} style={styles.grid}>
-      <Heading shape={shape} />
-      {rows.map((row) => (
-        <SetRow
-          key={`${row.slot.isWarmup ? 'R' : 'W'}${row.slot.position}`}
-          row={row}
-          shape={shape}
-        />
-      ))}
-    </Card>
+    <View onLayout={onLayout} style={styles.place}>
+      <Card cornerRadius={radius.setGrid} style={styles.grid}>
+        <Heading shape={shape} />
+        {rows.map((row) => (
+          <SetRow key={rowKey(row)} row={row} shape={shape} />
+        ))}
+      </Card>
+    </View>
   );
 }
 
 const useStyles = makeStyles(() => ({
+  place: { marginTop: spacing.x14 },
   grid: { paddingHorizontal: spacing.x14, paddingVertical: spacing.x6 },
   heading: {
     flexDirection: 'row',
@@ -164,6 +175,7 @@ const useStyles = makeStyles(() => ({
     alignItems: 'center',
     gap: spacing.x10,
   },
+  sideLine: { minHeight: size.setRowSide },
   edge: { width: 44, alignItems: 'center' },
   middle: { flex: 1 },
   caption: { paddingTop: spacing.x8 },

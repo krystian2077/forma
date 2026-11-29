@@ -2,6 +2,7 @@ import { sessions, sets } from '@/platform/db/schema/training';
 import { createLocalDatabase } from '@/platform/db/testing/createTestDatabase';
 
 import { WorkoutStore } from '../application/WorkoutStore';
+import type { SessionId } from '../domain/Session';
 import type { Key } from '../domain/setDraft';
 import { createSqliteWorkoutRepository } from '../infrastructure/sqliteWorkoutRepository';
 import { addDay } from './createPlan';
@@ -25,6 +26,10 @@ export function setUp(items: Parameters<typeof addDay>[2] = ITEMS) {
     later = next;
   };
   const neverLater = () => setLater(() => undefined);
+  let onFinished: (id: SessionId) => void = () => undefined;
+  const setOnFinished = (next: typeof onFinished) => {
+    onFinished = next;
+  };
   const repository = createSqliteWorkoutRepository(phone.local);
   const createStore = () =>
     new WorkoutStore({
@@ -32,6 +37,7 @@ export function setUp(items: Parameters<typeof addDay>[2] = ITEMS) {
       clock: { now: () => new Date(now) },
       ids: { next: () => `id-${(count += 1)}` },
       defer: (work) => later(work),
+      onFinished: (id) => onFinished(id),
     });
   const store = createStore();
   const advance = (milliseconds: number) => {
@@ -66,6 +72,7 @@ export function setUp(items: Parameters<typeof addDay>[2] = ITEMS) {
     session,
     neverLater,
     later: setLater,
+    setOnFinished,
   };
 }
 

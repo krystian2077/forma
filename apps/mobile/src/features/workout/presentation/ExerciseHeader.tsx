@@ -23,7 +23,7 @@ export function ExerciseHeader() {
   if (!exercise) return null;
   const { reps, plannedSets, equipment, name, shape } = exercise;
   const plan = reps ? `${plannedSets}${NBSP}×${NBSP}${formatRange(reps[0], reps[1])}` : '';
-  const details = [capitalized(equipment), plan].filter(Boolean).join(' · ');
+  const kind = capitalized(equipment);
   return (
     <View style={styles.header}>
       <View style={styles.texts}>
@@ -34,9 +34,14 @@ export function ExerciseHeader() {
           {name}
         </Text>
         <View style={styles.details}>
-          {details ? (
+          {kind ? (
             <Text variant="subhead" color="textSecondary">
-              {details}
+              {plan ? `${kind} ·` : kind}
+            </Text>
+          ) : null}
+          {plan ? (
+            <Text variant="subhead" color="textSecondary" style={styles.plan}>
+              {plan}
             </Text>
           ) : null}
           {shape?.isUnilateral ? (
@@ -71,13 +76,15 @@ export function ExerciseHeader() {
 
 const useStyles = makeStyles(({ colors }) => ({
   header: {
-    marginTop: spacing.x14,
+    marginTop: spacing.x6,
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: spacing.x8,
   },
   texts: { flex: 1, gap: spacing.x4 },
   details: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.x8 },
+  // Closer than the badge: both texts are one sentence.
+  plan: { marginLeft: -spacing.x4 },
   badge: {
     borderWidth: 1,
     borderColor: colors.accent,
