@@ -7,11 +7,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from conftest import Api
 from django.core.management import call_command
 
 from apps.sharing.models import SharedPlan
 from config.api import api as ninja_api
-from conftest import Api
 from tests.samples import payload
 
 SCHEMA: dict[str, Any] = ninja_api.get_openapi_schema()
@@ -39,7 +39,9 @@ def names(api: Api) -> list[str]:
 
 def pull(anna: Api, bob: Api) -> None:
     anna.post("/sync/push", {"changes": [change()]})
-    assert names(bob) == []
+    own = change() | {"payload": payload("plans", name="Bob's plan")}
+    bob.post("/sync/push", {"changes": [own]})
+    assert names(bob) == ["Bob's plan"]
 
 
 def push(anna: Api, bob: Api) -> None:

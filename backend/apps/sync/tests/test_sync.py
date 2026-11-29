@@ -3,9 +3,11 @@ import uuid
 from typing import Any
 
 import pytest
+from conftest import Api
 from django.core.management import call_command
 from django.db import connection, transaction
 from django.test.utils import CaptureQueriesContext
+from tests.samples import PARENT_IDS, payload
 
 from apps.accounts.models import User
 from apps.accounts.services import delete_account
@@ -19,8 +21,6 @@ from apps.sync.schemas import PullOut
 from apps.sync.selectors import Cursor
 from apps.training import models as m
 from apps.training.tables import BY_NAME, TABLES
-from conftest import Api
-from tests.samples import PARENT_IDS, payload
 
 NOW = 1_800_000_000_000
 DAY = 24 * 3600 * 1000
@@ -204,6 +204,12 @@ class TestPush:
         assert record["deleted_at"] is None
         assert record["payload"]["name"] == "Mój plan"
 
+    def test_undo_in_the_same_millisecond(self, anna: Api) -> None:
+        push(anna, upsert("plans", PLAN, NOW), delete("plans", PLAN, NOW))
+        push(anna, upsert("plans", PLAN, NOW))
+
+        assert pull(anna)["changes"][0]["deleted_at"] is None
+
     def test_deleting_the_unknown_is_harmless(self, anna: Api) -> None:
         assert push(anna, delete("plans", PLAN)) == ["ok"]
         assert pull(anna)["changes"] == []
@@ -289,6 +295,13 @@ class TestPull:
         push(anna, *[upsert("plans", str(uuid.uuid4())) for _ in range(3)])
 
         assert selectors.pull(uuid.UUID(anna.user_id), Cursor(), limit=3).has_more is False
+
+    def test_one_record_more_than_a_page_is_noticed(self, anna: Api) -> None:
+        push(anna, *[upsert("plans", str(uuid.uuid4())) for _ in range(4)])
+
+        page = selectors.pull(uuid.UUID(anna.user_id), Cursor(), limit=3)
+
+        assert (page.has_more, page.cursor) == (True, 3)
 
     def test_the_number_of_queries_is_constant(self, anna: Api) -> None:
         with CaptureQueriesContext(connection) as empty:
@@ -386,7 +399,7 @@ class TestPurge:
         self, anna: Api, time: Clock, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         push(anna, upsert("plans"))
-        before = pull(anna)["cursor"]
+        before = pull(anna)
         push(anna, delete("plans", PLAN))
         time.now += 31 * DAY
         original = selectors._rows
@@ -397,16 +410,21 @@ class TestPurge:
             return original(table, *args)
 
         monkeypatch.setattr(selectors, "_rows", rows)
+        response = anna.get(f"/sync/pull?since={before['cursor']}&epoch={before['epoch']}")
 
-        assert raw_pull(anna, before).status_code == 410
+        assert response.status_code == 410
+        assert response.json()["error"]["code"] == "cursor_expired"
 
 
 @pytest.mark.django_db
 class TestIsolation:
     def test_nobody_sees_the_data_of_others(self, anna: Api, bob: Api) -> None:
-        push(anna, upsert("plans"))
+        push(anna, upsert("plans", name="anna"))
+        # Bob needs data too: with an empty counter nothing would be visible anyway.
+        push(bob, *[upsert("plans", str(uuid.uuid4()), name="bob") for _ in range(3)])
 
-        assert pull(bob)["changes"] == []
+        for api, names in ((anna, ["anna"]), (bob, ["bob"] * 3)):
+            assert [item["payload"]["name"] for item in pull(api)["changes"]] == names
 
     def test_the_same_id_is_a_different_record(self, anna: Api, bob: Api) -> None:
         push(anna, upsert("plans", PLAN, NOW - 1, name="anna"))
