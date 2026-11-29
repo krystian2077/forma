@@ -6,6 +6,7 @@ export const effects = {
   accentHighlightStrong: 'rgba(255,255,255,0.4)',
   primaryShadow: { y: 14, blur: 34, spread: -12 },
   heroIconShadow: { y: 20, blur: 50, spread: -18 },
+  appIconShadow: { y: 20, blur: 50, spread: 0 },
   tabBarShadow: { y: 12, blur: 40, spread: 0 },
   blur: { glass: 40, tabBar: 60 },
   /** radial-gradient(120% 40% at 50% -8%, accentGlow 0%, transparent 70%) */

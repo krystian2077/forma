@@ -2,8 +2,9 @@ import { duration, easing } from '@forma/design';
 import { Circle, Path, Skia } from '@shopify/react-native-skia';
 import { useEffect, useMemo } from 'react';
 import { View } from 'react-native';
-import { Easing, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+import { Easing, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { useMotion } from '../motion/MotionProvider';
 import { useAnimatedColor } from '../motion/useAnimatedColor';
 import { useTheme } from '../theme/ThemeProvider';
 
@@ -41,7 +42,7 @@ function buildPaths(points: readonly Point[], height: number) {
 export function MiniChart({ values, width, height, accessibilityLabel }: MiniChartProps) {
   const { colors } = useTheme();
   const accent = useAnimatedColor(colors.accent);
-  const isReduced = useReducedMotion();
+  const isReduced = useMotion() !== 'full';
   const drawn = useSharedValue(isReduced ? 1 : 0);
   useEffect(() => {
     if (isReduced) return;

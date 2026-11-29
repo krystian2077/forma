@@ -34,14 +34,25 @@ export function createSqliteSettingsRepository(deps: Dependencies): SettingsRepo
   };
 }
 
-/** Read only: a profile written before the first pull would replace the one on the server. */
-export const createSqliteProfileReader = (local: LocalDatabase): ProfileReader => ({
-  locale(): Locale | null {
-    const row = local.db.select().from(profile).where(isNull(profile.deleted_at)).get();
-    return row?.locale ?? null;
-  },
-  subscribe: (listener) =>
-    local.subscribe((tables) => {
-      if (tables.has('profile')) listener();
-    }),
-});
+/**
+ * Read only: a profile written before the first pull would replace the one on the server.
+ * Kept in memory, because a screen may still ask while the account is being closed.
+ */
+export function createSqliteProfileReader(local: LocalDatabase): ProfileReader {
+  const read = (): Locale | null =>
+    local.db.select().from(profile).where(isNull(profile.deleted_at)).get()?.locale ?? null;
+  const listeners = new Set<() => void>();
+  let locale = read();
+  local.subscribe((tables) => {
+    if (!tables.has('profile')) return;
+    locale = read();
+    listeners.forEach((listener) => listener());
+  });
+  return {
+    locale: () => locale,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    },
+  };
+}

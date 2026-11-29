@@ -1,3 +1,5 @@
+import type { ThemeChoice } from '@forma/design';
+import { useState, type ReactNode } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import type { Haptics } from '@/core/application/Haptics';
@@ -217,6 +219,16 @@ describe('TabBar', () => {
 });
 
 describe('ThemeProvider', () => {
+  function Root({ children }: { readonly children: ReactNode }) {
+    const [choice, setChoice] = useState<ThemeChoice>({ accent: 'blue', background: 'black' });
+    const change = (patch: Partial<ThemeChoice>) => setChoice((now) => ({ ...now, ...patch }));
+    return (
+      <ThemeProvider choice={choice} onChange={change}>
+        {children}
+      </ThemeProvider>
+    );
+  }
+
   function Probe() {
     const { colors } = useTheme();
     const { change } = useThemeControls();
@@ -225,9 +237,9 @@ describe('ThemeProvider', () => {
 
   it('starts blue and recomputes every color after a change of accent', async () => {
     await render(
-      <ThemeProvider>
+      <Root>
         <Probe />
-      </ThemeProvider>,
+      </Root>,
     );
     await fireEvent.press(screen.getByText('#3D7BFF'));
     expect(screen.getByText('#63E6E2')).toBeTruthy();

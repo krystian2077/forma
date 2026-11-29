@@ -1,12 +1,9 @@
 import { pressScale } from '@forma/design';
 import type { ReactNode } from 'react';
 import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-} from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
+import { useMotion } from './motion/MotionProvider';
 import { useHaptics } from './feedback/HapticsProvider';
 import { useSpring } from './motion/useSpring';
 
@@ -28,7 +25,7 @@ export function Touchable(props: TouchableProps) {
   const { onPress, scale = 'button', feedback = 'none', style, children, ...rest } = props;
   const haptics = useHaptics();
   const springTo = useSpring();
-  const isReduced = useReducedMotion();
+  const isReduced = useMotion() !== 'full';
   const pressed = useSharedValue(0);
   const target = pressScale[scale];
 

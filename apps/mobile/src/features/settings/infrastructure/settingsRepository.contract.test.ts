@@ -54,6 +54,12 @@ describe.each([
     expect(store.get('haptics.setSaved')).toBe(true);
   });
 
+  it('ignore a switch that is not a switch', () => {
+    const repository = create();
+    repository.write('modules.restTimer', 'yes');
+    expect(new SettingsStore(repository).getFlag('modules.restTimer')).toBeUndefined();
+  });
+
   it('do not listen after closing', () => {
     const repository = create();
     const store = new SettingsStore(repository);
@@ -105,6 +111,7 @@ describe('settings in SQLite', () => {
     expect(store.get('appearance.accent')).toBe('red');
     local.save('settings', id, { created_at: 1, key: 'appearance.accent', value: ['gold'] });
     expect(store.get('appearance.accent')).toBe('blue');
+    local.save('settings', id, { created_at: 1, key: 'appearance.accent', value: 'red' });
     local.remove('settings', id);
     expect(store.get('appearance.accent')).toBe('blue');
   });

@@ -1,23 +1,79 @@
-import { useState, type ReactNode } from 'react';
+import { getLocales } from 'expo-localization';
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { AccountProvider } from '@/features/account';
+import { languageFor, SettingsProvider } from '@/features/settings';
+import { Modules } from '@/modules/contract/Modules';
+import { MANIFESTS, RELEASED_STAGES } from '@/modules/registry';
 import { i18n } from '@/platform/i18n/i18n';
-import { HapticsProvider, ThemeProvider } from '@/ui';
+import { HapticsProvider } from '@/ui';
 
-import { createContainer } from './container';
+import type { AccountScope } from './AccountScope';
+import { AccountScopeProvider } from './AccountScopeContext';
+import { Appearance } from './Appearance';
 import { ContainerProvider } from './ContainerProvider';
+import { createApp } from './createApp';
+import { ModulesProvider } from './modules';
 
-export function AppProviders({ children }: { readonly children: ReactNode }) {
-  const [container] = useState(createContainer);
+const noProfile = () => () => undefined;
+
+function useLanguage(scope: AccountScope | null): void {
+  const locale = useSyncExternalStore(
+    scope?.profile.subscribe ?? noProfile,
+    () => scope?.profile.locale() ?? null,
+  );
+  const language = languageFor(
+    locale,
+    getLocales().map(({ languageCode }) => languageCode),
+  );
+  // A layout effect, because a plain one would paint a frame in the previous language.
+  useLayoutEffect(() => {
+    if (i18n.language !== language) void i18n.changeLanguage(language);
+  }, [language]);
+}
+
+interface AppProvidersProps {
+  readonly children: (isSignedIn: boolean) => ReactNode;
+}
+
+export function AppProviders({ children }: AppProvidersProps) {
+  const [app] = useState(createApp);
+  const scope = useSyncExternalStore(app.active.subscribe, app.active.current);
+  const settings = scope?.settings ?? app.anonymousSettings;
+  const modules = useMemo(
+    () => new Modules({ manifests: MANIFESTS, released: RELEASED_STAGES, flags: settings }),
+    [settings],
+  );
+  useLanguage(scope);
+
+  // Effects run after the first frame was committed.
+  useEffect(() => app.startBackground(), [app]);
+
   return (
     <GestureHandlerRootView style={StyleSheet.absoluteFill}>
       <I18nextProvider i18n={i18n}>
-        <ContainerProvider container={container}>
-          <HapticsProvider haptics={container.haptics}>
-            <ThemeProvider>{children}</ThemeProvider>
-          </HapticsProvider>
+        <ContainerProvider container={app.container}>
+          <SettingsProvider store={settings}>
+            <ModulesProvider modules={modules}>
+              <HapticsProvider haptics={app.container.haptics}>
+                <AccountProvider enter={app.enter}>
+                  <AccountScopeProvider active={app.active} scope={scope}>
+                    <Appearance>{children(scope !== null)}</Appearance>
+                  </AccountScopeProvider>
+                </AccountProvider>
+              </HapticsProvider>
+            </ModulesProvider>
+          </SettingsProvider>
         </ContainerProvider>
       </I18nextProvider>
     </GestureHandlerRootView>

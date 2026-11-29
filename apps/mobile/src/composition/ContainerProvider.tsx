@@ -2,7 +2,7 @@ import { createContext, useContext, type ReactNode } from 'react';
 
 import type { Container } from './container';
 
-const ContainerContext = createContext<Container | null>(null);
+export const ContainerContext = createContext<Container | null>(null);
 
 interface ContainerProviderProps {
   readonly container: Container;

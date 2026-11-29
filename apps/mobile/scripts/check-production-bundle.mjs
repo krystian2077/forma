@@ -6,7 +6,7 @@ import path from 'node:path';
 
 // ASCII-only, so it does not matter whether Metro escapes Polish letters.
 const APP_MARKER = 'Zacznijmy od planu';
-const DEV_MARKERS = ['GalleryScreen', 'Spokojny pusty stan bez przycisku'];
+const DEV_MARKERS = ['GalleryScreen', 'DevPanelSection', 'Spokojny pusty stan bez przycisku'];
 
 const project = path.resolve(import.meta.dirname, '..');
 const output = mkdtempSync(path.join(tmpdir(), 'forma-bundle-'));

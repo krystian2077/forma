@@ -1,5 +1,5 @@
 import { DEFAULT_ACCENT, createTheme, type Theme, type ThemeChoice } from '@forma/design';
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type ReactNode } from 'react';
 
 import { useIncreasedContrast } from './useIncreasedContrast';
 
@@ -14,7 +14,8 @@ const ThemeContext = createContext<Theme>(createTheme(DEFAULT_CHOICE));
 const ThemeControlsContext = createContext<ThemeControls | null>(null);
 
 interface ThemeProviderProps {
-  readonly initial?: ThemeChoice;
+  readonly choice: ThemeChoice;
+  readonly onChange: (patch: Partial<ThemeChoice>) => void;
   readonly children: ReactNode;
 }
 
@@ -25,17 +26,14 @@ function resolveTheme(choice: ThemeChoice, isContrastIncreased: boolean): Theme 
   return { ...theme, colors: { ...theme.colors, cardBorder } };
 }
 
-export function ThemeProvider({ initial = DEFAULT_CHOICE, children }: ThemeProviderProps) {
-  const [choice, setChoice] = useState(initial);
+/** Holds no state of its own: the choice lives in the settings, known before the first frame. */
+export function ThemeProvider({ choice, onChange, children }: ThemeProviderProps) {
   const isContrastIncreased = useIncreasedContrast();
   const theme = useMemo(
     () => resolveTheme(choice, isContrastIncreased),
     [choice, isContrastIncreased],
   );
-  const controls = useMemo<ThemeControls>(
-    () => ({ choice, change: (patch) => setChoice((current) => ({ ...current, ...patch })) }),
-    [choice],
-  );
+  const controls = useMemo(() => ({ choice, change: onChange }), [choice, onChange]);
   return (
     <ThemeControlsContext value={controls}>
       <ThemeContext value={theme}>{children}</ThemeContext>
