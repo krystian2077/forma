@@ -1,3 +1,5 @@
+import { ScrollView } from 'react-native';
+import type * as KeepAwakeModule from 'expo-keep-awake';
 import { contentItems } from '@/platform/db/schema/content';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 
@@ -105,6 +107,55 @@ describe('the main screen', () => {
     expect(screen.getByText('1 z 2')).toBeTruthy();
     expect(screen.getByText('Zrobione dziś')).toBeTruthy();
     expect(screen.queryByText('Rozpocznij trening')).toBeNull();
+  });
+});
+
+describe('the screen that stays on', () => {
+  it('is let go only after it was really held, and quietly when that fails', async () => {
+    const KeepAwake = jest.requireMock<typeof KeepAwakeModule>('expo-keep-awake');
+    const order: string[] = [];
+    let hold: () => void = () => undefined;
+    jest.spyOn(KeepAwake, 'activateKeepAwakeAsync').mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          hold = () => {
+            order.push('held');
+            resolve();
+          };
+        }),
+    );
+    jest.spyOn(KeepAwake, 'deactivateKeepAwake').mockImplementation(() => {
+      order.push('let go');
+      return Promise.reject(new Error('not activated yet'));
+    });
+    const view = await show(started(), <WorkoutScreen />);
+    await view.unmount();
+    expect(order).toEqual([]);
+    await act(async () => hold());
+    expect(order).toEqual(['held', 'let go']);
+  });
+});
+
+describe('the list of sets', () => {
+  const layout = (y: number, height: number) => ({
+    nativeEvent: { layout: { x: 0, y, width: 300, height } },
+  });
+
+  it('brings the set being typed above the keypad', async () => {
+    const world = started([{ key: 'squat', isUnilateral: true, sets: 3 }]);
+    const scrollTo = jest.spyOn(ScrollView.prototype, 'scrollTo').mockImplementation();
+    await show(world, <WorkoutScreen />);
+    await fireEvent(screen.getByTestId('sets'), 'layout', layout(0, 280));
+    const rows = screen.container.queryAll(({ props }) => props['testID'] === 'row');
+    for (const [index, row] of rows.entries()) {
+      await fireEvent(row, 'layout', layout(40 + index * 124, 124));
+    }
+    expect(scrollTo).not.toHaveBeenCalled();
+    await act(async () => void world.save('20', '10'));
+    await act(async () => void world.save('20', '10'));
+    expect(scrollTo).toHaveBeenLastCalledWith(
+      expect.objectContaining({ y: 40 + 124 + 124 + 12 - 280 }),
+    );
   });
 });
 

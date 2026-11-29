@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { FadeIn, FadeOut, SlideInLeft, SlideInRight } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -28,6 +28,7 @@ import { Elapsed } from './Elapsed';
 import { ExerciseHeader } from './ExerciseHeader';
 import { GridFooter } from './GridFooter';
 import { Keypad } from './Keypad';
+import { RowScroll } from './RowScroll';
 import { SetGrid } from './SetGrid';
 import { useWorkout, useWorkoutStore } from './WorkoutContext';
 
@@ -40,8 +41,10 @@ function useKeepAwake(): void {
   const [isOn] = useSetting('training.keepAwake');
   useEffect(() => {
     if (!isOn) return;
-    activateKeepAwakeAsync(KEEP_AWAKE).catch(() => undefined);
-    return () => void deactivateKeepAwake(KEEP_AWAKE);
+    const held = activateKeepAwakeAsync(KEEP_AWAKE);
+    held.catch(() => undefined);
+    // Letting go before it is held would fail, and then leave the screen on for good.
+    return () => void held.then(() => deactivateKeepAwake(KEEP_AWAKE)).catch(() => undefined);
   }, [isOn]);
 }
 
@@ -189,15 +192,11 @@ function Exercise() {
   return (
     <Animated.View key={key} {...slide} style={styles.exercise}>
       <ExerciseHeader />
-      <ScrollView
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-        alwaysBounceVertical={false}
-      >
+      <RowScroll>
         {isSkipped ? null : <SetGrid />}
         {isSkipped ? null : <GridFooter />}
         <WithoutGrid />
-      </ScrollView>
+      </RowScroll>
     </Animated.View>
   );
 }
@@ -262,6 +261,5 @@ const useStyles = makeStyles(({ colors }) => ({
   barTexts: { flex: 1, alignItems: 'center', gap: 1 },
   progress: { marginTop: spacing.x18 },
   exercise: { flex: 1 },
-  content: { paddingTop: spacing.x14, paddingBottom: spacing.x4 },
   note: { marginTop: spacing.x24, gap: spacing.x16 },
 }));

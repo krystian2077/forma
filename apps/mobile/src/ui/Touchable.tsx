@@ -1,6 +1,12 @@
 import { pressScale } from '@forma/design';
 import type { ReactNode } from 'react';
-import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  type PressableProps,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
 import { useMotion } from './motion/MotionProvider';
@@ -28,11 +34,13 @@ export function Touchable(props: TouchableProps) {
   const isReduced = useMotion() !== 'full';
   const pressed = useSharedValue(0);
   const target = pressScale[scale];
+  // The animated style comes last, so it has to keep the dimming of a disabled button.
+  const resting = Number(StyleSheet.flatten(style)?.opacity ?? 1);
 
   const animatedStyle = useAnimatedStyle(() => {
     const amount = pressed.get();
     return isReduced
-      ? { opacity: 1 - amount * (1 - REDUCED_PRESS_OPACITY) }
+      ? { opacity: resting * (1 - amount * (1 - REDUCED_PRESS_OPACITY)) }
       : { transform: [{ scale: 1 - amount * (1 - target) }] };
   });
 

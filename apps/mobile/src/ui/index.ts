@@ -37,4 +37,5 @@ export * from './motion/MotionProvider';
 export * from './motion/useSpring';
 export * from './theme/ThemeProvider';
 export * from './theme/makeStyles';
+export * from './scrollInto';
 export * from './useAnnouncement';

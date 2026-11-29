@@ -222,6 +222,6 @@ const useStyles = makeStyles(({ colors }) => ({
     gap: spacing.x8,
   },
   nextTexts: { flexShrink: 1, gap: spacing.x2 },
-  pill: { position: 'absolute', alignSelf: 'center', marginTop: 44 },
+  pill: { position: 'absolute', alignSelf: 'center', marginTop: 68 },
   pillContent: { paddingHorizontal: spacing.x14, paddingVertical: spacing.x6 },
 }));

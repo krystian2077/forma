@@ -70,6 +70,8 @@ _(wpisuj tutaj, z datą)_
 
 **iPhone, kolejne zrzuty (30.11.2026):** działają serie, technika z mapą mięśni, arkusz maszyny i podsumowanie (3 serie są na serwerze). Poprawione: siatka 3 serii z „Jak seria N” nie mieściła się o ok. 17 pt, „Ustawienie maszyny” przy sztandze, podwójny odstęp po pustej sekcji podsumowania.
 
+**Podgląd w przeglądarce (30.11.2026)** znalazł trzy błędy, których nie widziało 1559 testów: przy L/P kolejne serie chowały się pod klawiaturą (lista przewija się teraz do aktywnej serii), nieaktywny przycisk nie był wygaszony przy ograniczonym ruchu, a zwolnienie blokady wygaszania mogło zgłosić nieobsłużony błąd. Do tego wiersze L/P mają 52 pt jak na makiecie, a zwinięta przerwa nie zasłania paska postępu.
+
 **Scenariusz na iPhonie:**
 1. Zrób trening z jedną serią i „Zakończ”: „Pierwszy trening za Tobą” (jeśli na koncie są już treningi, zobaczysz zwykłe podsumowanie).
 2. Zrób ten sam trening drugi raz z większym ciężarem: rekord z błyskiem i jedną wibracją, strzałka „+2,5 kg”.
