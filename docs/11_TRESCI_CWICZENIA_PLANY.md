@@ -102,12 +102,12 @@ Docelowo 12–15 planów (warianty dni/sprzętu).
 ```
 
 ### Automatyczna kontrola jakości (CI + generator)
-Skrypt `content/scripts/validate_programs.py` (i ta sama logika w TS w `domain/planRules.ts`):
+`uv run python manage.py check_content ../content` (i ta sama logika w TS w `features/plan/domain/planRules.ts`; obie wersje sprawdza `content/rules_cases.json`):
 1. Każde `exercise` istnieje w bazie.
-2. Każda duża partia (Klatka, Plecy, Barki, Nogi, Pośladki) ≥ 2 dni w tygodniu (liczone mięśniem głównym).
-3. Plany `goal: physique`: każda duża partia ≥ 10 serii/tydz. (wg wag z docs/09 §7).
+2. Plany `goal: physique`: każda duża partia (Klatka, Plecy, Barki, Nogi, Pośladki) ≥ 2 dni w tygodniu (liczone mięśniem głównym).
+3. Plany `goal: physique`: każda duża partia ≥ 10 serii/tydz. (wg wag z docs/09 §7; seria liczy się raz na partię, najmocniejszym mięśniem).
 4. 3–6 ćwiczeń na dzień.
-5. Push/pull: stosunek serii 0,8–1,25.
+5. Push/pull: stosunek serii 0,8–1,25, liczony pierwszym mięśniem głównym. Push: klatka, barki przód i bok, triceps. Pull: plecy bez lędźwi, barki tył, biceps.
 6. Sprzęt ćwiczeń ⊆ `equipment` planu.
 7. `reps` min < max, `sets` 1–6.
 Plan, który nie przechodzi — CI na czerwono.
