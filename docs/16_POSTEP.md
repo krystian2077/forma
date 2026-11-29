@@ -58,7 +58,8 @@ _(wpisuj tutaj, z datą)_
 **Zrobione (etapy 6–12 planu):** 23 ustawienia i 19 modułów w rejestrach, sloty, zestawy 5/11/19; motyw, animacje i haptyka z ustawień; `en.json`; Powitanie z logowaniem; konto i synchronizacja podłączone do apki; pigułka Offline; granica błędu na każdym ekranie; Sentry z listą dozwolonych pól; panel „Dane i konto” w galerii (zastąpił próbę).
 
 **Sprawdzone:** testy, 56 celowych mutacji (pierwszy przebieg wykrył 47, po dopisaniu testów wszystkie), E2E na żywym Django, paczka produkcyjna bez panelu.
-**Nie sprawdzone:** nic z tej części na iPhonie; start przed i po (budżet 1 s) niezmierzony; wysyłka do Sentry; Apple po polsku w buildzie; 120 Hz.
+**Na iPhonie (Expo Go, 29.11.2026):** Powitanie, logowanie, konto i pierwsza synchronizacja (`ostatnio: Done`). Układ Powitania zgodny z PNG; ikona miała połysk i niebieską poświatę zamiast czarnego cienia, poprawione (niesprawdzone). Testowa seria z telefonu jest na serwerze.
+**Nie sprawdzone na iPhonie:** offline i pigułka, kolor po restarcie, czyszczenie i wylogowanie (kroki 3–8 scenariusza). Ponadto: start przed i po (budżet 1 s) niezmierzony; wysyłka do Sentry; Apple po polsku w buildzie; 120 Hz.
 
 **Znalezione w przeglądzie:**
 
@@ -70,7 +71,7 @@ _(wpisuj tutaj, z datą)_
 | `app/_layout.tsx` | **wykryte na iPhonie:** galeria poza bramką logowania, więc niezalogowana osoba zaczynała w niej zamiast na Powitaniu, bez powrotu (tylko build deweloperski) | testy | `AppNavigator` i 6 testów na prawdziwym routerze |
 | `ActiveAccount` | po wyczyszczeniu danych ekrany czekały na odpowiedź serwera, mając zamkniętą bazę | §6 | zmiana ogłaszana od razu |
 
-**Odstępstwa:** testy powstały razem z kodem (docs/17 §8). Powitanie: ikony SF zamiast szkiców, poświata to gradient, ikona apki ma połysk akcentu, zdanie o regulaminie ukryte (D-25).
+**Odstępstwa:** testy powstały razem z kodem (docs/17 §8). Powitanie: ikony SF zamiast szkiców, poświata to gradient, zdanie o regulaminie ukryte (D-25).
 
 **Scenariusz na iPhonie (Expo Go, `pnpm dev`):**
 1. Otwórz apkę: **Powitanie**. Porównaj z `Powitanie.png`.

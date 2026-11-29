@@ -11,6 +11,8 @@ interface Shadow {
   readonly y: number;
   readonly blur: number;
   readonly spread: number;
+  /** The accent unless given. */
+  readonly color?: string;
 }
 
 interface AccentSurfaceProps {
@@ -33,7 +35,9 @@ export function AccentSurface(props: AccentSurfaceProps) {
   const accent = useAnimatedColor(colors.accent);
   const shape: ViewStyle = { borderRadius: cornerRadius, borderCurve: 'continuous' };
   const fill = useAnimatedStyle(() => ({ backgroundColor: accent.get() }));
-  const glow = shadow ? { boxShadow: dropShadow(shadow, colors.accent) } : undefined;
+  const glow = shadow
+    ? { boxShadow: dropShadow(shadow, shadow.color ?? colors.accent) }
+    : undefined;
   const light = sheen === 'none' ? null : SHEENS[sheen];
   return (
     <Animated.View style={[shape, glow, style, fill]}>

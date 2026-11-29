@@ -47,7 +47,7 @@ function Brand() {
     <View style={styles.brand}>
       <AccentSurface
         cornerRadius={radius.appIcon}
-        sheen="strong"
+        sheen="none"
         shadow={effects.appIconShadow}
         style={styles.logo}
       >
