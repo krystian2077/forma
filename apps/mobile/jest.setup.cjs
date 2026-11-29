@@ -23,6 +23,7 @@ jest.mock('@shopify/react-native-skia', () => ({
   useCanvasRef: () => ({ current: null }),
   vec: (x, y) => ({ x, y }),
 }));
+jest.mock('react-native-svg', () => ({ __esModule: true, default: 'Svg', Path: 'Path' }));
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 54, right: 0, bottom: 34, left: 0 }),
 }));
