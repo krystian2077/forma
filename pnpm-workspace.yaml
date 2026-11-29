@@ -1,0 +1,6 @@
+packages:
+  - apps/*
+  - packages/*
+# Dependency build scripts run third-party code at install time: deny by default, allow explicitly.
+allowBuilds:
+  '@parcel/watcher': false

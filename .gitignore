@@ -1,0 +1,29 @@
+node_modules/
+.expo/
+dist/
+coverage/
+expo-env.d.ts
+*.tsbuildinfo
+*.log
+
+# native projects are generated (CNG)
+apps/mobile/ios/
+apps/mobile/android/
+
+# secrets
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision
+*.key
+*.pem
+
+# python
+__pycache__/
+.venv/
+venv/
+
+.DS_Store
+.claude/settings.local.json
