@@ -12,6 +12,8 @@ import { rowKey, useGridPlace, useRowPlace } from './RowScroll';
 import { DraftCell, StillCell } from './SetCell';
 import { useWorkout, useWorkoutStore } from './WorkoutContext';
 
+/** The columns are narrow, and the fields below say the same to a screen reader. */
+const HEADING_SCALE = 1.2;
 const FUTURE_OPACITY = 0.5;
 
 const fieldsOf = ({ kind }: DraftShape): readonly Field[] =>
@@ -30,7 +32,13 @@ function Heading({ shape }: { readonly shape: DraftShape }) {
     <View style={styles.heading} accessibilityElementsHidden>
       {labels.map((label, index) => (
         <View key={label} style={index === 0 ? styles.edge : styles.middle}>
-          <Text variant="captionCaps" color="textTertiary" align="center" isUppercase>
+          <Text
+            variant="captionCaps"
+            color="textTertiary"
+            align="center"
+            isUppercase
+            maxFontSizeMultiplier={HEADING_SCALE}
+          >
             {label}
           </Text>
         </View>
@@ -60,8 +68,8 @@ function Line({ row, shape, side }: LineProps) {
     <View style={[styles.line, side !== 'both' && styles.sideLine]}>
       <View style={styles.edge}>
         <Text
-          variant="body"
-          color={isTyped ? 'text' : 'textSecondary'}
+          variant={side === 'both' ? 'body' : 'footnoteStrong'}
+          color={isTyped && side === 'both' ? 'text' : 'textSecondary'}
           align="center"
           accessibilityElementsHidden
         >
@@ -141,7 +149,7 @@ export function SetGrid() {
   const shape = useWorkout((view) => view?.exercise.shape ?? null);
   if (!rows || !shape) return null;
   return (
-    <View onLayout={onLayout}>
+    <View onLayout={onLayout} style={styles.place}>
       <Card cornerRadius={radius.setGrid} style={styles.grid}>
         <Heading shape={shape} />
         {rows.map((row) => (
@@ -153,6 +161,7 @@ export function SetGrid() {
 }
 
 const useStyles = makeStyles(() => ({
+  place: { marginTop: spacing.x14 },
   grid: { paddingHorizontal: spacing.x14, paddingVertical: spacing.x6 },
   heading: {
     flexDirection: 'row',

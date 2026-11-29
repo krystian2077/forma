@@ -32,6 +32,21 @@ describe('compared with the previous time', () => {
     });
   });
 
+  it('a shorter workout is not a weaker one', () => {
+    const before = lifts(set(45, 12), set(45, 11), set(45, 10));
+    expect(compare(lifts(set(45, 12)), before)).toEqual({ kind: 'same' });
+    expect(compare(lifts(set(45, 12), set(45, 11), set(45, 9)), before)).toEqual({
+      kind: 'total',
+      difference: -1,
+    });
+  });
+
+  it('more repetitions in fewer sets are still more', () => {
+    expect(
+      compare(lifts(set(45, 12), set(45, 12)), lifts(set(45, 12), set(45, 5), set(45, 5))),
+    ).toEqual({ kind: 'total', difference: 2 });
+  });
+
   it('warm-ups do not count', () => {
     const today = lifts(set(60, 5, { isWarmup: true }), set(45, 8));
     expect(compare(today, lifts(set(45, 8)))).toEqual({ kind: 'same' });

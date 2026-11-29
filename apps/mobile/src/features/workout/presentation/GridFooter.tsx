@@ -4,17 +4,32 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
-import { makeStyles, Text, Touchable, useAnnouncement } from '@/ui';
+import { makeStyles, Text, Touchable, useAnnouncement, useMotion } from '@/ui';
 
 import { useWorkout, useWorkoutStore } from './WorkoutContext';
 
 const UNDO_MS = 5000;
 const HIT = { top: 14, bottom: 14, left: 4, right: 4 };
 
-/** In the place of the removed row's controls, for five seconds (docs/09 §1). */
-function UndoLine() {
+/** For five seconds (docs/09 §1), in the place of "Dalej", so that nothing jumps under a finger. */
+function UndoButton() {
   const { t } = useTranslation();
-  const styles = useStyles();
+  const store = useWorkoutStore();
+  const isFull = useMotion() === 'full';
+  return (
+    <Animated.View {...(isFull ? { entering: FadeIn, exiting: FadeOut } : {})}>
+      <Touchable accessibilityLabel={t('workout.undo')} hitSlop={HIT} onPress={() => store.undo()}>
+        <Text variant="calloutStrong" color="accent">
+          {t('workout.undo')}
+        </Text>
+      </Touchable>
+    </Animated.View>
+  );
+}
+
+/** Runs whatever the footer shows meanwhile. */
+function useUndoTimer(): void {
+  const { t } = useTranslation();
   const store = useWorkoutStore();
   const canUndo = useWorkout((view) => view?.canUndo ?? false);
   useAnnouncement(canUndo ? t('workout.removed') : null);
@@ -23,19 +38,17 @@ function UndoLine() {
     const timer = setTimeout(() => store.forgetUndo(), UNDO_MS);
     return () => clearTimeout(timer);
   }, [canUndo, store]);
-  if (!canUndo) return null;
-  return (
-    <Animated.View entering={FadeIn} exiting={FadeOut} style={styles.line}>
-      <Text variant="callout" color="textSecondary">
-        {t('workout.removed')}
-      </Text>
-      <Touchable accessibilityLabel={t('workout.undo')} hitSlop={HIT} onPress={() => store.undo()}>
-        <Text variant="calloutStrong" color="accent">
-          {t('workout.undo')}
-        </Text>
-      </Touchable>
-    </Animated.View>
-  );
+}
+
+function NextName() {
+  const { t } = useTranslation();
+  const styles = useStyles();
+  const nextName = useWorkout((view) => view?.nextName ?? null);
+  return nextName ? (
+    <Text variant="callout" color="textTertiary" numberOfLines={1} style={styles.next}>
+      {t('workout.next', { name: nextName })}
+    </Text>
+  ) : null;
 }
 
 function EditLine() {
@@ -66,7 +79,7 @@ function AddLine() {
   const { t } = useTranslation();
   const styles = useStyles();
   const store = useWorkoutStore();
-  const nextName = useWorkout((view) => view?.nextName ?? null);
+  const canUndo = useWorkout((view) => view?.canUndo ?? false);
   return (
     <View style={styles.line}>
       <View style={styles.add}>
@@ -85,11 +98,7 @@ function AddLine() {
           </Text>
         </Touchable>
       </View>
-      {nextName ? (
-        <Text variant="callout" color="textTertiary" numberOfLines={1} style={styles.next}>
-          {t('workout.next', { name: nextName })}
-        </Text>
-      ) : null}
+      {canUndo ? <UndoButton /> : <NextName />}
     </View>
   );
 }
@@ -97,13 +106,9 @@ function AddLine() {
 export function GridFooter() {
   const isEditing = useWorkout((view) => view?.isEditing ?? false);
   const hasGrid = useWorkout((view) => view?.exercise.shape != null);
+  useUndoTimer();
   if (!hasGrid) return null;
-  return (
-    <>
-      <UndoLine />
-      {isEditing ? <EditLine /> : <AddLine />}
-    </>
-  );
+  return isEditing ? <EditLine /> : <AddLine />;
 }
 
 const useStyles = makeStyles(() => ({

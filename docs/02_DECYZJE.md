@@ -195,6 +195,10 @@ Robocze:
 
 - **R-45. „Ustawienie maszyny” przy maszynach, wyciągach i Smithie** [robocza]; gdzie indziej tylko wtedy, gdy notatka już istnieje. Sztanga nie ma siedziska (zrzut z iPhone'a, 30.11.2026).
 
+- **R-46. Krótszy trening nie jest słabszym** [robocza]: gdy najlepsza seria jest równa, a serii jest mniej niż poprzednio, porównanie mówi „bez zmian”, nie „−21 powt. łącznie”. Więcej powtórzeń w mniejszej liczbie serii nadal jest postępem.
+- **R-47. Nagłówek ćwiczenia przewija się razem z seriami** [robocza]: na iPhonie SE i przy dużym tekście zostawało półtora wiersza. Na iPhonie 16 Pro przy trzech seriach nic się nie przewija.
+- **R-48. „Cofnij” pojawia się w miejscu „Dalej: …”** [robocza]: osobna linijka wypychała „+ Seria” pod klawiaturę.
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

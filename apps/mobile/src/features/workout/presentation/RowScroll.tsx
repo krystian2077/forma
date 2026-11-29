@@ -86,6 +86,7 @@ export function RowScroll({ children }: { readonly children: ReactNode }) {
       <ScrollView
         ref={list}
         testID="sets"
+        style={styles.list}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
         alwaysBounceVertical={false}
@@ -105,5 +106,7 @@ export function RowScroll({ children }: { readonly children: ReactNode }) {
 }
 
 const useStyles = makeStyles(() => ({
-  content: { paddingTop: spacing.x14, paddingBottom: spacing.x4 },
+  // What scrolls away ends below the bar of progress, not at it.
+  list: { marginTop: spacing.x8 },
+  content: { paddingBottom: spacing.x4 },
 }));

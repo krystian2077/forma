@@ -30,6 +30,9 @@ interface ContentProps {
 }
 
 const ICON_SIZE = 15;
+/** A label of the largest text still has to fit its button. */
+const SMALLEST_LABEL = 0.6;
+const FITTING = { flexShrink: 1 } as const;
 const GLASS_HEIGHT = 40;
 
 function ButtonContent({ label, symbol, color, variant }: ContentProps) {
@@ -37,7 +40,14 @@ function ButtonContent({ label, symbol, color, variant }: ContentProps) {
   return (
     <View style={styles.content}>
       {symbol ? <Symbol name={symbol} size={ICON_SIZE} color={color} /> : null}
-      <Text variant={variant} color={color} numberOfLines={1}>
+      <Text
+        variant={variant}
+        color={color}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={SMALLEST_LABEL}
+        style={FITTING}
+      >
         {label}
       </Text>
     </View>
@@ -140,7 +150,7 @@ export function TextButton(props: TextButtonProps) {
 }
 
 const useStyles = makeStyles(({ colors }) => ({
-  content: { flexDirection: 'row', alignItems: 'center', gap: spacing.x8 },
+  content: { flexDirection: 'row', alignItems: 'center', gap: spacing.x8, maxWidth: '100%' },
   center: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.x16 },
   disabled: { opacity: effects.disabledOpacity },
   secondary: {

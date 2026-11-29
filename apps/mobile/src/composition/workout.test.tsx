@@ -208,6 +208,8 @@ describe('the screen of a set', () => {
     await tap('Seria 1, 45 × 12');
     await tap('Usuń serię');
     expect(world.storedSets()).toHaveLength(0);
+    // In the place of the next exercise: an extra line would push "+ Seria" under the keypad.
+    expect(screen.queryByText(/^Dalej: /)).toBeNull();
     await tap('Cofnij');
     expect(world.storedSets()).toHaveLength(1);
     await tap('Seria 1, 45 × 12');

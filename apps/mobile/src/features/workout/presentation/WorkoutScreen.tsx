@@ -191,8 +191,8 @@ function Exercise() {
   useAnnouncement(name || null);
   return (
     <Animated.View key={key} {...slide} style={styles.exercise}>
-      <ExerciseHeader />
       <RowScroll>
+        <ExerciseHeader />
         {isSkipped ? null : <SetGrid />}
         {isSkipped ? null : <GridFooter />}
         <WithoutGrid />
