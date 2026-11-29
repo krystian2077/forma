@@ -1,0 +1,112 @@
+/* eslint-disable no-console -- the console is the only voice of the preview */
+import { openAccountScope } from '@/composition/AccountScope';
+import { ActiveAccount } from '@/composition/ActiveAccount';
+import type { App } from '@/composition/createApp';
+import type { Haptics } from '@/core/application/Haptics';
+import { AuthSession, createApiAccountGateway, type StoredSession } from '@/features/account';
+import { createMemorySettingsRepository, SettingsStore } from '@/features/settings';
+import { uuidGenerator } from '@/platform/ids/ids';
+import { phoneTimers } from '@/platform/timers/phoneTimers';
+import { createApi } from '@forma/api';
+
+import { openPreviewDatabase } from './database';
+import { driver } from './driver';
+import { seedHistory, seedPlan } from './seed';
+
+export type { App };
+
+const USER = '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b21';
+const SIGNED_OUT = 'forma-preview-signed-out';
+
+const ask = new URLSearchParams(window.location.search);
+
+function rememberAsked(key: string): string | null {
+  const asked = ask.get(key);
+  if (asked !== null) sessionStorage.setItem(`forma-preview-${key}`, asked);
+  return sessionStorage.getItem(`forma-preview-${key}`);
+}
+
+if (ask.has('reset')) sessionStorage.clear();
+
+// ?motion=full moves things; without it screens are still, which suits screenshots.
+// ?now=2026-11-30T17:00 moves the clock, ?weeks=6 gives a past, ?plan=no takes the plan away.
+const askedNow = rememberAsked('now');
+const weeks = Number(rememberAsked('weeks') ?? 0);
+const hasPlan = rememberAsked('plan') !== 'no';
+const motion = rememberAsked('motion');
+const offset = askedNow ? new Date(askedNow).getTime() - Date.now() : 0;
+const clock = { now: () => new Date(Date.now() + offset) };
+
+/** What the phone would let one feel can at least be read. */
+const felt = (event: string) => (): void => {
+  console.info(`haptics: ${event}`);
+};
+
+const haptics: Haptics = {
+  press: felt('press'),
+  selection: felt('selection'),
+  setSaved: felt('setSaved'),
+  record: felt('record'),
+  restEnd: felt('restEnd'),
+  workoutEnd: felt('workoutEnd'),
+  error: felt('error'),
+};
+
+const offline = () => Promise.reject(new TypeError('The preview never talks to a server'));
+
+/** The composition root of the preview: no server, no Apple, no account of a real person. */
+export function createApp(): App {
+  const gateway = createApiAccountGateway(
+    createApi({ baseUrl: 'http://preview.invalid', accessToken: () => undefined, fetch: offline }),
+  );
+  let stored: StoredSession | null = sessionStorage.getItem(SIGNED_OUT)
+    ? null
+    : { userId: USER, displayName: 'Ada', tokens: null };
+  const session = new AuthSession(
+    {
+      load: () => stored,
+      save: (next) => {
+        stored = next;
+        sessionStorage.removeItem(SIGNED_OUT);
+      },
+      clear: () => {
+        stored = null;
+        sessionStorage.setItem(SIGNED_OUT, 'yes');
+      },
+    },
+    gateway,
+  );
+  const active: ActiveAccount = new ActiveAccount(session, (userId) => {
+    const database = openPreviewDatabase();
+    const scope = openAccountScope(userId, {
+      session,
+      baseUrl: 'http://preview.invalid',
+      clock,
+      ids: uuidGenerator,
+      open: () => database,
+      send: offline,
+      timers: phoneTimers,
+      watch: () => () => undefined,
+      onCrash: (error) => console.error(error),
+    });
+    scope.settings.set('motion.animations', motion === 'full' ? 'full' : 'none');
+    if (database.isNew && hasPlan) seedPlan(scope.local);
+    if (database.isNew && weeks > 0) seedHistory(scope.local, clock.now(), weeks);
+    // For looking into what the screens show.
+    Object.assign(window, { forma: scope, driver });
+    return scope;
+  });
+  return {
+    container: { clock, haptics, errors: { report: (error) => console.error(error) } },
+    active,
+    anonymousSettings: new SettingsStore(createMemorySettingsRepository()),
+    enter: () => {
+      session.start({
+        account: { userId: USER, displayName: 'Ada', isNew: false },
+        tokens: { access: 'preview', refresh: 'preview' },
+      });
+      return Promise.resolve(null);
+    },
+    startBackground: () => active.start(),
+  };
+}

@@ -103,6 +103,7 @@ pnpm dev:mobile                              # tylko Expo (QR → development bu
 pnpm dev:api                                 # PostgreSQL (Docker) + Django na :8000
 
 pnpm dev:go                                  # podgląd w Expo Go (bez kont)
+pnpm preview                                 # ekrany w przeglądarce na :8090, dane próbne (ADR 0044)
 pnpm check:api                               # backend: ruff, mypy, import-linter, pytest, e2e
 pnpm api:generate                            # OpenAPI + klient TS (po zmianie API)
 pnpm check                                   # format, typy, lint, architektura, testy
