@@ -46,6 +46,7 @@ describe('architecture', () => {
       ['presentation-does-not-touch-infrastructure', 'features/workout/presentation/Screen.ts'],
       ['feature-internals-are-private', 'features/workout/presentation/usesPlanInternals.ts'],
       ['feature-public-api-only', 'app/route.ts'],
+      ['fakes-are-for-tests', 'composition/usesFake.ts'],
       ['core-does-not-know-modules', 'features/plan/presentation/usesModule.ts'],
       ['ui-has-no-business-logic', 'ui/usesPlatform.ts'],
       ['platform-does-not-know-features', 'platform/usesUi.ts'],
