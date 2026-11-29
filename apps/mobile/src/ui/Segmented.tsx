@@ -30,7 +30,12 @@ export function Segmented<T extends string>(props: SegmentedProps<T>) {
     onChange(next);
   };
   return (
-    <Host colorScheme={scheme} alignment="center" style={{ width, height: size.segment }}>
+    <Host
+      ignoreSafeArea="all"
+      colorScheme={scheme}
+      alignment="center"
+      style={{ width, height: size.segment }}
+    >
       <Picker
         label={accessibilityLabel}
         selection={value}

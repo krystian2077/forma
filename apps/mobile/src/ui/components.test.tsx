@@ -11,11 +11,13 @@ import {
   ListRow,
   PrimaryButton,
   ProgressSegments,
+  Segmented,
   StatTile,
   TabBar,
   Text,
   TextButton,
   ThemeProvider,
+  Toggle,
   useTheme,
   useThemeControls,
   type TabBarItem,
@@ -111,6 +113,29 @@ describe('ListRow', () => {
   it('is not a button when there is nowhere to go', async () => {
     await render(<ListRow title="Wersja" value="0.1.0" />);
     expect(screen.queryByRole('button')).toBeNull();
+  });
+});
+
+describe('native controls', () => {
+  // Without it SwiftUI pushes a control down when it scrolls under the status bar.
+  const ignoresSafeArea = () => JSON.stringify(screen.toJSON()).includes('"ignoreSafeArea":"all"');
+
+  it('a toggle stays in place while scrolling under the status bar', async () => {
+    await render(<Toggle accessibilityLabel="Ekran nie gaśnie" isOn onChange={jest.fn()} />);
+    expect(ignoresSafeArea()).toBe(true);
+  });
+
+  it('a segmented control stays in place while scrolling under the status bar', async () => {
+    const options = [{ value: 'kg', label: 'kg' }];
+    await render(
+      <Segmented
+        accessibilityLabel="Jednostki"
+        options={options}
+        value="kg"
+        onChange={jest.fn()}
+      />,
+    );
+    expect(ignoresSafeArea()).toBe(true);
   });
 });
 

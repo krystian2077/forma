@@ -22,6 +22,9 @@ export function ListGroup({ children }: { readonly children: ReactNode }) {
   );
 }
 
+// The glyph is about 8 pt wide and centered in its square box.
+const CHEVRON_BOX = 14;
+
 interface ListRowProps {
   readonly title: string;
   readonly subtitle?: string;
@@ -45,13 +48,19 @@ export function ListRow({ title, subtitle, icon, value, control, onPress }: List
           </Text>
         ) : null}
       </View>
-      {value ? (
-        <Text variant="subhead" color="textSecondary">
-          {value}
-        </Text>
-      ) : null}
       {control}
-      {onPress ? <Symbol name="chevron.right" size={14} color="textQuaternary" /> : null}
+      {value || onPress ? (
+        <View style={styles.trailing}>
+          {value ? (
+            <Text variant="subhead" color="textSecondary">
+              {value}
+            </Text>
+          ) : null}
+          {onPress ? (
+            <Symbol name="chevron.right" size={CHEVRON_BOX} color="textQuaternary" />
+          ) : null}
+        </View>
+      ) : null}
     </>
   );
   if (!onPress) return <View style={styles.row}>{content}</View>;
@@ -78,5 +87,6 @@ const useStyles = makeStyles(({ colors }) => ({
     paddingVertical: spacing.x10,
     paddingHorizontal: spacing.x16,
   },
+  trailing: { flexDirection: 'row', alignItems: 'center', gap: spacing.x6 },
   texts: { flex: 1, minWidth: 0, gap: spacing.x2 },
 }));

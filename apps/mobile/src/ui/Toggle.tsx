@@ -18,8 +18,9 @@ export function Toggle({ accessibilityLabel, isOn, onChange }: ToggleProps) {
     haptics.selection();
     onChange(next);
   };
+  // Otherwise SwiftUI moves the control out of the status bar area while the list scrolls.
   return (
-    <Host matchContents alignment="trailing" colorScheme={scheme}>
+    <Host ignoreSafeArea="all" matchContents alignment="trailing" colorScheme={scheme}>
       <NativeToggle
         label={accessibilityLabel}
         isOn={isOn}
