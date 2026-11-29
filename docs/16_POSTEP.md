@@ -53,10 +53,10 @@ _(wpisuj tutaj, z datą)_
 ### 29.11.2026 — Sesja 3, część 1: baza, konto, synchronizacja
 **Zrobione (etapy 0–5 planu):** baza na konto (19 tabel i 2 lokalne, migracje, outbox), repozytorium treningu, sesja logowania z odświeżaniem, synchronizacja, E2E prawdziwego klienta z żywym Django (`pnpm e2e:mobile`, job `e2e` w CI).
 
-**Próba na iPhonie nie przeszła.** Najpewniej z powodu braku `.env.local`: bez adresu kod kończy się przed Apple, a w bazie nie powstało żadne konto. Treści komunikatu z telefonu nie znamy. Adres API wynika teraz z adresu Metro (R-16). **Logowanie Apple w Expo Go pozostaje niesprawdzone.**
+**Próba na iPhonie nie przeszła.** Najpewniej z powodu braku `.env.local`: bez adresu kod kończy się przed Apple, a w bazie nie powstało żadne konto. Treści komunikatu z telefonu nie znamy. Adres API wynika teraz z adresu Metro (R-16). **Powtórka na iPhonie (29.11.2026) przeszła:** Apple w Expo Go → konto → SQLite → push → pull 1 rekordu. Przed sukcesem pojawiło się `AppleFailed`, najpewniej z nakładających się prób; `createSignIn` prowadzi teraz jedną naraz. Przycisk Apple jest w Expo Go po angielsku (zgodnie z przewidywaniem, w buildzie sprawdzić).
 
 **Sprawdzone:** 60 losowych symulacji dwóch urządzeń, przerwanie w każdym kroku cyklu, 46 celowych mutacji (wszystkie wykryte; pierwszy przebieg wykrył 42), 6 scenariuszy na żywym serwerze.
-**Nie sprawdzone:** cokolwiek z tego na iPhonie (expo-sqlite, Keychain, NetInfo, `fetch` z Expo), czas stosowania kawałka pull (budżet 8 ms).
+**Nie sprawdzone:** na iPhonie: Keychain, odświeżanie tokenu, NetInfo, nowa baza i `Synchronizer` (próba używa tylko logowania, expo-sqlite i `fetch`), czas stosowania kawałka pull (budżet 8 ms).
 
 **Odstępstwo:** testy bazy, konta i sync powstały razem z kodem, nie przed nim (docs/17 §8); sprawdzają je mutacje.
 
