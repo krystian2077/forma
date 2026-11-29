@@ -1,8 +1,15 @@
+const preset = require('jest-expo/ios/jest-preset');
+
+// Published as ES modules only.
+const [packages, ...otherPatterns] = preset.transformIgnorePatterns;
+const transformIgnorePatterns = [packages.replace('(?!', '(?!uuid/|'), ...otherPatterns];
+
 /** @type {import('jest').Config} */
 module.exports = {
   preset: 'jest-expo/ios',
   setupFiles: ['<rootDir>/jest.setup.cjs'],
   resolver: '<rootDir>/jest.resolver.cjs',
+  transformIgnorePatterns,
   roots: ['<rootDir>/src', '<rootDir>/architecture'],
   moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1', '^@assets/(.*)$': '<rootDir>/assets/$1' },
   collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/index.ts', '!src/**/*.test.{ts,tsx}'],
