@@ -1,0 +1,137 @@
+import type { IsoWeekday, LocalDate } from '@/core/domain/LocalDate';
+
+export interface PlannedDay {
+  readonly id: string;
+  readonly name: string;
+  /** One training may be done on several days of the week (docs/07). */
+  readonly weekdays: readonly IsoWeekday[];
+  readonly position: number;
+  /** Names, in the order of the plan. */
+  readonly exercises: readonly string[];
+  readonly sets: number;
+}
+
+export interface FinishedSession {
+  readonly planDayId: string | null;
+  readonly date: LocalDate;
+}
+
+interface Tile {
+  readonly weekday: IsoWeekday;
+  readonly day: PlannedDay;
+}
+
+export interface WeekTile extends Tile {
+  readonly state: 'done' | 'today' | 'open';
+}
+
+export interface Choice {
+  /** Null for a training that has no day of the week. */
+  readonly weekday: IsoWeekday | null;
+  readonly day: PlannedDay;
+  readonly isToday: boolean;
+  /** Null before the first time. */
+  readonly daysAgo: number | null;
+}
+
+export interface Today {
+  readonly day: PlannedDay;
+  readonly isDone: boolean;
+  readonly daysAgo: number | null;
+}
+
+export interface Overview {
+  readonly today: Today | null;
+  readonly week: readonly WeekTile[];
+  readonly doneCount: number;
+  readonly upcoming: readonly Tile[];
+  readonly choices: readonly Choice[];
+}
+
+interface OverviewInput {
+  readonly today: LocalDate;
+  readonly days: readonly PlannedDay[];
+  readonly sessions: readonly FinishedSession[];
+}
+
+const DAYS_IN_WEEK = 7;
+const UPCOMING = 3;
+
+const tilesOf = (days: readonly PlannedDay[]): Tile[] =>
+  days
+    .flatMap((day) => day.weekdays.map((weekday) => ({ weekday, day })))
+    .sort((a, b) => a.weekday - b.weekday || a.day.position - b.day.position);
+
+/** A change of the time zone may put a session into the future: that is today. */
+function daysAgoOf(day: PlannedDay, { today, sessions }: OverviewInput): number | null {
+  const ages = sessions
+    .filter(({ planDayId }) => planDayId === day.id)
+    .map(({ date }) => Math.max(0, date.daysUntil(today)));
+  return ages.length > 0 ? Math.min(...ages) : null;
+}
+
+/**
+ * Each training of the week fills one tile: the one of its own day, otherwise the first open one
+ * of the same training.
+ */
+function doneTiles(tiles: readonly Tile[], { today, sessions }: OverviewInput): Set<Tile> {
+  const monday = today.startOfWeek();
+  const thisWeek = sessions.filter(({ date }) => monday.equals(date.startOfWeek()));
+  const done = new Set<Tile>();
+  const take = (session: FinishedSession, fits: (tile: Tile) => boolean): boolean => {
+    const tile = tiles.find(
+      (one) => one.day.id === session.planDayId && !done.has(one) && fits(one),
+    );
+    if (tile) done.add(tile);
+    return tile !== undefined;
+  };
+  const elsewhere = thisWeek.filter(
+    (session) => !take(session, ({ weekday }) => weekday === session.date.isoWeekday),
+  );
+  elsewhere.forEach((session) => take(session, () => true));
+  return done;
+}
+
+function stateOf(tile: Tile, done: ReadonlySet<Tile>, today: LocalDate): WeekTile['state'] {
+  if (done.has(tile)) return 'done';
+  return tile.weekday === today.isoWeekday ? 'today' : 'open';
+}
+
+function todayOf(week: readonly WeekTile[], input: OverviewInput): Today | null {
+  const planned = week.filter(({ weekday }) => weekday === input.today.isoWeekday);
+  const tile = planned.find(({ state }) => state !== 'done') ?? planned[0];
+  if (!tile) return null;
+  return {
+    day: tile.day,
+    isDone: tile.state === 'done',
+    daysAgo: daysAgoOf(tile.day, input),
+  };
+}
+
+const daysTo = ({ weekday }: Tile, today: LocalDate): number =>
+  (weekday - today.isoWeekday - 1 + DAYS_IN_WEEK) % DAYS_IN_WEEK;
+
+/** Everything the main screen and the choice of a training show. */
+export function overviewOf(input: OverviewInput): Overview {
+  const { today, days } = input;
+  const tiles = tilesOf(days);
+  const done = doneTiles(tiles, input);
+  const week = tiles.map((tile) => ({ ...tile, state: stateOf(tile, done, today) }));
+  const unscheduled = days.filter(({ weekdays }) => weekdays.length === 0);
+  const choose = (day: PlannedDay, weekday: IsoWeekday | null): Choice => ({
+    day,
+    weekday,
+    isToday: weekday === today.isoWeekday,
+    daysAgo: daysAgoOf(day, input),
+  });
+  return {
+    today: todayOf(week, input),
+    week,
+    doneCount: done.size,
+    upcoming: [...tiles].sort((a, b) => daysTo(a, today) - daysTo(b, today)).slice(0, UPCOMING),
+    choices: [
+      ...tiles.map(({ day, weekday }) => choose(day, weekday)),
+      ...unscheduled.map((day) => choose(day, null)),
+    ],
+  };
+}

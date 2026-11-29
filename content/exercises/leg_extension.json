@@ -1,6 +1,7 @@
 {
   "base_key": "leg_extension",
   "name_pl": "Prostowanie nóg na maszynie (leg extension)",
+  "short_pl": "Leg extension",
   "name_en": "Leg extension",
   "aliases": [
     "leg extension",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

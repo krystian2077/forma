@@ -1314,6 +1314,8 @@ export interface components {
             base_key: string;
             /** Name Pl */
             name_pl: string;
+            /** Short Pl */
+            short_pl?: string | null;
             /** Name En */
             name_en: string;
             /**

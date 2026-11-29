@@ -1,6 +1,7 @@
 {
   "base_key": "trap_bar_deadlift",
   "name_pl": "Martwy ciąg z gryfem heksagonalnym",
+  "short_pl": "Trap bar",
   "name_en": "Trap bar deadlift",
   "aliases": [
     "trap bar",
@@ -45,5 +46,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

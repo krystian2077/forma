@@ -38,6 +38,10 @@ export function createFakeSessionRepository(): SessionRepository {
       entries.set(entry.id, entry);
       sessions.set(session.id, { ...session, ...sessionTotals(setsOf(session.id)) });
     },
+    refreshTotals(id) {
+      const session = sessions.get(exercises.get(id)?.sessionId ?? '');
+      if (session) sessions.set(session.id, { ...session, ...sessionTotals(setsOf(session.id)) });
+    },
     find: (id) => sessions.get(id) ?? null,
     setsOf,
   };

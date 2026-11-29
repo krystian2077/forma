@@ -1,6 +1,7 @@
 {
   "base_key": "rope_pushdown",
   "name_pl": "Prostowanie ramion z liną",
+  "short_pl": "Triceps lina",
   "name_en": "Rope pushdown",
   "aliases": [
     "triceps lina",
@@ -40,5 +41,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -1,6 +1,7 @@
 {
   "base_key": "leg_curl",
   "name_pl": "Uginanie nóg na maszynie (leg curl)",
+  "short_pl": "Leg curl",
   "name_en": "Seated leg curl",
   "aliases": [
     "leg curl",
@@ -44,5 +45,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -1,6 +1,7 @@
 {
   "base_key": "dumbbell_row",
   "name_pl": "Wiosłowanie hantlami w opadzie",
+  "short_pl": "Wiosło hantlami",
   "name_en": "Bent-over dumbbell row",
   "aliases": [
     "wiosłowanie hantlami",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

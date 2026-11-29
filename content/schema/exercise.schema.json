@@ -52,6 +52,21 @@
       "title": "Name Pl",
       "type": "string"
     },
+    "short_pl": {
+      "anyOf": [
+        {
+          "maxLength": 22,
+          "minLength": 1,
+          "pattern": "^[^\\x00]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Short Pl"
+    },
     "name_en": {
       "maxLength": 200,
       "pattern": "^[^\\x00]*$",

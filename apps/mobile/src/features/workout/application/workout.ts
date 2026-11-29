@@ -1,0 +1,90 @@
+import type { LocalDate } from '@/core/domain/LocalDate';
+
+import type { FinishedSession, PlannedDay } from '../domain/overview';
+import type { ExerciseId, SessionExerciseId, SessionId, SetId } from '../domain/Session';
+import type { DraftShape, SetDraft, SetValues, Side } from '../domain/setDraft';
+import type { SavedSet, Slot } from '../domain/setGrid';
+
+export interface StoredSet extends SavedSet {
+  readonly ids: Readonly<Partial<Record<Side, SetId>>>;
+  readonly completedAt: Date;
+}
+
+/** An exercise as the plan and the library describe it. */
+export interface ExercisePlan {
+  readonly exerciseId: ExerciseId;
+  readonly planItemId: string | null;
+  readonly name: string;
+  readonly equipment: string;
+  readonly plannedSets: number;
+  readonly reps: readonly [number, number] | null;
+  /** Null for a kind of set that comes with Session 9. */
+  readonly shape: DraftShape | null;
+  readonly setType: 'weight_reps' | 'reps_only' | 'bodyweight' | 'time' | 'cardio';
+}
+
+export interface WorkoutExercise extends ExercisePlan {
+  readonly id: SessionExerciseId;
+  readonly isSkipped: boolean;
+  readonly saved: readonly StoredSet[];
+}
+
+export interface Workout {
+  readonly id: SessionId;
+  readonly name: string;
+  readonly startedAt: Date;
+  readonly exercises: readonly WorkoutExercise[];
+}
+
+export interface Blueprint {
+  readonly planDayId: string;
+  readonly name: string;
+  readonly exercises: readonly ExercisePlan[];
+}
+
+export interface NewWorkout {
+  readonly id: SessionId;
+  readonly date: LocalDate;
+  readonly startedAt: Date;
+  readonly blueprint: Blueprint;
+  readonly exerciseIds: readonly SessionExerciseId[];
+}
+
+/** What is not saved yet, kept on this phone only. */
+export interface ExerciseProgress {
+  readonly extra: number;
+  readonly openWarmups: number;
+  readonly editing: Slot | null;
+  readonly draft: SetDraft | null;
+  /** Apart, so that a correction does not lose what was typed for the next set. */
+  readonly editDraft: SetDraft | null;
+}
+
+export interface Progress {
+  readonly current: number;
+  readonly exercises: Readonly<Record<string, ExerciseProgress>>;
+}
+
+export interface WorkoutRepository {
+  /** All writes inside happen, or none. */
+  atomically(work: () => void): void;
+  /** Null when the day is gone or empty. */
+  blueprint(planDayId: string): Blueprint | null;
+  start(workout: NewWorkout): void;
+  /** The latest one, should two phones have started one each. */
+  active(): Workout | null;
+  /** Writes the set with the totals of its session, all or nothing. */
+  saveSet(exercise: SessionExerciseId, set: StoredSet): void;
+  deleteSet(exercise: SessionExerciseId, set: StoredSet): void;
+  setSkipped(exercise: SessionExerciseId, isSkipped: boolean): void;
+  knows(exerciseId: string): boolean;
+  swap(exercise: SessionExerciseId, exerciseId: string): void;
+  /** Also ends the local progress of the workout. */
+  close(id: SessionId, status: 'finished' | 'discarded', at: Date): void;
+  /** The first working set of the exercise in its latest finished workout. */
+  lastValues(exercise: ExerciseId): SetValues | null;
+  progress(id: SessionId): Progress | null;
+  keepProgress(id: SessionId, progress: Progress): void;
+  plannedDays(): readonly PlannedDay[];
+  finishedSessions(): readonly FinishedSession[];
+}

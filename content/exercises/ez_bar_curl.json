@@ -1,6 +1,7 @@
 {
   "base_key": "ez_bar_curl",
   "name_pl": "Uginanie ramion sztangą łamaną",
+  "short_pl": "Biceps uginanie",
   "name_en": "EZ-bar curl",
   "aliases": [
     "biceps uginanie",
@@ -45,5 +46,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

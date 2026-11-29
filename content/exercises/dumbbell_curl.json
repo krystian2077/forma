@@ -1,6 +1,7 @@
 {
   "base_key": "dumbbell_curl",
   "name_pl": "Uginanie ramion z hantlami",
+  "short_pl": "Biceps hantle",
   "name_en": "Dumbbell curl",
   "aliases": [
     "biceps hantle",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

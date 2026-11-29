@@ -50,6 +50,16 @@ def test_names_are_unique(exercises: dict[str, ExerciseFile]) -> None:
         assert len(set(names)) == len(names)
 
 
+def test_the_example_plan_has_short_names_and_no_two_are_the_same(
+    exercises: dict[str, ExerciseFile],
+) -> None:
+    seed = json.loads((CONTENT / "seed/example_5day_plan.json").read_text(encoding="utf-8"))
+    used = {item["exercise"] for day in seed["days"] for item in day["items"]}
+    assert all(exercises[key].short_pl for key in used)
+    shown = [file.short_pl or file.name_pl for file in exercises.values()]
+    assert len(set(shown)) == len(shown)
+
+
 def test_no_alias_is_shared(exercises: dict[str, ExerciseFile]) -> None:
     # A shared alias would make the search answer with whichever file came first.
     owner: dict[str, str] = {}

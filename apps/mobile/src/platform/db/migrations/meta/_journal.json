@@ -15,6 +15,13 @@
       "when": 1795977879998,
       "tag": "0001_content",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795983012305,
+      "tag": "0002_workout_progress",
+      "breakpoints": true
     }
   ]
 }

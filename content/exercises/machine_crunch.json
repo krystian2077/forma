@@ -1,6 +1,7 @@
 {
   "base_key": "machine_crunch",
   "name_pl": "Spięcia brzucha na maszynie",
+  "short_pl": "Brzuch na maszynie",
   "name_en": "Machine crunch",
   "aliases": [
     "brzuch maszyna",
@@ -44,5 +45,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

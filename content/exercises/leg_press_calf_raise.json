@@ -1,6 +1,7 @@
 {
   "base_key": "leg_press_calf_raise",
   "name_pl": "Wspięcia na suwnicy",
+  "short_pl": "Łydki na suwnicy",
   "name_en": "Leg press calf raise",
   "aliases": [
     "łydki suwnica",
@@ -39,5 +40,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -1,6 +1,7 @@
 {
   "base_key": "incline_bench_press",
   "name_pl": "Wyciskanie sztangi na skosie",
+  "short_pl": "Wyciskanie skos",
   "name_en": "Incline barbell bench press",
   "aliases": [
     "skos",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

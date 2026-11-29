@@ -1,6 +1,7 @@
 {
   "base_key": "pec_deck",
   "name_pl": "Rozpiętki na maszynie (butterfly)",
+  "short_pl": "Butterfly",
   "name_en": "Pec deck",
   "aliases": [
     "butterfly",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -22,6 +22,8 @@ class Technique(StrictSchema):
 class ExerciseFile(StrictSchema):
     base_key: ContentKey
     name_pl: f.ShortText
+    # For headings and chips; without it the full name is shown.
+    short_pl: Annotated[f.Text, Field(min_length=1, max_length=22)] | None = None
     name_en: f.ShortText
     aliases: Texts = []
     equipment: c.Equipment

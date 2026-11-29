@@ -1,6 +1,7 @@
 {
   "base_key": "hack_squat",
   "name_pl": "Hack przysiad na maszynie",
+  "short_pl": "Hack squat",
   "name_en": "Hack squat",
   "aliases": [
     "hack squat",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

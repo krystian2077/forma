@@ -1,6 +1,7 @@
 {
   "base_key": "triceps_pushdown",
   "name_pl": "Prostowanie ramion na wyciągu",
+  "short_pl": "Triceps wyciąg",
   "name_en": "Triceps pushdown",
   "aliases": [
     "triceps wyciąg",
@@ -40,5 +41,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

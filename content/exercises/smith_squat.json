@@ -1,6 +1,7 @@
 {
   "base_key": "smith_squat",
   "name_pl": "Przysiad na maszynie Smitha",
+  "short_pl": "Przysiad Smith",
   "name_en": "Smith machine squat",
   "aliases": [
     "przysiad smith",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

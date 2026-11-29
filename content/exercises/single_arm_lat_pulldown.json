@@ -1,6 +1,7 @@
 {
   "base_key": "single_arm_lat_pulldown",
   "name_pl": "Ściąganie uchwytu jednorącz",
+  "short_pl": "Pulldown jednorącz",
   "name_en": "Single-arm lat pulldown",
   "aliases": [
     "ściąganie jednorącz",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

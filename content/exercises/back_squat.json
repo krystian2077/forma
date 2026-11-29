@@ -1,6 +1,7 @@
 {
   "base_key": "back_squat",
   "name_pl": "Przysiad ze sztangą",
+  "short_pl": "Przysiad",
   "name_en": "Back squat",
   "aliases": [
     "przysiad",
@@ -47,5 +48,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

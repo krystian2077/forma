@@ -145,6 +145,21 @@ Robocze:
 - **R-26. Miniatura ćwiczenia to zbliżenie** na górę ciała, dół albo łydki [robocza]: cała sylwetka w 40 pt nie pokazuje mięśnia.
 - **R-27. Wbudowana kopia nie nadpisuje treści w tej samej lub nowszej wersji**, a wycofane przez serwer zostaje wycofane [robocza]. Dlatego każda zmiana pliku w `content/` podnosi jego `version`.
 
+## Decyzje z Sesji 5 (29.11.2026)
+
+Zaakceptowane w planie:
+
+- **D-30. Krótkie nazwy ćwiczeń** (`short_pl`, do 22 znaków); bez niej pokazujemy pełną.
+- **D-31. Limity:** 0–999,99 kg i 1–999 powtórzeń (docs/09); docs/04 podawało inne.
+- **D-32. Niedokończone cyfry przeżywają zabicie apki**, tylko lokalnie.
+- **D-33. W Sesji 5 serie kg × powtórzenia i same powtórzenia**; inne da się pominąć albo zamienić.
+
+Robocze:
+
+- **R-28. Zamiana ćwiczenia tylko przed pierwszą serią** [robocza]: zapisana seria należy do ćwiczenia, w którym powstała.
+- **R-29. Trening zrobiony w inny dzień wypełnia pierwszy wolny kafelek tego samego treningu** w tym tygodniu [robocza].
+- **R-30. Ciężar, którego nikt nie zmienił, zostaje dokładny** przy edycji serii, nawet gdy klawiatura pokazuje go w przybliżeniu (wpisany w funtach) [robocza].
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

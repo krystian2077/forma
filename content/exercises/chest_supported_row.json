@@ -1,6 +1,7 @@
 {
   "base_key": "chest_supported_row",
   "name_pl": "Wiosłowanie w podparciu klatki",
+  "short_pl": "Wiosło w podparciu",
   "name_en": "Chest-supported row",
   "aliases": [
     "wiosłowanie na ławce",
@@ -44,5 +45,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

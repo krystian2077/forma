@@ -1,6 +1,7 @@
 {
   "base_key": "machine_chest_press",
   "name_pl": "Wyciskanie na maszynie na klatkę",
+  "short_pl": "Chest press",
   "name_en": "Machine chest press",
   "aliases": [
     "chest press",
@@ -43,5 +44,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

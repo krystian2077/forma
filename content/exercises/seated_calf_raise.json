@@ -1,6 +1,7 @@
 {
   "base_key": "seated_calf_raise",
   "name_pl": "Wspięcia na palce siedząc",
+  "short_pl": "Łydki siedząc",
   "name_en": "Seated calf raise",
   "aliases": [
     "łydki siedząc",
@@ -39,5 +40,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

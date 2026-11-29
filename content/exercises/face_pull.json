@@ -1,6 +1,7 @@
 {
   "base_key": "face_pull",
   "name_pl": "Przyciąganie liny do twarzy (face pull)",
+  "short_pl": "Face pull",
   "name_en": "Face pull",
   "aliases": [
     "face pull",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

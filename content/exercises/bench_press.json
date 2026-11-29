@@ -1,6 +1,7 @@
 {
   "base_key": "bench_press",
   "name_pl": "Wyciskanie sztangi leżąc",
+  "short_pl": "Wyciskanie leżąc",
   "name_en": "Barbell bench press",
   "aliases": [
     "wyciskanie",
@@ -46,5 +47,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

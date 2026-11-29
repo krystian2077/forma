@@ -1,0 +1,298 @@
+import { createId, type Id } from '@/core/domain/Id';
+import { LocalDate } from '@/core/domain/LocalDate';
+
+import { nextStep, press, type CellKey, type Key } from '../domain/setDraft';
+import { isSameSlot, type Slot } from '../domain/setGrid';
+import {
+  afterRemoving,
+  afterSaving,
+  draftIn,
+  edits,
+  isDone,
+  NO_PROGRESS,
+  patch,
+  placeFor,
+  setToSave,
+  startEditing,
+  stopEditing,
+  withDraft,
+  withSaved,
+  type ExerciseState,
+} from './exerciseState';
+import { LastValues, loadRunning, ProgressKeeper } from './progress';
+import type { PrimaryResult, Undo, WorkoutDependencies } from './workoutContract';
+import {
+  createView,
+  nextIndex,
+  progressOf,
+  withState,
+  type Running,
+  type WorkoutView,
+} from './workoutView';
+
+/** The running workout. Every saved set is in the database before the screen shows it as done. */
+export class WorkoutStore {
+  private running: Running | null = null;
+  private undoable: Undo | null = null;
+  private cached: WorkoutView | null = null;
+  private readonly keeper: ProgressKeeper;
+  private readonly last: LastValues;
+  private readonly listeners = new Set<() => void>();
+
+  constructor(private readonly deps: WorkoutDependencies) {
+    this.last = new LastValues(deps.repository);
+    this.keeper = new ProgressKeeper(deps, () => this.running);
+    this.load();
+  }
+
+  readonly view = (): WorkoutView | null => this.cached;
+
+  readonly subscribe = (listener: () => void): (() => void) => {
+    this.listeners.add(listener);
+    return () => void this.listeners.delete(listener);
+  };
+
+  start(planDayId: string): 'Started' | 'AlreadyActive' | 'NothingToDo' {
+    if (this.running) return 'AlreadyActive';
+    const { repository, clock } = this.deps;
+    const blueprint = repository.blueprint(planDayId);
+    if (!blueprint) return 'NothingToDo';
+    const startedAt = clock.now();
+    repository.start({
+      id: this.newId(),
+      date: LocalDate.fromInstant(startedAt),
+      startedAt,
+      blueprint,
+      exerciseIds: blueprint.exercises.map(() => this.newId()),
+    });
+    this.reload();
+    return 'Started';
+  }
+
+  /** Reads the workout again, for example after a change from another phone. */
+  reload(): void {
+    this.undoable = null;
+    this.last.forget();
+    this.load();
+    this.announce();
+  }
+
+  /** False when the key has no place in the field. */
+  press(key: Key): boolean {
+    const state = this.state();
+    const draft = state && draftIn(state);
+    if (!state || !draft) return false;
+    const result = press(draft, key);
+    if (!result.isRefused) this.update(() => withDraft(state, result.draft));
+    return !result.isRefused;
+  }
+
+  backspace(): void {
+    this.update(edits.backspace);
+  }
+
+  clear(): void {
+    this.update(edits.clear);
+  }
+
+  focus(cell: CellKey): void {
+    this.update((state) => edits.focus(state, cell));
+  }
+
+  primary(): PrimaryResult {
+    const state = this.state();
+    const draft = state && draftIn(state);
+    if (!state || !draft) return { kind: 'none' };
+    const step = nextStep(draft);
+    if (step.kind === 'wait') return { kind: 'none' };
+    if (step.kind !== 'save') {
+      this.update(edits.moveOn);
+      return { kind: 'moved' };
+    }
+    return this.save(state);
+  }
+
+  useRepeat(): void {
+    const repeat = this.cached?.repeat;
+    if (repeat) this.update((state) => edits.fill(state, repeat.values));
+  }
+
+  addSet(): void {
+    this.update((state) => patch(state, { extra: state.progress.extra + 1 }));
+  }
+
+  addWarmup(): void {
+    this.update((state) => patch(state, { openWarmups: state.progress.openWarmups + 1 }));
+  }
+
+  edit(slot: Slot): void {
+    this.update((state) => startEditing(state, slot));
+  }
+
+  stopEditing(): void {
+    this.update(stopEditing);
+  }
+
+  remove(slot: Slot): void {
+    const state = this.state();
+    const set = state?.exercise.saved.find((one) => isSameSlot(slot, one));
+    if (!this.running || !state || !set) return;
+    const { index } = this.running;
+    this.commit(afterRemoving(state, set), () =>
+      this.deps.repository.deleteSet(state.exercise.id, set),
+    );
+    this.undoable = { index, set, extra: state.progress.extra };
+    this.announce();
+  }
+
+  undo(): void {
+    const undo = this.undoable;
+    const state = undo && this.running?.states[undo.index];
+    if (!undo || !state) return;
+    this.undoable = null;
+    const set = placeFor(state, undo.set);
+    const restored = withSaved(state, [...state.exercise.saved, set]);
+    this.commit(patch(restored, { extra: undo.extra }), () =>
+      this.deps.repository.saveSet(state.exercise.id, set),
+    );
+  }
+
+  forgetUndo(): void {
+    this.undoable = null;
+    this.announce();
+  }
+
+  go(index: number): void {
+    if (!this.running?.states[index] || index === this.running.index) return;
+    this.undoable = null;
+    this.running = { ...this.running, index };
+    this.keeper.later();
+    this.announce();
+  }
+
+  /** The nearest exercise ahead that still waits. */
+  next(): number | null {
+    return this.running && nextIndex(this.running);
+  }
+
+  skip(): void {
+    this.setSkipped(true);
+    const next = this.next();
+    if (next !== null) this.go(next);
+  }
+
+  unskip(): void {
+    this.setSkipped(false);
+  }
+
+  /** Only before the first set: a saved set belongs to the exercise it was done in. */
+  swap(exerciseId: string): boolean {
+    const state = this.state();
+    if (!state || state.exercise.saved.length > 0) return false;
+    if (!this.deps.repository.knows(exerciseId)) return false;
+    this.commit({ ...state, progress: NO_PROGRESS }, () =>
+      this.deps.repository.swap(state.exercise.id, exerciseId),
+    );
+    this.reload();
+    return true;
+  }
+
+  /** The account is being closed: writes what still waits, then touches nothing. */
+  close(): void {
+    this.keeper.stop();
+    this.running = null;
+    this.listeners.clear();
+  }
+
+  /** A workout without a single set leaves no trace in the history. */
+  finish(): 'finished' | 'discarded' {
+    const isEmpty = this.running?.states.every(({ exercise }) => exercise.saved.length === 0);
+    const status = isEmpty === false ? 'finished' : 'discarded';
+    this.end(status);
+    return status;
+  }
+
+  discard(): void {
+    this.end('discarded');
+  }
+
+  private save(state: ExerciseState): PrimaryResult {
+    const { clock, repository } = this.deps;
+    const set = setToSave(state, { at: clock.now(), newId: () => this.newId() });
+    if (!set) return { kind: 'none' };
+    const isUpdate = state.progress.editing !== null;
+    const after = afterSaving(state, set);
+    this.commit(after, () => repository.saveSet(state.exercise.id, set));
+    return isUpdate ? { kind: 'updated' } : { kind: 'saved', isExerciseDone: isDone(after) };
+  }
+
+  private setSkipped(isSkipped: boolean): void {
+    const state = this.state();
+    if (!state) return;
+    this.commit({ ...state, exercise: { ...state.exercise, isSkipped } }, () =>
+      this.deps.repository.setSkipped(state.exercise.id, isSkipped),
+    );
+  }
+
+  private end(status: 'finished' | 'discarded'): void {
+    if (!this.running) return;
+    this.deps.repository.close(this.running.workout.id, status, this.deps.clock.now());
+    this.running = null;
+    this.undoable = null;
+    this.announce();
+  }
+
+  private load(): void {
+    this.running = loadRunning(this.deps.repository);
+    this.cached = this.createView();
+  }
+
+  private state(): ExerciseState | null {
+    return this.running?.states[this.running.index] ?? null;
+  }
+
+  private update(change: (state: ExerciseState) => ExerciseState): void {
+    const state = this.state();
+    if (!this.running || !state) return;
+    const next = change(state);
+    if (next !== state) this.replace(next);
+  }
+
+  private replace(state: ExerciseState): void {
+    if (!this.running) return;
+    this.running = withState(this.running, state);
+    this.keeper.later();
+    this.announce();
+  }
+
+  /** The stored set and the progress that belongs to it: both or neither. */
+  private commit(state: ExerciseState, write: () => void): void {
+    if (!this.running) return;
+    const running = withState(this.running, state);
+    this.deps.repository.atomically(() => {
+      write();
+      this.deps.repository.keepProgress(running.workout.id, progressOf(running));
+    });
+    this.running = running;
+    this.announce();
+  }
+
+  private announce(): void {
+    this.cached = this.createView();
+    this.listeners.forEach((listener) => listener());
+  }
+
+  private createView(): WorkoutView | null {
+    if (!this.running) return null;
+    const canUndo = this.undoable?.index === this.running.index;
+    return createView(this.running, {
+      canUndo,
+      last: (id) => this.last.of(id),
+      before: this.cached,
+    });
+  }
+
+  private newId<Entity extends string>(): Id<Entity> {
+    return createId<Entity>(this.deps.ids.next());
+  }
+}

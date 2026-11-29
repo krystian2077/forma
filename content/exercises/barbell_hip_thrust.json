@@ -1,6 +1,7 @@
 {
   "base_key": "barbell_hip_thrust",
   "name_pl": "Hip thrust ze sztangą",
+  "short_pl": "Hip thrust sztanga",
   "name_en": "Barbell hip thrust",
   "aliases": [
     "hip thrust sztanga",
@@ -42,5 +43,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

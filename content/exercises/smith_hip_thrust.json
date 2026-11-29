@@ -1,6 +1,7 @@
 {
   "base_key": "smith_hip_thrust",
   "name_pl": "Hip thrust na maszynie Smitha",
+  "short_pl": "Hip thrust Smith",
   "name_en": "Smith machine hip thrust",
   "aliases": [
     "hip thrust smith"
@@ -41,5 +42,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -1,6 +1,7 @@
 {
   "base_key": "deadlift",
   "name_pl": "Martwy ciąg klasyczny",
+  "short_pl": "Martwy ciąg",
   "name_en": "Deadlift",
   "aliases": [
     "martwy ciąg",
@@ -48,5 +49,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

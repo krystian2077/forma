@@ -13,6 +13,7 @@ interface SetDraft { kg: string; reps: string; ... }   // tekst bufora, nie licz
 - **Pierwsza cyfra w polu zastępuje jego zawartość** (jeśli pole było wypełnione skrótem „Jak seria”). Kolejne doklejają.
 - „,”: dozwolony raz w polu kg; max 2 miejsca po przecinku. W polu reps przecinek ignorowany (haptyka „błąd” słaba).
 - ⌫: usuwa ostatni znak; przytrzymanie czyści pole.
+- Implementacja: `features/workout/domain` (design/004).
 - Limity: kg 0–999,99 (wewnętrznie gramy, `Weight`); reps 1–999; po przekroczeniu klawisz nie działa (haptyka „błąd”).
 - Przycisk główny: `kg puste` → nieaktywny „Zapisz serię”; `kg ok, reps puste` → „Dalej: powtórzenia” (aktywne = reps); `oba ok` → „Zapisz serię”. Dla L/P: kolejność L kg → L reps → P kg → P reps, przycisk pokazuje „Dalej: prawa strona” po lewej.
 - Zapis: walidacja → transakcja SQLite (`sets` + suma sesji) → haptyka `setSaved` → animacja ✓ → wykrycie rekordu (§2; jeśli nowy rekord: subtelny błysk wiersza + haptyka `record`, najwyżej raz na trening) → [timer] start przerwy → następna seria aktywna. Ostatnia seria z planu → po 600 ms przejście do następnego ćwiczenia (chyba że użytkownik dotknie „+ Seria”).
