@@ -12,5 +12,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Design tokens, UI components and a development-only component gallery.
 - API: Sign in with Apple, account deletion, sync, content, shared plans.
 - TypeScript client generated from OpenAPI.
+- Opaque sync cursor; per-change results of a push.
 - Production image, encrypted backups, runbooks, threat model.
 - Workout, Plan and History tabs with empty states.
