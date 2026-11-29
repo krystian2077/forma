@@ -102,6 +102,10 @@ pnpm dev                                     # backend + aplikacja
 pnpm dev:mobile                              # tylko Expo (QR → development build na iPhonie); --tunnel gdy brak połączenia
 pnpm dev:api                                 # PostgreSQL (Docker) + Django na :8000
 
+pnpm dev:go                                  # podgląd w Expo Go (bez kont)
+pnpm check                                   # format, typy, lint, architektura, testy
+pnpm bundle:check                            # paczka produkcyjna bez galerii deweloperskiej
+
 # mobile
 cd apps/mobile && npx expo start            # dev server (development build na iPhonie)
 npx tsc --noEmit && npx eslint .             # typecheck + lint

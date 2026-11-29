@@ -1,32 +1,65 @@
-# Forma — paczka startowa dla Claude Code
+# Forma
 
-Ten folder to kompletna dokumentacja aplikacji Forma, przygotowana tak, żeby Claude Code mógł ją zbudować i wiernie odwzorować makietę.
+A strength-training log for iPhone and Apple Watch: the fastest possible way to log a set during a workout, and a clear picture of progress after it. Free, offline-first, without ads or pop-ups.
 
-## Od czego zacząć (Krystian)
+> **Status:** Session 1 of 17. The foundation is here: monorepo, design system, navigation shell. Logging a workout comes in Session 5. See [CHANGELOG](CHANGELOG.md).
 
-1. Przeczytaj `docs/00_JAK_ZACZAC.md`. Tam jest instalacja na Windowsie, konta (Apple Developer, Expo) i dokładnie, co zrobić przed pierwszą sesją.
-2. Otwórz `makieta/index.html` w przeglądarce. To galeria wszystkich 110 ekranów.
-3. Uruchom Claude Code w tym folderze (`D:\forma`) i wklej prompt **Sesji 1** z `docs/14_PROMPTY_SESJI.md`.
-4. Każdą kolejną sesję zaczynaj promptem z `docs/14_PROMPTY_SESJI.md`, a kończ komendą `/koniec-sesji`.
+## Highlights
 
-## Co jest w środku
+Built:
 
+- **Clean Architecture with enforced boundaries.** ESLint and dependency-cruiser check every import, and every rule is tested against a deliberately broken fixture.
+- **A domain without frameworks.** Weights are whole grams, dates have no time zones, expected failures are values. Written test-first.
+- **A design system from one set of tokens.** Eight accents, three backgrounds, animated accent changes, native iOS controls, Dynamic Type, VoiceOver, Reduce Motion.
+- **Typography matching the mockup.** Inter is built with the design's OpenType features baked in ([ADR 0018](docs/adr/0018-baked-inter.md)).
+
+Planned: offline-first sync, modules as plug-ins, widgets and Live Activity, Apple Watch, on-device speech recognition.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  P[presentation] --> A[application] --> D[domain]
+  I[infrastructure] -. implements ports .-> A
+  C[composition root] --> P & I
 ```
-D:\forma
-├── CLAUDE.md                  ← Claude Code czyta to automatycznie przy każdej sesji
-├── README.md                  ← ten plik
-├── .claude/commands/          ← własne komendy: /sesja, /porownaj, /koniec-sesji, /przeglad-jakosci, /przeglad-kodu, /nowy-modul
-├── docs/                      ← cała dokumentacja (00–20)
-└── makieta/
-    ├── index.html             ← galeria ekranów
-    ├── Forma_makieta.pdf      ← PDF ze wszystkimi ekranami
-    └── ekrany/NN_obszar/      ← PNG (obraz) + HTML (dokładne style) każdego ekranu
+
+- [System context and containers (C4)](docs/architecture/README.md)
+- [Architecture decision records](docs/adr/README.md)
+- [Product and engineering documentation](docs/) (Polish)
+
+## Stack
+
+Expo SDK 58, React Native 0.88, TypeScript (strict), Expo Router, Reanimated 4, Skia, `@expo/ui`, i18next. Planned: Drizzle on SQLite, Django 5 with Django Ninja, PostgreSQL, SwiftUI for the Watch.
+
+## Run it
+
+Needs Node 24 and pnpm 12.
+
+```bash
+pnpm install
+pnpm dev:go        # preview in Expo Go on an iPhone
+pnpm dev:mobile    # with a development build
+pnpm check         # format, types, lint, architecture, tests
 ```
 
-Kod aplikacji powstanie w tym samym folderze (`apps/`, `backend/`, `content/`, `packages/`), zgodnie z `docs/08_ARCHITEKTURA_I_STACK.md`.
+Long-press any tab in a development run to open the component gallery.
 
-## Kolejność dokumentów
+## Repository
 
-Jeśli chcesz wszystko zrozumieć sam: 01 (produkt) → 02 (decyzje) → 17 (zasady inżynierskie) → 03 (design) → 04 (ekrany) → 13 (plan budowy). Reszta to dokumentacja techniczna dla Claude Code.
+| Path                                           | What                                       |
+| ---------------------------------------------- | ------------------------------------------ |
+| [`apps/mobile`](apps/mobile/README.md)         | The iOS app                                |
+| [`packages/design`](packages/design/README.md) | Design tokens, framework-free              |
+| `packages/api`                                 | Generated API client (Session 2)           |
+| `backend`                                      | Django API (Session 2)                     |
+| `content`                                      | Exercises and programs as JSON (Session 4) |
+| `makieta`                                      | Reference images and HTML of every screen  |
 
-Uwaga: ten README jest dla Ciebie. W Sesji 1 Claude Code przygotuje osobny, angielski README repozytorium jako stronę projektu do portfolio (docs/17 §15) — wtedy ten plik przenieś do `docs/START_PL.md`.
+## Po polsku
+
+Forma to dziennik treningów siłowych na iPhone'a i Apple Watch: szybka w trakcie treningu, bogata w progres po nim. Instrukcja startowa: [docs/START_PL.md](docs/START_PL.md).
+
+## License
+
+Not decided yet; the proposal is in [ADR 0024](docs/adr/0024-license.md). Until then all rights are reserved. Inter is licensed under the [SIL Open Font License](apps/mobile/assets/fonts/OFL.txt).

@@ -78,6 +78,18 @@ Każda decyzja: co, dlaczego, konsekwencje. Nowe decyzje dopisuj na końcu. Decy
 
 **T-16. Repozytorium jako portfolio** (docs/17 §15): README po angielsku jako strona projektu, CI z odznakami, CHANGELOG, studium przypadku; brak sekretów (gitleaks) i danych osobowych w repo (plan seedowy anonimowy).
 
+## Decyzje robocze z Sesji 1 (29.11.2026)
+
+Decyzje techniczne T-01…T-16 i nowe mają pełne wersje w [docs/adr/](adr/README.md).
+
+- **R-01. HTML makiety wygrywa z docs/03** przy różnicach wartości [robocza, w planie zaakceptowanym przez Krystiana]: data nad tytułem 14/500, karta Dziś radius 28, wiersz serii 60, cyfry serii 22, szukajka radius 13.
+- **R-02. docs/17 wygrywa ze ścieżkami `lib/`** [robocza]: `platform/format`, `platform/haptics` i port `core/application/Haptics`. Motyw jest w `ui/theme`, bo `ui` nie może importować `platform`.
+- **R-03. Przyciski pustych stanów bez nawigacji** do czasu powstania celów (Sesje 5, 7, 10) [robocza].
+- **R-04. Pusta zakładka Plan**: treść K1 z tytułem „Plan”, bez daty i bez „Pusty trening”, z krótszym opisem [robocza, brak makiety].
+- **R-05. Natywny przełącznik i segment** mogą się różnić od rysunku w makiecie (docs/03 §7 preferuje natywne) [robocza].
+- **R-06. Galeria w buildzie deweloperskim** otwiera się przytrzymaniem dowolnej zakładki [robocza].
+- **R-07. `expo-updates` i kanały EAS Update** dojdą razem z kontem Expo [robocza].
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

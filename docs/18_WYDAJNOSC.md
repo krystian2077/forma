@@ -29,7 +29,7 @@ Forma ma być **natychmiastowa**: każde dotknięcie odpowiada od razu, każda a
 ### Renderowanie i stan
 - Minimalne przerenderowania: selektory Zustand na pojedyncze pola, `useLiveQuery` zwracające tylko potrzebne kolumny, stabilne propsy dla komponentów list.
 - **Klawiatura serii i siatka serii:** każdy klawisz i wiersz to osobny, memoizowany komponent; wpisanie cyfry przerenderowuje tylko aktywną komórkę.
-- Ciężkie obliczenia (rekordy, bilans, generator, parser) poza renderem: liczone w przypadkach użycia i cache'owane (tabela `records`), wywoływane po zapisie/zakończeniu sesji, nie przy każdym renderze. Długie operacje w `InteractionManager`/po animacji.
+- Ciężkie obliczenia (rekordy, bilans, generator, parser) poza renderem: liczone w przypadkach użycia i cache'owane (tabela `records`), wywoływane po zapisie/zakończeniu sesji, nie przy każdym renderze. Długie operacje po animacji, przez `requestIdleCallback` (`InteractionManager` usunięto w RN 0.88).
 - Listy: **FlashList** z `estimatedItemSize`/rozpoznawaniem rozmiarów, `getItemType` dla różnych wierszy, bez inline'owych funkcji w `renderItem`.
 - Obrazy: `expo-image` (cache, dekodowanie poza wątkiem głównym), miniatury w docelowym rozmiarze.
 
