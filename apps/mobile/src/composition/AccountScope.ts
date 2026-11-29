@@ -28,8 +28,11 @@ import {
   type SessionRepository,
   type WorkoutRepository,
 } from '@/features/workout';
+import type { HistoryStore } from '@/features/history';
 import { LocalDatabase } from '@/platform/db/LocalDatabase';
 import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
+
+import { createHistory } from './createHistory';
 
 export interface ScopeDependencies {
   readonly session: AuthSession;
@@ -60,6 +63,7 @@ export interface AccountScope {
   readonly agenda: Agenda;
   readonly workouts: WorkoutRepository;
   readonly workout: WorkoutStore;
+  readonly history: HistoryStore;
   readonly sync: Synchronizer;
   /** Begins talking to the server; called after the first frame. */
   start(): void;
@@ -104,11 +108,20 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
   });
   const updateContent = () => void content.run().catch(deps.onCrash);
   const workouts = createSqliteWorkoutRepository(local);
-  const workout = new WorkoutStore({
+  const history = createHistory({
+    local,
+    userId,
+    workouts,
+    isWorkingOut: () => workout.view() !== null,
+    breathe: () => deps.timers.breathe(),
+    onCrash: deps.onCrash,
+  });
+  const workout: WorkoutStore = new WorkoutStore({
     repository: workouts,
     clock,
     ids: deps.ids,
     defer: (work) => void deps.timers.after(0, work),
+    onFinished: (id) => history.onFinished(id),
   });
   const agenda = createAgenda({
     local,
@@ -126,6 +139,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
   const release = () => {
     sync.stop();
     content.stop();
+    history.stop();
     settings.close();
     workout.close();
     stopWatching?.();
@@ -142,6 +156,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     agenda,
     workouts,
     workout,
+    history: history.store,
     sync,
     start() {
       if (stopWatching) return;
@@ -156,6 +171,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
       };
       sync.request();
       updateContent();
+      history.start();
     },
     close() {
       release();

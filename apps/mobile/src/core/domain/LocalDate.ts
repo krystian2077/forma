@@ -2,6 +2,7 @@ import { err, ok, type Result } from './Result';
 
 const MS_PER_DAY = 86_400_000;
 const DAYS_PER_WEEK = 7;
+const MONTHS_PER_YEAR = 12;
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 export type IsoWeekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
@@ -33,6 +34,10 @@ export class LocalDate {
     return new LocalDate(utc.getTime() / MS_PER_DAY);
   }
 
+  get year(): number {
+    return this.utc.getUTCFullYear();
+  }
+
   get month(): number {
     return this.utc.getUTCMonth() + 1;
   }
@@ -48,6 +53,15 @@ export class LocalDate {
 
   plusDays(days: number): LocalDate {
     return new LocalDate(this.epochDay + days);
+  }
+
+  /** The same day of a later month, or its last day when it has no such day. */
+  plusMonths(months: number): LocalDate {
+    const month = this.year * MONTHS_PER_YEAR + this.utc.getUTCMonth() + months;
+    const year = Math.floor(month / MONTHS_PER_YEAR);
+    const inYear = (month % MONTHS_PER_YEAR) + 1;
+    const last = LocalDate.fromParts(year, inYear + 1, 0).day;
+    return LocalDate.fromParts(year, inYear, Math.min(this.day, last));
   }
 
   startOfWeek(): LocalDate {
