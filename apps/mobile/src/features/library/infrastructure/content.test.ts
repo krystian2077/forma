@@ -124,6 +124,16 @@ describe('the library on the phone', () => {
     expect(exercises.find('nothing')).toBeNull();
   });
 
+  it('knows what can be done instead, without what was withdrawn', async () => {
+    const { createUpdater, bundle, server, exercises } = setUp();
+    const substitutes = ['e2', 'nothing', 'e1'];
+    bundle.exercises[0] = { ...item('e0'), data: { ...item('e0').data, substitutes } as never };
+    server.exercises = { version: 1, items: [retired('e1')] };
+    await createUpdater().run();
+    expect(exercises.substitutesOf('e0').map(({ key }) => key)).toEqual(['e2']);
+    expect(exercises.substitutesOf('unknown')).toEqual([]);
+  });
+
   it('asks only for what changed since the last time', async () => {
     const { createUpdater, server, store } = setUp();
     server.exercises = { version: 5, items: [item('e9')] };

@@ -7,8 +7,10 @@ import {
   appBundle,
   ContentUpdater,
   createApiContentGateway,
+  createExerciseNotes,
   createSqliteLibrary,
   type ExerciseCatalog,
+  type ExerciseNotes,
 } from '@/features/library';
 import {
   createSqliteProfileReader,
@@ -19,8 +21,10 @@ import {
 import { createApiSyncGateway, createSqliteSyncStore, Synchronizer } from '@/features/sync';
 import {
   createSqliteSessionRepository,
+  createAgenda,
   createSqliteWorkoutRepository,
   WorkoutStore,
+  type Agenda,
   type SessionRepository,
   type WorkoutRepository,
 } from '@/features/workout';
@@ -52,6 +56,8 @@ export interface AccountScope {
   readonly profile: ProfileReader;
   readonly sessions: SessionRepository;
   readonly exercises: ExerciseCatalog;
+  readonly notes: ExerciseNotes;
+  readonly agenda: Agenda;
   readonly workouts: WorkoutRepository;
   readonly workout: WorkoutStore;
   readonly sync: Synchronizer;
@@ -104,6 +110,17 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     ids: deps.ids,
     defer: (work) => void deps.timers.after(0, work),
   });
+  const agenda = createAgenda({
+    local,
+    repository: workouts,
+    onContent: (listener) => void library.exercises.subscribe(listener),
+  });
+  // A workout that another phone started.
+  local.subscribe((tables) => {
+    if (tables.has('sessions') && !workout.view()) workout.reload();
+  });
+  // Names of exercises may arrive while the workout is running.
+  library.exercises.subscribe(() => workout.reload());
   let stopWatching: (() => void) | null = null;
 
   const release = () => {
@@ -121,6 +138,8 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     profile: createSqliteProfileReader(local),
     sessions: createSqliteSessionRepository(local),
     exercises: library.exercises,
+    notes: createExerciseNotes({ local, userId, clock }),
+    agenda,
     workouts,
     workout,
     sync,

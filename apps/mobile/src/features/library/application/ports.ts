@@ -37,10 +37,19 @@ export interface ContentStore {
   moveVersion(kind: ContentKind, version: number): void;
 }
 
+/** How the machine is set for this person, for example "Siedzisko 4". */
+export interface ExerciseNotes {
+  get(exerciseId: string): string;
+  set(exerciseId: string, note: string): void;
+  subscribe(listener: () => void): () => void;
+}
+
 export interface ExerciseCatalog {
   /** What can be chosen: without the withdrawn ones. */
   all(): readonly Exercise[];
   /** Also a withdrawn one, because history may point at it. */
   find(id: string): Exercise | null;
+  /** What can be done instead, the best first. */
+  substitutesOf(id: string): readonly Exercise[];
   subscribe(listener: () => void): () => void;
 }

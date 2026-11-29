@@ -1,0 +1,171 @@
+import { radius, size, spacing } from '@forma/design';
+import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+import Animated, { FadeInUp, FadeOut, LinearTransition } from 'react-native-reanimated';
+
+import { Card, CheckCircle, makeStyles, Text, Touchable, useMotion } from '@/ui';
+
+import { textsOf, type DraftShape, type Field, type Side } from '../domain/setDraft';
+import type { Row } from '../domain/setGrid';
+import { DraftCell, StillCell } from './SetCell';
+import { useWorkout, useWorkoutStore } from './WorkoutContext';
+
+const FUTURE_OPACITY = 0.5;
+
+const fieldsOf = ({ kind }: DraftShape): readonly Field[] =>
+  kind === 'weight_reps' ? ['kg', 'reps'] : ['reps'];
+const sidesOf = ({ isUnilateral }: DraftShape): readonly Side[] =>
+  isUnilateral ? ['left', 'right'] : ['both'];
+
+function Heading({ shape }: { readonly shape: DraftShape }) {
+  const { t } = useTranslation();
+  const styles = useStyles();
+  const labels = [
+    t(shape.isUnilateral ? 'workout.grid.side' : 'workout.grid.set'),
+    ...fieldsOf(shape).map((field) => t(`workout.grid.${field}`)),
+  ];
+  return (
+    <View style={styles.heading} accessibilityElementsHidden>
+      {labels.map((label, index) => (
+        <View key={label} style={index === 0 ? styles.edge : styles.middle}>
+          <Text variant="captionCaps" color="textTertiary" align="center" isUppercase>
+            {label}
+          </Text>
+        </View>
+      ))}
+      <View style={styles.edge} />
+    </View>
+  );
+}
+
+interface LineProps {
+  readonly row: Row;
+  readonly shape: DraftShape;
+  readonly side: Side;
+}
+
+/** One line of numbers: a whole set, or one side of it. */
+function Line({ row, shape, side }: LineProps) {
+  const { t } = useTranslation();
+  const styles = useStyles();
+  const isTyped = row.state === 'active' || row.state === 'editing';
+  const isSaved = row.state === 'saved';
+  const texts = row.values ? textsOf(row.values)[side] : undefined;
+  const label = side === 'both' ? row.label : t(`workout.grid.${side}`);
+  const spoken = [t('workout.setNumber', { number: row.label })];
+  if (side !== 'both') spoken.push(t(`workout.spoken.${side}`));
+  return (
+    <View style={styles.line}>
+      <View style={styles.edge}>
+        <Text
+          variant="body"
+          color={isTyped ? 'text' : 'textSecondary'}
+          align="center"
+          accessibilityElementsHidden
+        >
+          {label}
+        </Text>
+      </View>
+      {fieldsOf(shape).map((field) =>
+        isTyped ? (
+          <DraftCell
+            key={field}
+            cell={`${side}.${field}`}
+            label={[...spoken, t(`workout.spoken.${field}`)].join(', ')}
+          />
+        ) : (
+          <StillCell key={field} text={texts?.[field]} />
+        ),
+      )}
+      <View style={styles.edge}>
+        <CheckCircle isChecked={isSaved} />
+      </View>
+    </View>
+  );
+}
+
+const SetRow = memo(function SetRow({ row, shape }: Pick<LineProps, 'row' | 'shape'>) {
+  const { t } = useTranslation();
+  const styles = useStyles();
+  const store = useWorkoutStore();
+  const isFull = useMotion() === 'full';
+  const texts = row.values ? Object.values(textsOf(row.values)) : [];
+  const spoken = texts.map((side) => [side?.kg, side?.reps].filter(Boolean).join(' × ')).join(', ');
+  const lines = (
+    <>
+      {shape.isUnilateral ? (
+        <Text
+          variant="captionStrong"
+          color={row.state === 'active' ? 'text' : 'textSecondary'}
+          style={styles.caption}
+        >
+          {t('workout.setNumber', { number: row.label })}
+        </Text>
+      ) : null}
+      {sidesOf(shape).map((side) => (
+        <Line key={side} row={row} shape={shape} side={side} />
+      ))}
+    </>
+  );
+  const animation = isFull
+    ? { entering: FadeInUp, exiting: FadeOut, layout: LinearTransition.springify() }
+    : {};
+  return (
+    <Animated.View {...animation}>
+      <View style={row.state === 'future' ? styles.future : undefined}>
+        {row.state === 'saved' ? (
+          <Touchable
+            accessibilityLabel={`${t('workout.setNumber', { number: row.label })}, ${spoken}`}
+            accessibilityHint={t('workout.editHint')}
+            scale="card"
+            onPress={() => store.edit(row.slot)}
+          >
+            {lines}
+          </Touchable>
+        ) : (
+          lines
+        )}
+      </View>
+    </Animated.View>
+  );
+});
+
+export function SetGrid() {
+  const styles = useStyles();
+  const rows = useWorkout((view) => view?.rows);
+  const shape = useWorkout((view) => view?.exercise.shape ?? null);
+  if (!rows || !shape) return null;
+  return (
+    <Card cornerRadius={radius.setGrid} style={styles.grid}>
+      <Heading shape={shape} />
+      {rows.map((row) => (
+        <SetRow
+          key={`${row.slot.isWarmup ? 'R' : 'W'}${row.slot.position}`}
+          row={row}
+          shape={shape}
+        />
+      ))}
+    </Card>
+  );
+}
+
+const useStyles = makeStyles(() => ({
+  grid: { paddingHorizontal: spacing.x14, paddingVertical: spacing.x6 },
+  heading: {
+    flexDirection: 'row',
+    gap: spacing.x10,
+    paddingTop: spacing.x10,
+    paddingBottom: spacing.x6,
+  },
+  line: {
+    minHeight: size.setRow,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.x10,
+  },
+  edge: { width: 44, alignItems: 'center' },
+  middle: { flex: 1 },
+  caption: { paddingTop: spacing.x8 },
+  future: { opacity: FUTURE_OPACITY },
+}));

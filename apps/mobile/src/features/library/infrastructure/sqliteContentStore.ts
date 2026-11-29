@@ -82,6 +82,11 @@ export function createSqliteLibrary({ db }: LocalDatabase): SqliteLibrary {
   const exercises: ExerciseCatalog = {
     all: () => (cached ?? load()).all,
     find: (id) => (cached ?? load()).byId.get(id) ?? null,
+    substitutesOf(id) {
+      const { all, byId } = cached ?? load();
+      const keys = byId.get(id)?.substitutes ?? [];
+      return keys.flatMap((key) => all.filter((exercise) => exercise.key === key));
+    },
     subscribe(listener) {
       listeners.add(listener);
       return () => void listeners.delete(listener);

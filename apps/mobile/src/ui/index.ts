@@ -2,6 +2,7 @@ export * from './Appear';
 export * from './AccentSurface';
 export * from './Button';
 export * from './Card';
+export * from './CheckCircle';
 export * from './Chip';
 export * from './CircleButton';
 export * from './EmptyState';

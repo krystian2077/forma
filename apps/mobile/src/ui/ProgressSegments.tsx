@@ -11,6 +11,8 @@ import { useTheme } from './theme/ThemeProvider';
 interface ProgressSegmentsProps {
   readonly total: number;
   readonly completed: number;
+  /** When what is done is not simply everything before the current one. */
+  readonly states?: readonly ('done' | 'current' | 'open')[];
   readonly accessibilityLabel: string;
 }
 
@@ -21,7 +23,10 @@ function segmentFill(index: number, completed: number): number {
   return index === completed ? IN_PROGRESS_OPACITY : 0;
 }
 
-export function ProgressSegments({ total, completed, accessibilityLabel }: ProgressSegmentsProps) {
+const STATE_FILL = { done: 1, current: IN_PROGRESS_OPACITY, open: 0 };
+
+export function ProgressSegments(props: ProgressSegmentsProps) {
+  const { total, completed, states, accessibilityLabel } = props;
   const styles = useStyles();
   return (
     <View
@@ -32,7 +37,10 @@ export function ProgressSegments({ total, completed, accessibilityLabel }: Progr
       style={styles.row}
     >
       {Array.from({ length: total }, (_, index) => (
-        <Segment key={index} fill={segmentFill(index, completed)} />
+        <Segment
+          key={index}
+          fill={states ? STATE_FILL[states[index] ?? 'open'] : segmentFill(index, completed)}
+        />
       ))}
     </View>
   );

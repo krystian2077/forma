@@ -1,4 +1,5 @@
 import type { ModuleManifest } from '../contract/ModuleManifest';
+import { RestOverlay } from './RestOverlay';
 
 export const restTimer: ModuleManifest = {
   id: 'restTimer',
@@ -8,4 +9,5 @@ export const restTimer: ModuleManifest = {
   presets: ['gym', 'all'],
   stage: 'mvp',
   permissions: ['notifications'],
+  slots: { 'workout.overlay': RestOverlay },
 };

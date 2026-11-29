@@ -18,6 +18,8 @@ interface ButtonProps {
 
 interface PrimaryButtonProps extends ButtonProps {
   readonly height?: number;
+  /** The caller vibrates itself, depending on what happened. */
+  readonly isQuiet?: boolean;
 }
 
 interface ContentProps {
@@ -49,14 +51,15 @@ const accessibility = (label: string, isDisabled: boolean) => ({
 });
 
 export function PrimaryButton(props: PrimaryButtonProps) {
-  const { label, onPress, symbol, isDisabled = false, height = size.primaryButton, style } = props;
+  const { label, onPress, symbol, isDisabled = false, isQuiet = false, style } = props;
+  const { height = size.primaryButton } = props;
   const styles = useStyles();
   return (
     <Touchable
       {...accessibility(label, isDisabled)}
       onPress={onPress}
       scale="primary"
-      feedback="press"
+      feedback={isQuiet ? 'none' : 'press'}
       style={[isDisabled && styles.disabled, style]}
     >
       <AccentSurface

@@ -24,8 +24,8 @@ export class ProgressKeeper {
     this.deps.defer(() => this.write());
   }
 
-  /** The database is about to close. */
-  stop(): void {
+  /** Before the workout is read again, and before the database closes. */
+  flush(): void {
     this.write();
   }
 

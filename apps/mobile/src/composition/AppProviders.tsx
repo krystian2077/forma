@@ -14,6 +14,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { AccountProvider } from '@/features/account';
 import { LibraryProvider } from '@/features/library';
 import { languageFor, SettingsProvider } from '@/features/settings';
+import { WorkoutProvider } from '@/features/workout';
 import { Modules } from '@/modules/contract/Modules';
 import { MANIFESTS, RELEASED_STAGES } from '@/modules/registry';
 import { i18n } from '@/platform/i18n/i18n';
@@ -69,8 +70,10 @@ export function AppProviders({ children }: AppProvidersProps) {
               <HapticsProvider haptics={app.container.haptics}>
                 <AccountProvider enter={app.enter}>
                   <AccountScopeProvider active={app.active} scope={scope}>
-                    <LibraryProvider exercises={scope?.exercises ?? null}>
-                      <Appearance>{children(scope !== null)}</Appearance>
+                    <LibraryProvider library={scope}>
+                      <WorkoutProvider services={scope}>
+                        <Appearance>{children(scope !== null)}</Appearance>
+                      </WorkoutProvider>
                     </LibraryProvider>
                   </AccountScopeProvider>
                 </AccountProvider>

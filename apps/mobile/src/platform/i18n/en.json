@@ -120,5 +120,132 @@
       "name": "Plan sharing",
       "description": "Send a plan as a link, without history"
     }
+  },
+  "close": "Close",
+  "weekday": {
+    "short": {
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat",
+      "7": "Sun"
+    },
+    "long": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    }
+  },
+  "workout": {
+    "exercises": {
+      "one": "{{count}} exercise",
+      "few": "{{count}} exercises",
+      "many": "{{count}} exercises"
+    },
+    "sets": {
+      "one": "{{count}} set",
+      "few": "{{count}} sets",
+      "many": "{{count}} sets"
+    },
+    "today": "today",
+    "yesterday": "yesterday",
+    "daysAgo": "{{count}} days ago",
+    "last": "last time {{when}}",
+    "todayLabel": "Today",
+    "other": "Another workout",
+    "freeDay": "Rest day",
+    "doneToday": "Done today",
+    "start": "Start workout",
+    "running": "Workout in progress",
+    "resume": "Back to the workout",
+    "thisWeek": "This week",
+    "doneOf": "{{done}} of {{all}}",
+    "state": {
+      "done": "done",
+      "today": "today",
+      "open": "ahead"
+    },
+    "choose": "Which workout today?",
+    "todayByPlan": "Planned today",
+    "emptyFields": "Set fields will be empty — old results are in History",
+    "fold": "Fold the workout",
+    "finish": "Finish",
+    "progress": "Workout progress",
+    "exerciseOf": "Exercise {{number}} of {{count}}",
+    "technique": "Technique",
+    "more": "More",
+    "grid": {
+      "set": "Set",
+      "side": "Side",
+      "kg": "kg",
+      "reps": "reps",
+      "left": "L",
+      "right": "R",
+      "unilateral": "L / R"
+    },
+    "spoken": {
+      "kg": "kilograms",
+      "reps": "reps",
+      "left": "left side",
+      "right": "right side",
+      "unilateral": "left and right side apart"
+    },
+    "setNumber": "Set {{number}}",
+    "editHint": "Double-tap to correct",
+    "emptyField": "empty",
+    "set": "Set",
+    "warmup": "Warm-up",
+    "addSet": "Add a set",
+    "addWarmup": "Add a warm-up set",
+    "next": "Next: {{name}}",
+    "save": "Save set",
+    "saveChanges": "Save changes",
+    "nextReps": "Next: reps",
+    "nextWeight": "Next: weight",
+    "nextRight": "Next: right side",
+    "comma": "comma",
+    "erase": "Delete",
+    "cancel": "Cancel",
+    "remove": "Delete set",
+    "removeLast": "Delete the last set",
+    "removed": "Set deleted",
+    "undo": "Undo",
+    "skip": "Skip exercise",
+    "unskip": "Take up again",
+    "skipped": "This exercise is skipped.",
+    "unsupported": "This kind of set cannot be entered yet.",
+    "swap": "Swap exercise",
+    "mistakes": "Common mistakes",
+    "noTechnique": "There is no description of this exercise yet.",
+    "finishTitle": "Finish the workout?",
+    "finishNote": "Saved sets stay in your history.",
+    "finishEmpty": "There is no set, so this workout will not be in your history.",
+    "goOn": "Back to the workout",
+    "likeSet": "Like set {{number}}: {{values}}",
+    "likeLast": "Like last time: {{values}}",
+    "machine": {
+      "add": "Machine setting",
+      "hint": "Double-tap to change",
+      "title": "Machine setting",
+      "placeholder": "E.g. seat 4 · pads at 2",
+      "save": "Save"
+    },
+    "rest": {
+      "title": "Rest",
+      "left": "Rest, {{time}} left",
+      "of": "of {{time}}",
+      "more": "+30 s",
+      "skip": "Skip",
+      "fold": "Fold the rest",
+      "then": "Next",
+      "next": "{{name}} · set {{number}}",
+      "vibration": "vibrates at the end"
+    }
   }
 }

@@ -19,6 +19,8 @@ export interface WorkoutView {
   readonly repeat: QuickRepeat | null;
   readonly nextName: string | null;
   readonly canUndo: boolean;
+  /** Without a single set the workout would leave no trace. */
+  readonly isEmpty: boolean;
 }
 
 export interface Running {
@@ -89,5 +91,6 @@ export function createView(running: Running, context: ViewContext): WorkoutView 
     repeat: grid && quickRepeat(grid, context.last(exercise.exerciseId)),
     nextName: nextNameOf(running),
     canUndo: context.canUndo,
+    isEmpty: states.every((one) => one.exercise.saved.length === 0),
   };
 }
