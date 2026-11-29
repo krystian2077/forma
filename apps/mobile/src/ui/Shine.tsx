@@ -52,6 +52,7 @@ export function Shine({ cornerRadius }: ShineProps) {
   if (motion !== 'full') return null;
   return (
     <View
+      testID="shine"
       pointerEvents="none"
       accessibilityElementsHidden
       onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}

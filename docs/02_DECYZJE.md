@@ -185,6 +185,12 @@ Robocze:
 - **R-37. Porównanie z poprzednim takim samym treningiem pomija ćwiczenia, których w nim nie było** [robocza]: „vs 23 listopada” nie może dotyczyć innego dnia.
 - **R-38. Odznaki liczy telefon, na którym trening się skończył** [robocza].
 
+- **R-39. Podsumowanie pojawia się w miejscu treningu**, w tym samym pełnoekranowym oknie [robocza]: zamknięcie jednego okna i otwarcie drugiego pokazałoby na chwilę Main. Po zabiciu apki podsumowanie nie wraca; trening jest zapisany.
+- **R-40. Przełącznik „3 × 12” w Dostosuj to ustawienie `summary.repsInfo`** z docs/06 [robocza], żeby nie było dwóch przełączników tego samego.
+- **R-41. Niedokończony trening** (6 h bez serii) kończy się chwilą ostatniej serii [robocza]. Można też do niego wrócić; usunięcie pyta jeszcze raz w arkuszu. Data na karcie to dzień rozpoczęcia.
+- **R-42. „Najmocniejszy trening „Góra” od N tygodni.”** zamiast „Najmocniejsza Góra” z makiety [robocza]: nazwa dnia bywa dowolnego rodzaju („Nogi”, „Push”).
+- **R-43. Podgląd na dole Dostosuj (docs/04 A7) nie powstaje** [robocza]: makieta go nie ma, a podsumowanie jest o jedno cofnięcie.
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

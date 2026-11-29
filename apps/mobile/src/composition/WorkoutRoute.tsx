@@ -14,7 +14,7 @@ export function WorkoutRoute() {
   const running = useWorkout((view) => view?.id ?? null);
   const [last, setLast] = useState(running);
   if (running !== null && running !== last) setLast(running);
-  const isFinished = running === null && last !== null && repository.workout(last) !== null;
+  const isFinished = last !== null && repository.workout(last) !== null;
   return isFinished ? (
     <SummaryScreen id={last} onDone={() => router.dismissTo('/')} />
   ) : (

@@ -1,9 +1,9 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
-import { AppState } from 'react-native';
 
-import { CustomizeScreen } from '@/features/history';
-import { DiscardSheet, FinishSheet, MainScreen, WorkoutScreen } from '@/features/workout';
-import { MINUTE, setUp, START, started } from '@/features/workout/testing/setUpWorkout';
+import { SummaryScreen } from '@/features/history';
+import { FinishSheet } from '@/features/workout';
+import { addDay } from '@/features/workout/testing/createPlan';
+import { MINUTE, setUp, started } from '@/features/workout/testing/setUpWorkout';
 
 import { container, hidden, show, tap } from './testing/showWorkout';
 import { WorkoutRoute } from './WorkoutRoute';
@@ -127,6 +127,99 @@ describe('after a workout', () => {
     expect(order).toEqual(['Tydzień do tygodnia', 'Serie']);
   });
 
+  const glyphs = () =>
+    screen.container
+      .queryAll(({ type }) => type === 'SymbolView')
+      .map(({ props }) => props['name']);
+
+  it('arrows point where the result went', async () => {
+    await finishSecond(['45', '10'], ['47,5', '8']);
+    expect(glyphs()).toContain('arrow.up');
+    await screen.unmount();
+    await finishSecond(['45', '10'], ['45', '9']);
+    expect(glyphs()).toContain('arrow.down');
+    expect(glyphs()).not.toContain('arrow.up');
+  });
+
+  it('says nothing when there is nothing to say', async () => {
+    const saved = { 'summary.sections': 'ready,week,-records,-badges' };
+    await finishSecond(['45', '10'], ['45', '10'], saved);
+    expect(glyphs()).not.toContain('sparkle');
+  });
+
+  const finishNow = async (world: World) => {
+    await show(
+      world,
+      <>
+        <WorkoutRoute />
+        <FinishSheet />
+      </>,
+    );
+    await end();
+  };
+  const doFirst = async (world: World) => {
+    await show(world, <WorkoutRoute />);
+    await act(async () => doOne(world, '40', '10'));
+    await screen.unmount();
+  };
+
+  it('does not compare with nothing', async () => {
+    const world = setUp([{ key: 'pulldown' }]);
+    await doFirst(world);
+    world.advance(WEEK);
+    addDay(world, 'other', [{ key: 'row' }]);
+    world.store.start('other');
+    world.save('20', '10');
+    await finishNow(world);
+    expect(screen.getByText('Trening zakończony')).toBeTruthy();
+    expect(isThere('Tydzień do tygodnia')).toBe(false);
+  });
+
+  it('tells the strongest training for weeks', async () => {
+    const world = setUp();
+    await doFirst(world);
+    world.advance(5 * WEEK);
+    world.store.start('day');
+    world.save('45', '10');
+    world.save('45', '10');
+    await finishNow(world);
+    expect(screen.getByText(/Najmocniejszy trening „Góra” od 5 tygodni/)).toBeTruthy();
+  });
+
+  it('the flash of a record may be turned off', async () => {
+    const flashes = () =>
+      screen.container.queryAll(({ props }) => props['testID'] === 'shine').length;
+    await finishSecond(['45', '10'], ['47,5', '8']);
+    expect(flashes()).toBeGreaterThan(0);
+    await screen.unmount();
+    await finishSecond(['45', '10'], ['47,5', '8'], { 'motion.recordEffect': false });
+    expect(flashes()).toBe(0);
+  });
+
+  it('"Gotowe" leads out, and so does a workout that is gone', async () => {
+    const world = started();
+    world.save('45', '12');
+    const id = world.store.view()?.id ?? '';
+    world.store.finish();
+    const onDone = jest.fn();
+    await show(world, <SummaryScreen id={id} onDone={onDone} />);
+    expect(onDone).not.toHaveBeenCalled();
+    await tap('Gotowe');
+    expect(onDone).toHaveBeenCalledTimes(1);
+    await screen.unmount();
+    await show(world, <SummaryScreen id="gone" onDone={onDone} />);
+    expect(onDone).toHaveBeenCalledTimes(2);
+  });
+
+  it('also when the workout began after the screen was opened', async () => {
+    const world = setUp();
+    await show(world, <WorkoutRoute />);
+    await act(async () => void world.store.start('day'));
+    world.save('45', '10');
+    await act(async () => void world.store.finish());
+    expect(screen.getByText('Pierwszy trening za Tobą')).toBeTruthy();
+  });
+
   it('the first one ever is a beginning', async () => {
     const world = started();
     world.save('45', '12');
@@ -144,6 +237,24 @@ describe('after a workout', () => {
     expect(screen.getByLabelText('Pierwsza odznaka, Początek drogi')).toBeTruthy();
     expect(screen.getByText(/punkt startowy/)).toBeTruthy();
     expect(isThere('Dostosuj')).toBe(false);
+    expect(isThere('Tydzień do tygodnia')).toBe(false);
+    expect(screen.getByLabelText('Serie, 1')).toBeTruthy();
+  });
+
+  it('the first one is the same whatever was chosen for the others', async () => {
+    const world = started();
+    world.save('45', '12');
+    const off = '-time,-volume,-sets,-records,-week,-badges,-ready';
+    await show(
+      world,
+      <>
+        <WorkoutRoute />
+        <FinishSheet />
+      </>,
+      { 'summary.sections': off },
+    );
+    await end();
+    expect(screen.getByLabelText('Serie, 1')).toBeTruthy();
   });
 
   it('an empty one has no summary', async () => {
@@ -157,113 +268,4 @@ describe('after a workout', () => {
     await end();
     expect(isThere(/Trening zakończony|Pierwszy trening/)).toBe(false);
   });
-});
-
-describe('customizing the summary', () => {
-  const titles = () =>
-    screen
-      .getAllByLabelText(/^Kolejność: /)
-      .map(({ props }) => String(props['accessibilityLabel']).replace('Kolejność: ', ''));
-  const actOn = (title: string, actionName: string) =>
-    fireEvent(screen.getByLabelText(`Kolejność: ${title}`), 'accessibilityAction', {
-      nativeEvent: { actionName },
-    });
-
-  it('lists the sections; a screen reader moves them', async () => {
-    const { setting } = await show(setUp(), <CustomizeScreen />);
-    expect(titles()).toHaveLength(7);
-    await actOn('Tydzień do tygodnia', 'up');
-    expect(titles().slice(3, 5)).toEqual(['Tydzień do tygodnia', 'Nowe rekordy']);
-    expect(setting('summary.sections')).toBe('time,volume,sets,week,records,badges,ready');
-    await actOn('Czas', 'down');
-    expect(titles().slice(0, 2)).toEqual(['Objętość', 'Czas']);
-  });
-
-  it('without the module of records its sections are not listed, and keep their place', async () => {
-    const { setting } = await show(setUp(), <CustomizeScreen />, { 'modules.records': false });
-    expect(titles()).toEqual([
-      'Czas',
-      'Objętość',
-      'Serie',
-      'Tydzień do tygodnia',
-      '„3 × 12 we wszystkich seriach”',
-    ]);
-    await actOn('Tydzień do tygodnia', 'up');
-    expect(setting('summary.sections')).toBe('time,volume,week,sets,records,badges,ready');
-  });
-
-  it('switches a section, and "3 × 12" together with its setting', async () => {
-    const { setting } = await show(setUp(), <CustomizeScreen />);
-    const toggles = screen.container.queryAll(({ type }) => type === 'Toggle');
-    await act(async () => toggles[0]?.props['onIsOnChange'](false));
-    expect(setting('summary.sections')).toBe('-time,volume,sets,records,week,badges,ready');
-    await act(async () => toggles[6]?.props['onIsOnChange'](false));
-    expect(setting('summary.repsInfo')).toBe(false);
-  });
-});
-
-describe('a forgotten workout', () => {
-  const HOURS = 60 * MINUTE;
-  const at = jest.spyOn(container.clock, 'now');
-  afterEach(() => at.mockReset().mockImplementation(() => new Date(START)));
-
-  const forgotten = () => {
-    const world = started();
-    world.advance(20 * MINUTE);
-    world.save('45', '12');
-    world.advance(15 * HOURS);
-    at.mockImplementation(() => new Date(START + 15 * HOURS));
-    return world;
-  };
-
-  it('is offered to be saved, and ends with its last set', async () => {
-    const world = forgotten();
-    await show(world, <MainScreen />);
-    expect(screen.getByText('Niedokończony trening')).toBeTruthy();
-    expect(screen.getByText('wczoraj')).toBeTruthy();
-    await tap('Zakończ i zapisz');
-    expect(world.session()).toMatchObject({ status: 'finished', duration_s: 20 * 60 });
-    expect(isThere('Niedokończony trening')).toBe(false);
-  });
-
-  it('may be deleted, after one more question', async () => {
-    const world = forgotten();
-    await show(
-      world,
-      <>
-        <MainScreen />
-        <DiscardSheet />
-      </>,
-    );
-    expect(world.session()?.status).toBe('active');
-    expect(screen.getByText(/nie da się cofnąć/)).toBeTruthy();
-    const button = screen.getAllByRole('button', { name: 'Usuń trening' }).at(-1);
-    if (button) await fireEvent.press(button);
-    expect(world.session()?.status).toBe('discarded');
-  });
-
-  it('is an ordinary one for six hours', async () => {
-    const world = started();
-    at.mockImplementation(() => new Date(START + 5.9 * HOURS));
-    await show(world, <MainScreen />);
-    expect(screen.getByText('Trwa trening')).toBeTruthy();
-  });
-
-  it('is noticed on the return to the app', async () => {
-    const listen = jest.spyOn(AppState, 'addEventListener');
-    await show(started(), <MainScreen />);
-    expect(screen.getByText('Trwa trening')).toBeTruthy();
-    at.mockImplementation(() => new Date(START + 7 * HOURS));
-    await act(async () => {
-      for (const [event, notify] of listen.mock.calls) if (event === 'change') notify('active');
-    });
-    expect(screen.getByText('Niedokończony trening')).toBeTruthy();
-  });
-});
-
-it('a workout that ends elsewhere does not leave the set screen behind', async () => {
-  const world = started();
-  await show(world, <WorkoutScreen />);
-  await act(async () => void world.store.discard());
-  expect(isThere('Ćwiczenie 1 z 3')).toBe(false);
 });

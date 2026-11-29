@@ -41,7 +41,8 @@ app/
 ├── workout/
 │   ├── choose.tsx                 # Wybor (formSheet)
 │   ├── session.tsx                # Seria (fullScreenModal) – wszystkie typy serii (R-31)
-│   ├── menu / swap / technique / finish / machine.tsx   # arkusze treningu
+│   ├── menu / swap / technique / finish / discard / machine.tsx   # arkusze treningu
+│   ├── customize.tsx              # Dostosuj podsumowanie (podsumowanie zastępuje trening w session.tsx, R-39)
 │   ├── [sessionId]/summary.tsx    # Podsumowanie / PierwszyTrening / OnbZapiszJakoPlan
 │   ├── [sessionId]/swap.tsx       # ZamienCwiczenie (formSheet)
 │   └── [sessionId]/voice.tsx      # Glos (formSheet) [moduł]

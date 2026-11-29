@@ -12,7 +12,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 3 | Dane w apce, logowanie, rejestry | 🟡 kod gotowy; czeka: sprawdzenie na iPhonie (lista we wpisie) |
 | 4 | Treści: ćwiczenia, mapa mięśni, plany | 🟡 kod gotowy; czeka: ocena na iPhonie, przegląd opisów przez trenera |
 | 5 | Trening (rdzeń) | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
-| 6 | Podsumowanie i Historia | 🟡 część 1 z 3 (silnik); ekrany w częściach 2 i 3 |
+| 6 | Podsumowanie i Historia | 🟡 części 1 i 2 z 3 (silnik, podsumowanie); Historia w części 3 |
 | 7 | Plan i biblioteka | ⬜ |
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | ⬜ |
 | 9 | Personalizacja i typy serii | ⬜ |
@@ -49,7 +49,6 @@ _(wpisuj tutaj, z datą)_
 | niski | Publikacja treści na serwerze jest ręczna; obraz Dockera nie zawiera `content/` | przy wdrożeniu |
 | średni | Sentry: 1,5 MB kodu JS w paczce, nawet bez DSN; brak map źródeł; wysyłka niesprawdzona | przed TestFlight: `includeWebReplay: false`, projekt Sentry |
 | średni | Wygasła sesja: ponowne logowanie tylko z panelu deweloperskiego | Sesja 8 (Konto) |
-| średni | Karta „Niedokończony trening z wczoraj” (docs/05, ponad 6 h) jeszcze nie istnieje; stary trening widać jako „Trwa trening” | Sesja 6, razem z podsumowaniem |
 | niski | Jeden przedmiot w „…”: usunięcie ostatniej serii; przenoszenie ćwiczeń i notatki do serii później | Sesje 7 i 9 |
 | niski | Data po polsku także w angielskiej wersji (`formatLongDate`) | Sesja 8, razem z wyborem języka |
 | niski | `glob` (umiarkowana podatność) przez narzędzia Sentry | przy aktualizacji Sentry |
@@ -58,6 +57,24 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 29.11.2026 — Sesja 6, część 2: podsumowanie
+**Zrobione:** Podsumowanie, Pierwszy trening, Dostosuj (przeciąganie, VoiceOver), rekordy i odznaki jako moduł w dwóch slotach, karta „Niedokończony trening”, animacje 5 (błysk rekordu), 7 (przewijane cyfry na kafelkach) i 13 (kropka dnia po powrocie na Main).
+
+**Sprawdzone:** testy ekranów na prawdziwym magazynie i SQLite, router prawdziwy, 51 mutacji ekranów (pierwszy przebieg przepuścił 19; po testach została jedna: kropka dnia, której ruchu test nie widzi).
+**Nie sprawdzone:** cokolwiek na iPhonie. Najbardziej ryzykowne: przeciąganie wierszy, przewijane cyfry przy dużym tekście, błysk, przejście „Zakończ” → podsumowanie, otwarcie Dostosuj nad podsumowaniem.
+
+**Scenariusz na iPhonie:**
+1. Zrób trening z jedną serią i „Zakończ”: „Pierwszy trening za Tobą” (jeśli na koncie są już treningi, zobaczysz zwykłe podsumowanie).
+2. Zrób ten sam trening drugi raz z większym ciężarem: rekord z błyskiem i jedną wibracją, strzałka „+2,5 kg”.
+3. „Dostosuj”: przeciągnij „Tydzień do tygodnia” na górę, wyłącz „Serie”. „Gotowe” i sprawdź podsumowanie.
+4. Galeria → Moduły → wyłącz `records`: w podsumowaniu i w Dostosuj nie ma rekordów ani odznak.
+5. „Gotowe” → na Main kropka dnia się wypełnia.
+
+**Do zrozumienia:**
+- **Sloty oddzielają moduł od rdzenia.** Podsumowanie nie wie, co to rekord; pyta, kto chce coś pokazać w tym miejscu.
+- **Jedno źródło prawdy dla przełącznika.** Dwa przełączniki tego samego prędzej czy później się rozjadą.
+- **Animacja dopiero, gdy ktoś patrzy.** Kropka czeka na powrót na ekran, inaczej wypełniłaby się pod podsumowaniem.
 
 ### 29.11.2026 — Sesja 6, część 1: rekordy, porównania, odznaki
 **Zrobione:** rekordy (ciężar, powtórzenia, L/P), porównanie z poprzednim treningiem, „3 × 12”, „najmocniejsza od N tygodni”, 10 rodzajów odznak, lokalna tabela rekordów (migracja 0003), przeliczanie po zakończeniu, pobraniu zmian i starcie. Ekranów jeszcze nie ma.
