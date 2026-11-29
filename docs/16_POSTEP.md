@@ -67,6 +67,7 @@ _(wpisuj tutaj, z datą)_
 | `OfflinePill`, `WelcomeScreen` | VoiceOver nie odczytałby błędu (`accessibilityLiveRegion` działa tylko na Androidzie) | dostępność | `useAnnouncement` |
 | `AppProviders` | język ustawiany w trakcie renderowania | React | efekt przed malowaniem |
 | `sqliteSettingsRepository` | ekran mógł zapytać zamkniętą bazę o język | §6 | wartość w pamięci |
+| `app/_layout.tsx` | **wykryte na iPhonie:** galeria poza bramką logowania, więc niezalogowana osoba zaczynała w niej zamiast na Powitaniu, bez powrotu (tylko build deweloperski) | testy | `AppNavigator` i 6 testów na prawdziwym routerze |
 | `ActiveAccount` | po wyczyszczeniu danych ekrany czekały na odpowiedź serwera, mając zamkniętą bazę | §6 | zmiana ogłaszana od razu |
 
 **Odstępstwa:** testy powstały razem z kodem (docs/17 §8). Powitanie: ikony SF zamiast szkiców, poświata to gradient, ikona apki ma połysk akcentu, zdanie o regulaminie ukryte (D-25).
@@ -90,6 +91,7 @@ _(wpisuj tutaj, z datą)_
 - **Lista dozwolonych, nie zakazanych.** Filtr usuwający znane pola przepuści pole dodane w nowej wersji SDK. Lista dozwolonych nie.
 - **Nieznana wartość ustawienia to wartość domyślna, ale zapis zostaje.** Starsza apka nie psuje ustawienia z nowszej.
 - **Ustawienie niezmienione nie jest zapisywane.** Inaczej pusta edycja miałaby nowszy czas i wygrałaby z prawdziwą zmianą z drugiego telefonu.
+- **Test ekranu nie jest testem trasy.** Powitanie miało zielone testy, a apka go nie pokazywała, bo błąd był w bramce nad nim.
 - Pytanie: „Skąd apka zna kolor przed pierwszą klatką?” → token z Keychain mówi, które konto, plik SQLite tego konta jest czytany synchronicznie, dopiero potem renderuje się React.
 
 ### 29.11.2026 — Sesja 3, część 1: baza, konto, synchronizacja
