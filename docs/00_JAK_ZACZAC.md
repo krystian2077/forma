@@ -118,7 +118,17 @@ pnpm dev:mobile       # Metro + QR; otwórz apkę Forma (development build) na i
 Albo jedną komendą `pnpm dev` (oba naraz). Zmiany w kodzie pojawiają się na telefonie po zapisaniu pliku (Fast Refresh).
 
 **iPhone musi widzieć komputer:** ta sama sieć Wi-Fi. Jeśli nie łączy się (sieć firmowa, zapora) — `pnpm dev:mobile --tunnel`.
-**Backend z telefonu:** `localhost` na iPhonie to telefon, nie komputer. W `apps/mobile/.env.local` ustaw `EXPO_PUBLIC_API_URL=http://<IP-komputera>:8000` (IP z `ipconfig`) i zezwól w Zaporze Windows na port 8000 w sieci prywatnej. Albo używaj backendu staging w UE.
+**Backend z telefonu:** `localhost` na iPhonie to telefon, nie komputer.
+
+1. Docker Desktop włączony, zainstalowany [uv](https://docs.astral.sh/uv/). Potem `pnpm dev:api`. PostgreSQL działa na porcie 5434 (5432 zajmuje lokalna instalacja).
+2. IP komputera: `ipconfig` → „IPv4 Address” karty Wi-Fi.
+3. Zapora (PowerShell **jako administrator**, raz):
+   ```powershell
+   New-NetFirewallRule -DisplayName "Forma API" -Direction Inbound -Protocol TCP -LocalPort 8000 -Profile Private -Action Allow
+   ```
+   Sieć Wi-Fi musi być ustawiona jako prywatna (Ustawienia → Sieć → Wi-Fi → Właściwości).
+4. Sprawdź w Safari na iPhonie: `http://<IP-komputera>:8000/api/docs`.
+5. W `apps/mobile/.env.local` ustaw `EXPO_PUBLIC_API_URL=http://<IP-komputera>:8000` (potrzebne od Sesji 3).
 
 ### Pierwszy podgląd bez kont (Sesja 1)
 

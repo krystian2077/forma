@@ -1,5 +1,7 @@
 # 07 — Model danych i synchronizacja
 
+> Serwer zbudowany w Sesji 2. Szczegóły i kontrakt synchronizacji: [design/001-sync.md](design/001-sync.md). Pola: `backend/apps/training/schemas.py`.
+
 ## Zasady
 
 - **Telefon (SQLite) jest źródłem prawdy** dla danych użytkownika. Serwer (PostgreSQL) przechowuje kopię i synchronizuje między urządzeniami (iPhone, zegarek przez iPhone'a, panel web).
@@ -55,9 +57,9 @@ Uwaga: w przykładowym planie „Góra” jest w pn i śr — to **jeden** `plan
 
 ### Trening (sesje)
 ```
-sessions                    id, user_id, plan_day_id?, name_snapshot ("Góra"), started_at, ended_at?, 
+sessions                    id, user_id, plan_day_id?, name_snapshot ("Góra"), local_date, started_at, ended_at?, 
                             status ('active'|'finished'|'discarded'), duration_s, total_volume_g, total_sets,
-                            note?, source ('phone'|'watch'|'web_edit'), recovery_adjustment? (np. 0.85 przy powrocie)
+                            note?, source ('phone'|'watch'|'web_edit'), recovery_adjustment? (procent, np. 85 przy powrocie)
 session_exercises           id, session_id, exercise_id, position, plan_item_id?, skipped (bool), swapped_from_id?,
                             superset_group?, set_type
 sets                        id, session_exercise_id, position, side ('both'|'left'|'right'), is_warmup (bool),
@@ -82,9 +84,9 @@ Wyliczane po zakończeniu sesji i po poprawce treningu (pełne przeliczenie dla 
 ```
 body_measurements           id, user_id, date, weight_g?, waist_mm?, ... source ('manual'|'health_local')  -- health_local NIE synchronizowane
 body_photos (lokalnie)      id, date, file_uri, pose ('front'|'side'|'back')                              -- nigdy na serwer
-supplements                 id, user_id, name, abbr ("Cr"), color, dose_value, dose_unit ('g'|'mg'|'IU'|'caps'),
+supplements                 id, user_id, name, abbr ("Cr"), color, dose_value (tysięczne), dose_unit ('g'|'mg'|'IU'|'caps'),
                             time_of_day ('morning'|'lunch'|'evening'|'pre'|'post'|'custom'), time? ("08:00"),
-                            days ('daily'|'training'|json[1..7]), reminder (bool), servings_per_pack?, servings_left?,
+                            days ('daily'|'training'|'weekdays'), weekdays (json), reminder (bool), servings_per_pack?, servings_left?,
                             note?, position, archived
 supplement_logs             id, supplement_id, date, taken_at, skipped (bool)
 recipes                     id, user_id, title, category, minutes, servings, photo_uri? (lokalnie; opcjonalnie upload — NIE na start),
@@ -113,10 +115,10 @@ content_meta                kind ('exercises'|'programs'), version, updated_at
 ### Wysyłanie (outbox)
 - Każda zmiana w tabeli synchronizowanej dopisuje wpis do `sync_outbox` (`table, id, op ('upsert'|'delete'), payload, updated_at`) w tej samej transakcji.
 - Worker sync (JS, w tle aplikacji i przy powrocie do aplikacji, przy zmianie sieci) wysyła paczki po 200 do `POST /api/sync/push`.
-- Serwer: dla każdego rekordu `if incoming.updated_at >= stored.updated_at → zapisz` (last-write-wins per rekord), zwraca zaakceptowane id + ewentualne konflikty (rekord nowszy na serwerze → klient pobiera go w pull).
+- Serwer: dla każdego rekordu `if min(incoming.updated_at, teraz) >= stored.updated_at → zapisz` (last-write-wins per rekord), zwraca zaakceptowane id + ewentualne konflikty (rekord nowszy na serwerze → klient pobiera go w pull).
 
 ### Pobieranie
-- `GET /api/sync/pull?since=<cursor>` zwraca zmienione rekordy wszystkich tabel od kursora (kursor = monotoniczny `server_seq` z PostgreSQL, sekwencja przy każdym zapisie). Klient zapisuje i przesuwa kursor.
+- `GET /api/v1/sync/pull?since=<cursor>&epoch=<epoch>` zwraca zmienione rekordy wszystkich tabel od kursora (kursor = `server_seq` z licznika użytkownika pod blokadą, ADR 0025; `epoch` zmienia się po odtworzeniu kopii). Klient zapisuje i przesuwa kursor.
 - Pierwsze logowanie na nowym urządzeniu: pełny pull.
 
 ### Zasady konfliktów
@@ -129,8 +131,10 @@ content_meta                kind ('exercises'|'programs'), version, updated_at
 
 ## API (Django Ninja) — przegląd
 
+Wszystkie ścieżki pod `/api/v1`. `POST /export` nie powstał: CSV robi telefon.
+
 ```
-POST /api/auth/apple            {identity_token, authorization_code, full_name?} → {access, refresh, user, is_new}
+POST /api/auth/apple            {identity_token, authorization_code, nonce, full_name?, device_name?} → {access, refresh, user, is_new}
 POST /api/auth/refresh          {refresh} → {access, refresh}
 POST /api/auth/logout
 DELETE /api/account             → usuwa konto i dane, unieważnia token Apple (revoke)
@@ -140,9 +144,9 @@ GET  /api/sync/pull?since=      → {changes, cursor, has_more}
 GET  /api/content/meta          wersje treści
 GET  /api/content/exercises?since_version=
 GET  /api/content/programs?since_version=
-POST /api/export                → CSV (lub generowanie lokalne — preferowane lokalnie)
 POST /api/plans/share           {plan_snapshot} → {token, url}
 GET  /api/plans/share/{token}   → snapshot (publiczne, bez historii)
+DELETE /api/plans/share/{token} → unieważnia link (tylko właściciel)
 GET  /api/health                status
 ```
 Wszystkie endpointy poza auth/health/share-get wymagają Bearer JWT. Każdy QuerySet filtrowany `user=request.auth`. Testy izolacji danych obowiązkowe.

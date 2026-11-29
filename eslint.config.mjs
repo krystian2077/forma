@@ -26,6 +26,8 @@ export default defineConfig([
     '**/.expo',
     'makieta',
     'docs',
+    'backend',
+    'packages/api/src/schema.ts',
     'apps/mobile/architecture/fixtures',
   ]),
   ...expoConfig,
@@ -39,7 +41,11 @@ export default defineConfig([
       'import/resolver': {
         typescript: {
           noWarnOnMultipleProjects: true,
-          project: ['apps/mobile/tsconfig.json', 'packages/design/tsconfig.json'],
+          project: [
+            'apps/mobile/tsconfig.json',
+            'packages/design/tsconfig.json',
+            'packages/api/tsconfig.json',
+          ],
         },
       },
     },

@@ -9,3 +9,6 @@ docs
 _do_skopiowania_do_claude_commands
 CLAUDE.md
 apps/mobile/architecture/fixtures
+packages/api/openapi.json
+packages/api/src/schema.ts
+backend/.venv

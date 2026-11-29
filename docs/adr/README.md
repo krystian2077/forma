@@ -28,3 +28,10 @@ Format: [MADR](https://adr.github.io/madr/). Product decisions stay in [docs/02]
 | 0022 | [React Compiler off for now](0022-react-compiler-off.md) | accepted |
 | 0023 | [Development-only routes](0023-development-only-routes.md) | accepted |
 | 0024 | [License](0024-license.md) | proposed |
+| 0025 | [Per-user sync sequence](0025-per-user-sync-sequence.md) | accepted |
+| 0026 | [Composite keys per user](0026-composite-keys-per-user.md) | accepted |
+| 0027 | [Refresh rotation that survives lost responses](0027-refresh-token-rotation.md) | accepted |
+| 0028 | [openapi-typescript for the API client](0028-typescript-client.md) | accepted |
+| 0029 | [Hetzner with Docker Compose](0029-hetzner-docker-compose.md) | accepted |
+| 0030 | [Django 5.2 LTS](0030-django-52-lts.md) | accepted |
+| 0031 | [Encrypt Apple refresh tokens](0031-encrypted-apple-tokens.md) | accepted |

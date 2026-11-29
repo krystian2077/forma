@@ -1,0 +1,66 @@
+name: forma
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: forma
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: forma
+    volumes:
+      - db:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U forma']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Runs once per deployment and has to succeed before the new version starts.
+  migrate:
+    image: ${FORMA_IMAGE:-forma-api}
+    build: ../backend
+    env_file: .env
+    environment: &environment
+      DATABASE_URL: postgres://forma:${POSTGRES_PASSWORD:?}@db:5432/forma
+      RELEASE: ${RELEASE:-unknown}
+    command: sh -c "python manage.py migrate --noinput && python manage.py createcachetable"
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [internal]
+
+  api:
+    image: ${FORMA_IMAGE:-forma-api}
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    env_file: .env
+    environment: *environment
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    # Calls to Apple and Sentry need the outside network.
+    networks: [internal, outside]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?}
+      TLS: ${TLS:-}
+    ports: ['${HTTP_PORT:-80}:80', '${HTTPS_PORT:-443}:443']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on:
+      api: { condition: service_healthy }
+    networks: [internal, outside]
+
+networks:
+  internal:
+    internal: true
+  outside:
+volumes:
+  db:
+  caddy:
