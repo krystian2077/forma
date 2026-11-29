@@ -6,7 +6,7 @@ import {
   AppleAuthenticationButtonType,
 } from 'expo-apple-authentication';
 import { openDatabaseSync } from 'expo-sqlite';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { v5 } from 'uuid';
 
 import { createApiAccountGateway, createSignIn, expoAppleSignIn } from '@/features/account';
@@ -66,9 +66,14 @@ export function TracerSection() {
   const { choice } = useThemeControls();
   const [lines, setLines] = useState<readonly string[]>([]);
   const report = (line: string) => setLines((current) => [...current, line]);
+  const isRunning = useRef(false);
   const start = () => {
+    if (isRunning.current) return;
+    isRunning.current = true;
     setLines([]);
-    trace(choice.accent, report).catch((error: unknown) => report(`Błąd: ${String(error)}`));
+    trace(choice.accent, report)
+      .catch((error: unknown) => report(`Błąd: ${String(error)}`))
+      .finally(() => (isRunning.current = false));
   };
   return (
     <GallerySection title="Próba logowania">

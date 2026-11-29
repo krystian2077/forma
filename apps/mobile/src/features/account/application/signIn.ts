@@ -9,9 +9,19 @@ export interface SignInDependencies {
 
 export type SignIn = () => Promise<Result<SignedIn, SignInError>>;
 
-export const createSignIn =
-  ({ apple, gateway }: SignInDependencies): SignIn =>
-  async () => {
+/** A second touch joins the attempt in progress: Apple fails one of two parallel requests. */
+export function createSignIn({ apple, gateway }: SignInDependencies): SignIn {
+  let running: ReturnType<SignIn> | null = null;
+
+  const attempt: SignIn = async () => {
     const credential = await apple.request();
     return credential.ok ? gateway.signIn(credential.value) : credential;
   };
+
+  return () => {
+    running ??= attempt().finally(() => {
+      running = null;
+    });
+    return running;
+  };
+}

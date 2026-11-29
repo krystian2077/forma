@@ -46,4 +46,18 @@ describe('signIn', () => {
     const { signIn } = setUp({ gateway: createFakeGateway().gateway });
     expect(await signIn()).toEqual(err('Offline'));
   });
+
+  it('asks Apple once however often the button is touched, and again afterwards', async () => {
+    const answers: ((result: ReturnType<typeof ok<AppleCredential>>) => void)[] = [];
+    const request = jest.fn(
+      () => new Promise<ReturnType<typeof ok<AppleCredential>>>((resolve) => answers.push(resolve)),
+    );
+    const { signIn } = setUp({ apple: { request } });
+    const both = Promise.all([signIn(), signIn()]);
+    expect(request).toHaveBeenCalledTimes(1);
+    answers.forEach((answer) => answer(ok(credential)));
+    expect(await both).toEqual([ok(signedIn()), ok(signedIn())]);
+    void signIn();
+    expect(request).toHaveBeenCalledTimes(2);
+  });
 });
