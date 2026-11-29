@@ -1,0 +1,201 @@
+import logging
+from dataclasses import dataclass
+from http import HTTPStatus
+
+from django.conf import settings
+from django.db import IntegrityError, transaction
+from django.utils import timezone
+
+from apps.accounts import apple, tokens
+from apps.accounts.crypto import decrypt, encrypt
+from apps.accounts.models import Device, PendingAppleRevocation, RefreshToken, UsedNonce, User
+from apps.common.auth import Auth
+from apps.common.errors import ApiError, UnauthorizedError
+
+logger = logging.getLogger("forma.accounts")
+
+
+@dataclass(frozen=True)
+class AppleCredential:
+    identity_token: str
+    authorization_code: str
+    nonce: str
+    full_name: str = ""
+    device_name: str = ""
+
+
+@dataclass(frozen=True)
+class Tokens:
+    access: str
+    refresh: str
+
+
+@dataclass(frozen=True)
+class SignIn:
+    tokens: Tokens
+    user: User
+    is_new: bool
+
+
+def sign_in_with_apple(credential: AppleCredential) -> SignIn:
+    try:
+        identity = apple.verify_identity_token(credential.identity_token, credential.nonce)
+        refresh_token = _exchange(credential.authorization_code, identity)
+    except apple.AppleTokenInvalidError as error:
+        raise UnauthorizedError("apple_token_invalid") from error
+    except apple.AppleUnavailableError as error:
+        raise ApiError(
+            HTTPStatus.SERVICE_UNAVAILABLE, "apple_unavailable", "Apple did not answer. Try again."
+        ) from error
+    return _open_account(credential, identity, refresh_token)
+
+
+def _exchange(code: str, identity: apple.AppleIdentity) -> str:
+    if identity.audience == settings.APPLE_EXPO_GO_AUDIENCE:
+        return ""  # Only Expo holds the key that could exchange a code issued to Expo Go.
+    exchanged = apple.gateway().exchange_code(code)
+    if apple.verify_exchanged_token(exchanged.id_token).sub != identity.sub:
+        raise apple.AppleTokenInvalidError
+    return exchanged.refresh_token
+
+
+@transaction.atomic
+def _open_account(
+    credential: AppleCredential, identity: apple.AppleIdentity, refresh_token: str
+) -> SignIn:
+    _use_nonce(credential.nonce, identity)
+    user, is_new = User.objects.get_or_create(
+        apple_sub=identity.sub, defaults={"display_name": credential.full_name}
+    )
+    if not user.is_active:
+        raise UnauthorizedError("account_disabled")
+    if refresh_token:
+        user.apple_refresh_token = encrypt(refresh_token)
+    if identity.email:
+        user.email_relay = identity.email
+    user.save(update_fields=["apple_refresh_token", "email_relay"])
+    device = Device.objects.create(user=user, name=credential.device_name)
+    issued, _ = _issue(device)
+    return SignIn(issued, user, is_new)
+
+
+def _use_nonce(nonce: str, identity: apple.AppleIdentity) -> None:
+    try:
+        with transaction.atomic():
+            UsedNonce.objects.create(
+                nonce_hash=tokens.hash_token(nonce), expires_at=identity.expires_at
+            )
+    except IntegrityError as error:
+        raise UnauthorizedError("apple_token_used") from error
+
+
+def _issue(device: Device) -> tuple[Tokens, RefreshToken]:
+    now = timezone.now()
+    raw = tokens.new_refresh()
+    stored = RefreshToken.objects.create(
+        device=device,
+        token_hash=tokens.hash_token(raw),
+        expires_at=now + tokens.REFRESH_LIFETIME,
+    )
+    access = tokens.create_access(Auth(device.user_id, device.id), now)
+    return Tokens(access, raw), stored
+
+
+def refresh(raw: str) -> Tokens:
+    # The revocation after theft has to be committed, so the error is raised outside.
+    result = _rotate(raw)
+    if result is None:
+        raise UnauthorizedError("refresh_token_invalid")
+    return result
+
+
+@transaction.atomic
+def _rotate(raw: str) -> Tokens | None:
+    found = RefreshToken.objects.filter(token_hash=tokens.hash_token(raw)).first()
+    if found is None:
+        return None
+    # The device row serializes refreshes; the token is read again once the lock is held.
+    device = Device.objects.select_for_update().filter(id=found.device_id).first()
+    current = RefreshToken.objects.select_related("successor").filter(pk=found.pk).first()
+    if device is None or current is None:
+        return None
+    if device.revoked_at or not device.user.is_active or current.expires_at <= timezone.now():
+        return None
+    if not _take(current):
+        _revoke(device)
+        logger.warning("refresh token reused, device revoked")
+        return None
+    issued, stored = _issue(device)
+    current.successor = stored
+    current.save(update_fields=["successor"])
+    device.last_seen_at = timezone.now()
+    device.save(update_fields=["last_seen_at"])
+    return issued
+
+
+def _take(current: RefreshToken) -> bool:
+    """An old token works until its successor is used: the phone may have lost the response."""
+    successor = current.successor
+    if current.superseded or (successor and successor.successor_id):
+        return False
+    if successor:
+        successor.superseded = True
+        successor.save(update_fields=["superseded"])
+    return True
+
+
+def _revoke(device: Device) -> None:
+    device.revoked_at = timezone.now()
+    device.save(update_fields=["revoked_at"])
+
+
+def sign_out(auth: Auth) -> None:
+    devices = Device.objects.filter(id=auth.device_id, user_id=auth.user_id, revoked_at=None)
+    devices.update(revoked_at=timezone.now())
+
+
+def delete_account(auth: Auth) -> None:
+    pending = _delete_rows(auth)
+    if pending:
+        try_revoke(pending)
+
+
+@transaction.atomic
+def _delete_rows(auth: Auth) -> PendingAppleRevocation | None:
+    # A push in progress holds this lock too, so it can never write after the account is gone.
+    user = User.objects.select_for_update().filter(id=auth.user_id).first()
+    if user is None:
+        return None
+    pending = None
+    if user.apple_refresh_token:
+        pending = PendingAppleRevocation.objects.create(encrypted_token=user.apple_refresh_token)
+    user.delete()
+    return pending
+
+
+def try_revoke(pending: PendingAppleRevocation) -> bool:
+    try:
+        apple.gateway().revoke(decrypt(pending.encrypted_token))
+    except apple.AppleTokenInvalidError:
+        pass  # Apple no longer knows this token, so there is nothing left to revoke.
+    except Exception:
+        # The account is already gone; whatever failed, the queue keeps the token for a retry.
+        logger.warning("apple revocation failed", exc_info=True)
+        pending.attempts += 1
+        pending.save(update_fields=["attempts"])
+        return False
+    pending.delete()
+    return True
+
+
+def retry_revocations() -> tuple[int, int]:
+    results = [try_revoke(pending) for pending in PendingAppleRevocation.objects.order_by("id")]
+    return results.count(True), results.count(False)
+
+
+def forget_expired() -> None:
+    now = timezone.now()
+    UsedNonce.objects.filter(expires_at__lt=now).delete()
+    RefreshToken.objects.filter(expires_at__lt=now).delete()
+    devices = Device.objects.filter(revoked_at__lt=now - tokens.REFRESH_LIFETIME)
+    devices.delete()

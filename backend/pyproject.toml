@@ -1,0 +1,104 @@
+[project]
+name = "forma-backend"
+version = "0.1.0"
+description = "Accounts, sync, content and shared plans for Forma"
+requires-python = "==3.13.*"
+dependencies = [
+    "django~=5.2.19",
+    "django-environ~=0.14.0",
+    "django-ninja~=1.8.0",
+    "gunicorn~=27.0",
+    "httpx~=0.29.0",
+    "psycopg[binary]~=3.3",
+    "pyjwt[crypto]~=2.15",
+    "sentry-sdk[django]~=3.0",
+    "whitenoise~=6.12",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["tests/architecture_fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "DJ", "PT", "RUF", "N", "S", "C90", "ARG", "DTZ", "T20", "PTH"]
+ignore = ["RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106", "ARG"]
+"conftest.py" = ["S101", "S105", "S106", "ARG"]
+# Ninja requires a parameter named exactly "request".
+"**/api.py" = ["ARG001"]
+"**/auth.py" = ["ARG002"]
+"tests/**" = ["S101", "S105", "S106", "S603", "ARG"]
+"**/migrations/*" = ["E501", "I001"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["mypy_django_plugin.main", "pydantic.mypy"]
+exclude = ["tests/architecture_fixtures", "migrations"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+testpaths = ["apps", "tests"]
+addopts = ["-ra", "--strict-markers", "--import-mode=importlib"]
+
+[tool.coverage.run]
+source = ["apps"]
+branch = true
+omit = ["*/tests/*", "*/migrations/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.importlinter]
+root_packages = ["apps", "config"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "apps"
+name = "Applications depend downwards"
+type = "layers"
+layers = ["config", "apps.sync", "apps.training : apps.sharing", "apps.accounts : apps.content", "apps.common"]
+
+[[tool.importlinter.contracts]]
+id = "layers"
+name = "api -> services -> selectors -> models"
+type = "layers"
+layers = ["(api)", "(services)", "(selectors)", "(models)"]
+containers = ["apps.accounts", "apps.training", "apps.sync", "apps.content", "apps.sharing"]
+
+[[tool.importlinter.contracts]]
+id = "thin-api"
+name = "API never touches models"
+type = "forbidden"
+source_modules = ["apps.*.api"]
+forbidden_modules = ["apps.*.models"]
+allow_indirect_imports = true
+
+[dependency-groups]
+dev = [
+    "django-stubs[compatible-mypy]~=5.2.9",
+    "import-linter~=2.17",
+    "mypy~=1.19.0",
+    "pip-audit>=2.10.1",
+    "pytest~=9.2",
+    "pytest-cov>=7.1.0",
+    "pytest-django~=4.14",
+    "ruff~=0.17.6",
+    "schemathesis~=4.34",
+]
