@@ -1,5 +1,9 @@
 {
-  "tabs": { "workout": "Trening", "plan": "Plan", "history": "Historia" },
+  "tabs": {
+    "workout": "Trening",
+    "plan": "Plan",
+    "history": "Historia"
+  },
   "noPlan": {
     "title": "Zacznijmy od planu",
     "description": "Ułóż plan w minutę, wybierz gotowy albo zrób trening od razu.",
@@ -7,10 +11,114 @@
     "browsePrograms": "Wybierz gotowy plan",
     "emptyWorkout": "Pusty trening"
   },
-  "emptyPlan": { "description": "Ułóż plan w minutę albo wybierz gotowy." },
+  "emptyPlan": {
+    "description": "Ułóż plan w minutę albo wybierz gotowy."
+  },
   "emptyHistory": {
     "title": "Tu pojawi się Twój progres",
     "description": "Po pierwszym treningu zobaczysz kalendarz, rekordy i wykresy ciężaru oraz powtórzeń.",
     "start": "Rozpocznij pierwszy trening"
+  },
+  "welcome": {
+    "tagline": "Twój plan. Twój progres.",
+    "plan": {
+      "title": "Twój plan w dwie minuty",
+      "description": "Wpisz swój albo wybierz gotowy. Bez limitów."
+    },
+    "focus": {
+      "title": "Puste pola, zero rozpraszaczy",
+      "description": "Stare wyniki tylko w Historii. Bez reklam i dymków."
+    },
+    "progress": {
+      "title": "Progres po każdym treningu",
+      "description": "Rekordy i porównanie tydzień do tygodnia."
+    },
+    "footnote": "Rejestracja i logowanie to ten sam przycisk. Bez haseł.",
+    "offline": "Brak połączenia. Do pierwszego logowania potrzebny jest internet.",
+    "failed": "Nie udało się zalogować. Spróbuj jeszcze raz."
+  },
+  "offline": "Offline · wszystko zapisuje się na telefonie",
+  "error": {
+    "title": "Coś poszło nie tak",
+    "description": "Twoje treningi są bezpieczne na telefonie.",
+    "retry": "Spróbuj ponownie"
+  },
+  "modules": {
+    "quickRepeat": {
+      "name": "Szybkie powtórzenie serii",
+      "description": "„Jak seria 1” jednym dotknięciem"
+    },
+    "machineSetting": {
+      "name": "Ustawienie maszyny",
+      "description": "Np. siedzisko 4, widać przy serii"
+    },
+    "restTimer": {
+      "name": "Timer przerwy",
+      "description": "Wibracja po czasie, który ustawisz"
+    },
+    "supersets": {
+      "name": "Superserie i obwody",
+      "description": "Ćwiczenia jedno po drugim"
+    },
+    "plates": {
+      "name": "Talerze na sztangę",
+      "description": "Ile na stronę: RDL, wiosłowanie"
+    },
+    "voice": {
+      "name": "Wpis głosem",
+      "description": "Po polsku, bez internetu"
+    },
+    "records": {
+      "name": "Rekordy i odznaki",
+      "description": "Tylko w podsumowaniu i Historii"
+    },
+    "estimatedMax": {
+      "name": "Szacowany maks",
+      "description": "Siła liczona z Twoich serii"
+    },
+    "balance": {
+      "name": "Bilans tygodnia",
+      "description": "Partie mięśni i spostrzeżenia"
+    },
+    "smartPlan": {
+      "name": "Inteligentny plan",
+      "description": "Propozycje zmian, zawsze za zgodą"
+    },
+    "workoutNote": {
+      "name": "Notatka do treningu",
+      "description": "Jedno zdanie, np. „bolało kolano”"
+    },
+    "monthSummary": {
+      "name": "Miesiąc w skrócie",
+      "description": "W Historii, bez powiadomień"
+    },
+    "supplements": {
+      "name": "Suplementy",
+      "description": "Zakładka, odhaczanie i pora"
+    },
+    "body": {
+      "name": "Waga i zdjęcia sylwetki",
+      "description": "Zdjęcia tylko na tym iPhonie"
+    },
+    "healthWeight": {
+      "name": "Waga z Apple Zdrowie",
+      "description": "Sama się uzupełnia z wagi łazienkowej"
+    },
+    "watch": {
+      "name": "Apple Watch i Zdrowie",
+      "description": "Tętno, kalorie, serie z zegarka"
+    },
+    "watchSolo": {
+      "name": "Zegarek bez telefonu",
+      "description": "Trening na samym zegarku"
+    },
+    "recipes": {
+      "name": "Moje przepisy",
+      "description": "Twoje fit przepisy w jednym miejscu"
+    },
+    "planSharing": {
+      "name": "Udostępnianie planu",
+      "description": "Wyślij plan linkiem, bez historii"
+    }
   }
 }

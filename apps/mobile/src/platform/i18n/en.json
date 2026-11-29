@@ -1,0 +1,124 @@
+{
+  "tabs": {
+    "workout": "Workout",
+    "plan": "Plan",
+    "history": "History"
+  },
+  "noPlan": {
+    "title": "Let’s start with a plan",
+    "description": "Build a plan in a minute, pick a ready one or just work out.",
+    "createPlan": "Build a plan for me",
+    "browsePrograms": "Choose a ready plan",
+    "emptyWorkout": "Empty workout"
+  },
+  "emptyPlan": {
+    "description": "Build a plan in a minute or pick a ready one."
+  },
+  "emptyHistory": {
+    "title": "Your progress will appear here",
+    "description": "After the first workout you will see a calendar, records and charts of weight and reps.",
+    "start": "Start your first workout"
+  },
+  "welcome": {
+    "tagline": "Your plan. Your progress.",
+    "plan": {
+      "title": "Your plan in two minutes",
+      "description": "Enter your own or pick a ready one. No limits."
+    },
+    "focus": {
+      "title": "Empty fields, no distractions",
+      "description": "Old results only in History. No ads, no tooltips."
+    },
+    "progress": {
+      "title": "Progress after every workout",
+      "description": "Records and a week-to-week comparison."
+    },
+    "footnote": "Signing up and signing in is the same button. No passwords.",
+    "offline": "No connection. The first sign-in needs the internet.",
+    "failed": "Signing in failed. Try once more."
+  },
+  "offline": "Offline · everything is saved on the phone",
+  "error": {
+    "title": "Something went wrong",
+    "description": "Your workouts are safe on the phone.",
+    "retry": "Try again"
+  },
+  "modules": {
+    "quickRepeat": {
+      "name": "Quick set repeat",
+      "description": "“Like set 1” in one tap"
+    },
+    "machineSetting": {
+      "name": "Machine setting",
+      "description": "E.g. seat 4, shown next to the set"
+    },
+    "restTimer": {
+      "name": "Rest timer",
+      "description": "A vibration after the time you choose"
+    },
+    "supersets": {
+      "name": "Supersets and circuits",
+      "description": "Exercises one after another"
+    },
+    "plates": {
+      "name": "Plates on the bar",
+      "description": "How much per side: RDL, rows"
+    },
+    "voice": {
+      "name": "Voice entry",
+      "description": "In Polish, without internet"
+    },
+    "records": {
+      "name": "Records and badges",
+      "description": "Only in the summary and History"
+    },
+    "estimatedMax": {
+      "name": "Estimated max",
+      "description": "Strength computed from your sets"
+    },
+    "balance": {
+      "name": "Weekly balance",
+      "description": "Muscle groups and observations"
+    },
+    "smartPlan": {
+      "name": "Smart plan",
+      "description": "Suggested changes, always with your consent"
+    },
+    "workoutNote": {
+      "name": "Workout note",
+      "description": "One sentence, e.g. “my knee hurt”"
+    },
+    "monthSummary": {
+      "name": "Month in short",
+      "description": "In History, without notifications"
+    },
+    "supplements": {
+      "name": "Supplements",
+      "description": "A tab, ticking off and the time of day"
+    },
+    "body": {
+      "name": "Weight and body photos",
+      "description": "Photos only on this iPhone"
+    },
+    "healthWeight": {
+      "name": "Weight from Apple Health",
+      "description": "Fills itself in from your bathroom scale"
+    },
+    "watch": {
+      "name": "Apple Watch and Health",
+      "description": "Heart rate, calories, sets from the watch"
+    },
+    "watchSolo": {
+      "name": "Watch without the phone",
+      "description": "A workout on the watch alone"
+    },
+    "recipes": {
+      "name": "My recipes",
+      "description": "Your fit recipes in one place"
+    },
+    "planSharing": {
+      "name": "Plan sharing",
+      "description": "Send a plan as a link, without history"
+    }
+  }
+}
