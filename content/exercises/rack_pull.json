@@ -1,0 +1,47 @@
+{
+  "base_key": "rack_pull",
+  "name_pl": "Martwy ciąg z podwyższenia",
+  "name_en": "Rack pull",
+  "aliases": [
+    "rack pull",
+    "ciąg ze stojaków"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga na stojakach",
+  "primary_muscles": [
+    "lower_back"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "traps",
+    "hamstrings"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 58,
+  "technique_pl": {
+    "start": "Ustaw sztangę na wysokości kolan, chwyć ją i wyprostuj plecy.",
+    "steps": [
+      "Napnij brzuch.",
+      "Wypchnij biodra do przodu.",
+      "Odstaw sztangę powoli."
+    ],
+    "mistakes": [
+      "Przeprost na górze",
+      "Uginanie rąk"
+    ]
+  },
+  "substitutes": [
+    "back_extension",
+    "bird_dog",
+    "superman"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

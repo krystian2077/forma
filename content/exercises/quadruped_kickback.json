@@ -1,0 +1,45 @@
+{
+  "base_key": "quadruped_kickback",
+  "name_pl": "Odwodzenie nogi w klęku podpartym",
+  "name_en": "Quadruped kickback",
+  "aliases": [
+    "kickback w klęku",
+    "donkey kick"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "reps_only",
+  "popularity": 62,
+  "technique_pl": {
+    "start": "Ustaw się w klęku podpartym, plecy wyprostuj.",
+    "steps": [
+      "Unieś ugiętą nogę w tył.",
+      "Napnij pośladek.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Skręcanie bioder"
+    ]
+  },
+  "substitutes": [
+    "glute_bridge",
+    "single_leg_glute_bridge",
+    "frog_pump"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

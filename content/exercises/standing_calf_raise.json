@@ -1,0 +1,45 @@
+{
+  "base_key": "standing_calf_raise",
+  "name_pl": "Wspięcia na palce stojąc",
+  "name_en": "Standing calf raise",
+  "aliases": [
+    "łydki",
+    "wspięcia",
+    "łydki stojąc",
+    "calf raise"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "calves"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 84,
+  "technique_pl": {
+    "start": "Stań przednią częścią stóp na podeście, barki pod poduszkami.",
+    "steps": [
+      "Opuść pięty do rozciągnięcia.",
+      "Wspnij się wysoko na palce.",
+      "Zatrzymaj i opuść."
+    ],
+    "mistakes": [
+      "Odbijanie",
+      "Uginanie kolan"
+    ]
+  },
+  "substitutes": [
+    "seated_calf_raise",
+    "leg_press_calf_raise",
+    "dumbbell_calf_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

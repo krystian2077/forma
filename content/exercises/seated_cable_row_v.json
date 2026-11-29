@@ -1,0 +1,52 @@
+{
+  "base_key": "seated_cable_row_v",
+  "name_pl": "Przyciąganie uchwytem V",
+  "name_en": "Seated cable row, V-handle",
+  "aliases": [
+    "przyciąganie V",
+    "przyciąganie trójkąta",
+    "wiosłowanie na wyciągu dolnym",
+    "seated row",
+    "cable row"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps",
+    "shoulders_rear"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 95,
+  "technique_pl": {
+    "start": "Usiądź z lekko ugiętymi kolanami, stopy oprzyj o platformę, chwyć uchwyt V i wyprostuj plecy.",
+    "steps": [
+      "Wypchnij klatkę do przodu i cofnij barki.",
+      "Przyciągnij uchwyt do dolnej części brzucha, łokcie prowadź blisko ciała.",
+      "Ściśnij łopatki i zatrzymaj ruch na chwilę.",
+      "Wyprostuj ramiona powoli, nie zaokrąglając pleców."
+    ],
+    "mistakes": [
+      "Kołysanie tułowiem dla rozpędu",
+      "Unoszenie barków do uszu",
+      "Zaokrąglanie dolnych pleców"
+    ]
+  },
+  "substitutes": [
+    "chest_supported_row",
+    "one_arm_dumbbell_row",
+    "machine_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

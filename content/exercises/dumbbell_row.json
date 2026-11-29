@@ -1,0 +1,47 @@
+{
+  "base_key": "dumbbell_row",
+  "name_pl": "Wiosłowanie hantlami w opadzie",
+  "name_en": "Bent-over dumbbell row",
+  "aliases": [
+    "wiosłowanie hantlami",
+    "wiosło oburącz hantle"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps",
+    "lower_back"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 72,
+  "technique_pl": {
+    "start": "Stań w lekkim rozkroku, pochyl proste plecy i trzymaj hantle pod barkami.",
+    "steps": [
+      "Przyciągnij hantle do bioder.",
+      "Ściśnij łopatki.",
+      "Opuść hantle powoli."
+    ],
+    "mistakes": [
+      "Zaokrąglone plecy",
+      "Podrywanie tułowia"
+    ]
+  },
+  "substitutes": [
+    "one_arm_dumbbell_row",
+    "seated_cable_row_v",
+    "barbell_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

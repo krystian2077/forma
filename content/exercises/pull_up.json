@@ -1,0 +1,49 @@
+{
+  "base_key": "pull_up",
+  "name_pl": "Podciąganie nachwytem",
+  "name_en": "Pull-up",
+  "aliases": [
+    "podciąganie",
+    "pull up",
+    "drążek",
+    "podciąganie na drążku"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "drążek",
+  "primary_muscles": [
+    "lats"
+  ],
+  "secondary_muscles": [
+    "biceps",
+    "upper_back",
+    "abs"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "bodyweight",
+  "popularity": 90,
+  "technique_pl": {
+    "start": "Złap drążek nachwytem nieco szerzej niż barki i zawiśnij na prostych rękach.",
+    "steps": [
+      "Ściągnij łopatki w dół.",
+      "Podciągnij się, aż broda minie drążek.",
+      "Opuść się powoli do zwisu."
+    ],
+    "mistakes": [
+      "Kopanie nogami",
+      "Połowiczny zakres ruchu"
+    ]
+  },
+  "substitutes": [
+    "chin_up",
+    "lat_pulldown",
+    "pull_up_assisted"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

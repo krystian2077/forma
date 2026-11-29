@@ -1,0 +1,48 @@
+{
+  "base_key": "one_arm_dumbbell_row",
+  "name_pl": "Wiosłowanie hantlem jednorącz",
+  "name_en": "One-arm dumbbell row",
+  "aliases": [
+    "wiosłowanie hantlem",
+    "wiosło hantel",
+    "dumbbell row"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantel i ławka",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps",
+    "shoulders_rear"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 88,
+  "technique_pl": {
+    "start": "Oprzyj kolano i dłoń o ławkę, w drugiej ręce trzymaj hantel, plecy równolegle do podłogi.",
+    "steps": [
+      "Przyciągnij hantel w stronę biodra.",
+      "Zatrzymaj łokieć tuż nad plecami.",
+      "Opuść hantel do wyprostu ręki."
+    ],
+    "mistakes": [
+      "Skręcanie tułowia",
+      "Ciągnięcie samym bicepsem"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_row",
+    "seated_cable_row_v",
+    "barbell_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

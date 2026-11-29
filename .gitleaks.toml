@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+# "key": "bodyweight_3" in a program looks like an API key. Only there, and only lower snake case.
+[[allowlists]]
+description = "Keys of programs"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+paths = ['''^content/programs/[a-z0-9_]+\.json$''', '''^apps/mobile/src/platform/content/bundled\.json$''']
+regexes = ['''^[a-z]+(_[a-z0-9]+)+$''']

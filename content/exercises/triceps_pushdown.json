@@ -1,0 +1,44 @@
+{
+  "base_key": "triceps_pushdown",
+  "name_pl": "Prostowanie ramion na wyciągu",
+  "name_en": "Triceps pushdown",
+  "aliases": [
+    "triceps wyciąg",
+    "pushdown",
+    "prostowanie ramion"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg górny",
+  "primary_muscles": [
+    "triceps"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 93,
+  "technique_pl": {
+    "start": "Stań przodem do wyciągu, łokcie przy tułowiu, drążek na wysokości klatki.",
+    "steps": [
+      "Wyprostuj łokcie w dół.",
+      "Napnij triceps.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Odrywanie łokci",
+      "Praca barkami"
+    ]
+  },
+  "substitutes": [
+    "rope_pushdown",
+    "overhead_triceps_extension",
+    "skull_crusher"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

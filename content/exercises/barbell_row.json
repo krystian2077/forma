@@ -1,0 +1,52 @@
+{
+  "base_key": "barbell_row",
+  "name_pl": "Wiosłowanie sztangą",
+  "name_en": "Barbell row",
+  "aliases": [
+    "wiosłowanie",
+    "wiosłowanie sztangą w opadzie",
+    "bent over row",
+    "barbell row"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps",
+    "lower_back",
+    "shoulders_rear"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 94,
+  "technique_pl": {
+    "start": "Stań na szerokość bioder, chwyć sztangę nachwytem i pochyl tułów z prostymi plecami do około 45 stopni.",
+    "steps": [
+      "Napnij brzuch i ustaw wzrok przed sobą na podłodze.",
+      "Przyciągnij sztangę w stronę pępka, łokcie prowadź do tyłu.",
+      "Ściśnij łopatki na górze ruchu.",
+      "Opuść sztangę pod kontrolą, nie zmieniając kąta tułowia."
+    ],
+    "mistakes": [
+      "Prostowanie tułowia przy każdym powtórzeniu",
+      "Zaokrąglone plecy",
+      "Szarpanie ciężaru"
+    ]
+  },
+  "substitutes": [
+    "chest_supported_row",
+    "one_arm_dumbbell_row",
+    "seated_cable_row_v"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

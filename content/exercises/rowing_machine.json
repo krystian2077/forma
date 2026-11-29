@@ -1,0 +1,48 @@
+{
+  "base_key": "rowing_machine",
+  "name_pl": "Ergometr wioślarski",
+  "name_en": "Rowing machine",
+  "aliases": [
+    "wioślarz",
+    "ergometr",
+    "wiosła"
+  ],
+  "equipment": "cardio_machine",
+  "equipment_detail_pl": "ergometr",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "quads",
+    "lats",
+    "biceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "cardio",
+  "popularity": 74,
+  "technique_pl": {
+    "start": "Usiądź, zapnij stopy i chwyć rączkę.",
+    "steps": [
+      "Odepchnij się nogami.",
+      "Odchyl tułów i przyciągnij rączkę.",
+      "Wróć w odwrotnej kolejności."
+    ],
+    "mistakes": [
+      "Ciągnięcie samymi rękami",
+      "Garbienie się"
+    ]
+  },
+  "substitutes": [
+    "treadmill",
+    "stationary_bike",
+    "elliptical"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

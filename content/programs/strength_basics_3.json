@@ -1,0 +1,100 @@
+{
+  "key": "strength_basics_3",
+  "version": 1,
+  "name_pl": "Siła: podstawowe boje",
+  "name_en": "Strength: the basic lifts",
+  "subtitle_pl": "3× w tygodniu · siła",
+  "description_pl": "Przysiad, wyciskanie, martwy ciąg i wiosłowanie w małej liczbie powtórzeń.",
+  "why_pl": "Siła rośnie od ciężkich serii z długą przerwą. Kilka podstawowych bojów ćwiczysz często i dokładasz ciężar małymi krokami.",
+  "level": "intermediate",
+  "goal": "strength",
+  "days_per_week": 3,
+  "length_weeks": 12,
+  "equipment": [
+    "barbell"
+  ],
+  "suggested_weekdays": [
+    1,
+    3,
+    5
+  ],
+  "days": [
+    {
+      "key": "strength_a",
+      "name_pl": "Siła A",
+      "items": [
+        {
+          "exercise": "back_squat",
+          "sets": 3,
+          "reps": [
+            4,
+            6
+          ],
+          "rest_s": 210
+        },
+        {
+          "exercise": "bench_press",
+          "sets": 3,
+          "reps": [
+            4,
+            6
+          ],
+          "rest_s": 210
+        },
+        {
+          "exercise": "barbell_row",
+          "sets": 3,
+          "reps": [
+            5,
+            8
+          ],
+          "rest_s": 180
+        }
+      ]
+    },
+    {
+      "key": "strength_b",
+      "name_pl": "Siła B",
+      "items": [
+        {
+          "exercise": "deadlift",
+          "sets": 3,
+          "reps": [
+            3,
+            5
+          ],
+          "rest_s": 240
+        },
+        {
+          "exercise": "overhead_press",
+          "sets": 3,
+          "reps": [
+            4,
+            6
+          ],
+          "rest_s": 210
+        },
+        {
+          "exercise": "barbell_row",
+          "sets": 3,
+          "reps": [
+            5,
+            8
+          ],
+          "rest_s": 180
+        }
+      ]
+    }
+  ],
+  "progression": {
+    "type": "double",
+    "rule": "all_sets_at_top",
+    "increment": {
+      "barbell": 2.5
+    }
+  },
+  "weekly_changes": [],
+  "variants": {},
+  "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "tags": []
+}

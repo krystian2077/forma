@@ -1,0 +1,46 @@
+{
+  "base_key": "hanging_leg_raise",
+  "name_pl": "Unoszenie nóg w zwisie",
+  "name_en": "Hanging leg raise",
+  "aliases": [
+    "unoszenie nóg",
+    "nogi w zwisie"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "drążek",
+  "primary_muscles": [
+    "abs"
+  ],
+  "secondary_muscles": [
+    "obliques",
+    "forearms"
+  ],
+  "mechanic": "isolation",
+  "level": "advanced",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 66,
+  "technique_pl": {
+    "start": "Zawiśnij na drążku z prostymi nogami.",
+    "steps": [
+      "Unieś nogi do poziomu lub wyżej.",
+      "Podwiń miednicę.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Bujanie",
+      "Opuszczanie bez kontroli"
+    ]
+  },
+  "substitutes": [
+    "plank",
+    "crunch",
+    "hanging_knee_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

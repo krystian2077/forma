@@ -1,0 +1,46 @@
+{
+  "base_key": "superman",
+  "name_pl": "Unoszenie tułowia leżąc (superman)",
+  "name_en": "Superman",
+  "aliases": [
+    "superman",
+    "unoszenie tułowia"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "lower_back"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "upper_back"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 52,
+  "technique_pl": {
+    "start": "Połóż się na brzuchu z rękami przed sobą.",
+    "steps": [
+      "Unieś klatkę i nogi.",
+      "Zatrzymaj na chwilę.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Zadzieranie głowy",
+      "Szarpanie"
+    ]
+  },
+  "substitutes": [
+    "back_extension",
+    "bird_dog",
+    "rack_pull"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,44 @@
+{
+  "base_key": "dumbbell_hip_thrust",
+  "name_pl": "Hip thrust z hantlem",
+  "name_en": "Dumbbell hip thrust",
+  "aliases": [
+    "hip thrust hantel"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantel i ławka",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 72,
+  "technique_pl": {
+    "start": "Oprzyj łopatki o ławkę, hantel połóż na biodrach.",
+    "steps": [
+      "Napnij brzuch.",
+      "Wypchnij biodra do góry.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Przeprost lędźwi",
+      "Odrywanie pięt"
+    ]
+  },
+  "substitutes": [
+    "reverse_lunge",
+    "sumo_squat",
+    "step_up"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

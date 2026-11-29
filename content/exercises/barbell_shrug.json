@@ -1,0 +1,44 @@
+{
+  "base_key": "barbell_shrug",
+  "name_pl": "Szrugsy sztangą",
+  "name_en": "Barbell shrug",
+  "aliases": [
+    "szrugsy",
+    "wznosy barków",
+    "kaptury sztanga"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga",
+  "primary_muscles": [
+    "traps"
+  ],
+  "secondary_muscles": [
+    "forearms"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 66,
+  "technique_pl": {
+    "start": "Stań prosto ze sztangą przy udach.",
+    "steps": [
+      "Unieś barki prosto w górę.",
+      "Zatrzymaj napięcie.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Kręcenie barkami",
+      "Uginanie łokci"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_shrug"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

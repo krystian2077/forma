@@ -1,0 +1,47 @@
+{
+  "base_key": "incline_dumbbell_press",
+  "name_pl": "Wyciskanie hantli na skosie",
+  "name_en": "Incline dumbbell press",
+  "aliases": [
+    "hantle skos",
+    "wyciskanie hantli skos",
+    "incline dumbbell"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle i ławka skośna",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front",
+    "triceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 89,
+  "technique_pl": {
+    "start": "Ustaw ławkę pod kątem około 30 stopni i trzymaj hantle nad barkami.",
+    "steps": [
+      "Opuść hantle do górnej klatki.",
+      "Rozciągnij klatkę.",
+      "Wypchnij w górę."
+    ],
+    "mistakes": [
+      "Wyginanie pleców",
+      "Zbyt stroma ławka"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_bench_press",
+    "dumbbell_floor_press",
+    "bench_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

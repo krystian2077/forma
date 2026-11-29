@@ -1,0 +1,51 @@
+{
+  "base_key": "back_squat",
+  "name_pl": "Przysiad ze sztangą",
+  "name_en": "Back squat",
+  "aliases": [
+    "przysiad",
+    "przysiady",
+    "squat",
+    "siady ze sztangą"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors",
+    "lower_back",
+    "hamstrings"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 97,
+  "technique_pl": {
+    "start": "Połóż sztangę na górnych plecach, stopy ustaw nieco szerzej niż biodra.",
+    "steps": [
+      "Napnij brzuch i zejdź, prowadząc kolana nad palce.",
+      "Zejdź tak głęboko, jak utrzymasz proste plecy.",
+      "Wstań, odpychając podłogę całą stopą."
+    ],
+    "mistakes": [
+      "Schodzenie kolan do środka",
+      "Odrywanie pięt",
+      "Zaokrąglanie lędźwi"
+    ]
+  },
+  "substitutes": [
+    "front_squat",
+    "trap_bar_deadlift",
+    "leg_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,47 @@
+{
+  "base_key": "reverse_pec_deck",
+  "name_pl": "Odwrotne rozpiętki na maszynie",
+  "name_en": "Reverse pec deck",
+  "aliases": [
+    "odwrotne rozpiętki",
+    "tył barków maszyna",
+    "reverse fly"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna butterfly",
+  "primary_muscles": [
+    "shoulders_rear"
+  ],
+  "secondary_muscles": [
+    "upper_back",
+    "traps"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 77,
+  "technique_pl": {
+    "start": "Usiądź przodem do oparcia i chwyć uchwyty na wysokości barków.",
+    "steps": [
+      "Rozsuń ramiona na boki.",
+      "Zatrzymaj ruch w linii barków.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Unoszenie barków",
+      "Uginanie łokci w trakcie ruchu"
+    ]
+  },
+  "substitutes": [
+    "face_pull",
+    "dumbbell_reverse_fly",
+    "band_pull_apart"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

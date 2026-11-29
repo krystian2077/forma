@@ -1,0 +1,47 @@
+{
+  "base_key": "good_morning",
+  "name_pl": "Skłony ze sztangą (good morning)",
+  "name_en": "Good morning",
+  "aliases": [
+    "good morning",
+    "dzień dobry",
+    "skłony"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "lower_back",
+    "glutes"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 54,
+  "technique_pl": {
+    "start": "Połóż sztangę na górnych plecach i stań na szerokość bioder.",
+    "steps": [
+      "Cofnij biodra z prostymi plecami.",
+      "Pochyl tułów do wygodnego zakresu.",
+      "Wróć, napinając pośladki."
+    ],
+    "mistakes": [
+      "Zbyt duży ciężar",
+      "Zaokrąglanie pleców"
+    ]
+  },
+  "substitutes": [
+    "romanian_deadlift",
+    "deadlift",
+    "dumbbell_rdl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

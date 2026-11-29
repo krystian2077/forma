@@ -1,0 +1,219 @@
+{
+  "key": "example_5day",
+  "name": "Przykładowy plan 5-dniowy",
+  "days": [
+    {
+      "name": "Góra",
+      "weekdays": [
+        1,
+        3
+      ],
+      "items": [
+        {
+          "exercise": "lat_pulldown",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "seated_cable_row_v",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "barbell_row",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "machine_shoulder_press",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "ez_bar_curl",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        }
+      ]
+    },
+    {
+      "name": "Nogi",
+      "weekdays": [
+        2
+      ],
+      "items": [
+        {
+          "exercise": "romanian_deadlift",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "leg_press",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "leg_extension",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "leg_curl",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "machine_crunch",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        }
+      ]
+    },
+    {
+      "name": "Pośladki + nogi",
+      "weekdays": [
+        4
+      ],
+      "items": [
+        {
+          "exercise": "machine_hip_thrust",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "smith_bulgarian_split_squat",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "cable_kickback",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "hip_abduction",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "leg_curl",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        }
+      ]
+    },
+    {
+      "name": "Pośladki + nogi",
+      "weekdays": [
+        5
+      ],
+      "items": [
+        {
+          "exercise": "romanian_deadlift",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "hip_abduction",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "hip_adduction",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "machine_hip_thrust",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        },
+        {
+          "exercise": "machine_crunch",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 360
+        }
+      ]
+    }
+  ]
+}

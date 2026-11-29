@@ -128,6 +128,20 @@ Robocze:
 - **R-21. Natywne raporty awarii wyłączone** [robocza, poza planem]: omijają filtr danych (ADR 0039).
 - **R-22. Pigułka Offline tymczasowo na zakładce Trening** [zaakceptowana w planie]: makieta ma ją na ekranie serii, który powstanie w Sesji 5.
 
+## Decyzje z Sesji 4 (29.11.2026)
+
+Zaakceptowane w planie:
+
+- **D-27. Treści są wbudowane w apkę, a serwer daje nowsze**, żeby pierwsze uruchomienie działało bez sieci.
+- **D-28. Bez zdjęć ćwiczeń**; zamiast nich mapa mięśni.
+- **D-29. „Duża partia 2× w tygodniu” tylko dla planów sylwetkowych.** `ppl_3` z definicji nie mógłby jej spełnić.
+
+Robocze:
+
+- **R-23. Seria liczy się raz na partię** [robocza]: inaczej wiosłowanie (górne plecy + najszerszy) dawałoby 1,5 serii pleców i zawyżało bilans.
+- **R-24. Szkice z free-exercise-db nie są w repo** [robocza]: skrypt odtwarza je z ustalonego commita. Teksty tej bazy nie są kopiowane.
+- **R-25. Plan 5-dniowy ma 4 dni planu**: „Góra” w poniedziałek i środę to jeden trening (docs/07). Ćwiczenia niewidoczne w makiecie dobrałem sam [robocza].
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

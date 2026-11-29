@@ -1,0 +1,45 @@
+{
+  "base_key": "woodchopper",
+  "name_pl": "Drwal na wyciągu",
+  "name_en": "Cable woodchopper",
+  "aliases": [
+    "drwal",
+    "woodchopper"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg",
+  "primary_muscles": [
+    "obliques"
+  ],
+  "secondary_muscles": [
+    "abs"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 54,
+  "technique_pl": {
+    "start": "Stań bokiem do wyciągu, chwyć uchwyt oburącz.",
+    "steps": [
+      "Przeciągnij uchwyt po skosie.",
+      "Obracaj tułów razem z biodrem.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Ciągnięcie rękami",
+      "Szarpanie"
+    ]
+  },
+  "substitutes": [
+    "pallof_press",
+    "side_plank",
+    "russian_twist"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

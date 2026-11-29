@@ -1,0 +1,43 @@
+{
+  "base_key": "leg_press_calf_raise",
+  "name_pl": "Wspięcia na suwnicy",
+  "name_en": "Leg press calf raise",
+  "aliases": [
+    "łydki suwnica",
+    "łydki na prasie"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "suwnica",
+  "primary_muscles": [
+    "calves"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 70,
+  "technique_pl": {
+    "start": "Usiądź na suwnicy, przednie części stóp oprzyj na dole platformy.",
+    "steps": [
+      "Cofnij palce do rozciągnięcia łydek.",
+      "Wypchnij platformę palcami.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Uginanie kolan",
+      "Zsuwanie się stóp"
+    ]
+  },
+  "substitutes": [
+    "standing_calf_raise",
+    "seated_calf_raise",
+    "dumbbell_calf_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

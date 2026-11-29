@@ -1,0 +1,47 @@
+{
+  "base_key": "step_up",
+  "name_pl": "Wejścia na podwyższenie",
+  "name_en": "Step-up",
+  "aliases": [
+    "wejścia na skrzynię",
+    "step up",
+    "wejścia na ławkę"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle i podwyższenie",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "quads",
+    "hamstrings"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 70,
+  "technique_pl": {
+    "start": "Postaw całą stopę na podwyższeniu, hantle trzymaj po bokach.",
+    "steps": [
+      "Wejdź, pracując górną nogą.",
+      "Wyprostuj biodro.",
+      "Zejdź powoli."
+    ],
+    "mistakes": [
+      "Odbijanie się dolną nogą",
+      "Uciekające kolano"
+    ]
+  },
+  "substitutes": [
+    "reverse_lunge",
+    "sumo_squat",
+    "dumbbell_hip_thrust"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

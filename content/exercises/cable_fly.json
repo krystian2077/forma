@@ -1,0 +1,47 @@
+{
+  "base_key": "cable_fly",
+  "name_pl": "Krzyżowanie linek wyciągu",
+  "name_en": "Cable fly",
+  "aliases": [
+    "brama",
+    "krzyżowanie linek",
+    "cable fly",
+    "rozpiętki na bramie"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "brama",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 84,
+  "technique_pl": {
+    "start": "Stań między wyciągami, chwyć uchwyty i zrób krok w przód.",
+    "steps": [
+      "Złącz dłonie łukiem przed klatką.",
+      "Napnij klatkę.",
+      "Rozłóż ramiona powoli."
+    ],
+    "mistakes": [
+      "Zamiana w wyciskanie",
+      "Garbienie się"
+    ]
+  },
+  "substitutes": [
+    "low_cable_fly",
+    "pec_deck",
+    "dumbbell_fly"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

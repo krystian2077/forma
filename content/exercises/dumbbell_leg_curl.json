@@ -1,0 +1,44 @@
+{
+  "base_key": "dumbbell_leg_curl",
+  "name_pl": "Uginanie nóg z hantlem",
+  "name_en": "Dumbbell leg curl",
+  "aliases": [
+    "leg curl hantel"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantel",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "calves"
+  ],
+  "mechanic": "isolation",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 44,
+  "technique_pl": {
+    "start": "Połóż się na brzuchu, hantel trzymaj między stopami.",
+    "steps": [
+      "Ugnij kolana.",
+      "Dociśnij biodra.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Upuszczanie hantla",
+      "Unoszenie bioder"
+    ]
+  },
+  "substitutes": [
+    "leg_curl",
+    "lying_leg_curl",
+    "swiss_ball_leg_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

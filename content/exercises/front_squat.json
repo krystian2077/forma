@@ -1,0 +1,47 @@
+{
+  "base_key": "front_squat",
+  "name_pl": "Przysiad przedni",
+  "name_en": "Front squat",
+  "aliases": [
+    "przysiad przedni",
+    "front squat"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "upper_back",
+    "abs"
+  ],
+  "mechanic": "compound",
+  "level": "advanced",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 72,
+  "technique_pl": {
+    "start": "Oprzyj sztangę na przednich barkach, łokcie wysoko.",
+    "steps": [
+      "Zejdź z pionowym tułowiem.",
+      "Prowadź kolana nad palce.",
+      "Wstań, trzymając łokcie wysoko."
+    ],
+    "mistakes": [
+      "Opadające łokcie",
+      "Odrywanie pięt"
+    ]
+  },
+  "substitutes": [
+    "back_squat",
+    "trap_bar_deadlift",
+    "leg_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

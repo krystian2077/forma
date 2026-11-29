@@ -1,0 +1,45 @@
+{
+  "base_key": "dumbbell_reverse_fly",
+  "name_pl": "Odwrotne rozpiętki hantlami",
+  "name_en": "Dumbbell reverse fly",
+  "aliases": [
+    "odwrotne rozpiętki hantle",
+    "tył barków hantle"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle",
+  "primary_muscles": [
+    "shoulders_rear"
+  ],
+  "secondary_muscles": [
+    "upper_back"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 70,
+  "technique_pl": {
+    "start": "Pochyl tułów z prostymi plecami, hantle trzymaj pod klatką.",
+    "steps": [
+      "Unieś ramiona bokiem do linii barków.",
+      "Zatrzymaj ruch.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Wymach",
+      "Garbienie się"
+    ]
+  },
+  "substitutes": [
+    "face_pull",
+    "reverse_pec_deck",
+    "band_pull_apart"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

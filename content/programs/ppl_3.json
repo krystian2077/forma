@@ -1,0 +1,214 @@
+{
+  "key": "ppl_3",
+  "version": 1,
+  "name_pl": "Push / Pull / Legs 3×",
+  "name_en": "Push / Pull / Legs 3×",
+  "subtitle_pl": "3× w tygodniu · jeden dzień na część ciała",
+  "description_pl": "Wypychanie, przyciąganie i nogi, każde raz w tygodniu.",
+  "why_pl": "Prosty podział na trzy dni. Każdą partię ćwiczysz mocno raz w tygodniu, a dla wzrostu mięśni lepszy jest wariant 6×.",
+  "level": "intermediate",
+  "goal": "fitness",
+  "days_per_week": 3,
+  "length_weeks": 8,
+  "equipment": [
+    "barbell",
+    "cable",
+    "dumbbell",
+    "ez_bar",
+    "machine"
+  ],
+  "suggested_weekdays": [
+    1,
+    3,
+    5
+  ],
+  "days": [
+    {
+      "key": "push",
+      "name_pl": "Push",
+      "items": [
+        {
+          "exercise": "bench_press",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "incline_dumbbell_press",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_shoulder_press",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "lateral_raise",
+          "sets": 3,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "triceps_pushdown",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "pull",
+      "name_pl": "Pull",
+      "items": [
+        {
+          "exercise": "lat_pulldown",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "barbell_row",
+          "sets": 4,
+          "reps": [
+            8,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "seated_cable_row_v",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "face_pull",
+          "sets": 2,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "ez_bar_curl",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "legs",
+      "name_pl": "Legs",
+      "items": [
+        {
+          "exercise": "back_squat",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "romanian_deadlift",
+          "sets": 3,
+          "reps": [
+            8,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "leg_press",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "leg_curl",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "machine_hip_thrust",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "standing_calf_raise",
+          "sets": 3,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        }
+      ]
+    }
+  ],
+  "progression": {
+    "type": "double",
+    "rule": "all_sets_at_top",
+    "increment": {
+      "barbell": 2.5,
+      "cable": 1,
+      "dumbbell": 1,
+      "ez_bar": 2.5,
+      "machine": 2.5
+    }
+  },
+  "weekly_changes": [
+    {
+      "from_week": 5,
+      "change": "+1 set on main lifts",
+      "text_pl": "Od 5. tygodnia +1 seria w głównych ćwiczeniach"
+    }
+  ],
+  "variants": {
+    "days": {
+      "6": "ppl_6"
+    }
+  },
+  "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "tags": []
+}

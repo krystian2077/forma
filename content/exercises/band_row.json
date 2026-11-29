@@ -1,0 +1,46 @@
+{
+  "base_key": "band_row",
+  "name_pl": "Wiosłowanie z gumą",
+  "name_en": "Band row",
+  "aliases": [
+    "wiosłowanie guma",
+    "band row"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "guma",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 60,
+  "technique_pl": {
+    "start": "Zaczep gumę przed sobą i chwyć jej końce.",
+    "steps": [
+      "Przyciągnij łokcie do tyłu.",
+      "Ściśnij łopatki.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Garbienie się",
+      "Szarpanie"
+    ]
+  },
+  "substitutes": [
+    "seated_cable_row_v",
+    "barbell_row",
+    "one_arm_dumbbell_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

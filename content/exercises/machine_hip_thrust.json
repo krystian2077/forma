@@ -1,0 +1,49 @@
+{
+  "base_key": "machine_hip_thrust",
+  "name_pl": "Hip thrust na maszynie",
+  "name_en": "Machine hip thrust",
+  "aliases": [
+    "hip thrust",
+    "hip thrust maszyna",
+    "wypychanie bioder",
+    "unoszenie bioder"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings",
+    "quads"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 95,
+  "technique_pl": {
+    "start": "Oprzyj górne plecy o oparcie, pas lub wałek ułóż na biodrach, stopy na szerokość bioder.",
+    "steps": [
+      "Schowaj lekko brodę i napnij brzuch.",
+      "Wypchnij biodra w górę, aż tułów i uda utworzą linię.",
+      "Napnij pośladki na górze i opuszczaj powoli."
+    ],
+    "mistakes": [
+      "Przeprost w lędźwiach",
+      "Odrywanie pięt",
+      "Niepełny wyprost bioder"
+    ]
+  },
+  "substitutes": [
+    "barbell_hip_thrust",
+    "glute_bridge",
+    "cable_pull_through"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

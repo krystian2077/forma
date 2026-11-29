@@ -1,0 +1,44 @@
+{
+  "base_key": "rope_pushdown",
+  "name_pl": "Prostowanie ramion z liną",
+  "name_en": "Rope pushdown",
+  "aliases": [
+    "triceps lina",
+    "lina",
+    "rope pushdown"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg z liną",
+  "primary_muscles": [
+    "triceps"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 88,
+  "technique_pl": {
+    "start": "Stań przodem do wyciągu i chwyć końce liny.",
+    "steps": [
+      "Wyprostuj łokcie, rozchylając linę na dole.",
+      "Napnij triceps.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Pochylanie się nad ciężarem",
+      "Odrywanie łokci"
+    ]
+  },
+  "substitutes": [
+    "triceps_pushdown",
+    "overhead_triceps_extension",
+    "skull_crusher"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

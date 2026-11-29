@@ -1,0 +1,48 @@
+{
+  "base_key": "walking_lunge",
+  "name_pl": "Wykroki chodzone",
+  "name_en": "Walking lunge",
+  "aliases": [
+    "wykroki",
+    "zakroki chodzone",
+    "lunges"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "hamstrings",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 82,
+  "technique_pl": {
+    "start": "Stań prosto z hantlami po bokach.",
+    "steps": [
+      "Zrób długi krok w przód.",
+      "Opuść tylne kolano nad podłogę.",
+      "Wstań i przejdź do kolejnego kroku."
+    ],
+    "mistakes": [
+      "Krótki krok",
+      "Uciekające kolano"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_bulgarian_split_squat",
+    "goblet_squat",
+    "split_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

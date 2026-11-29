@@ -1,0 +1,46 @@
+{
+  "base_key": "upright_row",
+  "name_pl": "Podciąganie sztangi wzdłuż tułowia",
+  "name_en": "Upright row",
+  "aliases": [
+    "podciąganie wzdłuż tułowia",
+    "upright row"
+  ],
+  "equipment": "ez_bar",
+  "equipment_detail_pl": "sztanga łamana",
+  "primary_muscles": [
+    "shoulders_side"
+  ],
+  "secondary_muscles": [
+    "traps",
+    "biceps"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 52,
+  "technique_pl": {
+    "start": "Stań prosto, chwyć sztangę na szerokość barków.",
+    "steps": [
+      "Prowadź łokcie w górę i na boki.",
+      "Zatrzymaj na wysokości klatki.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Zbyt wąski chwyt",
+      "Unoszenie łokci ponad barki"
+    ]
+  },
+  "substitutes": [
+    "lateral_raise",
+    "cable_lateral_raise",
+    "machine_lateral_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

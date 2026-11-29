@@ -1,0 +1,133 @@
+{
+  "key": "bodyweight_3",
+  "version": 1,
+  "name_pl": "Bez sprzętu",
+  "name_en": "No equipment",
+  "subtitle_pl": "3× w tygodniu · dom i podróż",
+  "description_pl": "Całe ciało bez żadnego sprzętu. Przydadzą się krzesło, ręcznik i kawałek podłogi.",
+  "why_pl": "Gdy nie ma ciężarów, o efekcie decydują liczba powtórzeń i dokładność. Trzymaj 1–3 powtórzenia w zapasie.",
+  "level": "beginner",
+  "goal": "fitness",
+  "days_per_week": 3,
+  "length_weeks": 6,
+  "equipment": [
+    "bodyweight"
+  ],
+  "suggested_weekdays": [
+    1,
+    3,
+    5
+  ],
+  "days": [
+    {
+      "key": "body_a",
+      "name_pl": "Bez sprzętu A",
+      "items": [
+        {
+          "exercise": "bodyweight_squat",
+          "sets": 3,
+          "reps": [
+            12,
+            20
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "push_up",
+          "sets": 3,
+          "reps": [
+            6,
+            15
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "towel_row",
+          "sets": 3,
+          "reps": [
+            8,
+            15
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "glute_bridge",
+          "sets": 3,
+          "reps": [
+            12,
+            20
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "plank",
+          "sets": 3,
+          "duration_s": 30,
+          "rest_s": 45
+        }
+      ]
+    },
+    {
+      "key": "body_b",
+      "name_pl": "Bez sprzętu B",
+      "items": [
+        {
+          "exercise": "bodyweight_reverse_lunge",
+          "sets": 3,
+          "reps": [
+            8,
+            15
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "pike_push_up",
+          "sets": 3,
+          "reps": [
+            5,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "prone_y_raise",
+          "sets": 3,
+          "reps": [
+            8,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "single_leg_glute_bridge",
+          "sets": 3,
+          "reps": [
+            8,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "dead_bug",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 75
+        }
+      ]
+    }
+  ],
+  "progression": {
+    "type": "double",
+    "rule": "all_sets_at_top",
+    "increment": {}
+  },
+  "weekly_changes": [],
+  "variants": {},
+  "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "tags": [
+    "popular"
+  ]
+}

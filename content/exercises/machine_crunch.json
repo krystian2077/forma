@@ -1,0 +1,48 @@
+{
+  "base_key": "machine_crunch",
+  "name_pl": "Spięcia brzucha na maszynie",
+  "name_en": "Machine crunch",
+  "aliases": [
+    "brzuch maszyna",
+    "spięcia na maszynie",
+    "brzuszki na maszynie",
+    "ab crunch"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "abs"
+  ],
+  "secondary_muscles": [
+    "obliques"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 86,
+  "technique_pl": {
+    "start": "Usiądź, zaprzyj stopy i chwyć uchwyty, tułów oprzyj o poduszkę.",
+    "steps": [
+      "Wypuść powietrze i zbliż żebra do miednicy.",
+      "Zatrzymaj napięcie na chwilę.",
+      "Wracaj powoli, nie odkładając ciężaru."
+    ],
+    "mistakes": [
+      "Ciągnięcie rękami",
+      "Ruch z bioder zamiast z brzucha",
+      "Wstrzymywanie oddechu"
+    ]
+  },
+  "substitutes": [
+    "cable_crunch",
+    "crunch",
+    "reverse_crunch"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

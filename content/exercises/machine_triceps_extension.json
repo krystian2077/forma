@@ -1,0 +1,42 @@
+{
+  "base_key": "machine_triceps_extension",
+  "name_pl": "Prostowanie ramion na maszynie",
+  "name_en": "Machine triceps extension",
+  "aliases": [
+    "triceps maszyna"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "triceps"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 66,
+  "technique_pl": {
+    "start": "Usiądź, oprzyj łokcie o poduszkę i chwyć uchwyty.",
+    "steps": [
+      "Wyprostuj łokcie.",
+      "Napnij triceps.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Odrywanie łokci",
+      "Odbijanie"
+    ]
+  },
+  "substitutes": [
+    "triceps_pushdown",
+    "rope_pushdown",
+    "skull_crusher"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

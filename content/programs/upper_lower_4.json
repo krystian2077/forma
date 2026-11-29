@@ -1,0 +1,295 @@
+{
+  "key": "upper_lower_4",
+  "version": 1,
+  "name_pl": "Góra / Dół",
+  "name_en": "Upper / Lower",
+  "subtitle_pl": "4× w tygodniu · siła i sylwetka",
+  "description_pl": "Każda partia 2× w tygodniu. Dla osób trenujących od kilku miesięcy.",
+  "why_pl": "Dzielimy ciało na górę i dół, żeby każdą partię trenować dwa razy w tygodniu przy rozsądnej długości treningu.",
+  "level": "intermediate",
+  "goal": "physique",
+  "days_per_week": 4,
+  "length_weeks": 8,
+  "equipment": [
+    "barbell",
+    "cable",
+    "dumbbell",
+    "ez_bar",
+    "machine"
+  ],
+  "suggested_weekdays": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "days": [
+    {
+      "key": "upper_a",
+      "name_pl": "Góra A",
+      "items": [
+        {
+          "exercise": "bench_press",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "barbell_row",
+          "sets": 4,
+          "reps": [
+            8,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "lat_pulldown",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "lateral_raise",
+          "sets": 3,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "ez_bar_curl",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "lower_a",
+      "name_pl": "Dół A",
+      "items": [
+        {
+          "exercise": "back_squat",
+          "sets": 4,
+          "reps": [
+            6,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "romanian_deadlift",
+          "sets": 3,
+          "reps": [
+            8,
+            10
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_hip_thrust",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "leg_extension",
+          "sets": 3,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "standing_calf_raise",
+          "sets": 3,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "machine_crunch",
+          "sets": 3,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "upper_b",
+      "name_pl": "Góra B",
+      "items": [
+        {
+          "exercise": "incline_dumbbell_press",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "seated_cable_row_v",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "pec_deck",
+          "sets": 3,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "close_grip_pulldown",
+          "sets": 3,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "machine_lateral_raise",
+          "sets": 3,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "hammer_curl",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 75
+        }
+      ]
+    },
+    {
+      "key": "lower_b",
+      "name_pl": "Dół B",
+      "items": [
+        {
+          "exercise": "leg_press",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "barbell_hip_thrust",
+          "sets": 4,
+          "reps": [
+            8,
+            12
+          ],
+          "rest_s": 120
+        },
+        {
+          "exercise": "leg_curl",
+          "sets": 3,
+          "reps": [
+            10,
+            12
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "hip_abduction",
+          "sets": 3,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "seated_calf_raise",
+          "sets": 3,
+          "reps": [
+            12,
+            15
+          ],
+          "rest_s": 75
+        },
+        {
+          "exercise": "cable_crunch",
+          "sets": 3,
+          "reps": [
+            10,
+            15
+          ],
+          "rest_s": 75
+        }
+      ]
+    }
+  ],
+  "progression": {
+    "type": "double",
+    "rule": "all_sets_at_top",
+    "increment": {
+      "barbell": 2.5,
+      "cable": 1,
+      "dumbbell": 1,
+      "ez_bar": 2.5,
+      "machine": 2.5
+    }
+  },
+  "weekly_changes": [
+    {
+      "from_week": 5,
+      "change": "+1 set on main lifts",
+      "text_pl": "Od 5. tygodnia +1 seria w głównych ćwiczeniach"
+    }
+  ],
+  "variants": {
+    "days": {
+      "3": "fullbody_ab_3"
+    }
+  },
+  "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "tags": [
+    "popular"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "base_key": "hanging_knee_raise",
+  "name_pl": "Unoszenie kolan w zwisie",
+  "name_en": "Hanging knee raise",
+  "aliases": [
+    "unoszenie kolan",
+    "kolana w zwisie"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "drążek",
+  "primary_muscles": [
+    "abs"
+  ],
+  "secondary_muscles": [
+    "obliques",
+    "forearms"
+  ],
+  "mechanic": "isolation",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 74,
+  "technique_pl": {
+    "start": "Zawiśnij na drążku na prostych rękach.",
+    "steps": [
+      "Unieś kolana do klatki.",
+      "Podwiń miednicę.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Bujanie",
+      "Ruch samych bioder"
+    ]
+  },
+  "substitutes": [
+    "plank",
+    "crunch",
+    "lying_leg_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

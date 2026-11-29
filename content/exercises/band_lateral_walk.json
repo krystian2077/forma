@@ -1,0 +1,46 @@
+{
+  "base_key": "band_lateral_walk",
+  "name_pl": "Chodzenie bokiem z gumą",
+  "name_en": "Band lateral walk",
+  "aliases": [
+    "chodzenie z gumą",
+    "monster walk",
+    "guma pośladki"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "guma mini band",
+  "primary_muscles": [
+    "abductors"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 62,
+  "technique_pl": {
+    "start": "Załóż gumę nad kolana i lekko ugnij nogi.",
+    "steps": [
+      "Zrób krok w bok.",
+      "Dostaw drugą nogę, nie tracąc napięcia.",
+      "Wróć w drugą stronę."
+    ],
+    "mistakes": [
+      "Schodzenie kolan do środka",
+      "Wyprostowane nogi"
+    ]
+  },
+  "substitutes": [
+    "clamshell",
+    "hip_abduction",
+    "cable_hip_abduction"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,49 @@
+{
+  "base_key": "cable_kickback",
+  "name_pl": "Odwodzenie nogi w tył na wyciągu (kickback)",
+  "name_en": "Cable kickback",
+  "aliases": [
+    "kickback",
+    "odwodzenie nogi w tył",
+    "pośladki na wyciągu",
+    "kickback na bramie"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny lub brama",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 89,
+  "technique_pl": {
+    "start": "Załóż opaskę na kostkę, stań przodem do wyciągu, pochyl się lekko i chwyć stelaż.",
+    "steps": [
+      "Napnij brzuch i przenieś ciężar na nogę stojącą.",
+      "Odprowadź nogę w tył, napinając pośladek.",
+      "Zatrzymaj ruch, zanim plecy zaczną się wyginać.",
+      "Wracaj powoli i po serii zmień nogę."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Wymach nogą",
+      "Skręcanie bioder na bok"
+    ]
+  },
+  "substitutes": [
+    "machine_kickback",
+    "quadruped_kickback",
+    "cable_pull_through"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

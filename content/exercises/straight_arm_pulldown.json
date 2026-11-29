@@ -1,0 +1,47 @@
+{
+  "base_key": "straight_arm_pulldown",
+  "name_pl": "Ściąganie drążka na prostych ramionach",
+  "name_en": "Straight-arm pulldown",
+  "aliases": [
+    "narciarz",
+    "straight arm pulldown",
+    "pullover na wyciągu"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg górny",
+  "primary_muscles": [
+    "lats"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "upper_back"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 74,
+  "technique_pl": {
+    "start": "Stań przodem do wyciągu, lekko pochylony, drążek chwyć na prostych rękach.",
+    "steps": [
+      "Ściągnij drążek łukiem do ud.",
+      "Napnij plecy na dole.",
+      "Wracaj powoli do wysokości oczu."
+    ],
+    "mistakes": [
+      "Uginanie łokci",
+      "Praca tułowiem"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_pullover",
+    "lat_pulldown",
+    "close_grip_pulldown"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

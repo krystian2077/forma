@@ -1,0 +1,48 @@
+{
+  "base_key": "leg_curl",
+  "name_pl": "Uginanie nóg na maszynie (leg curl)",
+  "name_en": "Seated leg curl",
+  "aliases": [
+    "leg curl",
+    "uginanie nóg",
+    "dwugłowe uda",
+    "uginanie nóg siedząc"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "calves"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 91,
+  "technique_pl": {
+    "start": "Usiądź z kolanami w osi obrotu maszyny, dolny wałek pod łydkami, górny dociśnięty do ud.",
+    "steps": [
+      "Napnij brzuch i dociśnij plecy do oparcia.",
+      "Ugnij kolana, ściągając wałek w dół i pod siedzisko.",
+      "Zatrzymaj ruch na chwilę i wracaj powoli."
+    ],
+    "mistakes": [
+      "Odrywanie bioder",
+      "Szybki powrót",
+      "Zbyt mały zakres ruchu"
+    ]
+  },
+  "substitutes": [
+    "lying_leg_curl",
+    "nordic_curl",
+    "swiss_ball_leg_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

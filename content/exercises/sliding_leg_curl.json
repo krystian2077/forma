@@ -1,0 +1,45 @@
+{
+  "base_key": "sliding_leg_curl",
+  "name_pl": "Uginanie nóg w ślizgu",
+  "name_en": "Sliding leg curl",
+  "aliases": [
+    "leg curl ręcznik",
+    "ślizgi dwugłowe"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "ręcznik lub ślizgacze",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 50,
+  "technique_pl": {
+    "start": "Połóż się na plecach z piętami na ręczniku i unieś biodra.",
+    "steps": [
+      "Wysuń pięty powoli w przód.",
+      "Trzymaj biodra uniesione.",
+      "Przyciągnij pięty z powrotem."
+    ],
+    "mistakes": [
+      "Opadanie bioder",
+      "Zbyt szybki ruch"
+    ]
+  },
+  "substitutes": [
+    "nordic_curl",
+    "leg_curl",
+    "lying_leg_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

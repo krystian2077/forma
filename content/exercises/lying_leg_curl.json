@@ -1,0 +1,46 @@
+{
+  "base_key": "lying_leg_curl",
+  "name_pl": "Uginanie nóg leżąc",
+  "name_en": "Lying leg curl",
+  "aliases": [
+    "leg curl leżąc",
+    "uginanie nóg leżąc",
+    "dwugłowe leżąc"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "calves"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 84,
+  "technique_pl": {
+    "start": "Połóż się na brzuchu, wałek ułóż nad piętami.",
+    "steps": [
+      "Ugnij kolana do pośladków.",
+      "Dociśnij biodra do ławki.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Unoszenie bioder",
+      "Szarpanie"
+    ]
+  },
+  "substitutes": [
+    "leg_curl",
+    "swiss_ball_leg_curl",
+    "sliding_leg_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

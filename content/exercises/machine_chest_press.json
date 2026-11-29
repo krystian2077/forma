@@ -1,0 +1,47 @@
+{
+  "base_key": "machine_chest_press",
+  "name_pl": "Wyciskanie na maszynie na klatkę",
+  "name_en": "Machine chest press",
+  "aliases": [
+    "chest press",
+    "klatka maszyna",
+    "wyciskanie maszyna"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 90,
+  "technique_pl": {
+    "start": "Ustaw siedzisko tak, by uchwyty były na wysokości środka klatki.",
+    "steps": [
+      "Dociśnij łopatki do oparcia.",
+      "Wypchnij uchwyty.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Odrywanie pleców",
+      "Unoszenie barków"
+    ]
+  },
+  "substitutes": [
+    "assisted_dip",
+    "bench_press",
+    "push_up"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

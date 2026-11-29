@@ -1,0 +1,45 @@
+{
+  "base_key": "smith_hip_thrust",
+  "name_pl": "Hip thrust na maszynie Smitha",
+  "name_en": "Smith machine hip thrust",
+  "aliases": [
+    "hip thrust smith"
+  ],
+  "equipment": "smith",
+  "equipment_detail_pl": "maszyna Smitha i ławka",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings",
+    "quads"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 74,
+  "technique_pl": {
+    "start": "Oprzyj łopatki o ławkę pod gryfem, gryf z osłoną ułóż na biodrach.",
+    "steps": [
+      "Odblokuj gryf.",
+      "Wypchnij biodra.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Przeprost lędźwi",
+      "Zła odległość stóp"
+    ]
+  },
+  "substitutes": [
+    "machine_hip_thrust",
+    "barbell_hip_thrust",
+    "reverse_lunge"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

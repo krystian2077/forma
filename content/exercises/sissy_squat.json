@@ -1,0 +1,43 @@
+{
+  "base_key": "sissy_squat",
+  "name_pl": "Przysiad sissy",
+  "name_en": "Sissy squat",
+  "aliases": [
+    "sissy squat",
+    "sissy"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "advanced",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 42,
+  "technique_pl": {
+    "start": "Stań przy podporze na palcach stóp.",
+    "steps": [
+      "Pochyl ciało w tył, uginając kolana.",
+      "Trzymaj biodra wyprostowane.",
+      "Wróć do góry."
+    ],
+    "mistakes": [
+      "Zginanie bioder",
+      "Zbyt głęboki zakres"
+    ]
+  },
+  "substitutes": [
+    "wall_sit",
+    "leg_extension",
+    "bodyweight_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

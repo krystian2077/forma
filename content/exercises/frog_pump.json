@@ -1,0 +1,45 @@
+{
+  "base_key": "frog_pump",
+  "name_pl": "Frog pump",
+  "name_en": "Frog pump",
+  "aliases": [
+    "frog pump",
+    "żabka"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "abductors"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 48,
+  "technique_pl": {
+    "start": "Połóż się na plecach, złącz podeszwy stóp, kolana na zewnątrz.",
+    "steps": [
+      "Unieś biodra.",
+      "Napnij pośladki.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Zbyt szybkie tempo"
+    ]
+  },
+  "substitutes": [
+    "glute_bridge",
+    "single_leg_glute_bridge",
+    "quadruped_kickback"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

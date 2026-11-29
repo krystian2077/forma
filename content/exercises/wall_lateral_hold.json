@@ -1,0 +1,45 @@
+{
+  "base_key": "wall_lateral_hold",
+  "name_pl": "Odwodzenie ramion przy ścianie",
+  "name_en": "Wall lateral isometric",
+  "aliases": [
+    "barki izometria",
+    "ściana barki"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "ściana",
+  "primary_muscles": [
+    "shoulders_side"
+  ],
+  "secondary_muscles": [
+    "shoulders_front"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "time",
+  "popularity": 34,
+  "technique_pl": {
+    "start": "Stań bokiem do ściany, ręka wzdłuż ciała, grzbiet dłoni przy ścianie.",
+    "steps": [
+      "Dociśnij dłoń do ściany.",
+      "Narastaj siłą powoli.",
+      "Trzymaj i zmień stronę."
+    ],
+    "mistakes": [
+      "Unoszenie barku",
+      "Wstrzymywanie oddechu"
+    ]
+  },
+  "substitutes": [
+    "lateral_raise",
+    "cable_lateral_raise",
+    "machine_lateral_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

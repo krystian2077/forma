@@ -1,0 +1,48 @@
+{
+  "base_key": "inverted_row",
+  "name_pl": "Podciąganie australijskie",
+  "name_en": "Inverted row",
+  "aliases": [
+    "podciąganie w opadzie",
+    "australijskie",
+    "inverted row"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "niski drążek",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps",
+    "abs"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 68,
+  "technique_pl": {
+    "start": "Połóż się pod niskim drążkiem, złap go nachwytem i ustaw ciało w jednej linii.",
+    "steps": [
+      "Ściągnij łopatki.",
+      "Przyciągnij klatkę do drążka.",
+      "Opuść się powoli."
+    ],
+    "mistakes": [
+      "Opadające biodra",
+      "Wysuwanie głowy"
+    ]
+  },
+  "substitutes": [
+    "towel_row",
+    "seated_cable_row_v",
+    "barbell_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,41 @@
+{
+  "base_key": "cable_hip_adduction",
+  "name_pl": "Przywodzenie nogi na wyciągu",
+  "name_en": "Cable hip adduction",
+  "aliases": [
+    "przywodzenie wyciąg"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "adductors"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 48,
+  "technique_pl": {
+    "start": "Stań bokiem do wyciągu z opaską na bliższej nodze.",
+    "steps": [
+      "Przyciągnij nogę przed nogę stojącą.",
+      "Zatrzymaj.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Skręcanie bioder",
+      "Wymach"
+    ]
+  },
+  "substitutes": [
+    "hip_adduction",
+    "copenhagen_plank"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

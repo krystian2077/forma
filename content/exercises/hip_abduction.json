@@ -1,0 +1,48 @@
+{
+  "base_key": "hip_abduction",
+  "name_pl": "Odwodzenie nóg na maszynie (hip abduction)",
+  "name_en": "Hip abduction",
+  "aliases": [
+    "hip abduction",
+    "odwodziciele",
+    "odwodzenie nóg",
+    "maszyna na odwodziciele"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "abductors"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 88,
+  "technique_pl": {
+    "start": "Usiądź z plecami przy oparciu, poduszki ustaw po zewnętrznej stronie kolan.",
+    "steps": [
+      "Rozsuń nogi płynnym ruchem tak szeroko, jak pozwala biodro.",
+      "Zatrzymaj ruch na chwilę.",
+      "Złącz nogi powoli, nie pozwalając ciężarowi opaść."
+    ],
+    "mistakes": [
+      "Odbijanie ciężaru",
+      "Bujanie tułowiem",
+      "Zbyt szybki powrót"
+    ]
+  },
+  "substitutes": [
+    "band_lateral_walk",
+    "cable_hip_abduction",
+    "side_lying_abduction"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

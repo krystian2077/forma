@@ -1,0 +1,46 @@
+{
+  "base_key": "hip_adduction",
+  "name_pl": "Przywodzenie nóg na maszynie (hip adduction)",
+  "name_en": "Hip adduction",
+  "aliases": [
+    "hip adduction",
+    "przywodziciele",
+    "przywodzenie nóg",
+    "maszyna na przywodziciele"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "adductors"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 87,
+  "technique_pl": {
+    "start": "Usiądź z plecami przy oparciu, poduszki ustaw po wewnętrznej stronie ud w wygodnym rozwarciu.",
+    "steps": [
+      "Ściągnij nogi do siebie płynnym ruchem.",
+      "Zatrzymaj napięcie na chwilę.",
+      "Wracaj powoli do rozwarcia, które nie boli."
+    ],
+    "mistakes": [
+      "Zbyt szerokie ustawienie początkowe",
+      "Szarpanie",
+      "Puszczanie ciężaru przy powrocie"
+    ]
+  },
+  "substitutes": [
+    "cable_hip_adduction",
+    "copenhagen_plank",
+    "sumo_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

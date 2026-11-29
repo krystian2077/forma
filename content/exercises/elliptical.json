@@ -1,0 +1,47 @@
+{
+  "base_key": "elliptical",
+  "name_pl": "Orbitrek",
+  "name_en": "Elliptical",
+  "aliases": [
+    "orbitrek",
+    "eliptyk"
+  ],
+  "equipment": "cardio_machine",
+  "equipment_detail_pl": "orbitrek",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "hamstrings",
+    "calves"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "cardio",
+  "popularity": 78,
+  "technique_pl": {
+    "start": "Stań na platformach i chwyć ruchome uchwyty.",
+    "steps": [
+      "Zacznij płynny ruch.",
+      "Pracuj rękami i nogami.",
+      "Zwalniaj stopniowo."
+    ],
+    "mistakes": [
+      "Wieszanie się na uchwytach",
+      "Unoszenie pięt"
+    ]
+  },
+  "substitutes": [
+    "treadmill",
+    "stationary_bike",
+    "stair_climber"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

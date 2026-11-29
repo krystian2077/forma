@@ -1,0 +1,46 @@
+{
+  "base_key": "dumbbell_curl",
+  "name_pl": "Uginanie ramion z hantlami",
+  "name_en": "Dumbbell curl",
+  "aliases": [
+    "biceps hantle",
+    "uginanie hantli",
+    "dumbbell curl"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle",
+  "primary_muscles": [
+    "biceps"
+  ],
+  "secondary_muscles": [
+    "forearms"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 92,
+  "technique_pl": {
+    "start": "Stań prosto z hantlami po bokach, łokcie przy tułowiu.",
+    "steps": [
+      "Ugnij łokcie, obracając dłonie do góry.",
+      "Napnij biceps.",
+      "Opuść hantle powoli."
+    ],
+    "mistakes": [
+      "Bujanie",
+      "Wysuwanie łokci"
+    ]
+  },
+  "substitutes": [
+    "hammer_curl",
+    "incline_dumbbell_curl",
+    "concentration_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

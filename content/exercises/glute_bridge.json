@@ -1,0 +1,47 @@
+{
+  "base_key": "glute_bridge",
+  "name_pl": "Unoszenie bioder leżąc (glute bridge)",
+  "name_en": "Glute bridge",
+  "aliases": [
+    "glute bridge",
+    "mostek",
+    "unoszenie bioder leżąc"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings",
+    "abs"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 80,
+  "technique_pl": {
+    "start": "Połóż się na plecach z ugiętymi kolanami, pięty blisko pośladków.",
+    "steps": [
+      "Dociśnij pięty.",
+      "Unieś biodra do linii z tułowiem.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Pchanie z palców"
+    ]
+  },
+  "substitutes": [
+    "single_leg_glute_bridge",
+    "quadruped_kickback",
+    "frog_pump"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

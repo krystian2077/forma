@@ -1,0 +1,45 @@
+{
+  "base_key": "reverse_crunch",
+  "name_pl": "Odwrotne spięcia",
+  "name_en": "Reverse crunch",
+  "aliases": [
+    "odwrotne brzuszki",
+    "reverse crunch"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "abs"
+  ],
+  "secondary_muscles": [
+    "obliques"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 68,
+  "technique_pl": {
+    "start": "Połóż się na plecach, kolana unieś nad biodra.",
+    "steps": [
+      "Unieś miednicę, zbliżając kolana do klatki.",
+      "Zatrzymaj.",
+      "Opuść powoli."
+    ],
+    "mistakes": [
+      "Wymach nogami",
+      "Wyginanie lędźwi"
+    ]
+  },
+  "substitutes": [
+    "plank",
+    "crunch",
+    "hanging_knee_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

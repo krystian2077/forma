@@ -1,0 +1,44 @@
+{
+  "base_key": "skull_crusher",
+  "name_pl": "Wyciskanie francuskie leżąc",
+  "name_en": "Skull crusher",
+  "aliases": [
+    "francuskie",
+    "skull crusher",
+    "wyciskanie francuskie"
+  ],
+  "equipment": "ez_bar",
+  "equipment_detail_pl": "sztanga łamana i ławka",
+  "primary_muscles": [
+    "triceps"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 78,
+  "technique_pl": {
+    "start": "Połóż się ze sztangą nad barkami na prostych rękach.",
+    "steps": [
+      "Ugnij łokcie, opuszczając sztangę za czoło.",
+      "Trzymaj ramiona nieruchomo.",
+      "Wyprostuj łokcie."
+    ],
+    "mistakes": [
+      "Rozchylanie łokci",
+      "Ruch ramion"
+    ]
+  },
+  "substitutes": [
+    "triceps_pushdown",
+    "rope_pushdown",
+    "overhead_triceps_extension"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,51 @@
+{
+  "base_key": "smith_bulgarian_split_squat",
+  "name_pl": "Przysiad bułgarski na maszynie Smitha",
+  "name_en": "Smith machine Bulgarian split squat",
+  "aliases": [
+    "przysiad bułgarski",
+    "bułgary",
+    "bulgarian split squat",
+    "bułgarski smith"
+  ],
+  "equipment": "smith",
+  "equipment_detail_pl": "maszyna Smitha",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors",
+    "hamstrings"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 90,
+  "technique_pl": {
+    "start": "Ustaw ławkę za sobą, oprzyj na niej stopę tylnej nogi, sztangę połóż na mięśniach czworobocznych.",
+    "steps": [
+      "Wysuń przednią nogę tak, żeby pięta nie odrywała się od podłogi.",
+      "Zejdź w dół, prowadząc kolano w kierunku palców.",
+      "Wypchnij się przednią nogą do góry.",
+      "Zrób wszystkie powtórzenia i zmień nogę."
+    ],
+    "mistakes": [
+      "Odpychanie się tylną nogą",
+      "Uciekanie kolana do środka",
+      "Zbyt krótki krok"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_bulgarian_split_squat",
+    "reverse_lunge",
+    "step_up"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

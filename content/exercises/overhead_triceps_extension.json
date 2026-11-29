@@ -1,0 +1,43 @@
+{
+  "base_key": "overhead_triceps_extension",
+  "name_pl": "Prostowanie ramion zza głowy na wyciągu",
+  "name_en": "Overhead cable triceps extension",
+  "aliases": [
+    "triceps zza głowy",
+    "overhead extension"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg z liną",
+  "primary_muscles": [
+    "triceps"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 76,
+  "technique_pl": {
+    "start": "Stań tyłem do wyciągu, lina za głową, łokcie skierowane do przodu.",
+    "steps": [
+      "Wyprostuj łokcie.",
+      "Napnij triceps.",
+      "Wracaj do rozciągnięcia."
+    ],
+    "mistakes": [
+      "Rozchylanie łokci",
+      "Wyginanie pleców"
+    ]
+  },
+  "substitutes": [
+    "triceps_pushdown",
+    "rope_pushdown",
+    "skull_crusher"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

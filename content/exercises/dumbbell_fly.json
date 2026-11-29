@@ -1,0 +1,45 @@
+{
+  "base_key": "dumbbell_fly",
+  "name_pl": "Rozpiętki hantlami",
+  "name_en": "Dumbbell fly",
+  "aliases": [
+    "rozpiętki",
+    "dumbbell fly"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle i ławka",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 74,
+  "technique_pl": {
+    "start": "Połóż się z hantlami nad klatką, łokcie lekko ugięte.",
+    "steps": [
+      "Rozłóż ramiona łukiem na boki.",
+      "Poczuj rozciągnięcie klatki.",
+      "Złącz hantle nad klatką."
+    ],
+    "mistakes": [
+      "Zbyt duży ciężar",
+      "Prostowanie łokci"
+    ]
+  },
+  "substitutes": [
+    "pec_deck",
+    "cable_fly",
+    "low_cable_fly"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,45 @@
+{
+  "base_key": "dead_bug",
+  "name_pl": "Martwy robak",
+  "name_en": "Dead bug",
+  "aliases": [
+    "dead bug",
+    "martwy robak"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "abs"
+  ],
+  "secondary_muscles": [
+    "obliques"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 66,
+  "technique_pl": {
+    "start": "Połóż się na plecach, ręce i ugięte nogi unieś w górę.",
+    "steps": [
+      "Dociśnij lędźwie.",
+      "Opuść przeciwną rękę i nogę.",
+      "Wróć i zmień stronę."
+    ],
+    "mistakes": [
+      "Odrywanie lędźwi",
+      "Wstrzymywanie oddechu"
+    ]
+  },
+  "substitutes": [
+    "plank",
+    "crunch",
+    "hanging_knee_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

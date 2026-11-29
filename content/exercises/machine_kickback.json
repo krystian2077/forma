@@ -1,0 +1,45 @@
+{
+  "base_key": "machine_kickback",
+  "name_pl": "Odwodzenie nogi w tył na maszynie",
+  "name_en": "Machine kickback",
+  "aliases": [
+    "kickback maszyna",
+    "pośladki maszyna"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 72,
+  "technique_pl": {
+    "start": "Oprzyj tułów o poduszkę, stopę ustaw na platformie.",
+    "steps": [
+      "Wypchnij nogę w tył.",
+      "Napnij pośladek.",
+      "Wracaj powoli."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Odbijanie"
+    ]
+  },
+  "substitutes": [
+    "cable_kickback",
+    "glute_bridge",
+    "single_leg_glute_bridge"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

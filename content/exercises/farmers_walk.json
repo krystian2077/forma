@@ -1,0 +1,45 @@
+{
+  "base_key": "farmers_walk",
+  "name_pl": "Spacer farmera",
+  "name_en": "Farmer's walk",
+  "aliases": [
+    "spacer farmera",
+    "farmer walk"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle lub walizki",
+  "primary_muscles": [
+    "forearms"
+  ],
+  "secondary_muscles": [
+    "traps",
+    "abs"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "time",
+  "popularity": 64,
+  "technique_pl": {
+    "start": "Stań prosto z ciężarami po bokach.",
+    "steps": [
+      "Ściągnij łopatki.",
+      "Idź krótkimi, równymi krokami.",
+      "Trzymaj tułów prosto do końca czasu."
+    ],
+    "mistakes": [
+      "Garbienie się",
+      "Kołysanie ciężarami"
+    ]
+  },
+  "substitutes": [
+    "wrist_curl",
+    "reverse_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

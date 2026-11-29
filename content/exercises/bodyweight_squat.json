@@ -1,0 +1,46 @@
+{
+  "base_key": "bodyweight_squat",
+  "name_pl": "Przysiad bez obciążenia",
+  "name_en": "Bodyweight squat",
+  "aliases": [
+    "przysiady bez ciężaru",
+    "air squat"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 80,
+  "technique_pl": {
+    "start": "Stań nieco szerzej niż biodra, ręce przed sobą.",
+    "steps": [
+      "Zejdź jak do siadania na krzesło.",
+      "Trzymaj pięty na ziemi.",
+      "Wstań do wyprostu."
+    ],
+    "mistakes": [
+      "Odrywanie pięt",
+      "Garbienie się"
+    ]
+  },
+  "substitutes": [
+    "bodyweight_bulgarian_split_squat",
+    "burpee",
+    "pistol_squat_box"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

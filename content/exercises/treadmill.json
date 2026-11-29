@@ -1,0 +1,48 @@
+{
+  "base_key": "treadmill",
+  "name_pl": "Bieżnia",
+  "name_en": "Treadmill",
+  "aliases": [
+    "bieżnia",
+    "bieganie",
+    "chód pod górę"
+  ],
+  "equipment": "cardio_machine",
+  "equipment_detail_pl": "bieżnia",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "calves",
+    "hamstrings",
+    "glutes"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "cardio",
+  "popularity": 86,
+  "technique_pl": {
+    "start": "Stań po bokach taśmy i uruchom ją w wolnym tempie.",
+    "steps": [
+      "Wejdź na taśmę i idź.",
+      "Ustaw prędkość i nachylenie.",
+      "Zwalniaj stopniowo na końcu."
+    ],
+    "mistakes": [
+      "Trzymanie się poręczy",
+      "Zbyt szybki start"
+    ]
+  },
+  "substitutes": [
+    "stationary_bike",
+    "elliptical",
+    "stair_climber"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

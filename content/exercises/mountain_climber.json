@@ -1,0 +1,47 @@
+{
+  "base_key": "mountain_climber",
+  "name_pl": "Wspinaczka w podporze",
+  "name_en": "Mountain climber",
+  "aliases": [
+    "mountain climbers",
+    "wspinaczka"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "abs"
+  ],
+  "secondary_muscles": [
+    "obliques",
+    "shoulders_front",
+    "quads"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "time",
+  "popularity": 62,
+  "technique_pl": {
+    "start": "Podeprzyj się na prostych rękach, ciało w linii.",
+    "steps": [
+      "Przyciągnij kolano do klatki.",
+      "Zmieniaj nogi w równym tempie.",
+      "Trzymaj biodra nisko."
+    ],
+    "mistakes": [
+      "Unoszenie bioder",
+      "Garbienie się"
+    ]
+  },
+  "substitutes": [
+    "plank",
+    "crunch",
+    "hanging_knee_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

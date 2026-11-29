@@ -1,0 +1,47 @@
+{
+  "base_key": "burpee",
+  "name_pl": "Burpee",
+  "name_en": "Burpee",
+  "aliases": [
+    "burpees",
+    "padnij powstań"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "chest",
+    "shoulders_front",
+    "abs"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 58,
+  "technique_pl": {
+    "start": "Stań prosto na szerokość bioder.",
+    "steps": [
+      "Przejdź do podporu i opuść klatkę.",
+      "Wróć do przysiadu.",
+      "Wyskocz w górę."
+    ],
+    "mistakes": [
+      "Opadające biodra",
+      "Twarde lądowanie"
+    ]
+  },
+  "substitutes": [
+    "bodyweight_squat",
+    "bodyweight_bulgarian_split_squat",
+    "pistol_squat_box"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

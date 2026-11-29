@@ -1,0 +1,45 @@
+{
+  "base_key": "nordic_curl",
+  "name_pl": "Uginanie nordyckie",
+  "name_en": "Nordic curl",
+  "aliases": [
+    "nordic",
+    "nordyckie"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "podparcie pod kostki",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "advanced",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 48,
+  "technique_pl": {
+    "start": "Uklęknij z zablokowanymi kostkami, tułów wyprostuj.",
+    "steps": [
+      "Opuszczaj tułów w przód jak najwolniej.",
+      "Podeprzyj się dłońmi na dole.",
+      "Wróć, pomagając sobie odepchnięciem."
+    ],
+    "mistakes": [
+      "Zginanie bioder",
+      "Zbyt szybkie opadanie"
+    ]
+  },
+  "substitutes": [
+    "sliding_leg_curl",
+    "leg_curl",
+    "lying_leg_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,48 @@
+{
+  "base_key": "dip",
+  "name_pl": "Pompki na poręczach (dipy)",
+  "name_en": "Dip",
+  "aliases": [
+    "dipy",
+    "poręcze",
+    "dips",
+    "pompki na poręczach"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "poręcze",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "bodyweight",
+  "popularity": 85,
+  "technique_pl": {
+    "start": "Podeprzyj się na poręczach na prostych rękach, pochyl lekko tułów.",
+    "steps": [
+      "Opuść się, uginając łokcie.",
+      "Zatrzymaj się na wysokości barków.",
+      "Wypchnij się do wyprostu."
+    ],
+    "mistakes": [
+      "Zbyt głębokie schodzenie",
+      "Unoszenie barków"
+    ]
+  },
+  "substitutes": [
+    "push_up",
+    "incline_push_up",
+    "knee_push_up"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}
