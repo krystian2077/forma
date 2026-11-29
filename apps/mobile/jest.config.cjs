@@ -12,8 +12,16 @@ module.exports = {
   transformIgnorePatterns,
   roots: ['<rootDir>/src', '<rootDir>/architecture'],
   moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1', '^@assets/(.*)$': '<rootDir>/assets/$1' },
-  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/index.ts', '!src/**/*.test.{ts,tsx}'],
+  collectCoverageFrom: [
+    'src/**/*.{ts,tsx}',
+    '!src/**/index.ts',
+    '!src/**/*.test.{ts,tsx}',
+    '!src/**/testing/**',
+  ],
   coverageThreshold: {
     './src/core/domain/': { lines: 95, branches: 95, functions: 95, statements: 95 },
+    './src/features/workout/domain/': { lines: 95, branches: 95, functions: 95 },
+    './src/features/sync/application/': { lines: 90, branches: 90, functions: 90 },
+    './src/features/account/application/': { lines: 90, branches: 90, functions: 90 },
   },
 };

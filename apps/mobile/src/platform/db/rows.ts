@@ -33,6 +33,15 @@ export const tableOf = (name: TableName): SyncedTable =>
 const payloadColumns = (name: TableName): string[] =>
   Object.keys(getTableColumns(syncedTables[name])).filter((column) => !OWN_COLUMNS.has(column));
 
+/** A newer server may send a table or leave out a field that this version of the app needs. */
+export const isStorable = (name: TableName, payload: AnyPayload): boolean => {
+  if (!Object.hasOwn(syncedTables, name)) return false;
+  const columns = Object.entries(getTableColumns(tableOf(name)));
+  return columns.every(
+    ([field, column]) => OWN_COLUMNS.has(field) || !column.notNull || payload[field] != null,
+  );
+};
+
 /** Exactly the fields the API knows for that table. */
 export const payloadOf = (name: TableName, row: SyncedRow): AnyPayload =>
   Object.fromEntries(payloadColumns(name).map((column) => [column, Reflect.get(row, column)]));
