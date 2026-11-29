@@ -20,7 +20,7 @@ if (process.env.FORMA_PREVIEW === '1') {
     '@react-native-community/netinfo': preview('ios/netinfo.ts'),
     '@sentry/react-native': preview('ios/empty.ts'),
     '@shopify/react-native-skia': preview('ios/skia.tsx'),
-    'expo-apple-authentication': preview('ios/empty.ts'),
+    'expo-apple-authentication': preview('ios/apple.tsx'),
     'expo-blur': preview('ios/blur.tsx'),
     'expo-secure-store': preview('ios/empty.ts'),
     'expo-sqlite': preview('ios/empty.ts'),

@@ -29,6 +29,10 @@ const PATHS: Record<string, string> = {
   'dumbbell.fill': 'M4 9 V15 M7 6 V18 M17 6 V18 M20 9 V15 M7 12 H17',
   'list.bullet.rectangle': 'M4 4 H20 V20 H4 Z M8 9 H16 M8 12 H16 M8 15 H16',
   'chart.xyaxis.line': 'M4 4 V20 H20 M7 15 L11 10 L14 13 L19 7',
+  magnifyingglass: 'M10.5 4 A6.5 6.5 0 1 1 10.4 4 M15.5 15.5 L20 20',
+  'exclamationmark.triangle': 'M12 4 L21 20 H3 Z M12 10 V14 M12 17 V17.1',
+  'wifi.slash': 'M4 9 A12 12 0 0 1 20 9 M7 13 A7 7 0 0 1 17 13 M12 18 V18.1 M4 3 L20 21',
+  'trophy.fill': 'M8 4 H16 V10 A4 4 0 0 1 8 10 Z M12 14 V20 M8 20 H16',
   'forward.end': 'M6 5 L15 12 L6 19 Z M18 5 V19',
 };
 const UNKNOWN = 'M4 4 H20 V20 H4 Z';
