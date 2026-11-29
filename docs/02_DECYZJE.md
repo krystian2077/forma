@@ -90,6 +90,8 @@ Decyzje techniczne T-01…T-16 i nowe mają pełne wersje w [docs/adr/](adr/READ
 - **R-06. Galeria w buildzie deweloperskim** otwiera się przytrzymaniem dowolnej zakładki [robocza].
 - **R-07. `expo-updates` i kanały EAS Update** dojdą razem z kontem Expo [robocza].
 
+**D-21. Paleta akcentów zostaje bez zmian** (decyzja Krystiana, 29.11.2026), mimo że część par nie spełnia kontrastu 4,5:1 z docs/03 §2.1 (biały na niebieskim 3,84, różowym 3,11, fioletowym 3,15, czerwonym 3,41; indygo jako tekst na czarnym 4,15; jasny motyw: wszystkie poza indygo). Konsekwencja: słabsza czytelność dla części osób; temat wraca w audycie dostępności (Sesja 15). Test w `packages/design` pilnuje, żeby lista się nie zmieniła niezauważenie.
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

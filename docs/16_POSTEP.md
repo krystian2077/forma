@@ -34,7 +34,7 @@ _(wpisuj tutaj, z datą)_
 | wysoki | GitHub Actions nie startuje: konto ma nieudaną płatność albo limit wydatków | Krystian: Settings → Billing & plans, potem „Re-run” w PR 1 i 2. PR 2 (celowo zepsuty) ma być czerwony na kroku lint; potem zamknąć bez scalania |
 | wysoki | Żaden ekran nie był jeszcze widziany na iPhonie | Krystian: lista z wpisu Sesji 1 |
 | wysoki | Brak kont Apple Developer i Expo, więc brak development buildu | komendy w docs/00 §8 |
-| średni | Kontrast poniżej 4,5:1. Biały na akcencie: niebieski 3,84, różowy 3,11, fioletowy 3,15, czerwony 3,41. Indygo jako tekst: 4,15 na czarnym, 3,73 na grafitowym. Jasny motyw: wszystkie poza indygo | decyzja o palecie; test w `packages/design` pilnuje, żeby nie było gorzej |
+| niski | Kontrast poniżej 4,5:1. Biały na akcencie: niebieski 3,84, różowy 3,11, fioletowy 3,15, czerwony 3,41. Indygo jako tekst: 4,15 na czarnym, 3,73 na grafitowym. Jasny motyw: wszystkie poza indygo | kolory zostają (D-21); test w `packages/design` pilnuje listy, przegląd w Sesji 15 |
 | średni | Przed upublicznieniem repo: sprawdzić dane osobowe w docs i makiecie | osobne zadanie, wymaga zgody na przepisanie historii |
 | niski | Możliwa podwójna haptyka przełącznika (system + `selection` z docs/10 #10) | sprawdzić na iPhonie |
 | niski | Kolor ikon SF i poświaty przycisku zmienia się skokowo, nie przez 250 ms (docs/10 #11) | ocenić na iPhonie |
