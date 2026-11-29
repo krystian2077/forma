@@ -24,6 +24,13 @@ export interface SignedIn {
   readonly tokens: Tokens;
 }
 
+/** Without tokens the person is still inside the app and only synchronization waits. */
+export interface StoredSession {
+  readonly userId: string;
+  readonly displayName: string;
+  readonly tokens: Tokens | null;
+}
+
 export type AppleError = 'Cancelled' | 'AppleFailed';
 export type GatewayError = 'Offline' | 'Refused' | 'ServerFailed';
 export type SignInError = AppleError | GatewayError;
@@ -34,4 +41,13 @@ export interface AppleSignIn {
 
 export interface AccountGateway {
   signIn(credential: AppleCredential): Promise<Result<SignedIn, GatewayError>>;
+  refresh(refreshToken: string): Promise<Result<Tokens, GatewayError>>;
+  signOut(accessToken: string): Promise<void>;
+}
+
+/** Read before the first frame, so it answers at once. */
+export interface SessionStore {
+  load(): StoredSession | null;
+  save(session: StoredSession): void;
+  clear(): void;
 }

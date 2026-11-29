@@ -1,5 +1,6 @@
 import { err, ok } from '@/core/domain/Result';
 
+import { createFakeGateway, signedIn } from '../testing/fakes';
 import type { AppleCredential } from './ports';
 import { createSignIn, type SignInDependencies } from './signIn';
 
@@ -9,19 +10,16 @@ const credential: AppleCredential = {
   nonce: 'a-nonce-that-is-long-enough',
   fullName: 'Ada L',
 };
-const session = {
-  account: { userId: 'user', displayName: 'Ada L', isNew: true },
-  tokens: { access: 'access', refresh: 'refresh' },
-};
 
 function setUp(changes: Partial<SignInDependencies> = {}) {
   const received: AppleCredential[] = [];
   const signIn = createSignIn({
     apple: { request: () => Promise.resolve(ok(credential)) },
     gateway: {
+      ...createFakeGateway().gateway,
       signIn: (given) => {
         received.push(given);
-        return Promise.resolve(ok(session));
+        return Promise.resolve(ok(signedIn()));
       },
     },
     ...changes,
@@ -32,7 +30,7 @@ function setUp(changes: Partial<SignInDependencies> = {}) {
 describe('signIn', () => {
   it('exchanges the Apple credential for an account and tokens', async () => {
     const { signIn, received } = setUp();
-    expect(await signIn()).toEqual(ok(session));
+    expect(await signIn()).toEqual(ok(signedIn()));
     expect(received).toEqual([credential]);
   });
 
@@ -45,7 +43,7 @@ describe('signIn', () => {
   });
 
   it('passes on the failure of the server', async () => {
-    const { signIn } = setUp({ gateway: { signIn: () => Promise.resolve(err('Offline')) } });
+    const { signIn } = setUp({ gateway: createFakeGateway().gateway });
     expect(await signIn()).toEqual(err('Offline'));
   });
 });
