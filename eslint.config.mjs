@@ -123,6 +123,11 @@ export default defineConfig([
     rules: { 'no-restricted-syntax': ['error', COLOR_LITERAL] },
   },
   {
+    // Dev-only routes need a require inside a dead branch to stay out of production bundles.
+    files: ['apps/mobile/app/(dev)/*.tsx'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
     files: ['apps/mobile/src/**/domain/**/*.ts'],
     ignores: ['**/*.test.ts'],
     rules: {

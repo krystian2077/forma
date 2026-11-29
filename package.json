@@ -8,12 +8,14 @@
   "scripts": {
     "dev": "pnpm dev:mobile",
     "dev:mobile": "pnpm --filter mobile start",
+    "dev:go": "pnpm --filter mobile start --go",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "pnpm -r test",
     "arch": "depcruise --config .dependency-cruiser.cjs apps/mobile/src apps/mobile/app packages/design/src",
+    "bundle:check": "node apps/mobile/scripts/check-production-bundle.mjs",
     "check": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm arch && pnpm test",
     "prepare": "husky"
   },
