@@ -65,7 +65,7 @@ function Week() {
   const { t } = useTranslation();
   const styles = useStyles();
   const { rows, comparedWith } = useSummary();
-  if (rows.length === 0) return null;
+  if (rows.length === 0) return <FirstNote />;
   const detail = comparedWith
     ? t('summary.comparedWith', { date: formatDayMonth(comparedWith) })
     : t('summary.comparedWithLast');

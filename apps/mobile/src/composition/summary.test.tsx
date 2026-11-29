@@ -173,6 +173,8 @@ describe('after a workout', () => {
     await finishNow(world);
     expect(screen.getByText('Trening zakończony')).toBeTruthy();
     expect(isThere('Tydzień do tygodnia')).toBe(false);
+    // Tiles alone would look like something is missing.
+    expect(screen.getByText(/punkt startowy/)).toBeTruthy();
   });
 
   it('tells the strongest training for weeks', async () => {

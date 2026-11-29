@@ -55,7 +55,6 @@ function Head({ summary }: { readonly summary: Summary }) {
       {isFirst ? <Glow opacity={effects.glow.strong} style={styles.glow} /> : null}
       <AccentSurface
         cornerRadius={mark.radius}
-        shadow={effects.primaryShadow}
         style={[styles.mark, { width: mark.width, height: mark.width }]}
       >
         <Symbol name="checkmark" size={mark.icon} color="onAccent" weight="bold" />

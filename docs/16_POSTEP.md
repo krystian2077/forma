@@ -64,6 +64,8 @@ _(wpisuj tutaj, z datą)_
 **Sprawdzone:** testy ekranów na prawdziwym magazynie i SQLite, router prawdziwy, 51 mutacji ekranów (pierwszy przebieg przepuścił 19; po testach została jedna: kropka dnia, której ruchu test nie widzi).
 **Nie sprawdzone:** cokolwiek na iPhonie. Najbardziej ryzykowne: przeciąganie wierszy, przewijane cyfry przy dużym tekście, błysk, przejście „Zakończ” → podsumowanie, otwarcie Dostosuj nad podsumowaniem.
 
+**iPhone, zrzuty z 30.11.2026:** trening z planu zaczyna się z nazwą, sprzętem i „3 × 8–12”, „Zakończ” prowadzi do podsumowania, kafelki są poprawne, trening i odznaka są na serwerze. Poprawione: pusty ekran, gdy nie ma z czym porównać, i niebieska poświata pod ✓ (makieta ma czarny cień).
+
 **Scenariusz na iPhonie:**
 1. Zrób trening z jedną serią i „Zakończ”: „Pierwszy trening za Tobą” (jeśli na koncie są już treningi, zobaczysz zwykłe podsumowanie).
 2. Zrób ten sam trening drugi raz z większym ciężarem: rekord z błyskiem i jedną wibracją, strzałka „+2,5 kg”.

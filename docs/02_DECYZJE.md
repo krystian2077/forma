@@ -191,6 +191,8 @@ Robocze:
 - **R-42. „Najmocniejszy trening „Góra” od N tygodni.”** zamiast „Najmocniejsza Góra” z makiety [robocza]: nazwa dnia bywa dowolnego rodzaju („Nogi”, „Push”).
 - **R-43. Podgląd na dole Dostosuj (docs/04 A7) nie powstaje** [robocza]: makieta go nie ma, a podsumowanie jest o jedno cofnięcie.
 
+- **R-44. Gdy nie ma z czym porównać**, sekcja „Tydzień do tygodnia” pokazuje zdanie o punkcie startowym [robocza]: same kafelki wyglądały jak błąd (zrzut z iPhone'a, 30.11.2026).
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).
