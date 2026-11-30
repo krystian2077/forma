@@ -88,6 +88,11 @@ export function createApp(): App {
       open: () => database,
       send: offline,
       timers: phoneTimers,
+      notifier: {
+        isAllowed: () => Promise.resolve(true),
+        ask: () => Promise.resolve(true),
+        replace: async (triggers) => console.info('reminders', triggers.length),
+      },
       watch: () => () => undefined,
       onCrash: (error) => console.error(error),
     });

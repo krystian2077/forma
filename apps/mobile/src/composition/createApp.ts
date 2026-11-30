@@ -18,6 +18,7 @@ import { createHaptics, type HapticEvent } from '@/platform/haptics/createHaptic
 import { expoHapticEngine } from '@/platform/haptics/expoHapticEngine';
 import { uuidGenerator } from '@/platform/ids/ids';
 import { createSentryReporter } from '@/platform/sentry/createSentryReporter';
+import { expoNotifier } from '@/platform/notifications/expoNotifier';
 import { phoneTimers } from '@/platform/timers/phoneTimers';
 
 import { openAccountScope } from './AccountScope';
@@ -68,6 +69,7 @@ export function createApp(): App {
       open: openDatabase,
       send: (request) => fetch(request),
       timers: phoneTimers,
+      notifier: expoNotifier,
       watch: watchPhone,
       onCrash: (error) => errors.report(error),
     }),

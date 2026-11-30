@@ -27,6 +27,7 @@ const SHORT_SHEETS = [
   'plan/own',
   'settings/preset',
   'settings/reset',
+  'settings/reminder',
 ];
 const PUSHED = [
   'history/[id]',
@@ -49,6 +50,7 @@ const PUSHED = [
   'settings/account',
   'settings/remove-account',
   'settings/help',
+  'settings/reminders',
 ];
 /** Left only by their own buttons: a swipe would throw away what was typed. */
 const FORMS = ['plan/day/[id]', 'library/own'];

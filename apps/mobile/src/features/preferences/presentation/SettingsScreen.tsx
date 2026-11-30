@@ -2,6 +2,7 @@ import { settingsIconColors, spacing } from '@forma/design';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useReminders } from '@/features/reminders';
 import { useSetting } from '@/features/settings';
 import { View } from 'react-native';
 
@@ -95,6 +96,7 @@ function Everything() {
   const { t } = useTranslation();
   const router = useRouter();
   const [rest] = useSetting('training.restDefault');
+  const on = useReminders().filter(({ isEnabled }) => isEnabled).length;
   return (
     <>
       <SettingsGroup title={t('settings.frequent')}>
@@ -123,6 +125,12 @@ function Everything() {
           subtitle={t('settings.summaryDetail')}
           icon={<IconSquare symbol="slider.horizontal.3" color={settingsIconColors.summary} />}
           onPress={() => router.push('/workout/customize')}
+        />
+        <ListRow
+          title={t('reminders.title')}
+          subtitle={on > 0 ? t('reminders.on', { count: on }) : t('reminders.none')}
+          icon={<IconSquare symbol="bell.fill" color={settingsIconColors.reminders} />}
+          onPress={() => router.push('/settings/reminders')}
         />
         <ListRow
           title={t('settings.account')}

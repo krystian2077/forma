@@ -898,5 +898,20 @@
     "swap": "Swap",
     "start": "Start the workout",
     "note": "Enter weights with the first set. The plan does not change."
+  },
+  "reminders": {
+    "title": "Reminders",
+    "lead": "Only those you set. No other notifications.",
+    "new": "New reminder",
+    "what": "What to remind of",
+    "example": "e.g. Creatine",
+    "time": "Time",
+    "add": "Add reminder",
+    "daily": "Every day",
+    "refused": "Notifications are not allowed, so nothing will ring.",
+    "openSettings": "Settings",
+    "remove": "Delete reminder",
+    "on": "on: {{count}}",
+    "none": "none"
   }
 }

@@ -898,5 +898,20 @@
     "swap": "Zamień",
     "start": "Zacznij trening",
     "note": "Ciężary wpiszesz przy pierwszej serii. Plan się nie zmieni."
+  },
+  "reminders": {
+    "title": "Przypomnienia",
+    "lead": "Tylko te, które ustawisz. Żadnych innych powiadomień.",
+    "new": "Nowe przypomnienie",
+    "what": "Co przypomnieć",
+    "example": "np. Kreatyna",
+    "time": "Godzina",
+    "add": "Dodaj przypomnienie",
+    "daily": "Codziennie",
+    "refused": "Brak zgody na powiadomienia, więc nic nie zadzwoni.",
+    "openSettings": "Ustawienia",
+    "remove": "Usuń przypomnienie",
+    "on": "włączone: {{count}}",
+    "none": "brak"
   }
 }
