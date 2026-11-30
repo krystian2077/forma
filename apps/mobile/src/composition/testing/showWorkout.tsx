@@ -10,6 +10,13 @@ import {
 import { createExerciseNotes, LibraryProvider, type Exercise } from '@/features/library';
 import { HistoryProvider } from '@/features/history';
 import { PlanProvider } from '@/features/plan';
+import { AccountProvider } from '@/features/account';
+import {
+  createSqliteBodyWeight,
+  createSqliteProfile,
+  PersonProvider,
+  ProfileStore,
+} from '@/features/profile';
 import {
   CorrectionProvider,
   CorrectionStore,
@@ -26,7 +33,11 @@ import '@/platform/i18n/i18n';
 import { HapticsProvider } from '@/ui';
 
 import { createHistory } from '../createHistory';
+import { Appearance } from '../Appearance';
 import { createPlan } from '../createPlan';
+import type { AccountScope } from '../AccountScope';
+import { AccountScopeProvider } from '../AccountScopeContext';
+import type { ActiveAccount } from '../ActiveAccount';
 import type { Container } from '../container';
 import { ContainerProvider } from '../ContainerProvider';
 import { ModulesProvider } from '../modules';
@@ -99,6 +110,34 @@ function libraryOf({ local }: World) {
   };
 }
 
+/** What the screens of the account touch: who is signed in, and how the copy is doing. */
+export function createFakeAccount() {
+  let status: { isRunning: boolean; last: string | null } = { isRunning: false, last: 'Done' };
+  const listeners = new Set<() => void>();
+  const setStatus = (next: typeof status) => {
+    status = next;
+    listeners.forEach((listener) => listener());
+  };
+  const sync = {
+    current: () => status,
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    },
+    request: jest.fn(),
+  };
+  const remover = { remove: jest.fn() };
+  return {
+    scope: { sync, remover },
+    active: {
+      signOut: jest.fn(async () => undefined),
+      eraseAndSignOut: jest.fn(async () => undefined),
+    },
+    enter: jest.fn(async () => null),
+    setStatus,
+  };
+}
+
 export async function show(world: World, page: ReactNode, saved: Record<string, unknown> = {}) {
   const settings = new SettingsStore(createMemorySettingsRepository(saved));
   const modules = new Modules({
@@ -136,6 +175,13 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     ids: { next: () => `planned-${(added += 1)}` },
     clock: container.clock,
   });
+  const person = new ProfileStore(createSqliteProfile(world.local, USER));
+  const bodyWeight = createSqliteBodyWeight({
+    local: world.local,
+    ids: { next: () => `weight-${(added += 1)}` },
+    now: () => START,
+  });
+  const account = createFakeAccount();
   const view = await render(
     <ContainerProvider container={container}>
       <SettingsProvider store={settings}>
@@ -145,7 +191,18 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
               <HistoryProvider history={history.store}>
                 <WorkoutProvider services={{ workout: world.store, agenda }}>
                   <CorrectionProvider store={correction}>
-                    <PlanProvider services={plan}>{page}</PlanProvider>
+                    <PlanProvider services={plan}>
+                      <PersonProvider person={{ person, bodyWeight }}>
+                        <AccountProvider enter={account.enter}>
+                          <AccountScopeProvider
+                            active={account.active as unknown as ActiveAccount}
+                            scope={account.scope as unknown as AccountScope}
+                          >
+                            <Appearance>{page}</Appearance>
+                          </AccountScopeProvider>
+                        </AccountProvider>
+                      </PersonProvider>
+                    </PlanProvider>
                   </CorrectionProvider>
                 </WorkoutProvider>
               </HistoryProvider>
@@ -155,10 +212,21 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
       </SettingsProvider>
     </ContainerProvider>,
   );
-  const turn = (id: 'quickRepeat' | 'records', isOn: boolean) =>
+  const turn = (id: 'quickRepeat' | 'records' | 'restTimer', isOn: boolean) =>
     act(async () => modules.setOn(id, isOn));
   const setting = (key: SettingKey) => settings.get(key);
-  return { ...view, turn, setting, correction, history, plan };
+  return {
+    ...view,
+    turn,
+    setting,
+    correction,
+    history,
+    plan,
+    person,
+    bodyWeight,
+    account,
+    modules,
+  };
 }
 
 export const resting = { 'modules.restTimer': true };

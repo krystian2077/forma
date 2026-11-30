@@ -10,6 +10,7 @@ import { Appear, makeStyles, OfflinePill, PrimaryButton, ScreenTab, Text, Toucha
 
 import type { Overview, PlannedDay } from '../domain/overview';
 import { HeroCard } from './HeroCard';
+import { MeButton } from './MeButton';
 import { NoPlanScreen } from './NoPlanScreen';
 import { RunningCard } from './RunningCard';
 import { Upcoming } from './Upcoming';
@@ -98,7 +99,12 @@ export function MainScreen() {
   const overview = useOverview();
   if (overview.choices.length === 0 && !isRunning) return <NoPlanScreen />;
   return (
-    <ScreenTab title={t('tabs.workout')} eyebrow={formatLongDate(today)} hasGlow={false}>
+    <ScreenTab
+      title={t('tabs.workout')}
+      eyebrow={formatLongDate(today)}
+      hasGlow={false}
+      action={<MeButton />}
+    >
       <OfflinePill isVisible={isOffline && !isRunning} label={t('offline')} />
       <Appear style={styles.first}>
         {isRunning ? <RunningCard /> : <TodayCard today={overview.today} />}

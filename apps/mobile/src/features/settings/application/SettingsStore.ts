@@ -12,6 +12,7 @@ export interface SettingsRepository {
 /** Settings in memory, so reading one costs nothing, backed by a repository. */
 export class SettingsStore {
   private values: ReadonlyMap<string, unknown>;
+  private changes = 0;
   private readonly listeners = new Set<() => void>();
   private readonly stopListening: () => void;
 
@@ -19,6 +20,7 @@ export class SettingsStore {
     this.values = repository.readAll();
     this.stopListening = repository.subscribe(() => {
       this.values = repository.readAll();
+      this.changes += 1;
       this.listeners.forEach((listener) => listener());
     });
   }
@@ -45,6 +47,8 @@ export class SettingsStore {
     this.listeners.add(listener);
     return () => void this.listeners.delete(listener);
   };
+
+  readonly version = (): number => this.changes;
 
   close(): void {
     this.stopListening();

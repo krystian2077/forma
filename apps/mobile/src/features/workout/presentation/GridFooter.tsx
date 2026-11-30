@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
+import { useSetting } from '@/features/settings';
 import { makeStyles, Text, Touchable, useAnnouncement, useMotion } from '@/ui';
 
 import { useWorkout, useWorkoutStore } from './WorkoutContext';
@@ -79,6 +80,7 @@ function AddLine() {
   const { t } = useTranslation();
   const styles = useStyles();
   const store = useWorkoutStore();
+  const [hasWarmups] = useSetting('training.warmupSets');
   const canUndo = useWorkout((view) => view?.canUndo ?? false);
   return (
     <View style={styles.line}>
@@ -88,15 +90,17 @@ function AddLine() {
             {`+ ${t('workout.set')}`}
           </Text>
         </Touchable>
-        <Touchable
-          accessibilityLabel={t('workout.addWarmup')}
-          hitSlop={HIT}
-          onPress={() => store.addWarmup()}
-        >
-          <Text variant="callout" color="textSecondary">
-            {`+ ${t('workout.warmup')}`}
-          </Text>
-        </Touchable>
+        {hasWarmups ? (
+          <Touchable
+            accessibilityLabel={t('workout.addWarmup')}
+            hitSlop={HIT}
+            onPress={() => store.addWarmup()}
+          >
+            <Text variant="callout" color="textSecondary">
+              {`+ ${t('workout.warmup')}`}
+            </Text>
+          </Touchable>
+        ) : null}
       </View>
       {canUndo ? <UndoButton /> : <NextName />}
     </View>

@@ -114,6 +114,12 @@ export function formatTime(at: number): string {
   return `${date.getHours()}:${String(date.getMinutes()).padStart(2, '0')}`;
 }
 
+/** "lipca 2026" */
+export function formatSince(at: number): string {
+  const date = new Date(at);
+  return `${MONTHS_GENITIVE[date.getMonth()]} ${date.getFullYear()}`;
+}
+
 /** Hours and minutes of a whole workout: "1:47". */
 export function formatClock(seconds: number): string {
   const minutes = Math.floor(seconds / 60);

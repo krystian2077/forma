@@ -47,7 +47,7 @@ export function ListRow(props: ListRowProps) {
       <View style={styles.texts}>
         <Text>{title}</Text>
         {subtitle ? (
-          <Text variant="footnote" color="textSecondary" numberOfLines={1}>
+          <Text variant="footnote" color="textSecondary" numberOfLines={2}>
             {subtitle}
           </Text>
         ) : null}

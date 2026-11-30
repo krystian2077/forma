@@ -15,6 +15,7 @@ import { AccountProvider } from '@/features/account';
 import { HistoryProvider } from '@/features/history';
 import { LibraryProvider } from '@/features/library';
 import { PlanProvider } from '@/features/plan';
+import { PersonProvider } from '@/features/profile';
 import { languageFor, SettingsProvider } from '@/features/settings';
 import { CorrectionProvider, WorkoutProvider } from '@/features/workout';
 import { Modules } from '@/modules/contract/Modules';
@@ -77,7 +78,9 @@ export function AppProviders({ children }: AppProvidersProps) {
                         <WorkoutProvider services={scope}>
                           <CorrectionProvider store={scope?.correction ?? null}>
                             <PlanProvider services={scope?.plan ?? null}>
-                              <Appearance>{children(scope !== null)}</Appearance>
+                              <PersonProvider person={scope}>
+                                <Appearance>{children(scope !== null)}</Appearance>
+                              </PersonProvider>
                             </PlanProvider>
                           </CorrectionProvider>
                         </WorkoutProvider>

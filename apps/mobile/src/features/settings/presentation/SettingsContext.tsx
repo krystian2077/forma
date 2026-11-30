@@ -26,6 +26,12 @@ export function useSettings(): SettingsStore {
   return store;
 }
 
+/** For screens that show many switches at once. */
+export function useSettingsVersion(): void {
+  const store = useSettings();
+  useSyncExternalStore(store.subscribe, store.version);
+}
+
 /** Renders again only when this one setting changes. */
 export function useSetting<Key extends SettingKey>(
   key: Key,

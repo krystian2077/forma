@@ -528,5 +528,294 @@
     "adductors": "Adductors",
     "abductors": "Abductors",
     "calves": "Calves"
+  },
+  "settings": {
+    "title": "Settings",
+    "search": "Search settings",
+    "nothingFound": "Nothing like that. Try another word.",
+    "modules": "Modules",
+    "modulesOn": "{{on}} of {{all}} on",
+    "modulesCount": "{{count}} modules",
+    "appearance": "Appearance",
+    "motion": "Haptics and motion",
+    "training": "Training",
+    "trainingDetail": "start, sets, rest",
+    "summary": "Summary",
+    "summaryDetail": "what you see after a workout",
+    "account": "Account and data",
+    "accountDetail": "copy, export, privacy",
+    "help": "Help",
+    "helpDetail": "questions and answers",
+    "frequent": "Changed most often",
+    "all": "Everything",
+    "reset": "Restore the simple layout",
+    "resetNote": "Turns extras off and restores the first settings. Data stays.",
+    "resetTitle": "Restore the simple layout?",
+    "resetDetail": "Only modules of the Simple preset stay on, and the summary returns to its first layout. Workouts, plan and records stay.",
+    "version": "Forma {{version}}",
+    "start": "Start",
+    "sets": "Sets",
+    "restNote": "When an exercise of the plan has no rest of its own. Works with the Rest timer module.",
+    "preview": "Preview",
+    "previewName": "Upper",
+    "color": "Color of the app",
+    "mode": {
+      "dark": "Dark",
+      "light": "Light",
+      "system": "System"
+    },
+    "background": {
+      "black": "Black",
+      "graphite": "Graphite"
+    },
+    "animations": {
+      "full": "Full",
+      "calm": "Calm",
+      "none": "None"
+    },
+    "haptics": "Haptics",
+    "record": "Record",
+    "reduceMotionNote": "With Reduce Motion on in iOS animations are always calm.",
+    "preset": {
+      "simple": "Simple",
+      "gym": "Gym",
+      "all": "Everything"
+    },
+    "on": "On",
+    "section": {
+      "during": "Off · during a workout",
+      "progress": "Off · progress",
+      "body": "Off · body and health",
+      "sharing": "Off · sharing"
+    },
+    "modulesLead": "Start with a preset, then switch one by one. A module that is off disappears, its data stays.",
+    "modulesFooter": "New modules appear here turned off. Nothing turns itself on.",
+    "turnOn": "Turn on",
+    "turnOff": "Turn off",
+    "moduleNote": "Switch it whenever you like. Data stays.",
+    "moduleSettings": "Module settings",
+    "where": "Where it appears",
+    "place": {
+      "workout": "In a workout",
+      "summary": "In the summary",
+      "history": "In History"
+    },
+    "willTurnOn": "Turns on: {{names}}.",
+    "willTurnOff": "Turns off: {{names}}.",
+    "applyPreset": "Apply",
+    "item": {
+      "keepAwake": {
+        "title": "Keep the screen on",
+        "synonyms": "sleep, lock, display"
+      },
+      "warmupSets": {
+        "title": "Warm-up sets",
+        "synonyms": "warmup"
+      },
+      "firstSetFromLast": {
+        "title": "First set",
+        "synonyms": "copy, repeat"
+      },
+      "restDefault": {
+        "title": "Default rest",
+        "synonyms": "pause, break, timer"
+      },
+      "repsInfo": {
+        "title": "“3 × 12 in every set”",
+        "synonyms": "progress"
+      },
+      "sections": {
+        "title": "Sections of the summary",
+        "synonyms": "order, customize"
+      },
+      "accent": {
+        "title": "Color of the app",
+        "synonyms": "accent, theme"
+      },
+      "mode": {
+        "title": "Theme",
+        "synonyms": "dark, light, night"
+      },
+      "background": {
+        "title": "Background",
+        "synonyms": "black, graphite, oled"
+      },
+      "setSaved": {
+        "title": "Saved set",
+        "synonyms": "vibration, haptics"
+      },
+      "record": {
+        "title": "New record",
+        "synonyms": "vibration, haptics"
+      },
+      "restEnd": {
+        "title": "End of rest",
+        "synonyms": "vibration, haptics"
+      },
+      "workoutEnd": {
+        "title": "End of the workout",
+        "synonyms": "vibration, haptics"
+      },
+      "animations": {
+        "title": "Animations",
+        "synonyms": "motion, reduce"
+      },
+      "recordEffect": {
+        "title": "Effect of a record",
+        "synonyms": "flash"
+      },
+      "copy": {
+        "title": "Copy on the account",
+        "synonyms": "sync, cloud, backup"
+      },
+      "export": {
+        "title": "Export data",
+        "synonyms": "csv, download"
+      },
+      "crashReports": {
+        "title": "Crash reports",
+        "synonyms": "errors, privacy"
+      },
+      "signOut": {
+        "title": "Sign out",
+        "synonyms": "leave, account"
+      },
+      "remove": {
+        "title": "Delete account",
+        "synonyms": "erase, gdpr"
+      }
+    },
+    "hint": {
+      "keepAwake": "During a workout",
+      "warmupSets": "“+ Warm-up” under the sets",
+      "firstSetFromLast": "“Like last time” at the first set",
+      "setSaved": "Medium",
+      "record": "Success",
+      "restEnd": "Three times",
+      "workoutEnd": "Success",
+      "recordEffect": "A flash in the summary",
+      "crashReports": "Without names, weights and results"
+    }
+  },
+  "me": {
+    "open": "Me: profile and settings",
+    "noName": "Your name",
+    "since": "With Forma since {{date}}",
+    "workouts": {
+      "one": "workout",
+      "few": "workouts",
+      "many": "workouts"
+    },
+    "lifted": "lifted",
+    "records": {
+      "one": "record",
+      "few": "records",
+      "many": "records"
+    },
+    "data": "My data",
+    "height": "Height",
+    "weight": "Weight",
+    "weighed": "from {{date}}",
+    "goal": "Goal",
+    "goals": {
+      "strength": "Strength",
+      "physique": "Physique",
+      "fitness": "Fitness"
+    },
+    "none": "add",
+    "mine": "Mine",
+    "where": "Your data is on this iPhone and on your Forma account",
+    "name": "Name",
+    "cm": "cm",
+    "byOneCm": "By 1 cm",
+    "byTenCm": "By 10 cm",
+    "byHundredG": "By 0.1 kg",
+    "byKg": "By 1 kg",
+    "weightChart": "Weight of the last 30 days"
+  },
+  "account": {
+    "apple": "Signed in with Apple",
+    "noPassword": "no password",
+    "sync": "Synchronization",
+    "copy": "Copy on the account",
+    "copyState": {
+      "running": "synchronizing…",
+      "done": "up to date",
+      "waiting": "waits for a connection. Your data is safe on the phone.",
+      "signedOut": "the session expired. Your data is safe on the phone.",
+      "failed": "did not work. Your data is safe on the phone."
+    },
+    "tryAgain": "Try again",
+    "signInAgain": "Sign in",
+    "data": "Your data",
+    "export": "Export data",
+    "exportFailed": "The file could not be prepared.",
+    "privacy": "Privacy",
+    "signOut": "Sign out",
+    "signOutDetail": "Data stays on this iPhone until the next sign-in",
+    "remove": "Delete account",
+    "removeDetail": "Deletes the account and everything on the server",
+    "removeTitle": "Delete the account?",
+    "irreversible": "This cannot be undone.",
+    "willRemove": "We delete",
+    "gone": {
+      "account": "The account and the copy of workouts on the server",
+      "plans": "Plans, records, measurements and settings, also on this iPhone",
+      "apple": "The connection with Sign in with Apple"
+    },
+    "willStay": "We do not touch",
+    "health": "Data in Apple Health. It is yours and stays.",
+    "firstExport": "Download a copy first",
+    "firstExportDetail": "all workouts in a CSV file",
+    "removeForever": "Delete account for ever",
+    "removing": "Deleting…",
+    "removeError": {
+      "Offline": "No connection. Nothing was deleted.",
+      "Refused": "The session expired. Sign in again in Account and try once more. Nothing was deleted.",
+      "ServerFailed": "The server did not answer. Nothing was deleted."
+    },
+    "stay": "I am staying"
+  },
+  "help": {
+    "frequent": "Frequent questions",
+    "about": "About",
+    "version": "Version",
+    "library": "Exercise library",
+    "libraryDetail": "Our own descriptions, a draft",
+    "free": "Forma is free. No ads, no subscriptions.",
+    "offline": {
+      "question": "Does Forma work without the internet?",
+      "answer": "Yes. Everything is saved on the phone, and the copy on the account catches up when the network returns."
+    },
+    "fields": {
+      "question": "Why are the fields of a set empty?",
+      "answer": "So that you write what you really did. Copy the previous set with one touch; old results are in History."
+    },
+    "swap": {
+      "question": "The machine is taken. What now?",
+      "answer": "In a workout tap “…” and “Swap exercise”. Only today, or in the plan for good."
+    },
+    "correct": {
+      "question": "How do I correct a finished workout?",
+      "answer": "History → workout → Edit. Records and charts update on their own."
+    },
+    "move": {
+      "question": "I have a new iPhone. What about my data?",
+      "answer": "Sign in with the same Apple account. Workouts, plan and settings download on their own."
+    }
+  },
+  "accent": {
+    "blue": "Blue",
+    "pink": "Pink",
+    "purple": "Purple",
+    "indigo": "Indigo",
+    "mint": "Mint",
+    "green": "Green",
+    "orange": "Orange",
+    "red": "Red"
+  },
+  "csv": {
+    "columns": "Date,Workout,Exercise,Set,Side,Warm-up,kg,Reps",
+    "yes": "yes"
   }
 }

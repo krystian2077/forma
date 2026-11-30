@@ -11,6 +11,10 @@ const SHEETS = [
   'history/add-exercise',
   'plan/item',
   'plan/add',
+  'me/name',
+  'me/height',
+  'me/weight',
+  'me/goal',
 ];
 const SHORT_SHEETS = [
   'workout/menu',
@@ -18,6 +22,8 @@ const SHORT_SHEETS = [
   'workout/discard',
   'history/remove',
   'plan/remove',
+  'settings/preset',
+  'settings/reset',
 ];
 const PUSHED = [
   'history/[id]',
@@ -27,6 +33,16 @@ const PUSHED = [
   'programs',
   'programs/[id]',
   'plan/archive',
+  'me',
+  'settings',
+  'settings/training',
+  'settings/appearance',
+  'settings/motion',
+  'settings/modules',
+  'settings/module/[id]',
+  'settings/account',
+  'settings/remove-account',
+  'settings/help',
 ];
 /** Left only by their own buttons: a swipe would throw away what was typed. */
 const FORMS = ['plan/day/[id]', 'library/own'];

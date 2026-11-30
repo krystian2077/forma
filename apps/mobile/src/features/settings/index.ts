@@ -8,4 +8,9 @@ export {
   createSqliteProfileReader,
   createSqliteSettingsRepository,
 } from './infrastructure/sqliteSettingsRepository';
-export { SettingsProvider, useSetting, useSettings } from './presentation/SettingsContext';
+export {
+  SettingsProvider,
+  useSetting,
+  useSettings,
+  useSettingsVersion,
+} from './presentation/SettingsContext';

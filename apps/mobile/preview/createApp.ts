@@ -11,7 +11,7 @@ import { createApi } from '@forma/api';
 
 import { openPreviewDatabase } from './database';
 import { driver } from './driver';
-import { seedHistory, seedPlan } from './seed';
+import { seedHistory, seedPlan, seedProfile } from './seed';
 
 export type { App };
 
@@ -90,6 +90,7 @@ export function createApp(): App {
       onCrash: (error) => console.error(error),
     });
     scope.settings.set('motion.animations', motion === 'full' ? 'full' : 'none');
+    if (database.isNew) seedProfile(scope.local);
     if (database.isNew && hasPlan) seedPlan(scope.local);
     if (database.isNew && weeks > 0) seedHistory(scope.local, clock.now(), weeks);
     // For looking into what the screens show.

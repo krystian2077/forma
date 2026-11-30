@@ -22,6 +22,7 @@ export * from './RollingNumber';
 export * from './Screen';
 export * from './SearchField';
 export * from './Segmented';
+export * from './SettingsGroup';
 export * from './Sheet';
 export * from './Shine';
 export * from './StatTile';
