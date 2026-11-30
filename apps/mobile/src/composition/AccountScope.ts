@@ -2,6 +2,7 @@ import { createApi, type ApiClient } from '@forma/api';
 
 import type { Clock } from '@/core/application/Clock';
 import type { IdGenerator } from '@/core/application/IdGenerator';
+import { LocalDate } from '@/core/domain/LocalDate';
 import {
   createApiAccountRemover,
   createAuthorizedFetch,
@@ -32,6 +33,7 @@ import {
   createSqliteWorkoutRepository,
   CorrectionStore,
   createSqliteCorrection,
+  recoveryOf,
   WorkoutStore,
   type Agenda,
   type SessionRepository,
@@ -152,6 +154,15 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     ids: deps.ids,
     defer: (work) => void deps.timers.after(0, work),
     onFinished: (id) => history.onFinished(id),
+    lighterBy: () => {
+      if (!settings.get('hints.returnAfterBreak')) return 0;
+      const recovery = recoveryOf({
+        today: LocalDate.fromInstant(clock.now()),
+        sessions: workouts.finishedSessions(),
+        chosen: settings.get('hints.recovery'),
+      });
+      return recovery?.percent ?? 0;
+    },
     hasSupersets: () => settings.getFlag('modules.supersets') ?? false,
   });
   const correction = new CorrectionStore({

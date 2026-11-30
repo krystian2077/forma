@@ -59,6 +59,29 @@ describe('skipping', () => {
   });
 });
 
+describe('after a break', () => {
+  it('the shortcut offers less, and the history keeps what was done', () => {
+    const world = started();
+    world.save('50', '12');
+    world.store.finish();
+    world.setLighter(15);
+    world.store.start('day');
+    expect(world.store.view()?.repeat?.values).toEqual({ both: { grams: 42_500, reps: 12 } });
+    expect(world.storedSets()[0]).toMatchObject({ weight_g: 50_000 });
+    expect(world.store.view()?.draft?.cells).toEqual({ 'both.kg': '', 'both.reps': '' });
+  });
+
+  it('a set of this workout is repeated as it was', () => {
+    const world = started();
+    world.save('50', '12');
+    world.store.finish();
+    world.setLighter(15);
+    world.store.start('day');
+    world.save('47,5', '10');
+    expect(world.store.view()?.repeat?.values).toEqual({ both: { grams: 47_500, reps: 10 } });
+  });
+});
+
 describe('the shortcut', () => {
   it('repeats the previous set', () => {
     const { store, save, storedSets } = started();

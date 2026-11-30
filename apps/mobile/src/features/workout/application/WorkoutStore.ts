@@ -37,7 +37,7 @@ export class WorkoutStore {
   private readonly savedListeners = new Set<(event: SavedEvent) => void>();
 
   constructor(private readonly deps: WorkoutDependencies) {
-    this.last = new LastValues(deps.repository);
+    this.last = new LastValues(deps.repository, () => deps.lighterBy?.() ?? 0);
     this.keeper = new ProgressKeeper(deps, () => this.running);
     this.kinds = new SetKinds(deps.clock, {
       update: (change) => this.update(change),

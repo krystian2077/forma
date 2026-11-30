@@ -1,4 +1,5 @@
 import type { ExerciseId } from '../domain/Session';
+import { lighterValues } from '../domain/recovery';
 import type { SetValues } from '../domain/setDraft';
 import { NO_PROGRESS } from './exerciseState';
 import type { WorkoutRepository } from './workout';
@@ -42,12 +43,17 @@ export class ProgressKeeper {
 export class LastValues {
   private readonly known = new Map<ExerciseId, SetValues | null>();
 
-  constructor(private readonly repository: Pick<WorkoutRepository, 'lastValues'>) {}
+  constructor(
+    private readonly repository: Pick<WorkoutRepository, 'lastValues'>,
+    /** How much lighter after a break. */
+    private readonly percent: () => number,
+  ) {}
 
   readonly of = (id: ExerciseId): SetValues | null => {
     const known = this.known.get(id);
     if (known !== undefined) return known;
-    const values = this.repository.lastValues(id);
+    const last = this.repository.lastValues(id);
+    const values = last && lighterValues(last, this.percent());
     this.known.set(id, values);
     return values;
   };

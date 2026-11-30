@@ -2,6 +2,9 @@ export type FlagKey =
   | 'training.keepAwake'
   | 'training.warmupSets'
   | 'training.firstSetFromLast'
+  | 'hints.returnAfterBreak'
+  | 'hints.missedDay'
+  | 'hints.exerciseChart'
   | 'summary.repsInfo'
   | 'haptics.setSaved'
   | 'haptics.record'
@@ -41,6 +44,9 @@ export const CATALOG = [
   flag('training', 'warmupSets', 'training.warmupSets'),
   flag('training', 'firstSetFromLast', 'training.firstSetFromLast'),
   link('training', 'restDefault'),
+  flag('training', 'returnAfterBreak', 'hints.returnAfterBreak'),
+  flag('training', 'missedDay', 'hints.missedDay'),
+  flag('training', 'exerciseChart', 'hints.exerciseChart'),
   flag('summary', 'repsInfo', 'summary.repsInfo'),
   link('summary', 'sections'),
   link('appearance', 'accent'),

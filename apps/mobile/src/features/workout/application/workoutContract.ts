@@ -21,6 +21,8 @@ export interface WorkoutDependencies {
   readonly defer: (work: () => void) => void;
   /** Supersets are a module; a workout begun without it has none. */
   readonly hasSupersets?: () => boolean;
+  /** Percent: after a break the last weights are offered lighter. */
+  readonly lighterBy?: () => number;
   /** The workout is stored as finished. */
   readonly onFinished?: (id: SessionId) => void;
 }

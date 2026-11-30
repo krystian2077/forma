@@ -1,9 +1,12 @@
 import { createContext, useContext, useSyncExternalStore, type ReactNode } from 'react';
 
+import { useSetting } from '@/features/settings';
 import { useToday } from '@/composition/useToday';
 
 import type { WorkoutStore } from '../application/WorkoutStore';
 import type { WorkoutView } from '../application/workoutView';
+import { choiceFor, recoveryOf, type Recovery } from '../domain/recovery';
+import { parseShift } from '../domain/shift';
 import { overviewOf, type Overview } from '../domain/overview';
 import type { Agenda } from '../application/Agenda';
 
@@ -44,5 +47,25 @@ export function useOverview(): Overview {
   const { agenda } = useServices();
   const { days, sessions } = useSyncExternalStore(agenda.subscribe, agenda.get);
   const today = useToday();
-  return overviewOf({ today, days, sessions });
+  const [isOn] = useSetting('hints.missedDay');
+  const [shiftNote] = useSetting('hints.shift');
+  const shift = parseShift(shiftNote, today);
+  const overview = overviewOf({ today, days, sessions, shift });
+  return isOn ? overview : { ...overview, missed: null };
+}
+
+/** Coming back after a break; null when there was none, or nobody wants to hear about it. */
+export function useRecovery(): Recovery | null {
+  const { agenda } = useServices();
+  const { sessions } = useSyncExternalStore(agenda.subscribe, agenda.get);
+  const today = useToday();
+  const [isOn] = useSetting('hints.returnAfterBreak');
+  const [chosen] = useSetting('hints.recovery');
+  return isOn ? recoveryOf({ today, sessions, chosen }) : null;
+}
+
+export function useChooseRecovery(): (percent: number) => void {
+  const { agenda } = useServices();
+  const [, choose] = useSetting('hints.recovery');
+  return (percent) => choose(choiceFor(agenda.get(), percent));
 }

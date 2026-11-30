@@ -16,7 +16,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 7 | Plan i biblioteka | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 kod gotowy; czeka: konto Apple Developer, TestFlight, scenariusze na iPhonie, polityka prywatności |
 | 9 | Personalizacja i typy serii | 🟡 kod gotowy; czeka: scenariusze na iPhonie (5 wpisów) |
-| 10 | Inteligencja | 🟡 część 1: generator planu |
+| 10 | Inteligencja | 🟡 części 1–2: generator planu, podpowiedzi |
 | 11 | Suplementy, przepisy, ciało, udostępnianie | ⬜ |
 | 12 | iOS natywnie | ⬜ |
 | 13 | Wpis głosem | ⬜ |
@@ -57,6 +57,14 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 30.11.2026 — Sesja 10, część 2: podpowiedzi
+**Zrobione:** powrót po przerwie (lżejsze „Jak ostatnio”, arkusz wyboru), opuszczony dzień (Przesuń/Zostaw, tylko w tym tygodniu), mały wykres przy ćwiczeniu; trzy przełączniki w Ustawienia → Trening → Podpowiedzi.
+
+**Sprawdzone:** ok. 75 nowych testów, mutacje, podgląd na dniu z opuszczonym poniedziałkiem.
+**Nie sprawdzone:** na iPhonie; miejsce nad klawiaturą na najmniejszym telefonie z wykresem i superserią naraz (seria przewija się sama).
+
+**Do zrozumienia:** „przesunięcie” to jedna notatka w ustawieniach, a tydzień liczy się z planu i tej notatki od nowa. Dlatego nic nie trzeba odkręcać: w nowym tygodniu notatka po prostu nie pasuje.
 
 ### 30.11.2026 — Sesja 10, część 1: plan dla mnie
 **Zrobione:** generator planu (2–6 dni, 45/60/90 min, siła/sylwetka/sprawność, priorytety, sprzęt, ograniczenia), ekrany „Ułóż plan dla mnie” i „Twój plan jest gotowy” z rozkładem, seriami na partię i „dlaczego”; wejścia w Planie i na ekranach bez planu.

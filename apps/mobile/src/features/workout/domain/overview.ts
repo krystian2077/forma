@@ -1,5 +1,7 @@
 import type { IsoWeekday, LocalDate } from '@/core/domain/LocalDate';
 
+import { missedIn, shifted, type Missed, type Shift } from './shift';
+
 /** Instead of a name the library does not know, or not yet. */
 export const UNKNOWN_EXERCISE = '–';
 
@@ -49,12 +51,17 @@ export interface Overview {
   readonly doneCount: number;
   readonly upcoming: readonly Tile[];
   readonly choices: readonly Choice[];
+  /** Asked about in one line; null when there is nothing to ask. */
+  readonly missed: Missed<PlannedDay> | null;
+  /** What a shifted week has no day for any more. */
+  readonly dropped: readonly PlannedDay[];
 }
 
 interface OverviewInput {
   readonly today: LocalDate;
   readonly days: readonly PlannedDay[];
   readonly sessions: readonly FinishedSession[];
+  readonly shift?: Shift | null;
 }
 
 const DAYS_IN_WEEK = 7;
@@ -116,8 +123,8 @@ const daysTo = ({ weekday }: Tile, today: LocalDate): number =>
 
 /** Everything the main screen and the choice of a training show. */
 export function overviewOf(input: OverviewInput): Overview {
-  const { today, days } = input;
-  const tiles = tilesOf(days);
+  const { today, days, shift = null } = input;
+  const { tiles, dropped } = shifted(tilesOf(days), shift);
   const done = doneTiles(tiles, input);
   const week = tiles.map((tile) => ({ ...tile, state: stateOf(tile, done, today) }));
   const unscheduled = days.filter(({ weekdays }) => weekdays.length === 0);
@@ -132,6 +139,8 @@ export function overviewOf(input: OverviewInput): Overview {
     week,
     doneCount: done.size,
     upcoming: [...tiles].sort((a, b) => daysTo(a, today) - daysTo(b, today)).slice(0, UPCOMING),
+    missed: missedIn(week, today, shift),
+    dropped,
     choices: [
       ...tiles.map(({ day, weekday }) => choose(day, weekday)),
       ...unscheduled.map((day) => choose(day, null)),

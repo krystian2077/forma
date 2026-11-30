@@ -140,6 +140,15 @@
       "5": "piątek",
       "6": "sobota",
       "7": "niedziela"
+    },
+    "on": {
+      "1": "W poniedziałek",
+      "2": "We wtorek",
+      "3": "W środę",
+      "4": "W czwartek",
+      "5": "W piątek",
+      "6": "W sobotę",
+      "7": "W niedzielę"
     }
   },
   "workout": {
@@ -728,6 +737,18 @@
       "remove": {
         "title": "Usuń konto",
         "synonyms": "skasuj, rodo"
+      },
+      "returnAfterBreak": {
+        "title": "Powrót po przerwie",
+        "synonyms": "przerwa, lżej, choroba, urlop, podpowiedź"
+      },
+      "missedDay": {
+        "title": "Opuszczony dzień",
+        "synonyms": "przesuń, pominięty, podpowiedź"
+      },
+      "exerciseChart": {
+        "title": "Wykres przy ćwiczeniu",
+        "synonyms": "postęp, podpowiedź"
       }
     },
     "hint": {
@@ -739,7 +760,10 @@
       "restEnd": "Trzy wibracje",
       "workoutEnd": "Wibracja sukcesu",
       "recordEffect": "Błysk w podsumowaniu",
-      "crashReports": "Bez imienia, ciężarów i wyników"
+      "crashReports": "Bez imienia, ciężarów i wyników",
+      "returnAfterBreak": "Lżejsze „Jak ostatnio” po 2 tygodniach",
+      "missedDay": "Jedna linijka pod tygodniem",
+      "exerciseChart": "Mały wykres przy serii"
     },
     "choice": {
       "plates": "Ciężar gryfu",
@@ -751,7 +775,8 @@
       "10": "10 kg",
       "epley": "Epley",
       "brzycki": "Brzycki"
-    }
+    },
+    "hints": "Podpowiedzi"
   },
   "me": {
     "open": "Ja: profil i ustawienia",
@@ -1226,5 +1251,18 @@
       "limits": "Bez ćwiczeń, które mocno obciążają wskazane miejsca.",
       "broken": "Z tym sprzętem nie każda partia dostanie tyle serii, ile by się przydało."
     }
+  },
+  "hints": {
+    "lighter": "Powrót po przerwie: „Jak ostatnio” o {{percent}}% lżej",
+    "sameWeights": "Powrót po przerwie: ciężary jak przed nią",
+    "change": "Zmień",
+    "recovery": "Powrót po przerwie",
+    "recoveryNote": "O tyle lżejsze będzie „Jak ostatnio”. Pola serii i tak są puste.",
+    "asBefore": "Jak przed przerwą",
+    "by": "O {{percent}}% lżej",
+    "missed": "{{when}} nie było: {{name}}. Zrobić to dziś, a resztę przesunąć?",
+    "shift": "Przesuń",
+    "leave": "Zostaw",
+    "dropped": "W tym tygodniu nie mieści się już: {{names}}."
   }
 }
