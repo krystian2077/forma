@@ -22,16 +22,19 @@ function Views() {
   const { t } = useTranslation();
   const router = useRouter();
   const styles = useStyles();
-  const { isEnabled } = useModule('records');
-  if (!isEnabled) return null;
+  const { isEnabled: hasRecords } = useModule('records');
+  const { isEnabled: hasBalance } = useModule('balance');
+  const ways = [
+    ...(hasRecords ? [['history.records', '/history/records'] as const] : []),
+    ...(hasBalance ? [['history.balance', '/history/balance'] as const] : []),
+  ];
+  if (ways.length === 0) return null;
   return (
     <View style={styles.chips}>
       <Chip label={t('history.workouts')} isSelected onPress={() => undefined} />
-      <Chip
-        label={t('history.records')}
-        isSelected={false}
-        onPress={() => router.push('/history/records')}
-      />
+      {ways.map(([label, href]) => (
+        <Chip key={href} label={t(label)} isSelected={false} onPress={() => router.push(href)} />
+      ))}
     </View>
   );
 }

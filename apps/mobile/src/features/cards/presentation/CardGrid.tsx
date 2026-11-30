@@ -54,7 +54,8 @@ export function CardGrid({ screen }: { readonly screen: CardScreen }) {
   const edit = useMemo(
     () => () => {
       haptics.press();
-      router.push({ pathname: '/cards/[screen]', params: { screen } });
+      if (screen === 'plan') router.push('/plan/sections');
+      else router.push({ pathname: '/cards/[screen]', params: { screen } });
     },
     [haptics, router, screen],
   );

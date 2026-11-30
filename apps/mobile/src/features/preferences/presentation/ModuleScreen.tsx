@@ -55,6 +55,7 @@ const PLACES: Readonly<Partial<Record<ModuleId, readonly ('workout' | 'summary' 
     machineSetting: ['workout'],
     restTimer: ['workout'],
     records: ['summary', 'history'],
+    balance: ['history'],
   };
 
 const PLACE_ICONS = {

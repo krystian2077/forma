@@ -10,6 +10,7 @@ import {
   type Program,
   type ProgramDay,
 } from '../domain/program';
+import { moveInWeek } from '../domain/week';
 import type { ArchivedPlan, Plan, PlanExercises, PlanRepository } from './ports';
 
 export interface PlanDependencies {
@@ -110,6 +111,13 @@ export class PlanStore {
     const exercise = this.deps.exercises.find(exerciseId);
     const id = this.deps.ids.next();
     return exercise ? newItem({ id, exerciseId, setType: exercise.setType }) : null;
+  }
+
+  /** Another day of the week for one training. */
+  move(place: { readonly id: string; readonly from: IsoWeekday }, to: IsoWeekday): void {
+    moveInWeek(this.plan()?.days ?? [], place, to).forEach((day) =>
+      this.deps.repository.saveDay(day),
+    );
   }
 
   restore(planId: string): void {

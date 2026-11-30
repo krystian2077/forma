@@ -1,5 +1,5 @@
 import { Host, Toggle as NativeToggle } from '@expo/ui/swift-ui';
-import { labelsHidden, tint } from '@expo/ui/swift-ui/modifiers';
+import { disabled, labelsHidden, tint } from '@expo/ui/swift-ui/modifiers';
 
 import { useHaptics } from './feedback/HapticsProvider';
 import { useTheme } from './theme/ThemeProvider';
@@ -7,11 +7,13 @@ import { useTheme } from './theme/ThemeProvider';
 interface ToggleProps {
   readonly accessibilityLabel: string;
   readonly isOn: boolean;
+  readonly isDisabled?: boolean;
   readonly onChange: (isOn: boolean) => void;
 }
 
 /** The real system switch, so touch, VoiceOver and future iOS looks come for free. */
-export function Toggle({ accessibilityLabel, isOn, onChange }: ToggleProps) {
+export function Toggle(props: ToggleProps) {
+  const { accessibilityLabel, isOn, isDisabled = false, onChange } = props;
   const { colors, scheme } = useTheme();
   const haptics = useHaptics();
   const change = (next: boolean): void => {
@@ -25,7 +27,7 @@ export function Toggle({ accessibilityLabel, isOn, onChange }: ToggleProps) {
         label={accessibilityLabel}
         isOn={isOn}
         onIsOnChange={change}
-        modifiers={[labelsHidden(), tint(colors.accent)]}
+        modifiers={[labelsHidden(), tint(colors.accent), disabled(isDisabled)]}
       />
     </Host>
   );

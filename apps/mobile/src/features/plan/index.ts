@@ -17,6 +17,7 @@ export {
   type PlanServices,
 } from './presentation/PlanContext';
 export { usePlanTexts } from './presentation/usePlanTexts';
+export { usePlanLoad } from './presentation/usePlanLoad';
 export { PlanScreen } from './presentation/PlanScreen';
 export { ItemSheet, RemoveDaySheet } from './presentation/PlanSheets';
 export { ProgramScreen } from './presentation/ProgramScreen';

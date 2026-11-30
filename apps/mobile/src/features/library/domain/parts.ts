@@ -28,6 +28,8 @@ const MUSCLES: Readonly<Record<Muscle, Part>> = {
   obliques: 'abs',
 };
 
+export const partOfMuscle = (muscle: Muscle): Part => MUSCLES[muscle];
+
 /** Null only for an own exercise without a muscle. */
 export function partOf({ primaryMuscles }: Pick<Exercise, 'primaryMuscles'>): Part | null {
   const [first] = primaryMuscles;
