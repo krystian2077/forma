@@ -17,6 +17,7 @@ const PATHS: Record<string, string> = {
   'line.3.horizontal': 'M4 7 H20 M4 12 H20 M4 17 H20',
   'slider.horizontal.3': 'M4 7 H20 M4 12 H20 M4 17 H20 M15 5 V9 M8 10 V14 M16 15 V19',
   'play.fill': 'M8 5 L19 12 L8 19 Z',
+  'line.3.horizontal.decrease': 'M4 7 H20 M7 12 H17 M10 17 H14',
   minus: 'M5 12 H19',
   plus: 'M5 12 H19 M12 5 V19',
   xmark: 'M6 6 L18 18 M18 6 L6 18',

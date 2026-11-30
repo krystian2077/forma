@@ -7,12 +7,11 @@
   "noPlan": {
     "title": "Let’s start with a plan",
     "description": "Build a plan in a minute, pick a ready one or just work out.",
-    "createPlan": "Build a plan for me",
     "browsePrograms": "Choose a ready plan",
-    "emptyWorkout": "Empty workout"
+    "own": "Build my own"
   },
   "emptyPlan": {
-    "description": "Build a plan in a minute or pick a ready one."
+    "description": "Choose a program or build your own plan."
   },
   "emptyHistory": {
     "title": "Your progress will appear here",
@@ -252,7 +251,14 @@
     "discard": "Delete workout",
     "discardTitle": "Delete this workout?",
     "discardNote": "Its sets will disappear from the phone and from the copy. This cannot be undone.",
-    "keep": "Keep"
+    "keep": "Keep",
+    "swapNamed": "Swap {{name}}",
+    "swapNote": "Machine taken? These train the same.",
+    "swapSearch": "Search the library",
+    "swapSpan": "For how long",
+    "swapToday": "Only today",
+    "swapAlways": "In the plan for good",
+    "swapDo": "Swap"
   },
   "done": "Done",
   "back": "Back",
@@ -346,7 +352,8 @@
     "neverDone": "Not done yet.",
     "progress": "Progress",
     "lastTimes": "Last times",
-    "recordsTitle": "Records"
+    "recordsTitle": "Records",
+    "mistake": "Common mistake: {{text}}"
   },
   "correction": {
     "title": "Edit workout",
@@ -377,5 +384,149 @@
     "ez_bar": "EZ bar",
     "cardio_machine": "cardio",
     "other": "other equipment"
+  },
+  "plan": {
+    "yours": "Your plan",
+    "newDay": "New workout",
+    "editDay": "Edit workout",
+    "save": "Save",
+    "name": "Name",
+    "namePlaceholder": "For example Upper",
+    "exercises": "Exercises",
+    "dragToOrder": "drag to reorder",
+    "exercise": "Exercise",
+    "fromProgram": "From a program",
+    "touchExercise": "Tap an exercise to change, replace or remove it",
+    "removeDay": "Remove workout",
+    "removeTitle": "Remove this workout from the plan?",
+    "removeNote": "It only disappears from the plan. Everything done stays in History.",
+    "noExercises": "no exercises",
+    "unknown": "Exercise outside of the library",
+    "discover": "Discover",
+    "programs": "Programs",
+    "library": "Exercises",
+    "described": "{{count}} in the library",
+    "archive": "Archived plans",
+    "archivedOn": "until {{date}}",
+    "archiveNote": "A restored plan replaces the current one, which moves here.",
+    "restore": "Restore",
+    "setsLabel": "Sets",
+    "repsLabel": "Reps",
+    "repsFrom": "Reps from",
+    "repsTo": "Reps to",
+    "rest": "Rest",
+    "time": "Time",
+    "kind": "Kind of set",
+    "weightReps": "Weight and reps",
+    "repsOnly": "Reps only",
+    "unilateral": "Left and right apart",
+    "oneSide": "one side",
+    "less": "less",
+    "more": "more",
+    "replace": "Replace",
+    "removeExercise": "Remove from workout",
+    "addToPlan": "Add to plan",
+    "addTo": "Add: {{name}}",
+    "atTheEnd": "It goes to the end of the workout. Change the order while editing.",
+    "all": "All",
+    "allPrograms": "All programs",
+    "homeFilter": "Home",
+    "home": "home",
+    "gym": "gym",
+    "day": "Day {{number}}",
+    "takeDay": "Take day",
+    "takeExercises": "Take exercises",
+    "taken": "Added",
+    "useAll": "Use the whole plan",
+    "willArchive": "The current plan is archived, history stays",
+    "trainingDays": "Training days",
+    "touchDay": "tap a day to see it",
+    "about": "about {{count}} min",
+    "minutes": "{{count}} min",
+    "seconds": "{{count}} s",
+    "days": {
+      "one": "{{count}} day",
+      "few": "{{count}} days",
+      "many": "{{count}} days"
+    },
+    "weeks": {
+      "one": "{{count}} week",
+      "few": "{{count}} weeks",
+      "many": "{{count}} weeks"
+    },
+    "plans": {
+      "one": "{{count}} program",
+      "few": "{{count}} programs",
+      "many": "{{count}} programs"
+    },
+    "level": {
+      "beginner": "beginner",
+      "intermediate": "intermediate",
+      "advanced": "advanced"
+    },
+    "goal": {
+      "strength": "strength",
+      "physique": "physique",
+      "fitness": "fitness"
+    },
+    "ownName": "My plan"
+  },
+  "library": {
+    "add": "Add",
+    "popular": "Popular",
+    "alphabet": "A–Z",
+    "orderHint": "Changes the order",
+    "search": "Search: name, muscle, equipment",
+    "clear": "Clear",
+    "found": "Found",
+    "closest": "Closest in the library",
+    "nothing": "Not in the library",
+    "nothingNote": "No problem. Add it your way and it stays in your library.",
+    "addNamed": "Add “{{name}}”",
+    "own": "Add your own exercise",
+    "ownTitle": "Own exercise",
+    "namePlaceholder": "For example Smith hip thrust",
+    "similar": "Similar in the library: {{name}}",
+    "use": "use",
+    "musclesHint": "main → helping → none",
+    "equipment": "Equipment",
+    "inPlan": "in plan",
+    "inDay": "in workout",
+    "other": "Other",
+    "part": {
+      "back": "Back",
+      "glutes": "Glutes",
+      "legs": "Legs",
+      "shoulders": "Shoulders",
+      "chest": "Chest",
+      "arms": "Arms",
+      "abs": "Abs"
+    },
+    "role": {
+      "main": "main",
+      "helping": "helping",
+      "none": "not involved"
+    }
+  },
+  "muscle": {
+    "chest": "Chest",
+    "shoulders_front": "Front delts",
+    "shoulders_side": "Side delts",
+    "shoulders_rear": "Rear delts",
+    "biceps": "Biceps",
+    "triceps": "Triceps",
+    "forearms": "Forearms",
+    "abs": "Abs",
+    "obliques": "Obliques",
+    "lats": "Lats",
+    "traps": "Traps",
+    "upper_back": "Upper back",
+    "lower_back": "Lower back",
+    "glutes": "Glutes",
+    "quads": "Quads",
+    "hamstrings": "Hamstrings",
+    "adductors": "Adductors",
+    "abductors": "Abductors",
+    "calves": "Calves"
   }
 }

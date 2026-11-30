@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   Card,
+  FormBar,
   makeStyles,
   Note,
   PrimaryButton,
@@ -20,7 +21,7 @@ import {
 import type { CorrectedExercise, Correction } from '../domain/correction';
 import { CorrectionExercise } from './CorrectionExercise';
 import { useCorrection, useCorrectionStore } from './CorrectionContext';
-import { Bar, When } from './CorrectionParts';
+import { When } from './CorrectionParts';
 import { NumberKeys } from './NumberKeys';
 import { useReveal, type Report } from './useReveal';
 
@@ -116,7 +117,14 @@ function Content({ correction }: ContentProps) {
   };
   return (
     <View style={[styles.screen, { paddingTop: top + spacing.x4 }]}>
-      <Bar onCancel={leave} onSave={save} canSave={store.canSave()} />
+      <FormBar
+        title={t('correction.title')}
+        cancel={t('workout.cancel')}
+        save={t('done')}
+        onCancel={leave}
+        onSave={save}
+        canSave={store.canSave()}
+      />
       <ScrollView
         ref={scroll}
         onLayout={onLayout}

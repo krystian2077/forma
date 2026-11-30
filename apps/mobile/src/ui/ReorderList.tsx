@@ -17,6 +17,7 @@ import { stepOf, targetOf } from './reorder';
 import { Symbol } from './Symbol';
 import { Text } from './Text';
 import { makeStyles } from './theme/makeStyles';
+import { Touchable } from './Touchable';
 
 const HANDLE_ICON = 15;
 const NONE = -1;
@@ -24,7 +25,9 @@ const NONE = -1;
 export interface ReorderItem {
   readonly id: string;
   readonly title: string;
+  readonly subtitle?: string;
   readonly control: ReactNode;
+  readonly onPress?: () => void;
 }
 
 interface ReorderLabels {
@@ -47,6 +50,33 @@ interface RowProps {
   readonly drag: Drag;
   readonly labels: ReorderLabels;
   readonly onMove: (from: number, to: number) => void;
+}
+
+function Title({ item: { title, subtitle, onPress } }: { readonly item: ReorderItem }) {
+  const styles = useStyles();
+  if (!onPress) {
+    return (
+      <Text style={styles.title} accessibilityElementsHidden>
+        {title}
+      </Text>
+    );
+  }
+  return (
+    <Touchable
+      accessibilityLabel={[title, subtitle].filter(Boolean).join(', ')}
+      scale="card"
+      onPress={onPress}
+      onLongPress={onPress}
+      style={styles.texts}
+    >
+      <Text variant="bodyRowStrong">{title}</Text>
+      {subtitle ? (
+        <Text variant="footnote" color="textSecondary">
+          {subtitle}
+        </Text>
+      ) : null}
+    </Touchable>
+  );
 }
 
 function Row({ item, index, count, drag, labels, onMove }: RowProps) {
@@ -125,9 +155,7 @@ function Row({ item, index, count, drag, labels, onMove }: RowProps) {
           <Symbol name="line.3.horizontal" size={HANDLE_ICON} color="textQuaternary" />
         </View>
       </GestureDetector>
-      <Text style={styles.title} accessibilityElementsHidden>
-        {item.title}
-      </Text>
+      <Title item={item} />
       {item.control}
     </Animated.View>
   );
@@ -179,4 +207,5 @@ const useStyles = makeStyles(({ colors }) => ({
     justifyContent: 'center',
   },
   title: { flex: 1, paddingRight: spacing.x12 },
+  texts: { flex: 1, gap: spacing.x2, paddingVertical: spacing.x6 },
 }));

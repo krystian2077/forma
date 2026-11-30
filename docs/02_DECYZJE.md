@@ -206,6 +206,21 @@ Robocze:
 - **R-53. Usunięcie treningu nie zabiera odznak** [robocza], wynika z D-35.
 - **R-54. Sprzęt bez opisu ma polską nazwę rodzaju** („masa ciała”) [robocza]: wcześniej widać było klucz „bodyweight”.
 
+### Sesja 7 — Plan i biblioteka (30.11.2026, podjęte samodzielnie w nocy, do przejrzenia)
+
+- **R-55. Jedna karta ćwiczenia**: Cwiczenie i CwiczenieBiblioteka to ten sam ekran; z biblioteki ma dodatkowo „Dodaj do planu” [robocza]. „Zamień” z makiety jest w edycji dnia i w trakcie treningu.
+- **R-56. „Góra” w pn i śr to jeden trening** w Edycji i w Dodaj do planu (docs/07); na liście planu stoi w obu dniach [robocza].
+- **R-57. Trening bez dnia tygodnia jest dozwolony** i stoi na końcu listy; trening bez ćwiczeń można mieć w planie, ale nie da się go rozpocząć [robocza].
+- **R-58. Wiersz ćwiczenia w edycji otwiera arkusz** (serie, powtórzenia, przerwa, typ, L/P, Zamień, Usuń) przy dotknięciu i przytrzymaniu [robocza]; makieta ma samo przytrzymanie, którego nikt nie odgadnie.
+- **R-59. Typ serii do wyboru: „Ciężar i powt.” i „Same powt.”**; reszta z wpisywaniem w Sesji 9 [robocza].
+- **R-60. Mięśnie wybiera się nazwą, sylwetka pokazuje wybór** [robocza]: palec nie trafi w łydkę na rysunku 84 pt, a VoiceOver nie zobaczy rysunku.
+- **R-61. Lista ćwiczeń na `FlatList`**, bez FlashList [robocza]: 163 wiersze nie uzasadniają nowej zależności. Wrócić, gdy iPhone pokaże spadki klatek.
+- **R-62. „Dobrane dla Ciebie” i „Ułóż plan dla mnie” nie są pokazane** do Sesji 10 (generator) [robocza]; „Pusty trening” też czeka. Martwych przycisków nie ma.
+- **R-63. „Z gotowego planu” w edycji dnia** dokłada ćwiczenia wybranego dnia programu [robocza].
+- **R-64. Archiwum planów**: „Przywróć” zamienia plany miejscami, więc każdą zmianę planu da się cofnąć [robocza].
+- **R-65. Edycja dnia i Własne ćwiczenie bez gestu cofania** [robocza]: przesunięcie skasowałoby wpisane zmiany bez pytania.
+- **R-66. Dzień z programu trafia na sugerowany dzień tygodnia**, a gdy zajęty, na pierwszy wolny [robocza].
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

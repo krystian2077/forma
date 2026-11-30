@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-const KINDS = [
+export const EQUIPMENT_KINDS = [
   'barbell',
   'dumbbell',
   'machine',
@@ -14,8 +14,8 @@ const KINDS = [
   'other',
 ] as const;
 
-const isKind = (text: string): text is (typeof KINDS)[number] =>
-  (KINDS as readonly string[]).includes(text);
+const isKind = (text: string): text is (typeof EQUIPMENT_KINDS)[number] =>
+  (EQUIPMENT_KINDS as readonly string[]).includes(text);
 
 /** Exercises without a description of their equipment have only its kind, which is a key. */
 export function useEquipmentName(): (equipment: string) => string {

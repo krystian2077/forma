@@ -2,14 +2,26 @@ import { radius, spacing } from '@forma/design';
 
 import { Card } from './Card';
 import { IconSquare } from './IconSquare';
+import { Symbol } from './Symbol';
 import { Text } from './Text';
 import { makeStyles } from './theme/makeStyles';
 
-export function Note({ text }: { readonly text: string }) {
+interface NoteProps {
+  readonly text: string;
+  readonly tone?: 'tip' | 'warning';
+}
+
+const WARNING = 20;
+
+export function Note({ text, tone = 'tip' }: NoteProps) {
   const styles = useStyles();
   return (
     <Card cornerRadius={radius.cardSmall} style={styles.note}>
-      <IconSquare symbol="sparkle" size={26} tone="tint" />
+      {tone === 'tip' ? (
+        <IconSquare symbol="sparkle" size={26} tone="tint" />
+      ) : (
+        <Symbol name="exclamationmark.triangle" size={WARNING} color="warning" />
+      )}
       <Text variant="footnote" color="textBody2" style={styles.text}>
         {text}
       </Text>

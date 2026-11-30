@@ -182,7 +182,7 @@ describe('correcting', () => {
     await tap('Dłużej o 5 minut');
     await tap('Krócej o 5 minut');
     expect(screen.getByText('0:52')).toBeTruthy();
-    const [picker] = screen.root?.queryAll((one) => one.type === 'DatePicker') ?? [];
+    const [picker] = screen.container.queryAll((one) => one.type === 'DatePicker');
     await act(async () => picker?.props['onDateChange'](new Date(2026, 10, 28, 9, 30)));
     await tap('Gotowe');
     expect(world.session()).toMatchObject({ local_date: '2026-11-28', duration_s: 52 * 60 });

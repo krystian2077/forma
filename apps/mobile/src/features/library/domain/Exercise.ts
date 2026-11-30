@@ -25,4 +25,6 @@ export interface Exercise {
   readonly popularity: number;
   readonly technique: Technique;
   readonly substitutes: readonly string[];
+  /** Made by the person; the library of the app has no technique for it. */
+  readonly isOwn: boolean;
 }

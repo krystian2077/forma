@@ -51,7 +51,7 @@ function ChoiceRow({ choice, onPress }: ChoiceRowProps) {
   );
 }
 
-/** A2 Wybór. "Pusty trening" joins with the library in Session 7. */
+/** A2 Wybór. A day without exercises has nothing to start. */
 export function ChooseScreen() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -65,13 +65,15 @@ export function ChooseScreen() {
   };
   return (
     <Sheet title={t('workout.choose')} closeLabel={t('close')} onClose={() => router.back()}>
-      {choices.map((choice) => (
-        <ChoiceRow
-          key={`${choice.weekday} ${choice.day.id}`}
-          choice={choice}
-          onPress={() => choose(choice)}
-        />
-      ))}
+      {choices
+        .filter(({ day }) => day.exercises.length > 0)
+        .map((choice) => (
+          <ChoiceRow
+            key={`${choice.weekday} ${choice.day.id}`}
+            choice={choice}
+            onPress={() => choose(choice)}
+          />
+        ))}
       <Text variant="footnote" color="textTertiary" align="center" style={styles.note}>
         {t('workout.emptyFields')}
       </Text>

@@ -7,12 +7,11 @@
   "noPlan": {
     "title": "Zacznijmy od planu",
     "description": "Ułóż plan w minutę, wybierz gotowy albo zrób trening od razu.",
-    "createPlan": "Ułóż plan dla mnie",
     "browsePrograms": "Wybierz gotowy plan",
-    "emptyWorkout": "Pusty trening"
+    "own": "Ułóż własny"
   },
   "emptyPlan": {
-    "description": "Ułóż plan w minutę albo wybierz gotowy."
+    "description": "Wybierz gotowy plan albo ułóż własny."
   },
   "emptyHistory": {
     "title": "Tu pojawi się Twój progres",
@@ -252,7 +251,14 @@
     "discard": "Usuń trening",
     "discardTitle": "Usunąć ten trening?",
     "discardNote": "Jego serie znikną z telefonu i z kopii. Tego nie da się cofnąć.",
-    "keep": "Zostaw"
+    "keep": "Zostaw",
+    "swapNamed": "Zamień {{name}}",
+    "swapNote": "Maszyna zajęta? Te ćwiczą to samo.",
+    "swapSearch": "Szukaj w bazie",
+    "swapSpan": "Na jak długo",
+    "swapToday": "Tylko dziś",
+    "swapAlways": "Na stałe w planie",
+    "swapDo": "Zamień"
   },
   "done": "Gotowe",
   "back": "Wstecz",
@@ -346,7 +352,8 @@
     "neverDone": "Jeszcze nie robione.",
     "progress": "Postęp",
     "lastTimes": "Ostatnie razy",
-    "recordsTitle": "Rekordy"
+    "recordsTitle": "Rekordy",
+    "mistake": "Częsty błąd: {{text}}"
   },
   "correction": {
     "title": "Popraw trening",
@@ -377,5 +384,149 @@
     "ez_bar": "gryf łamany",
     "cardio_machine": "cardio",
     "other": "inny sprzęt"
+  },
+  "plan": {
+    "yours": "Twój plan",
+    "newDay": "Nowy trening",
+    "editDay": "Edytuj trening",
+    "save": "Zapisz",
+    "name": "Nazwa",
+    "namePlaceholder": "Na przykład Góra",
+    "exercises": "Ćwiczenia",
+    "dragToOrder": "kolejność = przeciągnij",
+    "exercise": "Ćwiczenie",
+    "fromProgram": "Z gotowego planu",
+    "touchExercise": "Dotknij ćwiczenia, żeby je zmienić, zamienić albo usunąć",
+    "removeDay": "Usuń trening",
+    "removeTitle": "Usunąć ten trening z planu?",
+    "removeNote": "Zniknie tylko z planu. Wszystko, co już zrobione, zostaje w Historii.",
+    "noExercises": "bez ćwiczeń",
+    "unknown": "Ćwiczenie spoza biblioteki",
+    "discover": "Odkrywaj",
+    "programs": "Gotowe plany",
+    "library": "Ćwiczenia",
+    "described": "{{count}} w bazie",
+    "archive": "Archiwum planów",
+    "archivedOn": "do {{date}}",
+    "archiveNote": "Przywrócony plan zastąpi obecny, a obecny trafi tutaj.",
+    "restore": "Przywróć",
+    "setsLabel": "Serie",
+    "repsLabel": "Powtórzenia",
+    "repsFrom": "Powtórzenia od",
+    "repsTo": "Powtórzenia do",
+    "rest": "Przerwa",
+    "time": "Czas",
+    "kind": "Typ serii",
+    "weightReps": "Ciężar i powt.",
+    "repsOnly": "Same powt.",
+    "unilateral": "Osobno lewa i prawa",
+    "oneSide": "jedna strona",
+    "less": "mniej",
+    "more": "więcej",
+    "replace": "Zamień",
+    "removeExercise": "Usuń z treningu",
+    "addToPlan": "Dodaj do planu",
+    "addTo": "Dodaj: {{name}}",
+    "atTheEnd": "Trafi na koniec treningu. Kolejność zmienisz w edycji.",
+    "all": "Wszystkie",
+    "allPrograms": "Wszystkie plany",
+    "homeFilter": "Dom",
+    "home": "dom",
+    "gym": "siłownia",
+    "day": "Dzień {{number}}",
+    "takeDay": "Weź dzień",
+    "takeExercises": "Weź ćwiczenia",
+    "taken": "Dodano",
+    "useAll": "Użyj całego planu",
+    "willArchive": "Obecny plan trafi do archiwum, historia zostaje",
+    "trainingDays": "Dni treningowe",
+    "touchDay": "dotknij dzień, żeby zobaczyć",
+    "about": "ok. {{count}} min",
+    "minutes": "{{count}} min",
+    "seconds": "{{count}} s",
+    "days": {
+      "one": "{{count}} dzień",
+      "few": "{{count}} dni",
+      "many": "{{count}} dni"
+    },
+    "weeks": {
+      "one": "{{count}} tydzień",
+      "few": "{{count}} tygodnie",
+      "many": "{{count}} tygodni"
+    },
+    "plans": {
+      "one": "{{count}} plan",
+      "few": "{{count}} plany",
+      "many": "{{count}} planów"
+    },
+    "level": {
+      "beginner": "początkujący",
+      "intermediate": "średniozaawansowany",
+      "advanced": "zaawansowany"
+    },
+    "goal": {
+      "strength": "siła",
+      "physique": "sylwetka",
+      "fitness": "sprawność"
+    },
+    "ownName": "Mój plan"
+  },
+  "library": {
+    "add": "Dodaj",
+    "popular": "Popularne",
+    "alphabet": "A–Z",
+    "orderHint": "Zmienia kolejność",
+    "search": "Szukaj: nazwa, mięsień, sprzęt",
+    "clear": "Wyczyść",
+    "found": "Znalezione",
+    "closest": "Najbliższe w bazie",
+    "nothing": "Nie ma tego w bazie",
+    "nothingNote": "Nic się nie stało. Dodaj je po swojemu, a zostanie w Twojej bazie.",
+    "addNamed": "Dodaj „{{name}}”",
+    "own": "Dodaj własne ćwiczenie",
+    "ownTitle": "Własne ćwiczenie",
+    "namePlaceholder": "Na przykład Hip thrust na smithie",
+    "similar": "Podobne w bazie: {{name}}",
+    "use": "użyj",
+    "musclesHint": "główny → pomocniczy → brak",
+    "equipment": "Sprzęt",
+    "inPlan": "w planie",
+    "inDay": "w treningu",
+    "other": "Inne",
+    "part": {
+      "back": "Plecy",
+      "glutes": "Pośladki",
+      "legs": "Nogi",
+      "shoulders": "Barki",
+      "chest": "Klatka",
+      "arms": "Ramiona",
+      "abs": "Brzuch"
+    },
+    "role": {
+      "main": "główny",
+      "helping": "pomocniczy",
+      "none": "bez udziału"
+    }
+  },
+  "muscle": {
+    "chest": "Klatka",
+    "shoulders_front": "Przód barków",
+    "shoulders_side": "Bok barków",
+    "shoulders_rear": "Tył barków",
+    "biceps": "Biceps",
+    "triceps": "Triceps",
+    "forearms": "Przedramiona",
+    "abs": "Brzuch",
+    "obliques": "Skośne brzucha",
+    "lats": "Najszerszy grzbietu",
+    "traps": "Czworoboczny",
+    "upper_back": "Środek pleców",
+    "lower_back": "Dół pleców",
+    "glutes": "Pośladki",
+    "quads": "Czworogłowe",
+    "hamstrings": "Dwugłowe",
+    "adductors": "Przywodziciele",
+    "abductors": "Odwodziciele",
+    "calves": "Łydki"
   }
 }

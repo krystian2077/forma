@@ -1,17 +1,18 @@
 import { spacing } from '@forma/design';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { ListGroup, makeStyles, SectionHeader, Text } from '@/ui';
+import { ListGroup, makeStyles, SectionHeader, Text, Touchable } from '@/ui';
 
 import type { Overview } from '../domain/overview';
 import { useWorkoutTexts } from './useWorkoutTexts';
 
 const SHOWN_IN_PLAN = 3;
 
-/** Editing a day joins in Session 7, so the rows do not pretend to lead somewhere. */
 export function Upcoming({ upcoming }: Pick<Overview, 'upcoming'>) {
   const { t } = useTranslation();
+  const router = useRouter();
   const styles = useStyles();
   const { list, weekdayShort, weekdayLong } = useWorkoutTexts();
   return (
@@ -21,9 +22,10 @@ export function Upcoming({ upcoming }: Pick<Overview, 'upcoming'>) {
         {upcoming.map(({ day, weekday }) => {
           const { names, more } = list(day.exercises, SHOWN_IN_PLAN);
           return (
-            <View
+            <Touchable
               key={`${weekday} ${day.id}`}
-              accessible
+              scale="card"
+              onPress={() => router.push({ pathname: '/plan/day/[id]', params: { id: day.id } })}
               accessibilityLabel={`${weekdayLong(weekday)}, ${day.name}, ${names} ${more}`}
               style={styles.row}
             >
@@ -53,7 +55,7 @@ export function Upcoming({ upcoming }: Pick<Overview, 'upcoming'>) {
                   ) : null}
                 </View>
               </View>
-            </View>
+            </Touchable>
           );
         })}
       </ListGroup>
