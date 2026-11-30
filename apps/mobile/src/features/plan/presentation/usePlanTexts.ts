@@ -39,6 +39,7 @@ export function usePlanTexts() {
     days: (count: number) => t(`plan.days.${form(count)}`, { count }),
     weeks: (count: number) => t(`plan.weeks.${form(count)}`, { count }),
     plans: (count: number) => t(`plan.plans.${form(count)}`, { count }),
+    sets: (count: number) => t(`workout.sets.${form(count)}`, { count }),
     exercises: (count: number) => t(`workout.exercises.${form(count)}`, { count }),
     level: (level: Level) => t(`plan.level.${level}`),
     minutes: (count: number) => t('plan.about', { count }),

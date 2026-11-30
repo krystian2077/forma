@@ -19,7 +19,7 @@ import { MeButton } from './MeButton';
 
 const TOP_GAP = 60;
 
-/** K1 StartBezPlanu. The plan made of questions joins in Session 10. */
+/** K1 StartBezPlanu. */
 export function NoPlanScreen() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -42,11 +42,12 @@ export function NoPlanScreen() {
             title={t('noPlan.title')}
             description={t('noPlan.description')}
           >
-            <PrimaryButton
+            <PrimaryButton label={t('forMe.title')} onPress={() => router.push('/plan/for-me')} />
+            <SecondaryButton
               label={t('noPlan.browsePrograms')}
               onPress={() => router.push('/programs')}
             />
-            <SecondaryButton label={t('noPlan.own')} onPress={() => router.push('/plan/own')} />
+            <TextButton label={t('noPlan.own')} onPress={() => router.push('/plan/own')} />
             <TextButton label={t('noPlan.now')} onPress={() => router.push('/start/quick')} />
           </EmptyState>
         </Appear>

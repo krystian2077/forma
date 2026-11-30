@@ -30,10 +30,10 @@ export interface RuledProgram {
 }
 
 type Exercises = Readonly<Record<string, RuledExercise>>;
-type Part = keyof typeof PARTS;
+export type Part = keyof typeof PARTS;
 
 const QUARTERS = 4;
-const MIN_WEEKLY_SETS = 10;
+export const MIN_SETS = 10;
 const MIN_DAYS_PER_PART = 2;
 const MIN_ITEMS = 3;
 const MAX_ITEMS = 6;
@@ -62,6 +62,12 @@ const weekOf = ({ days, days_per_week: count }: RuledProgram): RuledDay[] =>
   Array.from({ length: count }, (_, index) => days[index % days.length]).filter(
     (day) => day !== undefined,
   );
+
+export interface Measure {
+  readonly parts: Readonly<Record<Part, { readonly sets: number; readonly days: number }>>;
+  readonly push: number;
+  readonly pull: number;
+}
 
 class Review {
   private readonly week: readonly RuledDay[];
@@ -106,33 +112,42 @@ class Review {
   }
 
   private balance(): string[] {
-    const push = this.setsOf(PUSH);
-    const pull = this.setsOf(PULL);
+    const { push, pull } = this.measure();
     // 0.8 ≤ push / pull ≤ 1.25 in whole numbers.
     return push * 5 >= pull * 4 && push * 4 <= pull * 5 ? [] : ['push_pull'];
   }
 
   private frequency(): string[] {
-    const daysWith = (part: Part) =>
-      this.week.filter(({ items }) =>
-        items.some((item) => this.of(item).primary_muscles.some((muscle) => isOf(part, muscle))),
-      ).length;
-    return PART_NAMES.filter((part) => daysWith(part) < MIN_DAYS_PER_PART).map(
+    const { parts } = this.measure();
+    return PART_NAMES.filter((part) => parts[part].days < MIN_DAYS_PER_PART).map(
       (part) => `frequency:${part}`,
     );
   }
 
   private volume(): string[] {
-    const rounded = (part: Part) => {
-      const quarters = itemsOf(this.week).reduce(
-        (sum, item) => sum + item.sets * this.weight(item, part),
-        0,
-      );
-      return Math.floor((quarters + QUARTERS / 2) / QUARTERS);
-    };
-    return PART_NAMES.filter((part) => rounded(part) < MIN_WEEKLY_SETS).map(
-      (part) => `volume:${part}`,
+    const { parts } = this.measure();
+    return PART_NAMES.filter((part) => parts[part].sets < MIN_SETS).map((part) => `volume:${part}`);
+  }
+
+  measure(): Measure {
+    const parts = Object.fromEntries(
+      PART_NAMES.map((part) => [part, { sets: this.roundedSets(part), days: this.daysWith(part) }]),
+    ) as Measure['parts'];
+    return { parts, push: this.setsOf(PUSH), pull: this.setsOf(PULL) };
+  }
+
+  private daysWith(part: Part): number {
+    return this.week.filter(({ items }) =>
+      items.some((item) => this.of(item).primary_muscles.some((muscle) => isOf(part, muscle))),
+    ).length;
+  }
+
+  private roundedSets(part: Part): number {
+    const quarters = itemsOf(this.week).reduce(
+      (sum, item) => sum + item.sets * this.weight(item, part),
+      0,
     );
+    return Math.floor((quarters + QUARTERS / 2) / QUARTERS);
   }
 
   /** One set counts once per part, through its most involved muscle. */
@@ -164,3 +179,7 @@ class Review {
 /** Codes such as `volume:chest`, sorted; an empty list means a good program. */
 export const violations = (program: RuledProgram, exercises: Exercises): string[] =>
   [...new Set(new Review(program, exercises).violations())].sort();
+
+/** The numbers behind the rules. */
+export const measureOf = (program: RuledProgram, exercises: Exercises): Measure =>
+  new Review(program, exercises).measure();

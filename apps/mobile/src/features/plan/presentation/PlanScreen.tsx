@@ -23,6 +23,7 @@ import {
   Segmented,
   Symbol,
   Text,
+  TextButton,
   Touchable,
   type SymbolName,
 } from '@/ui';
@@ -121,7 +122,6 @@ function Tile({ title, detail, symbol, onPress }: TileProps) {
   );
 }
 
-/** "Ułóż plan dla mnie" joins with the generator in Session 10. */
 function Discover() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -131,6 +131,14 @@ function Discover() {
   return (
     <View style={styles.section}>
       <SectionHeader title={t('plan.discover')} />
+      <ListGroup>
+        <ListRow
+          title={t('forMe.title')}
+          subtitle={t('forMe.short')}
+          icon={<IconSquare symbol="sparkles" size={36} />}
+          onPress={() => router.push('/plan/for-me')}
+        />
+      </ListGroup>
       <View style={styles.tiles}>
         <Tile
           title={t('plan.programs')}
@@ -180,11 +188,12 @@ function NoPlan() {
           title={t('noPlan.title')}
           description={t('emptyPlan.description')}
         >
-          <PrimaryButton
+          <PrimaryButton label={t('forMe.title')} onPress={() => router.push('/plan/for-me')} />
+          <SecondaryButton
             label={t('noPlan.browsePrograms')}
             onPress={() => router.push('/programs')}
           />
-          <SecondaryButton label={t('noPlan.own')} onPress={() => router.push('/plan/own')} />
+          <TextButton label={t('noPlan.own')} onPress={() => router.push('/plan/own')} />
         </EmptyState>
       </Appear>
     </View>

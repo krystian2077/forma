@@ -1,4 +1,5 @@
 import { contentItems } from '@/platform/db/schema/content';
+import { plans } from '@/platform/db/schema/plan';
 import { eq } from 'drizzle-orm';
 
 import { exercises, idOf, setUpPlan } from '../testing/setUpPlan';
@@ -112,5 +113,53 @@ describe('a single day of a program', () => {
     store.take(program(/Full Body/), program(/Full Body/).days[0]?.key ?? '');
     expect(store.plan()).toMatchObject({ name: 'Mój plan', days: [{ weekdays: [1] }] });
     expect(store.take(program(/Full Body/), 'nothing')).toBeNull();
+  });
+});
+
+describe('a generated plan', () => {
+  const item = (exercise: string) => ({ exercise, sets: 4, reps: [4, 6] as const, restS: 180 });
+  const days = [
+    {
+      key: 'a',
+      name: 'Góra A',
+      weekday: 1 as const,
+      items: [item('lat_pulldown'), item('bench_press')],
+    },
+    { key: 'b', name: 'Dół', weekday: 4 as const, items: [item('leg_press')] },
+  ];
+
+  it('becomes the plan, with its days, sets and rests', () => {
+    const { store, db } = setUpPlan();
+    expect(store.useGenerated('Plan dla mnie', days)).toBe(true);
+    const plan = store.plan();
+    expect(plan).toMatchObject({
+      name: 'Plan dla mnie',
+      days: [
+        { name: 'Góra A', weekdays: [1] },
+        { name: 'Dół', weekdays: [4] },
+      ],
+    });
+    expect(plan?.days[0]?.items[0]).toMatchObject({
+      exerciseId: idOf('lat_pulldown'),
+      sets: 4,
+      reps: [4, 6],
+      restS: 180,
+    });
+    expect(db.select().from(plans).all().at(-1)).toMatchObject({
+      source: 'generated',
+      program_id: null,
+      length_weeks: null,
+      status: 'active',
+    });
+  });
+
+  it('with an exercise nobody knows is not begun at all', () => {
+    const { store } = setUpPlan();
+    const before = store.plan();
+    const [first] = days;
+    const strange = first ? [{ ...first, items: [...first.items, item('levitation')] }] : [];
+    expect(store.useGenerated('x', strange)).toBe(false);
+    expect(store.useGenerated('x', [])).toBe(false);
+    expect(store.plan()).toEqual(before);
   });
 });

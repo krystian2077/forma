@@ -273,6 +273,14 @@ Robocze:
 - **R-107. Przerwa dopiero po rundzie**, długości z planu ostatniego ćwiczenia [robocza]; osobnego ustawienia „po rundzie 2:00” nie ma. Kolej ma zawsze ten, kto zrobił najmniej serii, więc nierówne liczby serii też działają.
 - **R-108. Trening zapamiętuje superserie z chwili startu** (zmiana planu ani modułu go nie rusza); bez modułu zaczyna się bez nich, a plan je zachowuje [robocza].
 
+### Sesja 10 — generator planu (30.11.2026, podjęte samodzielnie w nocy, do przejrzenia)
+
+- **R-109. Generator = szablon dni + poprawki aż do spełnienia reguł** [robocza]. Najpierw wzorce ruchu (docs/09 §6.1), potem małe zmiany (seria, ćwiczenie, zamiana), za każdym razem ta, która najbardziej zbliża do reguł gotowych planów. Ten sam wybór daje zawsze ten sam plan, bez AI i bez sieci.
+- **R-110. Nigdy więcej niż 5 serii i 6 ćwiczeń**; bez ćwiczeń zaawansowanych, na czas i cardio [robocza]. Trzy dni to zawsze całe ciało A/B/C, bo tylko tak każda partia wypada dwa razy.
+- **R-111. Gdy sprzęt nie pozwala spełnić reguł, plan i tak powstaje, a „dlaczego” mówi to wprost** [robocza]. Dotyczy tylko samego ciężaru ciała.
+- **R-112. Najwyżej dwa priorytety**; trzeci zastępuje pierwszy [robocza]. Sprzęt i ograniczenia wybiera się chipami na tym samym ekranie, po grupach („Sztangi” to też łamana), nie po 34 maszynach.
+- **R-113. „Zacznij ten plan” od razu**, dni tygodnia jak w szablonie; „Dostosuj” i „Ułóż jeszcze raz” to po prostu edycja w Planie i cofnięcie do pytań [robocza].
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).
