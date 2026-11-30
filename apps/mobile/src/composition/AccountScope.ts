@@ -49,6 +49,7 @@ import {
   ProfileStore,
   type BodyWeight,
 } from '@/features/profile';
+import type { SupplementStore } from '@/features/supplements';
 import { createSqliteReminders, ReminderStore, type Notifier } from '@/features/reminders';
 import { LocalDatabase } from '@/platform/db/LocalDatabase';
 import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
@@ -57,6 +58,7 @@ import { Arrival } from './Arrival';
 import { createHistory } from './createHistory';
 import { createPlan } from './createPlan';
 import { createProposals } from './createProposals';
+import { createSupplements, remindersOf } from './createSupplements';
 
 export interface ScopeDependencies {
   readonly session: AuthSession;
@@ -99,6 +101,7 @@ export interface AccountScope {
   readonly reminders: ReminderStore;
   readonly layouts: LayoutStore;
   readonly proposals: ProposalStore;
+  readonly supplements: SupplementStore;
   readonly sync: Synchronizer;
   /** Begins talking to the server; called after the first frame. */
   start(): void;
@@ -186,10 +189,20 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     const first = history.store.repository.workouts().at(-1)?.startedAt;
     person.ensure(deps.session.current()?.displayName ?? '', first ?? now());
   });
+  const supplements = createSupplements({ local, ids: deps.ids, clock, plan: plan.store });
+  const hasSupplements = () => settings.getFlag('modules.supplements') ?? false;
   const reminders = new ReminderStore({
+    others: () => (hasSupplements() ? remindersOf(supplements) : []),
     repository: createSqliteReminders({ local, ids: deps.ids, now }),
     notifier: deps.notifier,
     onCrash: deps.onCrash,
+  });
+  supplements.subscribe(reminders.refresh);
+  let wereOn = hasSupplements();
+  settings.subscribe(() => {
+    if (hasSupplements() === wereOn) return;
+    wereOn = !wereOn;
+    reminders.refresh();
   });
   const proposals = createProposals({
     local,
@@ -249,6 +262,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     arrival,
     reminders,
     proposals,
+    supplements,
     layouts: new LayoutStore(createSqliteLayouts({ local, userId, now })),
     sync,
     start() {

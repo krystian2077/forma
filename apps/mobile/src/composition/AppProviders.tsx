@@ -16,6 +16,7 @@ import { CardsProvider } from '@/features/cards';
 import { HistoryProvider } from '@/features/history';
 import { LibraryProvider } from '@/features/library';
 import { PlanProvider } from '@/features/plan';
+import { SupplementProvider } from '@/features/supplements';
 import { ProposalProvider } from '@/features/proposals';
 import { PersonProvider } from '@/features/profile';
 import { ReminderProvider } from '@/features/reminders';
@@ -92,11 +93,13 @@ export function AppProviders({ children }: AppProvidersProps) {
                             <PlanProvider services={scope?.plan ?? null}>
                               <ReminderProvider account={scope}>
                                 <ProposalProvider account={scope}>
-                                  <PersonProvider person={scope}>
-                                    <CardsProvider account={scope} catalog={CARDS}>
-                                      <Appearance>{children(stage)}</Appearance>
-                                    </CardsProvider>
-                                  </PersonProvider>
+                                  <SupplementProvider account={scope}>
+                                    <PersonProvider person={scope}>
+                                      <CardsProvider account={scope} catalog={CARDS}>
+                                        <Appearance>{children(stage)}</Appearance>
+                                      </CardsProvider>
+                                    </PersonProvider>
+                                  </SupplementProvider>
                                 </ProposalProvider>
                               </ReminderProvider>
                             </PlanProvider>

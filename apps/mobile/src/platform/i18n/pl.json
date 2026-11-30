@@ -2,7 +2,8 @@
   "tabs": {
     "workout": "Trening",
     "plan": "Plan",
-    "history": "Historia"
+    "history": "Historia",
+    "supplements": "Suplementy"
   },
   "noPlan": {
     "title": "Zacznijmy od planu",
@@ -653,7 +654,8 @@
       "workout": "W treningu",
       "summary": "W podsumowaniu",
       "history": "W Historii",
-      "plan": "Plan"
+      "plan": "Plan",
+      "tab": "Osobna zakładka"
     },
     "willTurnOn": "Włączy: {{names}}.",
     "willTurnOff": "Wyłączy: {{names}}.",
@@ -1013,7 +1015,8 @@
       "estimatedMax": "Szacowany maks",
       "notes": "Notatki",
       "month": "Miesiąc w skrócie",
-      "proposals": "Propozycje"
+      "proposals": "Propozycje",
+      "supplements": "Suplementy dziś"
     },
     "detail": {
       "thisWeek": "pasek dni",
@@ -1033,7 +1036,8 @@
       "estimatedMax": "siła w czasie",
       "notes": "ostatnie wpisy",
       "month": "podsumowanie miesiąca",
-      "proposals": "jedna linijka z wejściem"
+      "proposals": "jedna linijka z wejściem",
+      "supplements": "odhaczone dziś"
     },
     "category": {
       "progress": "Postępy",
@@ -1309,6 +1313,80 @@
       "one": "{{count}} propozycja do planu",
       "few": "{{count}} propozycje do planu",
       "many": "{{count}} propozycji do planu"
+    }
+  },
+  "supplements": {
+    "add": "Dodaj suplement",
+    "addShort": "Dodaj",
+    "new": "Nowy suplement",
+    "edit": "Suplement",
+    "none": "Jeszcze nic tu nie ma",
+    "noneNote": "Dodaj to, co bierzesz. Odhaczysz jednym dotknięciem, a apka policzy dni i zapas.",
+    "left": "Zostało: {{name}}",
+    "all": "Wszystko na dziś",
+    "nothingToday": "Dziś nic do wzięcia",
+    "about": "ok. {{time}}",
+    "taken": "Wzięte {{taken}} z {{all}}",
+    "takenAt": "wzięte {{time}}",
+    "take": "Wzięte: {{name}}",
+    "lastWeek": "Ostatnie 7 dni",
+    "ends": "{{name}}: skończy się około {{date}}",
+    "endsAbout": "skończy się około {{date}}",
+    "safety": "Apka nic nie zaleca: zapisuje to, co wpiszesz. Przy chorobach i lekach zapytaj lekarza.",
+    "inARow": {
+      "one": "{{count}} dzień z rzędu",
+      "few": "{{count}} dni z rzędu",
+      "many": "{{count}} dni z rzędu"
+    },
+    "servings": {
+      "one": "Została {{count}} porcja",
+      "few": "Zostały {{count}} porcje",
+      "many": "Zostało {{count}} porcji"
+    },
+    "unit": {
+      "g": "g",
+      "mg": "mg",
+      "IU": "IU",
+      "caps": "kaps."
+    },
+    "when": {
+      "morning": "Rano",
+      "pre": "Przed treningiem",
+      "lunch": "Z obiadem",
+      "post": "Po treningu",
+      "evening": "Wieczorem"
+    },
+    "days": {
+      "daily": "Codziennie",
+      "training": "Dni treningowe",
+      "weekdays": "Wybrane"
+    },
+    "row": "Dni z rzędu",
+    "month": "W tym miesiącu",
+    "of": "z {{count}}",
+    "fourWeeks": "Ostatnie 4 tygodnie",
+    "package": "Opakowanie",
+    "note": "Notatka",
+    "name": "Nazwa",
+    "dose": "Dawka",
+    "unitTitle": "Jednostka",
+    "whenTitle": "Kiedy",
+    "daysTitle": "Dni",
+    "optional": "Opcjonalnie",
+    "time": "Godzina",
+    "reminder": "Przypomnienie",
+    "reminderNote": "domyślnie wyłączone",
+    "count": "Licz porcje",
+    "countNote": "policzę, kiedy się skończy",
+    "servingsLeft": "Porcji zostało",
+    "color": "Kolor",
+    "remove": "Usuń suplement",
+    "known": {
+      "creatine": "Kreatyna",
+      "vitaminD": "Witamina D",
+      "magnesium": "Magnez",
+      "omega3": "Omega-3",
+      "protein": "Białko"
     }
   }
 }

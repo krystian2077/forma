@@ -3,10 +3,15 @@ import { TabList, TabSlot, TabTrigger, Tabs } from 'expo-router/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 
+import type { ModuleId } from '@/core/domain/ModuleId';
 import { TabBar, type TabBarItem } from '@/ui';
 
+import { useModule } from './modules';
+
 interface TabRoute {
-  readonly key: 'workout' | 'plan' | 'history';
+  readonly key: 'workout' | 'plan' | 'history' | 'supplements';
+  /** A tab that a module brings. */
+  readonly module?: ModuleId;
   readonly href: Href & string;
   readonly symbol: TabBarItem['symbol'];
 }
@@ -15,6 +20,7 @@ const ROUTES: readonly TabRoute[] = [
   { key: 'workout', href: '/', symbol: 'dumbbell.fill' },
   { key: 'plan', href: '/plan', symbol: 'list.bullet.rectangle' },
   { key: 'history', href: '/history', symbol: 'chart.xyaxis.line' },
+  { key: 'supplements', href: '/supplements', symbol: 'pills.fill', module: 'supplements' },
 ];
 
 /** expo-router/ui is experimental (ADR-0020): nothing outside this file may import it. */
@@ -22,7 +28,9 @@ export function AppTabs() {
   const { t } = useTranslation();
   const router = useRouter();
   const pathname = usePathname();
-  const items = ROUTES.map(({ key, symbol }) => ({ key, symbol, label: t(`tabs.${key}`) }));
+  const { isEnabled: hasSupplements } = useModule('supplements');
+  const shown = ROUTES.filter(({ module }) => !module || hasSupplements);
+  const items = shown.map(({ key, symbol }) => ({ key, symbol, label: t(`tabs.${key}`) }));
   const active = ROUTES.find(({ href }) => href === pathname) ?? ROUTES[0];
 
   const select = (key: string): void => {

@@ -83,6 +83,7 @@ const PLACES: Readonly<Partial<Record<ModuleId, readonly (keyof typeof PLACE_ICO
   records: ['summary', 'history'],
   balance: ['history'],
   smartPlan: ['plan'],
+  supplements: ['tab'],
   plates: ['workout'],
   supersets: ['workout'],
   estimatedMax: ['history'],
@@ -94,6 +95,7 @@ const PLACE_ICONS = {
   workout: { symbol: 'play.fill', color: settingsIconColors.start },
   summary: { symbol: 'slider.horizontal.3', color: settingsIconColors.summary },
   history: { symbol: 'chart.xyaxis.line', color: settingsIconColors.account },
+  tab: { symbol: 'pills.fill', color: settingsIconColors.modules },
   plan: { symbol: 'list.bullet.rectangle', color: settingsIconColors.modules },
 } as const;
 

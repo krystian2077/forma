@@ -90,11 +90,14 @@ describe('the questions', () => {
 
 describe('the plan that is ready', () => {
   it('shows its days, its sets and why', async () => {
+    // On a slow machine a real timer could fire before the first look.
+    jest.useFakeTimers({ doNotFake: ['performance'] });
     params(ANSWERS);
     await show(setUp(), <ReadyScreen />);
     expect(screen.getByText('Układam…')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Zacznij ten plan' })).toBeDisabled();
-    await wait();
+    await act(async () => void jest.advanceTimersByTime(1));
+    jest.useRealTimers();
     // The library of the test knows one exercise.
     expect(screen.getByText('Całe ciało A')).toBeTruthy();
     expect(screen.getAllByText('Przysiad')).toHaveLength(2);

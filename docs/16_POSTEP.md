@@ -17,7 +17,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 kod gotowy; czeka: konto Apple Developer, TestFlight, scenariusze na iPhonie, polityka prywatności |
 | 9 | Personalizacja i typy serii | 🟡 kod gotowy; czeka: scenariusze na iPhonie (5 wpisów) |
 | 10 | Inteligencja | 🟡 generator, podpowiedzi, propozycje; brak: lżejszy tydzień, postęp planu; czeka: iPhone |
-| 11 | Suplementy, przepisy, ciało, udostępnianie | ⬜ |
+| 11 | Suplementy, przepisy, ciało, udostępnianie | 🟡 suplementy gotowe; brak: przepisy, zdjęcia i pomiary, udostępnianie planu |
 | 12 | iOS natywnie | ⬜ |
 | 13 | Wpis głosem | ⬜ |
 | 14 | Apple Watch | ⬜ |
@@ -35,7 +35,6 @@ _(wpisuj tutaj, z datą)_
 | wysoki | Brak konta Apple Developer, więc brak development buildu (konto Expo jest) | komendy w docs/00 §8 |
 | niski | Kontrast poniżej 4,5:1. Biały na akcencie: niebieski 3,84, różowy 3,11, fioletowy 3,15, czerwony 3,41. Indygo jako tekst: 4,15 na czarnym, 3,73 na grafitowym. Jasny motyw: wszystkie poza indygo | kolory zostają (D-21); test w `packages/design` pilnuje listy, przegląd w Sesji 15 |
 | niski | Jasny motyw: przycisk drugorzędny (`fill1`) prawie zlewa się z tłem (wartości z docs/03) | Sesja 15 |
-| niski | Pasek z 4 zakładkami ma ok. 353 pt, więc na telefonie 375 pt zostaje 11 pt z każdej strony, a przy większym tekście może się nie zmieścić | przed Sesją 11 |
 | niski | Kolor ikon SF i poświaty przycisku zmienia się skokowo, nie przez 250 ms (docs/10 #11) | ocenić na iPhonie |
 | wysoki | Wymiana kodu i revoke w Apple sprawdzone tylko na fałszywym Apple | po założeniu konta Apple Developer, przed TestFlight |
 | wysoki | Brak stagingu, więc kopie, Sentry i TLS od Let's Encrypt nie działały jeszcze na prawdziwym serwerze | `backend/README.md`, gdy będzie konto Hetzner |
@@ -57,6 +56,12 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 30.11.2026 — Sesja 11, część 1: suplementy
+**Zrobione:** moduł Suplementy (domyślnie wyłączony): czwarta zakładka, odhaczanie, dni z rzędu, ostatnie 7 dni, szczegóły z 4 tygodniami, formularz, zapas w opakowaniu, przypomnienia o porze, karta na Głównej. Wyłączony moduł: nie ma zakładki ani przypomnień, dane zostają. Pasek zakładek mieści cztery nazwy także na iPhonie SE z dużym tekstem. Przy okazji ustabilizowany jeden test generatora, który zależał od szybkości komputera.
+**Nie powstało:** przypomnienie o kończącym się opakowaniu (R-123); przepisy, zdjęcia sylwetki, udostępnianie.
+**Sprawdź na iPhonie:** Ustawienia → Moduły → Suplementy → Włącz; dodaj kreatynę z „Licz porcje” i przypomnieniem za 2 minuty; odhacz i cofnij; zablokuj telefon i poczekaj na przypomnienie; wyłącz moduł (zakładka znika, przypomnienie nie przychodzi). Nowy build EAS niepotrzebny.
+**Do zrozumienia:** moduł nie wie nic o przypomnieniach, a `ReminderStore` nic o suplementach. Łączy je `composition`: daje magazynowi funkcję `others()`, czyli „co jeszcze ma dzwonić”. Dlaczego tak: iOS trzyma jedną wspólną listę powiadomień i podmieniamy ją w całości, więc musi ją układać jedno miejsce; dwa magazyny kasowałyby sobie nawzajem wpisy.
 
 ### 30.11.2026 — Sesja 10, część 3: moduł Inteligentny plan
 **Zrobione:** Plan → Propozycje: progresja, zastój (zamiana na zamiennik), częsta zamiana na stałe, przegląd co 6 tygodni; przyjęcie z „Cofnij” przez 10 s, „Później”, sekcja w Planie (włączenie sekcji włącza moduł), cel w „Następnym treningu”. Moduł domyślnie wyłączony.

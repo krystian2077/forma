@@ -2,7 +2,8 @@
   "tabs": {
     "workout": "Workout",
     "plan": "Plan",
-    "history": "History"
+    "history": "History",
+    "supplements": "Supplements"
   },
   "noPlan": {
     "title": "Let’s start with a plan",
@@ -653,7 +654,8 @@
       "workout": "In a workout",
       "summary": "In the summary",
       "history": "In History",
-      "plan": "Plan"
+      "plan": "Plan",
+      "tab": "A tab of its own"
     },
     "willTurnOn": "Turns on: {{names}}.",
     "willTurnOff": "Turns off: {{names}}.",
@@ -1013,7 +1015,8 @@
       "estimatedMax": "Estimated max",
       "notes": "Notes",
       "month": "The month in brief",
-      "proposals": "Proposals"
+      "proposals": "Proposals",
+      "supplements": "Supplements today"
     },
     "detail": {
       "thisWeek": "bar of days",
@@ -1033,7 +1036,8 @@
       "estimatedMax": "strength over time",
       "notes": "the latest ones",
       "month": "summary of a month",
-      "proposals": "one line with a way in"
+      "proposals": "one line with a way in",
+      "supplements": "ticked off today"
     },
     "category": {
       "progress": "Progress",
@@ -1309,6 +1313,80 @@
       "one": "{{count}} proposal to the plan",
       "few": "{{count}} proposals to the plan",
       "many": "{{count}} proposals to the plan"
+    }
+  },
+  "supplements": {
+    "add": "Add a supplement",
+    "addShort": "Add",
+    "new": "New supplement",
+    "edit": "Supplement",
+    "none": "Nothing here yet",
+    "noneNote": "Add what you take. One touch ticks it off, and the app counts the days and what is left.",
+    "left": "Left: {{name}}",
+    "all": "Everything for today",
+    "nothingToday": "Nothing to take today",
+    "about": "about {{time}}",
+    "taken": "Taken {{taken}} of {{all}}",
+    "takenAt": "taken {{time}}",
+    "take": "Taken: {{name}}",
+    "lastWeek": "The last 7 days",
+    "ends": "{{name}}: ends about {{date}}",
+    "endsAbout": "ends about {{date}}",
+    "safety": "The app recommends nothing: it keeps what you write. With illnesses and medicines ask a doctor.",
+    "inARow": {
+      "one": "{{count}} day in a row",
+      "few": "{{count}} days in a row",
+      "many": "{{count}} days in a row"
+    },
+    "servings": {
+      "one": "{{count}} serving left",
+      "few": "{{count}} servings left",
+      "many": "{{count}} servings left"
+    },
+    "unit": {
+      "g": "g",
+      "mg": "mg",
+      "IU": "IU",
+      "caps": "caps"
+    },
+    "when": {
+      "morning": "In the morning",
+      "pre": "Before the workout",
+      "lunch": "With lunch",
+      "post": "After the workout",
+      "evening": "In the evening"
+    },
+    "days": {
+      "daily": "Daily",
+      "training": "Training days",
+      "weekdays": "Chosen"
+    },
+    "row": "Days in a row",
+    "month": "This month",
+    "of": "of {{count}}",
+    "fourWeeks": "The last 4 weeks",
+    "package": "Package",
+    "note": "Note",
+    "name": "Name",
+    "dose": "Dose",
+    "unitTitle": "Unit",
+    "whenTitle": "When",
+    "daysTitle": "Days",
+    "optional": "Optional",
+    "time": "Time",
+    "reminder": "Reminder",
+    "reminderNote": "off unless you want it",
+    "count": "Count servings",
+    "countNote": "tells when it ends",
+    "servingsLeft": "Servings left",
+    "color": "Color",
+    "remove": "Remove the supplement",
+    "known": {
+      "creatine": "Creatine",
+      "vitaminD": "Vitamin D",
+      "magnesium": "Magnesium",
+      "omega3": "Omega-3",
+      "protein": "Protein"
     }
   }
 }

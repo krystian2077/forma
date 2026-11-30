@@ -20,6 +20,8 @@ export interface TextProps extends Omit<NativeTextProps, 'style'> {
   readonly color?: TextColor;
   readonly align?: TextStyle['textAlign'];
   readonly isUppercase?: boolean;
+  /** A color of a thing, for example of a supplement, instead of one of the theme. */
+  readonly tint?: string;
   readonly style?: TextStyle;
 }
 
@@ -55,12 +57,13 @@ export function Text({
 
 interface ResolvedTextProps extends Omit<NativeTextProps, 'style'> {
   readonly color: TextColor;
+  readonly tint?: string;
   readonly style: TextStyle;
 }
 
-function PlainText({ color, style, ...rest }: ResolvedTextProps) {
+function PlainText({ color, tint, style, ...rest }: ResolvedTextProps) {
   const { colors } = useTheme();
-  return <NativeText {...rest} style={[style, { color: colors[color] }]} />;
+  return <NativeText {...rest} style={[style, { color: tint ?? colors[color] }]} />;
 }
 
 function AccentText({ color, style, ...rest }: ResolvedTextProps) {

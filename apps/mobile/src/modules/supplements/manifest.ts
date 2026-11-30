@@ -1,4 +1,5 @@
 import type { ModuleManifest } from '../contract/ModuleManifest';
+import { supplementsCard } from './supplementsCard';
 
 export const supplements: ModuleManifest = {
   id: 'supplements',
@@ -6,6 +7,7 @@ export const supplements: ModuleManifest = {
   section: 'body',
   isOnByDefault: false,
   presets: ['all'],
-  stage: 'stage2',
+  stage: 'mvp',
+  cards: [supplementsCard],
   permissions: ['notifications'],
 };

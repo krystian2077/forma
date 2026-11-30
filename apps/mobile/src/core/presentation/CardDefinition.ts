@@ -25,6 +25,7 @@ export const CARD_TYPES = [
   'notes',
   'month',
   'proposals',
+  'supplements',
 ] as const;
 
 export type CardType = (typeof CARD_TYPES)[number];
