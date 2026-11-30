@@ -21,6 +21,8 @@ export interface Exercise {
   readonly secondaryMuscles: readonly Muscle[];
   readonly setType: 'weight_reps' | 'reps_only' | 'bodyweight' | 'time' | 'cardio';
   readonly isUnilateral: boolean;
+  readonly isCompound: boolean;
+  readonly level: 'beginner' | 'intermediate' | 'advanced';
   /** From 0 to 100; decides between equally good matches. */
   readonly popularity: number;
   readonly technique: Technique;

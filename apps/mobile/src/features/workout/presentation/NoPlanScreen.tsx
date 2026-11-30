@@ -5,13 +5,21 @@ import { View } from 'react-native';
 import { useToday } from '@/composition/useToday';
 import { formatLongDate } from '@/platform/format/format';
 import { useIsOffline } from '@/platform/network/useIsOffline';
-import { Appear, EmptyState, OfflinePill, PrimaryButton, ScreenTab, SecondaryButton } from '@/ui';
+import {
+  Appear,
+  EmptyState,
+  OfflinePill,
+  PrimaryButton,
+  ScreenTab,
+  SecondaryButton,
+  TextButton,
+} from '@/ui';
 
 import { MeButton } from './MeButton';
 
 const TOP_GAP = 60;
 
-/** K1 StartBezPlanu. The plan made of questions and the empty workout join later (docs/02). */
+/** K1 StartBezPlanu. The plan made of questions joins in Session 10. */
 export function NoPlanScreen() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -38,10 +46,8 @@ export function NoPlanScreen() {
               label={t('noPlan.browsePrograms')}
               onPress={() => router.push('/programs')}
             />
-            <SecondaryButton
-              label={t('noPlan.own')}
-              onPress={() => router.push({ pathname: '/plan/day/[id]', params: { id: 'new' } })}
-            />
+            <SecondaryButton label={t('noPlan.own')} onPress={() => router.push('/plan/own')} />
+            <TextButton label={t('noPlan.now')} onPress={() => router.push('/start/quick')} />
           </EmptyState>
         </Appear>
       </View>

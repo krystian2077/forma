@@ -8,7 +8,8 @@
     "title": "Let’s start with a plan",
     "description": "Build a plan in a minute, pick a ready one or just work out.",
     "browsePrograms": "Choose a ready plan",
-    "own": "Build my own"
+    "own": "Build my own",
+    "now": "Start right away"
   },
   "emptyPlan": {
     "description": "Choose a program or build your own plan."
@@ -258,7 +259,8 @@
     "swapSpan": "For how long",
     "swapToday": "Only today",
     "swapAlways": "In the plan for good",
-    "swapDo": "Swap"
+    "swapDo": "Swap",
+    "addExercise": "Add exercise"
   },
   "done": "Done",
   "back": "Back",
@@ -299,7 +301,10 @@
       "many": "The strongest “{{name}}” in {{count}} weeks."
     },
     "ready": "{{name}}: {{sets}} × {{reps}} in every set — you can raise the weight next time.",
-    "firstNote": "From the next time on you will see a comparison with the previous workout here. Today is your starting point."
+    "firstNote": "From the next time on you will see a comparison with the previous workout here. Today is your starting point.",
+    "keepTitle": "Keep it as a day of the plan?",
+    "keepNote": "Next time it waits in the Plan. Asked only here.",
+    "keep": "Save to the plan"
   },
   "badges": {
     "first": "First badge",
@@ -817,5 +822,81 @@
   "csv": {
     "columns": "Date,Workout,Exercise,Set,Side,Warm-up,kg,Reps",
     "yes": "yes"
+  },
+  "onboarding": {
+    "step": "Step {{step}} of {{all}}",
+    "loading": "Getting your data…",
+    "next": "Next",
+    "nameTitle": "Hello!\nWhat is your name?",
+    "nameLead": "The name comes from your Apple account. Change it if you like.",
+    "nameLeadUnknown": "You can leave it empty.",
+    "colorTitle": "Choose a color",
+    "colorLead": "The whole app changes at once.",
+    "colorNote": "Change it whenever you like in Settings.",
+    "startTitle": "How do you want to start?",
+    "startLead": "You can change everything later in the Plan tab.",
+    "later": "Let me look around first",
+    "way": {
+      "own": {
+        "title": "I will enter my plan",
+        "detail": "Paste it from your notes or type it in."
+      },
+      "program": {
+        "title": "I will choose a program",
+        "detail": "Full Body, Upper/Lower, Push/Pull/Legs and more. You can change it."
+      },
+      "now": {
+        "title": "I will start right away",
+        "detail": "A workout for now, the plan can wait."
+      }
+    }
+  },
+  "ownPlan": {
+    "title": "Your plan",
+    "paste": "Paste text",
+    "pasteDetail": "Fastest: from notes or a chat",
+    "byHand": "Type it in",
+    "byHandDetail": "Day by day",
+    "note": "One day is enough. Add the rest whenever you like."
+  },
+  "paste": {
+    "title": "Paste a plan",
+    "lead": "Days, exercises, sets and weights are recognized.",
+    "example": "Pn – góra\nlat pulldown 3x10 45kg\nwiosłowanie hantlem 3x12\n\nWt – nogi\nrdl 3x8 50",
+    "found": "Recognized",
+    "from": "recognized from “{{text}}”",
+    "which": "which exercise is it?",
+    "new": "new, it joins your library",
+    "other": "Other",
+    "noName": "Workout",
+    "add": "Add to the plan ({{days}})",
+    "addNothing": "Add to the plan"
+  },
+  "quick": {
+    "title": "What do you train today?",
+    "lead": "A short workout for now. Swap any exercise.",
+    "focus": {
+      "full": "Whole body",
+      "legs": "Glutes and legs",
+      "upper": "Upper body",
+      "back": "Back",
+      "push": "Chest and shoulders",
+      "arms": "Arms and abs"
+    },
+    "where": "Where",
+    "place": {
+      "gym": "Gym",
+      "home": "Home, dumbbells",
+      "none": "No equipment"
+    },
+    "howLong": "How long",
+    "noLimit": "No limit",
+    "show": "Show the workout",
+    "byMyself": "I will choose exercises myself",
+    "free": "Workout",
+    "nothingYet": "Add the first exercise.",
+    "swap": "Swap",
+    "start": "Start the workout",
+    "note": "Enter weights with the first set. The plan does not change."
   }
 }

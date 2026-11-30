@@ -232,6 +232,15 @@ Robocze:
 - **R-73. Wyszukiwarka ustawień jest w miejscu pola**, bez osobnego ekranu [robocza]; przełączniki działają w wynikach.
 - **TODO(krystian):** adres do kontaktu, polityka prywatności i regulamin. Do tego czasu wierszy nie ma w Koncie ani w Pomocy (App Store ich wymaga).
 
+### Sesja 8 — pierwsze uruchomienie (30.11.2026, podjęte samodzielnie w nocy, do przejrzenia)
+
+- **R-74. Kolejność kroków: imię → kolor → jak zacząć** [robocza]; docs/05 ma kolor na końcu. Dzięki temu ostatni wybór prowadzi prosto do prawdziwych ekranów (gotowe plany, wklejanie, trening), a każda droga zostaje potem dostępna z Planu i z ekranu bez planu. Wzrost, waga i cel czekają w Ja.
+- **R-75. Kto ma plan albo trening, nie widzi pytań**, na żadnym telefonie; odpowiedź z jednego telefonu liczy się na drugim [robocza]. Bez sieci apka nie czeka i wpuszcza od razu.
+- **R-76. Wklejanie: co pewne, wchodzi samo; co niepewne, ma podpowiedź najbliższego i „Inne”; czego nie ma, powstaje jako własne ćwiczenie** bez mięśni [robocza]. Linia bez liczb liczy się tylko wtedy, gdy na pewno jest ćwiczeniem. Ciężar trafia do notatki pozycji planu.
+- **R-77. Trening bez planu** ma po 3 serie na ćwiczenie. W każdym treningu można dodać ćwiczenie („…” → Dodaj ćwiczenie), plan się nie zmienia [robocza].
+- **R-78. „Zapisz w planie” jest w podsumowaniu każdego treningu spoza planu** i otwiera edycję dnia z tym, co zrobiono [robocza]. Poza podsumowaniem nic o to nie pyta.
+- **R-79. „Dopasuj do siebie” i „Kiedy trenujesz?” (OnbPlanPodglad, OnbPlanDni) nie powstały** [robocza]: plan gotowy od razu ma sugerowane dni, a każdy dzień edytuje się w Planie. Dopasowanie na żywo należy do generatora (Sesja 10).
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

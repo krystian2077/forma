@@ -180,10 +180,7 @@ function NoPlan() {
             label={t('noPlan.browsePrograms')}
             onPress={() => router.push('/programs')}
           />
-          <SecondaryButton
-            label={t('noPlan.own')}
-            onPress={() => router.push({ pathname: '/plan/day/[id]', params: { id: 'new' } })}
-          />
+          <SecondaryButton label={t('noPlan.own')} onPress={() => router.push('/plan/own')} />
         </EmptyState>
       </Appear>
     </View>

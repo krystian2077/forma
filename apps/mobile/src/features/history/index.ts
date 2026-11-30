@@ -1,5 +1,6 @@
 export { badgeShelf, type ShelfBadge } from './domain/badgeShelf';
 export { award } from './application/award';
+export type { HistoryRepository } from './application/ports';
 export type { HistoryStore } from './application/HistoryStore';
 export { exportCsv } from './application/exportCsv';
 export { RecordKeeper } from './application/RecordKeeper';

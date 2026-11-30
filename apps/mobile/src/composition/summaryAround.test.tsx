@@ -17,6 +17,8 @@ jest.mock('react-native/Libraries/Renderer/shims/ReactFabric', () => ({
 
 const isThere = (text: string | RegExp) => screen.queryAllByText(text, hidden).length > 0;
 
+const onKeep = jest.fn();
+
 describe('customizing the summary', () => {
   const titles = () =>
     screen
@@ -144,12 +146,12 @@ describe('leaving the summary', () => {
     const id = world.store.view()?.id ?? '';
     world.store.finish();
     const onDone = jest.fn();
-    await show(world, <SummaryScreen id={id} onDone={onDone} />);
+    await show(world, <SummaryScreen id={id} onDone={onDone} onKeep={onKeep} />);
     expect(onDone).not.toHaveBeenCalled();
     await tap('Gotowe');
     expect(onDone).toHaveBeenCalledTimes(1);
     await screen.unmount();
-    await show(world, <SummaryScreen id="gone" onDone={onDone} />);
+    await show(world, <SummaryScreen id="gone" onDone={onDone} onKeep={onKeep} />);
     expect(onDone).toHaveBeenCalledTimes(2);
   });
 });

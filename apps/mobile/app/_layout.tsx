@@ -23,5 +23,5 @@ export default function RootLayout() {
 
   // With a font error the app still starts, in the system font.
   if (!isReady) return null;
-  return <AppProviders>{(isSignedIn) => <AppNavigator isSignedIn={isSignedIn} />}</AppProviders>;
+  return <AppProviders>{(stage) => <AppNavigator stage={stage} />}</AppProviders>;
 }

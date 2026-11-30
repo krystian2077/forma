@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import type { Stage } from './Arrival';
 import { sheetOptions, shortSheetOptions, useTheme } from '@/ui';
 
 const SHEETS = [
@@ -8,6 +9,7 @@ const SHEETS = [
   'workout/swap',
   'workout/technique',
   'workout/machine',
+  'workout/add',
   'history/add-exercise',
   'plan/item',
   'plan/add',
@@ -22,6 +24,7 @@ const SHORT_SHEETS = [
   'workout/discard',
   'history/remove',
   'plan/remove',
+  'plan/own',
   'settings/preset',
   'settings/reset',
 ];
@@ -33,6 +36,9 @@ const PUSHED = [
   'programs',
   'programs/[id]',
   'plan/archive',
+  'plan/paste',
+  'start/quick',
+  'start/workout',
   'me',
   'settings',
   'settings/training',
@@ -48,7 +54,12 @@ const PUSHED = [
 const FORMS = ['plan/day/[id]', 'library/own'];
 
 /** Which screens exist for whom. */
-export function AppNavigator({ isSignedIn }: { readonly isSignedIn: boolean }) {
+interface AppNavigatorProps {
+  readonly stage: Stage | 'signedOut';
+}
+
+export function AppNavigator({ stage }: AppNavigatorProps) {
+  const isInside = stage === 'app';
   const theme = useTheme();
   const { colors, scheme } = theme;
   return (
@@ -56,7 +67,7 @@ export function AppNavigator({ isSignedIn }: { readonly isSignedIn: boolean }) {
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
         {/* Known before the first frame, so a signed-in person never sees the welcome screen. */}
-        <Stack.Protected guard={isSignedIn}>
+        <Stack.Protected guard={isInside}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="workout/session" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="workout/customize" options={{ presentation: 'fullScreenModal' }} />
@@ -74,11 +85,19 @@ export function AppNavigator({ isSignedIn }: { readonly isSignedIn: boolean }) {
             <Stack.Screen key={name} name={name} options={shortSheetOptions(theme)} />
           ))}
         </Stack.Protected>
-        <Stack.Protected guard={!isSignedIn}>
+        <Stack.Protected guard={stage === 'loading'}>
+          <Stack.Screen name="(auth)/loading" options={{ animation: 'fade' }} />
+        </Stack.Protected>
+        <Stack.Protected guard={stage === 'onboarding'}>
+          <Stack.Screen name="onboarding/name" options={{ animation: 'fade' }} />
+          <Stack.Screen name="onboarding/color" />
+          <Stack.Screen name="onboarding/start" />
+        </Stack.Protected>
+        <Stack.Protected guard={stage === 'signedOut'}>
           <Stack.Screen name="(auth)/welcome" options={{ animation: 'fade' }} />
         </Stack.Protected>
         {/* Any screen left outside the gates becomes the first one once the tabs are gone. */}
-        <Stack.Protected guard={__DEV__ && isSignedIn}>
+        <Stack.Protected guard={__DEV__ && isInside}>
           <Stack.Screen name="(dev)/gallery" />
           <Stack.Screen name="(dev)/gallery-sheet" options={sheetOptions(theme)} />
         </Stack.Protected>

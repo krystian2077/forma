@@ -34,6 +34,8 @@ const askedNow = rememberAsked('now');
 const weeks = Number(rememberAsked('weeks') ?? 0);
 const hasPlan = rememberAsked('plan') !== 'no';
 const motion = rememberAsked('motion');
+// ?start asks somebody new the first questions.
+const isNew = rememberAsked('start') !== null;
 const offset = askedNow ? new Date(askedNow).getTime() - Date.now() : 0;
 const clock = { now: () => new Date(Date.now() + offset) };
 
@@ -90,7 +92,7 @@ export function createApp(): App {
       onCrash: (error) => console.error(error),
     });
     scope.settings.set('motion.animations', motion === 'full' ? 'full' : 'none');
-    if (database.isNew) seedProfile(scope.local);
+    if (database.isNew) seedProfile(scope.local, isNew ? 'name' : 'done');
     if (database.isNew && hasPlan) seedPlan(scope.local);
     if (database.isNew && weeks > 0) seedHistory(scope.local, clock.now(), weeks);
     // For looking into what the screens show.

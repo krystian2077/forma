@@ -14,7 +14,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 5 | Trening (rdzeń) | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
 | 6 | Podsumowanie i Historia | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpisy) |
 | 7 | Plan i biblioteka | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
-| 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 część 1: Ja, Ustawienia, Moduły, Konto |
+| 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 części 1–2: Ja, Ustawienia, Konto, pierwsze uruchomienie |
 | 9 | Personalizacja i typy serii | ⬜ |
 | 10 | Inteligencja | ⬜ |
 | 11 | Suplementy, przepisy, ciało, udostępnianie | ⬜ |
@@ -57,6 +57,22 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 30.11.2026 — Sesja 8, część 2: pierwsze uruchomienie
+**Zrobione:** imię, kolor i trzy drogi na start; wklejanie planu z rozpoznawaniem dni, ćwiczeń, serii i ciężarów; „Zacznę od razu” (generator treningu na teraz: partia, miejsce, czas, zamiana ćwiczeń); pusty trening; dodawanie ćwiczenia w trakcie; „Zapisz w planie” po treningu spoza planu.
+
+**Sprawdzone:** ok. 330 nowych testów, w tym parser (38 zapisów ćwiczenia, 22 nagłówki dnia, plan z makiety, 500 losowych tekstów) i generator we wszystkich 72 kombinacjach na prawdziwej bazie; 47 mutacji (7 przeżyło, po testach zostały dwie nieistotne); router prawdziwy; E2E: nowe konto dostaje pytania, odpowiedź z jednego telefonu liczy się na drugim. Cała droga obejrzana w podglądzie (`?reset&plan=no&start`).
+**Nie sprawdzone:** cokolwiek na iPhonie, w tym pierwsze logowanie prawdziwym kontem Apple.
+
+**Scenariusz na iPhonie (świeże konto albo po „Usuń konto”):**
+1. Zaloguj się: chwila „Pobieram Twoje dane…”, potem imię → kolor → „Jak chcesz zacząć?”.
+2. „Wpiszę swój plan” → Wklej tekst → wklej własny plan z notatek.
+3. Drugie konto: „Zacznę od razu” → Pośladki i nogi → zamień jedno ćwiczenie → zrób 2 serie → Zakończ → „Zapisz w planie”.
+4. Na koncie z planem po ponownym zalogowaniu pytań nie ma.
+
+**Do zrozumienia:**
+- **Zapadka.** `Arrival` raz wpuszcza do środka i przestaje obserwować, więc reszta apki nic za to nie płaci i nikt nie wróci do pytań.
+- **Parser osobno od dopasowania.** Parser zna tylko tekst, biblioteka tylko nazwy; łączy je mała funkcja, którą testuje się bez ekranu.
 
 ### 30.11.2026 — Sesja 8, część 1: Ja, Ustawienia, Moduły, Konto
 **Zrobione:** Ja (imię, wzrost, cel, waga z wykresem, sumy), Ustawienia z wyszukiwarką i synonimami, Trening, Wygląd (8 kolorów na żywo, motyw, tło), Wibracje i ruch, Moduły z zestawami i stronami modułów, Konto (stan kopii, ponowne logowanie, eksport CSV, wylogowanie, usunięcie konta), Pomoc, „Przywróć prosty układ”.

@@ -16,7 +16,14 @@ export function WorkoutRoute() {
   if (running !== null && running !== last) setLast(running);
   const isFinished = last !== null && repository.workout(last) !== null;
   return isFinished ? (
-    <SummaryScreen id={last} onDone={() => router.dismissTo('/')} />
+    <SummaryScreen
+      id={last}
+      onDone={() => router.dismissTo('/')}
+      onKeep={() => {
+        router.dismissTo('/');
+        router.push({ pathname: '/plan/day/[id]', params: { id: 'new', session: last } });
+      }}
+    />
   ) : (
     <WorkoutScreen />
   );

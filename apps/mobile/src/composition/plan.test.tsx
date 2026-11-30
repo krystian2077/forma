@@ -69,7 +69,7 @@ describe('the Plan tab', () => {
     await tap('Wybierz gotowy plan');
     expect(router.push).toHaveBeenCalledWith('/programs');
     await tap('Ułóż własny');
-    expect(router.push).toHaveBeenCalledWith({ pathname: '/plan/day/[id]', params: { id: 'new' } });
+    expect(router.push).toHaveBeenCalledWith('/plan/own');
   });
 
   it('lists the days of the week and opens them', async () => {
@@ -133,6 +133,24 @@ describe('editing a day', () => {
     expect(plan.store.plan()?.days[1]).toMatchObject({
       name: 'Nogi',
       items: [{ exerciseId: 'pulldown' }],
+    });
+  });
+
+  it('a new one may begin with what was just trained', async () => {
+    const world = setUp(ITEMS);
+    world.store.startWith('Na szybko', ['pulldown', exerciseId]);
+    world.save('40', '10');
+    world.save('40', '10');
+    const id = world.session()?.id ?? '';
+    world.store.finish();
+    params({ id: 'new', session: id });
+    const { plan } = await show(world, <DayScreen />);
+    await tap('piątek');
+    await tap('Zapisz');
+    expect(plan.store.plan()?.days[1]).toMatchObject({
+      name: 'Na szybko',
+      weekdays: [5],
+      items: [{ exerciseId: 'pulldown', sets: 2, reps: [8, 12] }],
     });
   });
 

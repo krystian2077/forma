@@ -2,6 +2,12 @@ import type { Exercise } from '../Exercise';
 import { compact, normalize } from './normalize';
 import { isWithin, overlap, trigrams } from './similarity';
 
+export type Match =
+  | { readonly kind: 'sure'; readonly exercise: Exercise }
+  /** The likeliest first. */
+  | { readonly kind: 'unsure'; readonly candidates: readonly Exercise[] }
+  | { readonly kind: 'unknown' };
+
 interface Term {
   readonly text: string;
   readonly words: readonly string[];
@@ -96,7 +102,7 @@ function scoreEntry(query: Term, terms: readonly Term[], near: Near): number {
 export class ExerciseSearch {
   private readonly entries: readonly Entry[];
 
-  constructor(exercises: readonly Exercise[]) {
+  constructor(private readonly exercises: readonly Exercise[]) {
     this.entries = exercises.map((exercise) => ({
       exercise,
       terms: [exercise.namePl, exercise.nameEn, ...exercise.aliases].map(toTerm),
@@ -109,8 +115,28 @@ export class ExerciseSearch {
     return this.entries.some(({ terms }) => scoreLiterals(query, terms) > 0);
   }
 
+  /** In the order of the library. */
+  readonly all = (): readonly Exercise[] => this.exercises;
+
+  /** Which exercise somebody means by a name written elsewhere. */
+  match(text: string): Match {
+    const [first, second] = this.scored(text);
+    if (!first) return { kind: 'unknown' };
+    const isAlone = !second || second.score < ALL_WORDS;
+    if (first.score >= EXACT || (first.score >= ALL_WORDS && isAlone))
+      return { kind: 'sure', exercise: first.exercise };
+    return {
+      kind: 'unsure',
+      candidates: [first, ...(second ? [second] : [])].map(({ exercise }) => exercise),
+    };
+  }
+
   /** The best first. An empty query lists everything, the most popular first. */
   find(text: string): readonly Exercise[] {
+    return this.scored(text).map(({ exercise }) => exercise);
+  }
+
+  private scored(text: string) {
     const query = toTerm(text);
     const near = createMemory();
     const scored = this.entries.map(({ exercise, terms }) => ({
@@ -124,7 +150,6 @@ export class ExerciseSearch {
           b.score - a.score ||
           b.exercise.popularity - a.exercise.popularity ||
           (a.exercise.key < b.exercise.key ? -1 : 1),
-      )
-      .map(({ exercise }) => exercise);
+      );
   }
 }

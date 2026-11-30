@@ -100,6 +100,18 @@ export class PlanStore {
     return true;
   }
 
+  /** At the end of the plan; without one they begin it. */
+  addDays(days: readonly Omit<PlanDay, 'id'>[]): void {
+    days.forEach((day) => this.deps.repository.saveDay({ ...day, id: this.deps.ids.next() }));
+  }
+
+  /** An item as it is made by default; null for an exercise nobody knows. */
+  newItem(exerciseId: string): PlanDay['items'][number] | null {
+    const exercise = this.deps.exercises.find(exerciseId);
+    const id = this.deps.ids.next();
+    return exercise ? newItem({ id, exerciseId, setType: exercise.setType }) : null;
+  }
+
   restore(planId: string): void {
     this.deps.repository.restore(planId);
   }

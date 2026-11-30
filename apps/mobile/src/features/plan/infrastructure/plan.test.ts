@@ -129,6 +129,25 @@ describe('editing a day', () => {
     expect(store.plan()?.days).toHaveLength(1);
   });
 
+  it('a draft is never a day, but is made of the same things', () => {
+    const { editor, alive } = setUpPlan();
+    const of = (key: string, sets: number) => ({
+      exerciseId: idOf(key),
+      sets,
+      reps: [5, 8] as const,
+    });
+    editor.openDraft('Na szybko', [of('lat_pulldown', 4), of('nothing', 2), of('leg_press', 2)]);
+    expect(editor.view()).toMatchObject({
+      name: 'Na szybko',
+      items: [
+        { exerciseId: idOf('lat_pulldown'), sets: 4, reps: [5, 8] },
+        { exerciseId: idOf('leg_press'), sets: 2 },
+      ],
+    });
+    editor.close();
+    expect(alive.days()).toEqual([]);
+  });
+
   it('tells its screen about every change', () => {
     const { addDay, editor } = setUpPlan();
     const id = addDay('Góra');

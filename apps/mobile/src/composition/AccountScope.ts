@@ -48,6 +48,7 @@ import {
 import { LocalDatabase } from '@/platform/db/LocalDatabase';
 import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
 
+import { Arrival } from './Arrival';
 import { createHistory } from './createHistory';
 import { createPlan } from './createPlan';
 
@@ -87,6 +88,7 @@ export interface AccountScope {
   readonly person: ProfileStore;
   readonly bodyWeight: BodyWeight;
   readonly remover: AccountRemover;
+  readonly arrival: Arrival;
   readonly sync: Synchronizer;
   /** Begins talking to the server; called after the first frame. */
   start(): void;
@@ -164,6 +166,15 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     const first = history.store.repository.workouts().at(-1)?.startedAt;
     person.ensure(deps.session.current()?.displayName ?? '', first ?? now());
   });
+  const arrival = new Arrival({
+    isEmpty: () =>
+      (plan.store.plan()?.days.length ?? 0) === 0 &&
+      workout.view() === null &&
+      history.store.repository.workouts().length === 0,
+    onboardingStep: () => person.view()?.onboardingStep ?? null,
+    isPulling: () => sync.current().last === null || sync.current().isRunning,
+    sources: [person, sync, plan.store, history.store.changes, workout],
+  });
   // A workout that another phone started.
   local.subscribe((tables) => {
     if (tables.has('sessions') && !workout.view()) workout.reload();
@@ -178,6 +189,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     history.stop();
     settings.close();
     workout.close();
+    arrival.close();
     stopWatching?.();
   };
 
@@ -199,6 +211,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     person,
     bodyWeight: createSqliteBodyWeight({ local, ids: deps.ids, now }),
     remover: createApiAccountRemover(api),
+    arrival,
     sync,
     start() {
       if (stopWatching) return;

@@ -1,5 +1,4 @@
 import { createId, type Id } from '@/core/domain/Id';
-import { LocalDate } from '@/core/domain/LocalDate';
 
 import { nextStep, press, type CellKey, type Key } from '../domain/setDraft';
 import { isSameSlot, type Slot } from '../domain/setGrid';
@@ -20,6 +19,7 @@ import {
   type ExerciseState,
 } from './exerciseState';
 import { LastValues, loadRunning, ProgressKeeper } from './progress';
+import { append, begin, type StartResult } from './begin';
 import type { PrimaryResult, SavedEvent, Undo, WorkoutDependencies } from './workoutContract';
 import {
   createView,
@@ -58,21 +58,19 @@ export class WorkoutStore {
     return () => void this.savedListeners.delete(listener);
   };
 
-  start(planDayId: string): 'Started' | 'AlreadyActive' | 'NothingToDo' {
-    if (this.running) return 'AlreadyActive';
-    const { repository, clock } = this.deps;
-    const blueprint = repository.blueprint(planDayId);
-    if (!blueprint) return 'NothingToDo';
-    const startedAt = clock.now();
-    repository.start({
-      id: this.newId(),
-      date: LocalDate.fromInstant(startedAt),
-      startedAt,
-      blueprint,
-      exerciseIds: blueprint.exercises.map(() => this.newId()),
-    });
+  start = (planDayId: string): StartResult =>
+    this.begin((repository) => repository.blueprint(planDayId));
+
+  /** A workout that is in no plan. */
+  startWith = (name: string, exerciseIds: readonly string[]): StartResult =>
+    this.begin((repository) => repository.freeBlueprint(name, exerciseIds));
+
+  /** One more exercise, and it is the one to do now. */
+  append(exerciseId: string): boolean {
+    if (!this.running || !append(this.deps, this.running.workout.id, exerciseId)) return false;
     this.reload();
-    return 'Started';
+    this.go(this.running.states.length - 1);
+    return true;
   }
 
   /** Reads the workout again, for example after a change from another phone. */
@@ -211,6 +209,12 @@ export class WorkoutStore {
     this.end('discarded', this.deps.clock.now());
   }
 
+  private begin(read: Parameters<typeof begin>[1]): StartResult {
+    const result = this.running ? 'AlreadyActive' : begin(this.deps, read);
+    if (result === 'Started') this.reload();
+    return result;
+  }
+
   private save(state: ExerciseState): PrimaryResult {
     const { clock, repository } = this.deps;
     const set = setToSave(state, { at: clock.now(), newId: () => this.newId() });
@@ -287,11 +291,7 @@ export class WorkoutStore {
   private createView(): WorkoutView | null {
     if (!this.running) return null;
     const canUndo = this.undoable?.index === this.running.index;
-    return createView(this.running, {
-      canUndo,
-      last: (id) => this.last.of(id),
-      before: this.cached,
-    });
+    return createView(this.running, { canUndo, last: this.last.of, before: this.cached });
   }
 
   private newId<Entity extends string>(): Id<Entity> {
