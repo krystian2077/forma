@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useModules } from '@/composition/modules';
 import { useSetting } from '@/features/settings';
 import {
   EditBar,
@@ -28,16 +29,18 @@ export function SectionsScreen() {
   const styles = useStyles();
   const { top, bottom } = useSafeAreaInsets();
   const layouts = useLayouts();
+  const modules = useModules();
   const catalog = useCatalog('plan');
   const cards = useCards('plan');
   const [view, setView] = useSetting('plan.view');
   const on = cards.map(({ definition }) => definition);
   const all = [...on, ...catalog.filter((one) => !on.includes(one))];
   const isFull = on.length >= MOST_CARDS;
-  const toggle = ({ type, sizes }: CardDefinition) =>
-    on.some((one) => one.type === type)
-      ? layouts.remove('plan', type)
-      : layouts.add('plan', type, sizes[0]);
+  const toggle = ({ type, sizes, module }: CardDefinition) => {
+    if (on.some((one) => one.type === type)) return layouts.remove('plan', type);
+    if (module) modules.setOn(module, true);
+    layouts.add('plan', type, sizes[0]);
+  };
   const move = useCallback(
     (from: number, to: number) => {
       const [held, onto] = [cards[from], cards[Math.min(to, cards.length - 1)]];
@@ -72,6 +75,9 @@ export function SectionsScreen() {
           items={all.map((one) => ({
             id: one.type,
             title: t(`cards.name.${one.type}`),
+            subtitle: one.module
+              ? t('cards.ofModule', { name: t(`modules.${one.module}.name`) })
+              : '',
             control: (
               <Toggle
                 accessibilityLabel={t(`cards.name.${one.type}`)}

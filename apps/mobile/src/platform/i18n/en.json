@@ -652,7 +652,8 @@
     "place": {
       "workout": "In a workout",
       "summary": "In the summary",
-      "history": "In History"
+      "history": "In History",
+      "plan": "Plan"
     },
     "willTurnOn": "Turns on: {{names}}.",
     "willTurnOff": "Turns off: {{names}}.",
@@ -1011,7 +1012,8 @@
       "balance": "Week balance",
       "estimatedMax": "Estimated max",
       "notes": "Notes",
-      "month": "The month in brief"
+      "month": "The month in brief",
+      "proposals": "Proposals"
     },
     "detail": {
       "thisWeek": "bar of days",
@@ -1030,7 +1032,8 @@
       "balance": "sets of each part",
       "estimatedMax": "strength over time",
       "notes": "the latest ones",
-      "month": "summary of a month"
+      "month": "summary of a month",
+      "proposals": "one line with a way in"
     },
     "category": {
       "progress": "Progress",
@@ -1102,7 +1105,9 @@
     "lastTime": "last",
     "today": "today",
     "tomorrow": "tomorrow",
-    "hours": "{{hours}} h {{minutes}} min"
+    "hours": "{{hours}} h {{minutes}} min",
+    "goal": "goal {{kg}} kg",
+    "ofModule": "from the module {{name}}"
   },
   "pin": {
     "times": {
@@ -1264,5 +1269,46 @@
     "shift": "Move",
     "leave": "Leave",
     "dropped": "No place left this week for: {{names}}."
+  },
+  "proposals": {
+    "title": "Proposals to the plan",
+    "lead": "Only here. Nothing changes without your consent, and every change can be undone.",
+    "accept": "Accept",
+    "later": "Later",
+    "replace": "Replace",
+    "leave": "Leave",
+    "add": "Add",
+    "notNow": "Not now",
+    "undo": "Undo",
+    "none": "Nothing to propose",
+    "noneNote": "Proposals appear here after workouts.",
+    "module": "The module Smart plan · can be turned off in Modules",
+    "progression": {
+      "title": "{{name}}: time for {{kg}} kg",
+      "detail": "{{sets}} × {{reps}} in every set the last time. Next time {{kg}} kg, the range from the start."
+    },
+    "plateau": {
+      "title": "{{name}} has stood still for 3 weeks",
+      "detail": "No better weight or repetitions. A change may help: {{other}}."
+    },
+    "swap": {
+      "title": "{{name}} → {{other}}",
+      "detail": "You replaced this exercise three times in the last month. Replace it for good?"
+    },
+    "review": {
+      "title": "A review of 6 weeks",
+      "detail": "{{part}}: {{sets}} sets a week, and growth begins at 10. Add {{add}} to “{{name}}” ({{day}})?"
+    },
+    "done": {
+      "progression": "{{name}}: the goal for the next time is kept",
+      "plateau": "{{name}}: replaced in the plan",
+      "swap": "{{name}}: replaced in the plan",
+      "review": "{{name}}: sets added"
+    },
+    "count": {
+      "one": "{{count}} proposal to the plan",
+      "few": "{{count}} proposals to the plan",
+      "many": "{{count}} proposals to the plan"
+    }
   }
 }

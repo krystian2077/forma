@@ -16,7 +16,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 7 | Plan i biblioteka | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 kod gotowy; czeka: konto Apple Developer, TestFlight, scenariusze na iPhonie, polityka prywatności |
 | 9 | Personalizacja i typy serii | 🟡 kod gotowy; czeka: scenariusze na iPhonie (5 wpisów) |
-| 10 | Inteligencja | 🟡 części 1–2: generator planu, podpowiedzi |
+| 10 | Inteligencja | 🟡 generator, podpowiedzi, propozycje; brak: lżejszy tydzień, postęp planu; czeka: iPhone |
 | 11 | Suplementy, przepisy, ciało, udostępnianie | ⬜ |
 | 12 | iOS natywnie | ⬜ |
 | 13 | Wpis głosem | ⬜ |
@@ -57,6 +57,18 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 30.11.2026 — Sesja 10, część 3: moduł Inteligentny plan
+**Zrobione:** Plan → Propozycje: progresja, zastój (zamiana na zamiennik), częsta zamiana na stałe, przegląd co 6 tygodni; przyjęcie z „Cofnij” przez 10 s, „Później”, sekcja w Planie (włączenie sekcji włącza moduł), cel w „Następnym treningu”. Moduł domyślnie wyłączony.
+
+**Sprawdzone:** ok. 45 nowych testów, w tym symulacja 12 tygodni kogoś, kto idzie do przodu (ani jednej propozycji zmiany), i kogoś, kto stoi; 26 mutacji (7 przeżyło, 5 domknięte testami), podgląd.
+**Nie sprawdzone:** iPhone; czas liczenia przy kilkuletniej historii.
+
+**Nie powstało z zakresu Sesji 10:** lżejszy tydzień, postęp planu, zmiana zakresu przy zastoju, „Dopasuj do siebie” na gotowym planie (R-120).
+
+**Scenariusz na iPhonie:** Moduły → Inteligentny plan; zrób ćwiczenie 3 × 12 → Plan → „1 propozycja do planu” → Przyjmij → Cofnij.
+
+**Do zrozumienia:** reguły są czystą funkcją faktów (`proposalsFrom`). Skąd fakty pochodzą, wie tylko `createProposals`, więc 12 tygodni symuluje się w teście bez bazy i bez zegara.
 
 ### 30.11.2026 — Sesja 10, część 2: podpowiedzi
 **Zrobione:** powrót po przerwie (lżejsze „Jak ostatnio”, arkusz wyboru), opuszczony dzień (Przesuń/Zostaw, tylko w tym tygodniu), mały wykres przy ćwiczeniu; trzy przełączniki w Ustawienia → Trening → Podpowiedzi.

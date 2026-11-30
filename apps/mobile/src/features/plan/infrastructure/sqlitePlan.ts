@@ -79,7 +79,9 @@ class SqlitePlan implements PlanRepository {
 
   current(): Plan | null {
     const row = this.activePlans()[0];
-    return row ? { id: row.id, name: row.name, days: this.daysOf(row.id).map(this.toDay) } : null;
+    if (!row) return null;
+    const { id, name, created_at: createdAt } = row;
+    return { id, name, createdAt, days: this.daysOf(id).map(this.toDay) };
   }
 
   day(id: string): PlanDay | null {

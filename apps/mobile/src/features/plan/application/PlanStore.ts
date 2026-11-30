@@ -3,7 +3,7 @@ import type { IdGenerator } from '@/core/application/IdGenerator';
 import { LocalDate, type IsoWeekday } from '@/core/domain/LocalDate';
 
 import type { GeneratedDay } from '../domain/planRequest';
-import { addItem, newItem, replaced, type PlanDay } from '../domain/planDay';
+import { addItem, changeItem, newItem, replaced, type PlanDay } from '../domain/planDay';
 import {
   freeWeekday,
   toPlanItem,
@@ -57,6 +57,17 @@ export class PlanStore {
   has(exerciseId: string): boolean {
     const days = this.plan()?.days ?? [];
     return days.some(({ items }) => items.some((item) => item.exerciseId === exerciseId));
+  }
+
+  item(itemId: string): PlanDay['items'][number] | null {
+    const { day } = this.deps.repository.item(itemId) ?? {};
+    return day?.items.find(({ id }) => id === itemId) ?? null;
+  }
+
+  /** One exercise of the plan, wherever it is. */
+  changeItem(itemId: string, change: Partial<PlanDay['items'][number]>): void {
+    const found = this.deps.repository.item(itemId);
+    if (found) this.deps.repository.saveDay(changeItem(found.day, itemId, change));
   }
 
   /** At the end of the day, with the sets and repetitions one chose. */

@@ -1,4 +1,5 @@
 import type { ModuleManifest } from '../contract/ModuleManifest';
+import { proposalsCard } from './proposalsCard';
 
 export const smartPlan: ModuleManifest = {
   id: 'smartPlan',
@@ -6,5 +7,6 @@ export const smartPlan: ModuleManifest = {
   section: 'progress',
   isOnByDefault: false,
   presets: ['gym', 'all'],
-  stage: 'stage2',
+  stage: 'mvp',
+  cards: [proposalsCard],
 };

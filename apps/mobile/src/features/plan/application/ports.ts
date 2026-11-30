@@ -6,6 +6,8 @@ import type { Program } from '../domain/program';
 export interface Plan {
   readonly id: string;
   readonly name: string;
+  /** When it was begun, in milliseconds. */
+  readonly createdAt: number;
   readonly days: readonly PlanDay[];
 }
 

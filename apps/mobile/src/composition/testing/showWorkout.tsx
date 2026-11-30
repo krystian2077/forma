@@ -11,6 +11,7 @@ import { createExerciseNotes, LibraryProvider, type Exercise } from '@/features/
 import { CardsProvider, createSqliteLayouts, LayoutStore } from '@/features/cards';
 import { HistoryProvider } from '@/features/history';
 import { PlanProvider } from '@/features/plan';
+import { ProposalProvider } from '@/features/proposals';
 import { createSqliteReminders, ReminderProvider, ReminderStore } from '@/features/reminders';
 import { AccountProvider } from '@/features/account';
 import {
@@ -37,6 +38,7 @@ import { HapticsProvider } from '@/ui';
 import { createHistory } from '../createHistory';
 import { Appearance } from '../Appearance';
 import { createPlan } from '../createPlan';
+import { createProposals } from '../createProposals';
 import type { AccountScope } from '../AccountScope';
 import { AccountScopeProvider } from '../AccountScopeContext';
 import type { ActiveAccount } from '../ActiveAccount';
@@ -178,6 +180,15 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     ids: { next: () => `planned-${(added += 1)}` },
     clock: container.clock,
   });
+  const proposals = createProposals({
+    local: world.local,
+    ids: { next: () => `proposal-${(added += 1)}` },
+    clock: container.clock,
+    plan: plan.store,
+    history: history.store.repository,
+    catalog: library.exercises,
+  });
+  history.store.changes.subscribe(proposals.refresh);
   const person = new ProfileStore(createSqliteProfile(world.local, USER));
   const bodyWeight = createSqliteBodyWeight({
     local: world.local,
@@ -213,18 +224,20 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
                   <CorrectionProvider store={correction}>
                     <PlanProvider services={plan}>
                       <ReminderProvider account={{ reminders }}>
-                        <PersonProvider person={{ person, bodyWeight }}>
-                          <AccountProvider enter={account.enter}>
-                            <AccountScopeProvider
-                              active={account.active as unknown as ActiveAccount}
-                              scope={account.scope as unknown as AccountScope}
-                            >
-                              <CardsProvider account={{ layouts }} catalog={CARDS}>
-                                <Appearance>{page}</Appearance>
-                              </CardsProvider>
-                            </AccountScopeProvider>
-                          </AccountProvider>
-                        </PersonProvider>
+                        <ProposalProvider account={{ proposals }}>
+                          <PersonProvider person={{ person, bodyWeight }}>
+                            <AccountProvider enter={account.enter}>
+                              <AccountScopeProvider
+                                active={account.active as unknown as ActiveAccount}
+                                scope={account.scope as unknown as AccountScope}
+                              >
+                                <CardsProvider account={{ layouts }} catalog={CARDS}>
+                                  <Appearance>{page}</Appearance>
+                                </CardsProvider>
+                              </AccountScopeProvider>
+                            </AccountProvider>
+                          </PersonProvider>
+                        </ProposalProvider>
                       </ReminderProvider>
                     </PlanProvider>
                   </CorrectionProvider>
@@ -253,6 +266,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     reminders,
     notifier,
     layouts,
+    proposals,
   };
 }
 

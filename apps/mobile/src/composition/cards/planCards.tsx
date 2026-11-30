@@ -8,9 +8,11 @@ import type { CardDefinition, CardSummary } from '@/core/presentation/CardDefini
 import { kilograms, useHistory, useHistoryVersion } from '@/features/history';
 import { loadOf, levelOf, musclesOf, PartBars, type PartLoad } from '@/features/library';
 import { minutesOf, usePlan, usePlanExercises, usePlanLoad, usePlanTexts } from '@/features/plan';
+import { useGoal } from '@/features/proposals';
 import { useOverview } from '@/features/workout';
 import { BodyMap, Card, makeStyles, Symbol, Text, Touchable } from '@/ui';
 
+import { useModule } from '../modules';
 import { useToday } from '../useToday';
 
 const SHOWN = 3;
@@ -61,6 +63,8 @@ function LastTime({ exerciseId }: { readonly exerciseId: string }) {
   const version = useHistoryVersion();
   const name = usePlanExercises().find(exerciseId)?.name ?? '–';
   const last = version >= 0 ? records.of(exerciseId).points.at(-1) : undefined;
+  const accepted = useGoal(exerciseId);
+  const goal = useModule('smartPlan').isEnabled ? accepted : null;
   const reps = `${last?.reps}`;
   const text =
     last && last.grams > 0 ? `${kilograms(last.grams)}${NBSP}kg${NBSP}×${NBSP}${reps}` : reps;
@@ -69,7 +73,11 @@ function LastTime({ exerciseId }: { readonly exerciseId: string }) {
       <Text variant="subhead" style={styles.name}>
         {name}
       </Text>
-      {last ? (
+      {goal !== null ? (
+        <Text variant="callout" color="accent">
+          {t('cards.goal', { kg: kilograms(goal) })}
+        </Text>
+      ) : last ? (
         <Text variant="callout" color="textSecondary">
           {t('cards.lastTime')} <Text variant="calloutStrong">{text}</Text>
         </Text>
