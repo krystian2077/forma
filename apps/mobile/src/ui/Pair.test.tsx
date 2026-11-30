@@ -16,9 +16,9 @@ const show = async (fontScale: number) => {
 };
 
 it.each([
-  [1, 'row'],
-  [1.3, 'row'],
-  [1.6, 'column'],
+  [1, 'row' as const],
+  [1.3, 'row' as const],
+  [1.6, 'column' as const],
 ])('with text ×%s the parts make a %s', async (fontScale, direction) => {
   expect(await show(fontScale)).toHaveStyle({ flexDirection: direction });
 });
