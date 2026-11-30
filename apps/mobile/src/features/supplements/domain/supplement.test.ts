@@ -113,6 +113,7 @@ describe('the end of a package', () => {
     [24, [], '2026-12-23'],
     [1, [0], '2026-12-01'],
     [0, [], '2026-11-30'],
+    [0, [0], '2026-11-30'],
   ])('%s left, taken %j: %s', (left, ago, expected) => {
     expect(endOf(supplement({ left }), day(...ago))?.toString() ?? null).toBe(expected);
   });
@@ -169,6 +170,8 @@ it.each([
   ['Witamina B12', 'B12'],
   ['Omega-3', 'O3'],
   ['B', 'B'],
+  ['💊 Kreatyna', '💊K'],
+  ['💊', '💊'],
   [' ', ''],
 ])('%s is %s', (name, abbr) => {
   expect(abbrOf(name)).toBe(abbr);

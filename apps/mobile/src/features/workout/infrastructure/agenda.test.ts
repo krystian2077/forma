@@ -1,3 +1,5 @@
+import { plans } from '@/platform/db/schema/plan';
+
 import { MINUTE, setUp, started } from '../testing/setUpWorkout';
 import { createAgenda } from './agenda';
 
@@ -36,6 +38,12 @@ describe('the agenda', () => {
     const { agenda, local } = setUpAgenda();
     local.remove('plan_days', 'day');
     expect(agenda.get().days).toEqual([]);
+  });
+
+  it('knows since when the plan is used', () => {
+    const world = setUp();
+    world.db.update(plans).set({ start_date: '2026-11-25' }).run();
+    expect(setUpAgenda(world).agenda.get().days[0]?.since).toBe('2026-11-25');
   });
 
   it('follows names that arrive with the content', () => {

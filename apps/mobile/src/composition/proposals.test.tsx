@@ -217,6 +217,16 @@ describe('where they are', () => {
     expect(screen.queryByRole('button', { name: /propozycj/ })).toBeNull();
   });
 
+  it('come also with time alone', async () => {
+    const shown = await show(ready(), <ProposalsScreen />, ON);
+    const before = shown.proposals.open();
+    expect(shown.proposals.open()).toBe(before);
+    await tap('Później');
+    expect(shown.proposals.open()).toHaveLength(0);
+    now += 8 * DAY;
+    expect(shown.proposals.open()).toHaveLength(1);
+  });
+
   it('nothing changes by itself', async () => {
     const world = still();
     const before = JSON.stringify(world.repository.plannedDays());

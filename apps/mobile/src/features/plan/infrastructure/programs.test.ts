@@ -59,6 +59,8 @@ describe('ready-made plans', () => {
 
     advance(1000);
     store.restore(store.archived()[0]?.id ?? '');
+    // From today on: nobody missed what was planned while it lay in the archive.
+    expect(alive.plans()[0]).toMatchObject({ start_date: '2026-11-30' });
     expect(store.plan()).toMatchObject({ name: 'Mój plan', days: [{ name: 'Moja góra' }] });
     expect(store.archived().map(({ name }) => name)).toEqual(['Full Body A/B']);
     expect(alive.plans()[0]).toMatchObject({ status: 'active', archived_at: null });

@@ -106,7 +106,7 @@ export function createSqliteSupplements({ local, ids, now }: Dependencies): Supp
     },
     remove: (id) => local.remove('supplements', id),
     take(id, date) {
-      if (logs(id, date).length > 0) return;
+      if (logs(id, date).some(({ skipped }) => !skipped)) return;
       local.save('supplement_logs', ids.next(), {
         created_at: now(),
         supplement_id: id,

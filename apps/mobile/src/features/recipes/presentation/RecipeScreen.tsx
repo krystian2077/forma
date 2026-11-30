@@ -83,7 +83,9 @@ function Content({ recipe }: { readonly recipe: Recipe }) {
   const styles = useStyles();
   const { about, quantity } = useRecipeTexts();
   const { id, title, ingredients, steps, servings } = recipe;
-  const [count, setCount] = useState(servings);
+  // Until somebody changes it, the number of the recipe, also after it was corrected.
+  const [chosen, setCount] = useState<number | null>(null);
+  const count = chosen ?? servings;
   const cook = () =>
     router.push({ pathname: '/recipes/cook', params: { id, servings: String(count) } });
   return (

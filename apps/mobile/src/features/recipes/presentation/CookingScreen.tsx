@@ -51,8 +51,8 @@ function ForStep({ recipe, step, servings }: ForStepProps) {
       <Text variant="footnoteStrong" color="textTertiary" isUppercase>
         {t('recipes.forStep')}
       </Text>
-      {needed.map((ingredient) => (
-        <Text key={ingredient.name} variant="bodyRow" color="textSecondary">
+      {needed.map((ingredient, index) => (
+        <Text key={index} variant="bodyRow" color="textSecondary">
           {[ingredient.name, quantity(ingredient, recipe.servings, servings)]
             .filter(Boolean)
             .join(' · ')}

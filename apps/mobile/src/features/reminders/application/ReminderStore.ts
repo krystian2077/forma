@@ -92,8 +92,9 @@ export class ReminderStore {
   }
 
   private schedule(): void {
+    if (this.isClosed) return;
     const others = this.deps.others?.() ?? [];
-    if (!this.isClosed) this.queue(triggersOf([...this.all(), ...others]));
+    this.queue(triggersOf([...this.all(), ...others]));
   }
 
   /** One after another: two replacements at the same time would leave both. */

@@ -34,6 +34,8 @@ export interface Facts {
   /** "Only today", more than once. */
   readonly swaps: readonly {
     readonly from: string;
+    /** The place in the plan where it happened most often. */
+    readonly itemId: string | null;
     readonly to: { readonly id: string; readonly name: string };
     readonly times: number;
   }[];
@@ -131,12 +133,15 @@ function plateau({ sessions, ready, substitute, ...item }: Planned): Proposal[] 
 
 const TIMES = 3;
 
-function swap(item: Planned, { swaps, items }: Facts): Proposal[] {
-  const found = swaps.find(({ from, times }) => from === item.exerciseId && times >= TIMES);
-  if (!found || items.some(({ exerciseId }) => exerciseId === found.to.id)) return [];
-  const { itemId, exerciseId, name } = item;
-  const key = `swap:${exerciseId}:${found.to.id}`;
-  return [{ kind: 'swap', key, itemId, exerciseId, name, to: found.to }];
+function swap(
+  { from, itemId, to, times }: Facts['swaps'][number],
+  items: readonly Planned[],
+): Proposal[] {
+  const places = items.filter(({ exerciseId }) => exerciseId === from);
+  const item = places.find((one) => one.itemId === itemId) ?? places[0];
+  if (!item || times < TIMES || items.some(({ exerciseId }) => exerciseId === to.id)) return [];
+  const key = `swap:${from}:${to.id}`;
+  return [{ kind: 'swap', key, itemId: item.itemId, exerciseId: from, name: item.name, to }];
 }
 
 const BLOCK_DAYS = 42;
@@ -173,7 +178,7 @@ export function proposalsFrom(facts: Facts): readonly Proposal[] {
   const items = firstOfEach(facts.items);
   return [
     ...items.flatMap(progression),
-    ...items.flatMap((item) => swap(item, facts)),
+    ...facts.swaps.flatMap((one) => swap(one, facts.items)),
     ...items.flatMap(plateau),
     ...review(facts),
   ];

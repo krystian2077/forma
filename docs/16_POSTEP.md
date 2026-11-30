@@ -57,6 +57,12 @@ _(wpisuj tutaj, z datą)_
 
 ## Wpisy
 
+### 30.11.2026 — Przegląd kodu z nocy i test na żywym serwerze
+**Zrobione:** niezależny przegląd nowego kodu (sesje 9–11) i poprawki: przesunięcie tygodnia przeciekało na następny tydzień i na nowy plan; nowy plan pytał o „opuszczone” dni sprzed swojego powstania; propozycja zamiany zmieniała nie ten dzień, gdy ćwiczenie jest w dwóch; przepis po zmianie porcji pokazywał złe ilości; licznik rund stał, gdy jedno ćwiczenie superserii pominięto; minutnik czytał „1,5 godziny” jako 5 godzin; doba nie zmieniała się o północy przy otwartej apce; propozycje nie pojawiały się z samym upływem czasu. Nowy E2E: suplementy i przepisy na dwóch telefonach i żywym serwerze.
+**Znane, zostawione:** odhaczenie i cofnięcie suplementu przy zerowym zapasie daje jedną porcję; generator przy 45 minutach potrafi ułożyć trening na ok. 65–72 min (reguły objętości wygrywają z czasem, do decyzji); lżejsze ciężary po przerwie trwają jeden trening, a docs/09 §6.5 mówi o jednym na każdy dzień (R-114).
+**Sprawdź na iPhonie:** Plan → zmień plan w środku tygodnia: Główna nie pyta o opuszczony dzień.
+**Do zrozumienia:** te błędy nie wyszły w mutacjach, bo mutacje sprawdzają, czy testy pilnują napisanego kodu, a nie czy kod przewiduje sytuację, o której nikt nie pomyślał. Do tego potrzebny jest ktoś, kto czyta kod bez założeń autora.
+
 ### 30.11.2026 — Sesja 11, część 2: przepisy
 **Zrobione:** moduł Moje przepisy (domyślnie wyłączony): lista z wyszukiwarką i kategoriami, polecany po treningu, szczegóły z przeliczaniem porcji i odhaczaniem, tryb gotowania z minutnikami i składnikami do kroku, formularz z wklejaniem całego przepisu. Wspólne pola formularzy przeniesione do `ui/FormParts`. Bez nowych zależności.
 **Nie powstało:** zdjęcia przepisów (R-127).
