@@ -26,10 +26,10 @@ it('writes every set, the oldest workout first', () => {
   expect(text.startsWith('\ufeff')).toBe(true);
   expect(linesOf(text)).toEqual([
     'Data;Trening;Ćwiczenie;Seria;Strona;Rozgrzewka;kg;Powt.',
-    '2026-11-02;Góra;name of split;1;L;;20;10',
-    '2026-11-02;Góra;name of split;1;P;;22;9',
-    '2026-11-04;Góra;name of row;1;;;42,5;10',
-    '2026-11-04;Góra;name of pull;1;;;;8',
+    '2026-11-02;Góra;name of split;1;L;;20;10;;',
+    '2026-11-02;Góra;name of split;1;P;;22;9;;',
+    '2026-11-04;Góra;name of row;1;;;42,5;10;;',
+    '2026-11-04;Góra;name of pull;1;;;;8;;',
   ]);
 });
 
@@ -47,6 +47,27 @@ it.each([
     exercisesOf: (id: string) => repository.exercisesOf(id),
   };
   expect(linesOf(exportCsv(renamed, LABELS))[1]).toContain(expected);
+});
+
+it('tells added weight, a band, time and distance apart', () => {
+  const { repository, addWorkout } = setUpHistory();
+  addWorkout('a', { date: '2026-11-02', sets: { row: [[40, 10]] } });
+  const set = { place: 'p', side: 'both', isWarmup: false };
+  const sets = [
+    { ...set, grams: 10_000, reps: 8, load: 'added' },
+    { ...set, grams: 10_000, reps: 8, load: 'band' },
+    { ...set, grams: null, reps: 0, seconds: 1200, meters: 2600 },
+  ];
+  const strange = {
+    workouts: () => repository.workouts(),
+    exercisesOf: () => [{ name: 'x', sets }],
+  };
+  const text = exportCsv(strange as unknown as Parameters<typeof exportCsv>[0], LABELS);
+  expect(linesOf(text).slice(1)).toEqual([
+    '2026-11-02;Góra;x;1;;;10;8;;',
+    '2026-11-02;Góra;x;1;;;-10;8;;',
+    '2026-11-02;Góra;x;1;;;;;1200;2600',
+  ]);
 });
 
 it('without workouts there are only the names of columns', () => {

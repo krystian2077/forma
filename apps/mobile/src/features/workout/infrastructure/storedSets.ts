@@ -17,6 +17,18 @@ interface Building {
   readonly ids: Partial<Record<Side, SetId>>;
 }
 
+function valuesOf(row: SetRow): SideValues {
+  const { weight_g, added_weight_g: added, assist_g: assist, duration_s, distance_m } = row;
+  const reps = row.reps ?? 0;
+  if (duration_s !== null && row.reps === null) {
+    const meters = distance_m === null ? {} : { meters: distance_m };
+    return { grams: null, reps, seconds: duration_s, ...meters };
+  }
+  if (added !== null) return { grams: added, reps, load: 'added' };
+  if (assist !== null) return { grams: assist, reps, load: 'band' };
+  return { grams: weight_g, reps };
+}
+
 /** Two records, left and right, are one set of an exercise done one side at a time. */
 export function toStoredSets(rows: readonly SetRow[]): StoredSet[] {
   const found = new Map<string, Building>();
@@ -29,7 +41,7 @@ export function toStoredSets(rows: readonly SetRow[]): StoredSet[] {
       values: {},
       ids: {},
     };
-    set.values[row.side] = { grams: row.weight_g, reps: row.reps ?? 0 };
+    set.values[row.side] = valuesOf(row);
     set.ids[row.side] = createId(row.id);
     found.set(key, set);
   }
@@ -41,15 +53,27 @@ function valueOf<T>(result: { ok: true; value: T } | { ok: false; error: string 
   return result.value;
 }
 
+type Measures = Pick<
+  SetEntry,
+  'weight' | 'addedWeight' | 'assistance' | 'reps' | 'seconds' | 'meters'
+>;
+
+function measuresOf({ grams, reps, load, seconds, meters }: SideValues): Measures {
+  const none = { weight: null, addedWeight: null, reps: null };
+  if (seconds !== undefined) return { ...none, seconds, meters: meters ?? null };
+  const weight = grams === null ? null : valueOf(Weight.fromGrams(grams));
+  const count = { ...none, reps: valueOf(Reps.of(reps)) };
+  if (load === 'added') return { ...count, addedWeight: weight };
+  return load === 'band' ? { ...count, assistance: weight } : { ...count, weight };
+}
+
 export function toEntries(exercise: SessionExerciseId, set: StoredSet): SetEntry[] {
   const { values, ids, position, isWarmup, completedAt } = set;
   return (Object.keys(values) as Side[]).flatMap((side) => {
     const one = values[side];
     const id = ids[side];
     if (!one || !id) return [];
-    const weight = one.grams === null ? null : valueOf(Weight.fromGrams(one.grams));
-    const reps = valueOf(Reps.of(one.reps));
-    const entry = { id, sessionExerciseId: exercise, position, side, isWarmup };
-    return [{ ...entry, weight, addedWeight: null, reps, completedAt }];
+    const entry = { id, sessionExerciseId: exercise, position, side, isWarmup, completedAt };
+    return [{ ...entry, ...measuresOf(one) }];
   });
 }

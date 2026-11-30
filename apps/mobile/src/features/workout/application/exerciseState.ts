@@ -6,11 +6,14 @@ import {
   emptyDraft,
   fill,
   focus,
+  loadOf,
   moveOn,
   nextStep,
   textsOf,
   valuesOf,
   type CellKey,
+  type DraftShape,
+  type Load,
   type SetDraft,
   type SetValues,
   type Side,
@@ -61,9 +64,27 @@ export const withSaved = (state: ExerciseState, saved: readonly StoredSet[]): Ex
   exercise: { ...state.exercise, saved },
 });
 
+const SHAPES = new Map<string, DraftShape>();
+
+/** The same shape is the same object, so the screen does not draw its rows at every key. */
+function shapeWith(shape: DraftShape, load: Load): DraftShape {
+  const key = `${shape.isUnilateral} ${load}`;
+  const known = SHAPES.get(key) ?? { ...shape, load };
+  SHAPES.set(key, known);
+  return known;
+}
+
+/** How a set is typed now. Of the body weight it depends on what one chose, or did the last time. */
+export function shapeIn({ exercise, progress }: ExerciseState): DraftShape | null {
+  const { shape, saved } = exercise;
+  if (shape?.kind !== 'bodyweight') return shape;
+  const last = loadOf(saved.at(-1)?.values ?? {});
+  return shapeWith(shape, progress.load ?? last);
+}
+
 /** Null when nothing can be typed: everything is done, or the kind of set is not known yet. */
 export function draftIn(state: ExerciseState): SetDraft | null {
-  const { shape } = state.exercise;
+  const shape = shapeIn(state);
   if (!shape || !activeSlot(gridOf(state))) return null;
   const { editing, editDraft, draft } = state.progress;
   return (editing ? editDraft : draft) ?? emptyDraft(shape);
@@ -95,9 +116,11 @@ export const edits = {
 
 export function startEditing(state: ExerciseState, slot: Slot): ExerciseState {
   const set = state.exercise.saved.find((one) => isSameSlot(slot, one));
-  const { shape } = state.exercise;
+  // A set is corrected the way it was done.
+  const chosen = set ? patch(state, { load: loadOf(set.values) }) : state;
+  const shape = shapeIn(chosen);
   if (!set || !shape) return state;
-  return patch(state, { editing: slot, editDraft: draftOf(shape, set.values) });
+  return patch(chosen, { editing: slot, editDraft: draftOf(shape, set.values), timing: null });
 }
 
 export const stopEditing = (state: ExerciseState): ExerciseState =>

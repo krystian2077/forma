@@ -28,15 +28,17 @@ export function exportCsv(
   const rows = [...repository.workouts()].reverse().flatMap(({ id, name, date }) =>
     repository.exercisesOf(id).flatMap((exercise) => {
       const places = [...new Set(exercise.sets.map(({ place }) => place))];
-      return exercise.sets.map(({ place, side, isWarmup, grams, reps }) => [
+      return exercise.sets.map(({ place, side, isWarmup, grams, reps, load, seconds, meters }) => [
         date.toString(),
         name,
         exercise.name,
         places.indexOf(place) + 1,
         sides[side],
         isWarmup ? warmup : '',
-        grams === null ? '' : grams / GRAMS,
-        reps,
+        grams === null ? '' : ((load === 'band' ? -1 : 1) * grams) / GRAMS,
+        seconds != null && reps === 0 ? '' : reps,
+        seconds ?? '',
+        meters ?? '',
       ]);
     }),
   );

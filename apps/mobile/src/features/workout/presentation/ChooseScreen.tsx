@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { makeStyles, Sheet, Text, Touchable } from '@/ui';
+import { makeStyles, Sheet, Text, TextButton, Touchable } from '@/ui';
 
 import type { Choice } from '../domain/overview';
 import { useWorkoutTexts } from './useWorkoutTexts';
@@ -77,6 +77,13 @@ export function ChooseScreen() {
       <Text variant="footnote" color="textTertiary" align="center" style={styles.note}>
         {t('workout.emptyFields')}
       </Text>
+      <TextButton
+        label={t('workout.free')}
+        onPress={() => {
+          router.back();
+          router.push('/start/quick');
+        }}
+      />
     </Sheet>
   );
 }

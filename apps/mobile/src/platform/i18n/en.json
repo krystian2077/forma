@@ -187,14 +187,18 @@
       "reps": "reps",
       "left": "L",
       "right": "R",
-      "unilateral": "L / R"
+      "unilateral": "L / R",
+      "time": "time",
+      "km": "km"
     },
     "spoken": {
       "kg": "kilograms",
       "reps": "reps",
       "left": "left side",
       "right": "right side",
-      "unilateral": "left and right side apart"
+      "unilateral": "left and right side apart",
+      "time": "time",
+      "km": "kilometers"
     },
     "setNumber": "Set {{number}}",
     "editHint": "Double-tap to correct",
@@ -260,7 +264,23 @@
     "swapToday": "Only today",
     "swapAlways": "In the plan for good",
     "swapDo": "Swap",
-    "addExercise": "Add exercise"
+    "addExercise": "Add exercise",
+    "nextTime": "Next: time",
+    "nextDistance": "Next: distance",
+    "timed": {
+      "start": "Start",
+      "stop": "End the set",
+      "goal": "goal {{time}}",
+      "more": "+{{count}} s"
+    },
+    "load": {
+      "title": "Load",
+      "none": "Body weight",
+      "added": "+ weight",
+      "band": "with a band",
+      "note": "Records and progress count the added weight"
+    },
+    "free": "A workout without a plan"
   },
   "done": "Done",
   "back": "Back",
@@ -378,7 +398,7 @@
     "order": "Change the order",
     "ordered": "Order is fine",
     "typed": "Typed",
-    "unsupported": "Sets of this kind cannot be corrected yet."
+    "unsupported": "Sets done in different ways can only be looked at."
   },
   "equipment": {
     "barbell": "barbell",
@@ -843,7 +863,7 @@
     "red": "Red"
   },
   "csv": {
-    "columns": "Date,Workout,Exercise,Set,Side,Warm-up,kg,Reps",
+    "columns": "Date,Workout,Exercise,Set,Side,Warm-up,kg,Reps,Time (s),Distance (m)",
     "yes": "yes"
   },
   "onboarding": {

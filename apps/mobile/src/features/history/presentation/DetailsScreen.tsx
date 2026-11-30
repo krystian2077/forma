@@ -5,7 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Slot, useModule } from '@/composition/modules';
-import { formatClock, formatLongDate, formatTime } from '@/platform/format/format';
+import {
+  formatClock,
+  formatClockShort,
+  formatLongDate,
+  formatTime,
+} from '@/platform/format/format';
 import { Card, ListGroup, makeStyles, ScreenPush, Text, Touchable } from '@/ui';
 
 import type { PastExercise, PastWorkout } from '../application/ports';
@@ -22,6 +27,20 @@ interface Row {
   readonly text: string;
 }
 
+const SIGNS = { added: '+', band: '−' } as const;
+
+/** "45 kg × 12", "+10 kg × 8", "12 powt.", "1:30", "20:00 · 2,6 km" */
+function setText(set: PastExercise['sets'][number], unit: string): string {
+  const { grams, reps, load, seconds, meters } = set;
+  if (seconds != null && reps === 0) {
+    const distance = meters == null ? '' : `${kilograms(meters)}${NBSP}km`;
+    return [formatClockShort(seconds), distance].filter(Boolean).join(' · ');
+  }
+  if (grams === null) return `${reps}${NBSP}${unit}`;
+  const sign = load ? SIGNS[load] : '';
+  return `${sign}${kilograms(grams)}${NBSP}kg${NBSP}×${NBSP}${reps}`;
+}
+
 /** Two sides of a set are one line. */
 function useRows(sets: PastExercise['sets']): readonly Row[] {
   const { t } = useTranslation();
@@ -34,13 +53,7 @@ function useRows(sets: PastExercise['sets']): readonly Row[] {
     return {
       key: place,
       label: isWarmup ? t('workout.warmup') : t('workout.setNumber', { number }),
-      text: sides
-        .map(({ grams, reps }) =>
-          grams === null
-            ? `${reps}${NBSP}${t('workout.grid.reps')}`
-            : `${kilograms(grams)}${NBSP}kg${NBSP}×${NBSP}${reps}`,
-        )
-        .join(' / '),
+      text: sides.map((side) => setText(side, t('workout.grid.reps'))).join(' / '),
     };
   });
 }

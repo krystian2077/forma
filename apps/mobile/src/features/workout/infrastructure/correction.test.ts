@@ -21,7 +21,7 @@ describe('correcting a finished workout', () => {
       '22,5',
       '9',
     ]);
-    expect(exercise(2).shape).toBeNull();
+    expect(exercise(2)).toMatchObject({ shape: { kind: 'time' }, sets: [] });
   });
 
   it('is not possible for a running or a missing workout', () => {

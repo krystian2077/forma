@@ -58,6 +58,16 @@ _(wpisuj tutaj, z datą)_
 
 ## Wpisy
 
+### 30.11.2026 — Sesja 9, część 4: rodzaje serii
+**Zrobione:** masa ciała (sama, z obciążeniem, z gumą), czas (pierścień, Start/Zakończ, +15 s, wpisanie ręczne), cardio (czas i dystans), wszystko także na strony, w poprawce treningu, w szczegółach i w CSV. Do tej pory 18 z 163 ćwiczeń w bazie nie dało się w ogóle zapisać.
+
+**Sprawdzone:** ok. 75 nowych testów (w tym zabicie apki w trakcie mierzenia i telefon, który zna tylko serie), 30 mutacji (3 przeżyły; dwie domknięte testami, trzecia nieistotna), podgląd.
+**Nie sprawdzone:** wibracja po celu i przełącznik SwiftUI na iPhonie.
+
+**Scenariusz na iPhonie:** w trakcie treningu „…” → Dodaj ćwiczenie → Deska → Start, zablokuj telefon na 20 s, odblokuj → Zakończ serię. Potem Podciąganie nachwytem → „+ obciążenie” → 10 × 8 → „z gumą” → 15 × 6. Historia → ten trening: wszystkie serie w swoich słowach.
+
+**Do zrozumienia:** rodzaj serii to kształt (`DraftShape`), z którego wynikają pola, klawisze i kolejność. Siatka, poprawka i skrót pytają kształt, więc nowy rodzaj nie wymagał nowych ekranów.
+
 ### 30.11.2026 — Sesja 9, część 3: talerze, szacowany maks, notatka, miesiąc
 **Zrobione:** cztery moduły etapu 2: Talerze na sztangę (gryf do wyboru), Szacowany maks (Epley/Brzycki, karta ćwiczenia i karta Historii), Notatka do treningu (podsumowanie, szczegóły, karta), Miesiąc w skrócie (ekran, karta). Wszystkie domyślnie wyłączone; zestaw „Na siłownię” ma teraz 8 modułów, „Wszystko” 9.
 

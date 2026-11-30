@@ -248,6 +248,9 @@ class SqliteHistory implements HistoryRepository {
         isWarmup: sets.is_warmup,
         weight: sets.weight_g,
         added: sets.added_weight_g,
+        band: sets.assist_g,
+        seconds: sets.duration_s,
+        meters: sets.distance_m,
         reps: sets.reps,
         sessionId: sessions.id,
         startedAt: sessions.started_at,
@@ -265,12 +268,14 @@ class SqliteHistory implements HistoryRepository {
         asc(sets.side),
       )
       .all();
-    return rows.map(({ parent, weight, added, reps, ...row }) => ({
+    return rows.map(({ parent, weight, added, band, reps, ...row }) => ({
       parent,
       set: {
         ...row,
         place: `${parent}:${row.isWarmup ? 'warmup' : 'work'}:${row.position}`,
-        grams: added ?? weight,
+        grams: added ?? band ?? weight,
+        ...(added !== null ? { load: 'added' as const } : {}),
+        ...(added === null && band !== null ? { load: 'band' as const } : {}),
         reps: reps ?? 0,
       },
     }));

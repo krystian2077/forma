@@ -9,12 +9,16 @@ const isDraft = (value: unknown): boolean =>
   value === null ||
   (isObject(value) && isObject(value['cells']) && typeof value['active'] === 'string');
 
+const isOneOf = (value: unknown, options: readonly unknown[]): boolean => options.includes(value);
+
 const isExercise = (value: unknown): boolean =>
   isObject(value) &&
   isCount(value['extra']) &&
   isCount(value['openWarmups']) &&
   isDraft(value['draft']) &&
-  isDraft(value['editDraft']);
+  isDraft(value['editDraft']) &&
+  isOneOf(value['load'], [undefined, null, 'none', 'added', 'band']) &&
+  (value['timing'] == null || isCount(value['timing']));
 
 /** Written by an older version of the app, perhaps. Losing half a set beats not starting. */
 export function parseProgress(data: unknown): Progress | null {

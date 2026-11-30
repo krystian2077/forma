@@ -13,6 +13,10 @@ export interface LiftedSet {
   /** Null when the exercise has no weight. */
   readonly grams: number | null;
   readonly reps: number;
+  /** What the kilograms are, when they are not the weight itself. */
+  readonly load?: 'added' | 'band';
+  readonly seconds?: number | null;
+  readonly meters?: number | null;
 }
 
 /** What was lifted in one working set. */
@@ -65,9 +69,12 @@ function wholeOf(sides: readonly LiftedSet[]): Lift | null {
   return isBetter(one, other) ? other : one;
 }
 
-/** Working sets with at least one repetition. The sets come in the order they were done. */
+/** Working sets with at least one repetition; those measured by time have none. The sets come in the order they were done. */
 export function performances(sets: readonly LiftedSet[]): readonly Performance[] {
-  const working = sets.filter(({ isWarmup, reps }) => !isWarmup && reps > 0);
+  // A band takes off: more kilograms of it are an easier set, so it is not compared with others.
+  const working = sets.filter(
+    ({ isWarmup, reps, load }) => !isWarmup && reps > 0 && load !== 'band',
+  );
   const places = new Map<string, LiftedSet[]>();
   for (const set of working) {
     const sides = places.get(set.place);

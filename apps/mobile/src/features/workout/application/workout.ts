@@ -2,7 +2,7 @@ import type { LocalDate } from '@/core/domain/LocalDate';
 
 import type { FinishedSession, PlannedDay } from '../domain/overview';
 import type { ExerciseId, SessionExerciseId, SessionId, SetId } from '../domain/Session';
-import type { DraftShape, SetDraft, SetValues, Side } from '../domain/setDraft';
+import type { DraftShape, Load, SetDraft, SetValues, Side } from '../domain/setDraft';
 import type { SavedSet, Slot } from '../domain/setGrid';
 
 export interface StoredSet extends SavedSet {
@@ -18,9 +18,11 @@ export interface ExercisePlan {
   readonly equipment: string;
   readonly plannedSets: number;
   readonly reps: readonly [number, number] | null;
+  /** How long a set takes; null when it is not measured by time. */
+  readonly seconds: number | null;
   /** Seconds between sets; null when the plan does not say. */
   readonly rest: number | null;
-  /** Null for a kind of set that comes with Session 9. */
+  /** Null for a kind of set this version does not know. */
   readonly shape: DraftShape | null;
   readonly setType: 'weight_reps' | 'reps_only' | 'bodyweight' | 'time' | 'cardio';
 }
@@ -67,6 +69,10 @@ export interface ExerciseProgress {
   readonly draft: SetDraft | null;
   /** Apart, so that a correction does not lose what was typed for the next set. */
   readonly editDraft: SetDraft | null;
+  /** Chosen for the next sets of the body weight; until then as the last one. */
+  readonly load?: Load | null;
+  /** When the set being timed began. */
+  readonly timing?: number | null;
 }
 
 export interface Progress {
