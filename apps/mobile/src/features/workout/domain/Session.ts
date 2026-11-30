@@ -30,7 +30,11 @@ export interface SetEntry {
   readonly isWarmup: boolean;
   readonly weight: Weight | null;
   readonly addedWeight: Weight | null;
+  /** What a band takes off. */
+  readonly assistance?: Weight | null;
   readonly reps: Reps | null;
+  readonly seconds?: number | null;
+  readonly meters?: number | null;
   readonly completedAt: Date;
 }
 

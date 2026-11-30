@@ -69,7 +69,7 @@ describe.each([
     const { repository, totals } = setUp(create);
     repository.saveSet(entry('a'));
     expect(totals()).toEqual([320, 1]);
-    expect(repository.setsOf(sessionId)).toEqual([entry('a')]);
+    expect(repository.setsOf(sessionId)).toMatchObject([entry('a')]);
   });
 
   it('corrects a set instead of adding another', () => {

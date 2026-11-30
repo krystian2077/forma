@@ -1,57 +1,81 @@
 /** What is being typed. Texts, not numbers: "22," is a valid moment of typing (docs/09 §1). */
 export type Side = 'both' | 'left' | 'right';
-export type Field = 'kg' | 'reps';
+export type Field = 'kg' | 'reps' | 'time' | 'km';
+/** What a set of the body weight is done with. */
+export type Load = 'none' | 'added' | 'band';
 export type CellKey = `${Side}.${Field}`;
 export type Key = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | ',';
 
 export interface DraftShape {
-  readonly kind: 'weight_reps' | 'reps_only';
+  readonly kind: 'weight_reps' | 'reps_only' | 'bodyweight' | 'time' | 'cardio';
   readonly isUnilateral: boolean;
+  /** Only for the body weight. */
+  readonly load?: Load;
 }
 
 export interface SideValues {
   /** Null in a set of reps only. */
   readonly grams: number | null;
+  /** Zero in a set measured by time. */
   readonly reps: number;
+  /** What the kilograms are, when they are not the weight itself. */
+  readonly load?: Exclude<Load, 'none'>;
+  readonly seconds?: number;
+  readonly meters?: number;
 }
 
 export type SetValues = Readonly<Partial<Record<Side, SideValues>>>;
-export type SetTexts = Readonly<
-  Partial<Record<Side, { readonly kg?: string; readonly reps: string }>>
->;
+export type SetTexts = Readonly<Partial<Record<Side, Readonly<Partial<Record<Field, string>>>>>>;
 
 export interface SetDraft {
   readonly cells: Readonly<Partial<Record<CellKey, string>>>;
   readonly active: CellKey;
   /** The next digit replaces the content of the cell. */
   readonly isFresh: boolean;
+  readonly load?: Load;
 }
 
 export type Step =
   | { readonly kind: 'wait' }
   | { readonly kind: 'save' }
-  | { readonly kind: 'reps' | 'weight' | 'right'; readonly cell: CellKey };
+  | {
+      readonly kind: 'reps' | 'weight' | 'time' | 'distance' | 'right';
+      readonly cell: CellKey;
+    };
 
 const COMMA = ',';
 const MAX_DIGITS = 3;
 const MAX_DECIMALS = 2;
+/** "59:59", without the colon. */
+const MAX_TIME_DIGITS = 4;
+const MINUTE = 60;
+const METERS = 1000;
 const GRAMS_PER_HUNDREDTH = 10;
 
-const sidesOf = ({ isUnilateral }: DraftShape): readonly Side[] =>
+export const sidesOf = ({ isUnilateral }: DraftShape): readonly Side[] =>
   isUnilateral ? ['left', 'right'] : ['both'];
 
-const fieldsOf = ({ kind }: DraftShape): readonly Field[] =>
-  kind === 'weight_reps' ? ['kg', 'reps'] : ['reps'];
+const FIELDS: Readonly<Record<DraftShape['kind'], readonly Field[]>> = {
+  weight_reps: ['kg', 'reps'],
+  reps_only: ['reps'],
+  bodyweight: ['reps'],
+  time: ['time'],
+  cardio: ['time', 'km'],
+};
+
+export function fieldsOf({ kind, load = 'none' }: DraftShape): readonly Field[] {
+  return kind === 'bodyweight' && load !== 'none' ? FIELDS.weight_reps : FIELDS[kind];
+}
 
 const cellsOf = (shape: DraftShape): readonly CellKey[] =>
   sidesOf(shape).flatMap((side) => fieldsOf(shape).map((field) => `${side}.${field}` as const));
 
-const firstCell = ({ kind, isUnilateral }: DraftShape): CellKey =>
-  `${isUnilateral ? 'left' : 'both'}.${kind === 'weight_reps' ? 'kg' : 'reps'}`;
+const firstCell = (shape: DraftShape): CellKey =>
+  `${shape.isUnilateral ? 'left' : 'both'}.${fieldsOf(shape)[0] ?? 'reps'}`;
 
 const orderOf = (draft: SetDraft): readonly CellKey[] => Object.keys(draft.cells) as CellKey[];
 const textOf = (draft: SetDraft, cell: CellKey): string => draft.cells[cell] ?? '';
-const fieldOf = (cell: CellKey): Field => (cell.endsWith('kg') ? 'kg' : 'reps');
+const fieldOf = (cell: CellKey): Field => cell.slice(cell.indexOf('.') + 1) as Field;
 const sideOf = (cell: CellKey): Side => cell.slice(0, cell.indexOf('.')) as Side;
 
 const withText = (draft: SetDraft, text: string): SetDraft => ({
@@ -66,6 +90,7 @@ export function emptyDraft(shape: DraftShape): SetDraft {
     cells: Object.fromEntries(cells.map((cell) => [cell, ''])),
     active: firstCell(shape),
     isFresh: true,
+    ...(shape.load ? { load: shape.load } : {}),
   };
 }
 
@@ -83,13 +108,31 @@ function repsAfter(text: string, key: Key): string | null {
   return text.length < MAX_DIGITS ? text + key : null;
 }
 
+const timeAfter = (text: string, key: Key): string | null =>
+  key === COMMA || (key === '0' && text === '') || text.length >= MAX_TIME_DIGITS
+    ? null
+    : text + key;
+
+const AFTER: Readonly<Record<Field, (text: string, key: Key) => string | null>> = {
+  kg: kilogramsAfter,
+  km: kilogramsAfter,
+  reps: repsAfter,
+  time: timeAfter,
+};
+
+/** "130" is 1:30: the digits fill the clock from the right. */
+export function clockText(digits: string): string {
+  const padded = digits.padStart(3, '0');
+  const minutes = padded.slice(0, -2).replace(/^0+(?=\d)/, '');
+  return `${minutes}:${padded.slice(-2)}`;
+}
+
 export function press(
   draft: SetDraft,
   key: Key,
 ): { readonly draft: SetDraft; readonly isRefused: boolean } {
   const before = draft.isFresh ? '' : textOf(draft, draft.active);
-  const after =
-    fieldOf(draft.active) === 'kg' ? kilogramsAfter(before, key) : repsAfter(before, key);
+  const after = AFTER[fieldOf(draft.active)](before, key);
   return after === null
     ? { draft, isRefused: true }
     : { draft: withText(draft, after), isRefused: false };
@@ -103,16 +146,26 @@ export const clearCell = (draft: SetDraft): SetDraft => withText(draft, '');
 export const focus = (draft: SetDraft, cell: CellKey): SetDraft =>
   cell === draft.active ? draft : { ...draft, active: cell, isFresh: true };
 
+const STEPS = { kg: 'weight', reps: 'reps', time: 'time', km: 'distance' } as const;
+
+/** A treadmill may not tell the distance. */
+const isRequired = (cell: CellKey): boolean => fieldOf(cell) !== 'km';
+
 function stepTo(cell: CellKey, active: CellKey): Step {
   if (sideOf(cell) !== sideOf(active)) return { kind: 'right', cell };
-  return { kind: fieldOf(cell) === 'reps' ? 'reps' : 'weight', cell };
+  return { kind: STEPS[fieldOf(cell)], cell };
 }
 
 /** What the main button does now, and so what it says. */
 export function nextStep(draft: SetDraft): Step {
-  if (textOf(draft, draft.active) === '') return { kind: 'wait' };
-  const missing = orderOf(draft).find((cell) => textOf(draft, cell) === '');
-  return missing ? stepTo(missing, draft.active) : { kind: 'save' };
+  const { active } = draft;
+  const cells = orderOf(draft);
+  if (isRequired(active) && textOf(draft, active) === '') return { kind: 'wait' };
+  const missing = cells.find((cell, index) => {
+    const isAhead = isRequired(cell) || index > cells.indexOf(active);
+    return isAhead && textOf(draft, cell) === '';
+  });
+  return missing ? stepTo(missing, active) : { kind: 'save' };
 }
 
 export function moveOn(draft: SetDraft): SetDraft {
@@ -142,17 +195,42 @@ export function typedGrams(draft: SetDraft): number | null {
   return text ? gramsOf(text) : null;
 }
 
+/** The clock holds at most 59 seconds; more of them are minutes. */
+function secondsOf(text: string): number {
+  const padded = text.padStart(3, '0');
+  return Number(padded.slice(0, -2)) * MINUTE + Number(padded.slice(-2));
+}
+
+function timed(draft: SetDraft, side: Side): SideValues | null {
+  const time = draft.cells[`${side}.time`];
+  if (time === undefined) return null;
+  const km = textOf(draft, `${side}.km`);
+  const meters = (gramsOf(km) / (GRAMS_PER_HUNDREDTH * 100)) * METERS;
+  return {
+    grams: null,
+    reps: 0,
+    seconds: secondsOf(time),
+    ...(km ? { meters: Math.round(meters) } : {}),
+  };
+}
+
+function lifted(draft: SetDraft, side: Side): SideValues {
+  const kg = draft.cells[`${side}.kg`];
+  const { load = 'none' } = draft;
+  return {
+    grams: kg === undefined ? null : gramsOf(kg),
+    reps: Number(textOf(draft, `${side}.reps`)),
+    ...(load === 'none' ? {} : { load }),
+  };
+}
+
 /** Null while a cell is missing. */
 export function valuesOf(draft: SetDraft): SetValues | null {
   const cells = orderOf(draft);
-  if (cells.some((cell) => textOf(draft, cell) === '')) return null;
+  if (cells.some((cell) => isRequired(cell) && textOf(draft, cell) === '')) return null;
   const sides = new Set(cells.map(sideOf));
   return Object.fromEntries(
-    [...sides].map((side) => {
-      const kg = draft.cells[`${side}.kg`];
-      const grams = kg === undefined ? null : gramsOf(kg);
-      return [side, { grams, reps: Number(textOf(draft, `${side}.reps`)) }];
-    }),
+    [...sides].map((side) => [side, timed(draft, side) ?? lifted(draft, side)]),
   );
 }
 
@@ -161,18 +239,53 @@ export function fill(draft: SetDraft, texts: SetTexts): SetDraft {
   const cells = orderOf(draft);
   const filled = cells.map((cell) => {
     const side = texts[sideOf(cell)] ?? texts.both ?? texts.left;
-    return [cell, (fieldOf(cell) === 'kg' ? side?.kg : side?.reps) ?? ''] as const;
+    return [cell, side?.[fieldOf(cell)] ?? ''] as const;
   });
-  return { cells: Object.fromEntries(filled), active: cells[0] ?? draft.active, isFresh: true };
+  return {
+    ...draft,
+    cells: Object.fromEntries(filled),
+    active: cells[0] ?? draft.active,
+    isFresh: true,
+  };
 }
 
+export const digitsOf = (seconds: number): string => {
+  const minutes = Math.floor(seconds / MINUTE);
+  return `${minutes || ''}${String(seconds % MINUTE).padStart(minutes ? 2 : 1, '0')}`;
+};
+
+function textsOfSide({ grams, reps, seconds, meters }: SideValues) {
+  if (seconds !== undefined) {
+    const km = meters === undefined ? {} : { km: kilogramsText(meters) };
+    return { time: digitsOf(seconds), ...km };
+  }
+  return { ...(grams === null ? {} : { kg: kilogramsText(grams) }), reps: String(reps) };
+}
+
+/** The same for both sides. */
+export const loadOf = ({ both, left }: SetValues): Load => (both ?? left)?.load ?? 'none';
+
 export const textsOf = (values: SetValues): SetTexts =>
-  Object.fromEntries(
-    Object.entries(values).map(([side, { grams, reps }]) => [
-      side,
-      { ...(grams === null ? {} : { kg: kilogramsText(grams) }), reps: String(reps) },
-    ]),
-  );
+  Object.fromEntries(Object.entries(values).map(([side, one]) => [side, textsOfSide(one)]));
+
+const SIGNS = { added: '+', band: '−' } as const;
+
+/** The text of a field as one reads it: "+10", "1:30". */
+export function shownText(field: Field, text: string, load: Load = 'none'): string {
+  if (text === '') return '';
+  if (field === 'time') return clockText(text);
+  return field === 'kg' && load !== 'none' ? `${SIGNS[load]}${text}` : text;
+}
+
+/** "45 × 12", "+10 × 8", "1:30", "20:00 · 2,6 km" */
+export function sideText(values: SideValues): string {
+  const { kg, reps, time, km } = textsOfSide(values) as Partial<Record<Field, string>>;
+  if (time !== undefined) {
+    return [clockText(time), km ? `${km}\u00a0km` : ''].filter(Boolean).join(' · ');
+  }
+  const shown = kg === undefined ? '' : shownText('kg', kg, values.load);
+  return [shown, reps].filter(Boolean).join('\u00a0×\u00a0');
+}
 
 export const draftOf = (shape: DraftShape, values: SetValues): SetDraft =>
   fill(emptyDraft(shape), textsOf(values));

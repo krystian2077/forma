@@ -57,15 +57,6 @@ describe('skipping', () => {
     expect(store.view()?.exercise.isSkipped).toBe(false);
     expect(store.next()).toBe(1);
   });
-
-  it('is the way past a kind of set that cannot be entered yet', () => {
-    const { store } = started([{ key: 'plank', setType: 'time' }, { key: 'pulldown' }]);
-    expect(store.view()).toMatchObject({ draft: null, rows: [] });
-    expect(store.press('1')).toBe(false);
-    expect(store.primary()).toEqual({ kind: 'none' });
-    store.skip();
-    expect(store.view()?.exercise.name).toBe('Full name of pulldown');
-  });
 });
 
 describe('the shortcut', () => {

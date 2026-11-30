@@ -54,11 +54,11 @@ export function setTypeOf(db: Database, id: string): SetType | null {
   return own?.default_set_type ?? null;
 }
 
-/** Time, body weight and cardio come with Session 9. */
-function shapeOf(setType: SetType, isUnilateral: boolean): DraftShape | null {
-  const isKnown = setType === 'weight_reps' || setType === 'reps_only';
-  return isKnown ? { kind: setType, isUnilateral } : null;
-}
+const KINDS: readonly SetType[] = ['weight_reps', 'reps_only', 'bodyweight', 'time', 'cardio'];
+
+/** Null for a kind that a newer version of the app made. */
+const shapeOf = (kind: SetType, isUnilateral: boolean): DraftShape | null =>
+  KINDS.includes(kind) ? { kind, isUnilateral } : null;
 
 /** Of an exercise that no plan describes. */
 const FREE_SETS = 3;
@@ -74,19 +74,24 @@ const repsOf = (item: PlanItem | undefined): ExercisePlan['reps'] => {
   return from != null && to != null ? [from, to] : null;
 };
 
+const ofItem = (item: PlanItem | undefined) => ({
+  planItemId: item?.id ?? null,
+  plannedSets: item?.sets ?? FREE_SETS,
+  reps: repsOf(item),
+  seconds: item?.duration_s ?? null,
+  rest: item?.rest_s ?? null,
+});
+
 export function exercisePlan(db: Database, source: PlanSource): ExercisePlan {
   const { exerciseId, setType, item } = source;
   const { name, equipment, isUnilateral } = describeExercise(db, exerciseId);
   // After a swap the item still describes the exercise it was made for.
   const planned = item?.exercise_id === exerciseId ? item.unilateral : null;
   return {
+    ...ofItem(item),
     exerciseId: createId(exerciseId),
-    planItemId: item?.id ?? null,
     name,
     equipment,
-    plannedSets: item?.sets ?? FREE_SETS,
-    reps: repsOf(item),
-    rest: item?.rest_s ?? null,
     shape: shapeOf(setType, planned ?? isUnilateral),
     setType,
   };

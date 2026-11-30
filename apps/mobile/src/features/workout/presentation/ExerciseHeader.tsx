@@ -5,14 +5,26 @@ import { View } from 'react-native';
 
 import { Slot } from '@/composition/modules';
 import { useEquipmentName } from '@/features/library';
-import { formatRange } from '@/platform/format/format';
+import { formatClockShort, formatRange } from '@/platform/format/format';
 import { CircleButton, makeStyles, Text } from '@/ui';
 
+import type { WorkoutExercise } from '../application/workout';
 import { useWorkout } from './WorkoutContext';
 
 const NBSP = ' ';
 
 const capitalized = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** "3 × 8–12", "3 × 1:00", or only the time of one long set. */
+function planText({ reps, seconds, plannedSets }: WorkoutExercise): string {
+  const each = reps
+    ? formatRange(reps[0], reps[1])
+    : seconds === null
+      ? ''
+      : formatClockShort(seconds);
+  if (!each || (plannedSets === 1 && !reps)) return each;
+  return `${plannedSets}${NBSP}×${NBSP}${each}`;
+}
 
 export function ExerciseHeader() {
   const { t } = useTranslation();
@@ -23,8 +35,8 @@ export function ExerciseHeader() {
   const index = useWorkout((view) => view?.index ?? 0);
   const count = useWorkout((view) => view?.count ?? 0);
   if (!exercise) return null;
-  const { reps, plannedSets, equipment, name, shape } = exercise;
-  const plan = reps ? `${plannedSets}${NBSP}×${NBSP}${formatRange(reps[0], reps[1])}` : '';
+  const { equipment, name, shape } = exercise;
+  const plan = planText(exercise);
   const kind = capitalized(equipmentName(equipment));
   return (
     <View style={styles.header}>

@@ -6,7 +6,15 @@ import Animated, { FadeInUp, FadeOut, LinearTransition } from 'react-native-rean
 
 import { Card, CheckCircle, makeStyles, Text, Touchable, useMotion } from '@/ui';
 
-import { textsOf, type DraftShape, type Field, type Side } from '../domain/setDraft';
+import {
+  fieldsOf,
+  shownText,
+  sideText,
+  sidesOf,
+  textsOf,
+  type DraftShape,
+  type Side,
+} from '../domain/setDraft';
 import type { Row } from '../domain/setGrid';
 import { rowKey, useGridPlace, useRowPlace } from './RowScroll';
 import { DraftCell, StillCell } from './SetCell';
@@ -16,17 +24,17 @@ import { useWorkout, useWorkoutStore } from './WorkoutContext';
 const HEADING_SCALE = 1.2;
 const FUTURE_OPACITY = 0.5;
 
-const fieldsOf = ({ kind }: DraftShape): readonly Field[] =>
-  kind === 'weight_reps' ? ['kg', 'reps'] : ['reps'];
-const sidesOf = ({ isUnilateral }: DraftShape): readonly Side[] =>
-  isUnilateral ? ['left', 'right'] : ['both'];
-
 function Heading({ shape }: { readonly shape: DraftShape }) {
   const { t } = useTranslation();
   const styles = useStyles();
   const labels = [
     t(shape.isUnilateral ? 'workout.grid.side' : 'workout.grid.set'),
-    ...fieldsOf(shape).map((field) => t(`workout.grid.${field}`)),
+    ...fieldsOf(shape).map((field) => {
+      const label = t(`workout.grid.${field}`);
+      return field === 'kg'
+        ? shownText('kg', label, shape.load).replace(/^(.)(?=kg)/, '$1 ')
+        : label;
+    }),
   ];
   return (
     <View style={styles.heading} accessibilityElementsHidden>
@@ -85,7 +93,11 @@ function Line({ row, shape, side }: LineProps) {
             label={[...spoken, t(`workout.spoken.${field}`)].join(', ')}
           />
         ) : (
-          <StillCell key={field} isSide={side !== 'both'} text={texts?.[field]} />
+          <StillCell
+            key={field}
+            isSide={side !== 'both'}
+            text={shownText(field, texts?.[field] ?? '', row.values?.[side]?.load)}
+          />
         ),
       )}
       <View style={styles.edge}>
@@ -101,8 +113,9 @@ const SetRow = memo(function SetRow({ row, shape }: Pick<LineProps, 'row' | 'sha
   const store = useWorkoutStore();
   const onLayout = useRowPlace(rowKey(row));
   const isFull = useMotion() === 'full';
-  const texts = row.values ? Object.values(textsOf(row.values)) : [];
-  const spoken = texts.map((side) => [side?.kg, side?.reps].filter(Boolean).join(' × ')).join(', ');
+  const spoken = Object.values(row.values ?? {})
+    .map((side) => sideText(side).replace(/\u00a0/g, ' '))
+    .join(', ');
   const lines = (
     <>
       {shape.isUnilateral ? (

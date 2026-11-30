@@ -5,18 +5,21 @@ import { View } from 'react-native';
 import { ListGroup, makeStyles, Symbol, Text, Touchable, useHaptics } from '@/ui';
 
 import type { CorrectedExercise, CorrectedSet } from '../domain/correction';
-import type { CellKey, DraftShape, Field, Side } from '../domain/setDraft';
+import {
+  fieldsOf,
+  shownText,
+  sidesOf,
+  type CellKey,
+  type DraftShape,
+  type Field,
+  type Side,
+} from '../domain/setDraft';
 import { useCorrectionStore } from './CorrectionContext';
 import type { Report } from './useReveal';
 
 const CELL = 38;
 const HANDLE = 18;
 const MINUS = 22;
-
-const fieldsOf = ({ kind }: DraftShape): readonly Field[] =>
-  kind === 'weight_reps' ? ['kg', 'reps'] : ['reps'];
-const sidesOf = ({ isUnilateral }: DraftShape): readonly Side[] =>
-  isUnilateral ? ['left', 'right'] : ['both'];
 
 interface CellProps {
   readonly exercise: string;
@@ -31,7 +34,8 @@ function Cell({ exercise, set, cell, label, isActive }: CellProps) {
   const styles = useStyles();
   const store = useCorrectionStore();
   const haptics = useHaptics();
-  const text = set.draft.cells[cell] ?? '';
+  const field = cell.slice(cell.indexOf('.') + 1) as Field;
+  const text = shownText(field, set.draft.cells[cell] ?? '', set.draft.load);
   const touch = () => {
     haptics.selection();
     store.touch({ exercise, set: set.key, cell });
@@ -97,7 +101,7 @@ function SetLine({ exercise, shape, set, side, label, isTyped }: SetLineProps) {
           <View key={field} style={styles.field}>
             {index > 0 ? (
               <Text variant="callout" color="textSecondary" accessibilityElementsHidden>
-                ×
+                {shape.kind === 'cardio' ? '·' : '×'}
               </Text>
             ) : null}
             <Cell

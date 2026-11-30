@@ -32,8 +32,17 @@ const toEntry = (row: SetRow): SetEntry => ({
   isWarmup: row.is_warmup,
   weight: weightOf(row.weight_g),
   addedWeight: weightOf(row.added_weight_g),
+  assistance: weightOf(row.assist_g),
+  seconds: row.duration_s,
+  meters: row.distance_m,
   reps: row.reps === null ? null : trusted(Reps.of(row.reps)),
   completedAt: new Date(row.completed_at),
+});
+
+const toLoad = ({ weight, addedWeight, assistance }: SetEntry) => ({
+  weight_g: weight?.grams ?? null,
+  added_weight_g: addedWeight?.grams ?? null,
+  assist_g: assistance?.grams ?? null,
 });
 
 const toSetPayload = (entry: SetEntry) => ({
@@ -42,10 +51,11 @@ const toSetPayload = (entry: SetEntry) => ({
   position: entry.position,
   side: entry.side,
   is_warmup: entry.isWarmup,
-  weight_g: entry.weight?.grams ?? null,
-  added_weight_g: entry.addedWeight?.grams ?? null,
-  reps: entry.reps?.count ?? null,
   completed_at: entry.completedAt.getTime(),
+  ...toLoad(entry),
+  reps: entry.reps?.count ?? null,
+  duration_s: entry.seconds ?? null,
+  distance_m: entry.meters ?? null,
 });
 
 export function createSqliteSessionRepository(local: LocalDatabase): SessionRepository {

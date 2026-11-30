@@ -187,14 +187,18 @@
       "reps": "powt.",
       "left": "L",
       "right": "P",
-      "unilateral": "L / P"
+      "unilateral": "L / P",
+      "time": "czas",
+      "km": "km"
     },
     "spoken": {
       "kg": "kilogramy",
       "reps": "powtórzenia",
       "left": "lewa strona",
       "right": "prawa strona",
-      "unilateral": "osobno lewa i prawa strona"
+      "unilateral": "osobno lewa i prawa strona",
+      "time": "czas",
+      "km": "kilometry"
     },
     "setNumber": "Seria {{number}}",
     "editHint": "Dotknij dwukrotnie, żeby poprawić",
@@ -260,7 +264,23 @@
     "swapToday": "Tylko dziś",
     "swapAlways": "Na stałe w planie",
     "swapDo": "Zamień",
-    "addExercise": "Dodaj ćwiczenie"
+    "addExercise": "Dodaj ćwiczenie",
+    "nextTime": "Dalej: czas",
+    "nextDistance": "Dalej: dystans",
+    "timed": {
+      "start": "Start",
+      "stop": "Zakończ serię",
+      "goal": "cel {{time}}",
+      "more": "+{{count}} s"
+    },
+    "load": {
+      "title": "Obciążenie",
+      "none": "Masa ciała",
+      "added": "+ obciążenie",
+      "band": "z gumą",
+      "note": "Rekord i postęp liczą się z dodatkowym ciężarem"
+    },
+    "free": "Trening bez planu"
   },
   "done": "Gotowe",
   "back": "Wstecz",
@@ -378,7 +398,7 @@
     "order": "Zmień kolejność",
     "ordered": "Gotowa kolejność",
     "typed": "Wpisane",
-    "unsupported": "Serii tego rodzaju jeszcze nie da się poprawić."
+    "unsupported": "Serie zrobione na różne sposoby można tylko obejrzeć."
   },
   "equipment": {
     "barbell": "sztanga",
@@ -843,7 +863,7 @@
     "red": "Czerwony"
   },
   "csv": {
-    "columns": "Data,Trening,Ćwiczenie,Seria,Strona,Rozgrzewka,kg,Powtórzenia",
+    "columns": "Data,Trening,Ćwiczenie,Seria,Strona,Rozgrzewka,kg,Powtórzenia,Czas (s),Dystans (m)",
     "yes": "tak"
   },
   "onboarding": {

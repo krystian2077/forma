@@ -9,7 +9,7 @@ import { sessionExercises, sessions, sets } from '@/platform/db/schema/training'
 import type { CorrectionRepository, FinishedExercise } from '../application/correction';
 import type { StoredSet } from '../application/workout';
 import type { CorrectedExercise, CorrectedSet, Correction } from '../domain/correction';
-import { draftOf, emptyDraft, type DraftShape, type Side } from '../domain/setDraft';
+import { draftOf, emptyDraft, loadOf, type DraftShape, type Side } from '../domain/setDraft';
 import type { SetId } from '../domain/Session';
 import { exercisePlan, setTypeOf } from './exercisePlans';
 import { createSqliteSessionRepository } from './sqliteSessionRepository';
@@ -23,7 +23,16 @@ const MILLISECONDS = 1000;
 /** What was done decides, not the plan: a set with two sides stays a set with two sides. */
 function shapeOf(planned: DraftShape | null, done: readonly StoredSet[]): DraftShape | null {
   if (!planned || done.length === 0) return planned;
-  return { ...planned, isUnilateral: done.some(({ values }) => values.both === undefined) };
+  const loads = new Set(done.map(({ values }) => loadOf(values)));
+  // One table has one heading; sets done in different ways can only be looked at.
+  if (loads.size > 1) return null;
+  const [load = 'none'] = loads;
+  const own = planned.kind === 'bodyweight' ? { load } : {};
+  return {
+    ...planned,
+    ...own,
+    isUnilateral: done.some(({ values }) => values.both === undefined),
+  };
 }
 
 function toCorrected(shape: DraftShape | null, set: StoredSet): CorrectedSet {

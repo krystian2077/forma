@@ -1,6 +1,6 @@
 import { createId, type Id } from '@/core/domain/Id';
 
-import { nextStep, press, type CellKey, type Key } from '../domain/setDraft';
+import { loadOf, nextStep, press, type CellKey, type Key } from '../domain/setDraft';
 import { isSameSlot, type Slot } from '../domain/setGrid';
 import {
   afterRemoving,
@@ -19,6 +19,7 @@ import {
   type ExerciseState,
 } from './exerciseState';
 import { LastValues, loadRunning, ProgressKeeper } from './progress';
+import { changeLoad, SetKinds } from './setKinds';
 import { append, begin, type StartResult } from './begin';
 import type { PrimaryResult, SavedEvent, Undo, WorkoutDependencies } from './workoutContract';
 import {
@@ -35,6 +36,7 @@ export class WorkoutStore {
   private running: Running | null = null;
   private undoable: Undo | null = null;
   private cached: WorkoutView | null = null;
+  readonly kinds: SetKinds;
   private readonly keeper: ProgressKeeper;
   private readonly last: LastValues;
   private readonly listeners = new Set<() => void>();
@@ -43,6 +45,11 @@ export class WorkoutStore {
   constructor(private readonly deps: WorkoutDependencies) {
     this.last = new LastValues(deps.repository);
     this.keeper = new ProgressKeeper(deps, () => this.running);
+    this.kinds = new SetKinds(deps.clock, {
+      update: (change) => this.update(change),
+      state: () => this.state(),
+      primary: () => this.primary(),
+    });
     this.load();
   }
 
@@ -112,16 +119,15 @@ export class WorkoutStore {
   }
 
   useRepeat(): void {
-    const repeat = this.cached?.repeat;
-    if (repeat) this.update((state) => edits.fill(state, repeat.values));
+    const values = this.cached?.repeat?.values;
+    if (values) this.update((state) => edits.fill(changeLoad(state, loadOf(values)), values));
   }
 
   readonly addSet = (): void =>
     this.update((state) => patch(state, { extra: state.progress.extra + 1 }));
 
-  addWarmup(): void {
+  readonly addWarmup = (): void =>
     this.update((state) => patch(state, { openWarmups: state.progress.openWarmups + 1 }));
-  }
 
   readonly edit = (slot: Slot): void => this.update((state) => startEditing(state, slot));
 
@@ -165,9 +171,7 @@ export class WorkoutStore {
   }
 
   /** The nearest exercise ahead that still waits. */
-  next(): number | null {
-    return this.running && nextIndex(this.running);
-  }
+  readonly next = (): number | null => this.running && nextIndex(this.running);
 
   skip(): void {
     this.setSkipped(true);
@@ -175,9 +179,7 @@ export class WorkoutStore {
     if (next !== null) this.go(next);
   }
 
-  unskip(): void {
-    this.setSkipped(false);
-  }
+  readonly unskip = (): void => this.setSkipped(false);
 
   /** Only before the first set: a saved set belongs to the exercise it was done in. */
   swap(exerciseId: string): boolean {
@@ -205,9 +207,7 @@ export class WorkoutStore {
     return status;
   }
 
-  discard(): void {
-    this.end('discarded', this.deps.clock.now());
-  }
+  readonly discard = (): void => this.end('discarded', this.deps.clock.now());
 
   private begin(read: Parameters<typeof begin>[1]): StartResult {
     const result = this.running ? 'AlreadyActive' : begin(this.deps, read);

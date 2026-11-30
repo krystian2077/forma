@@ -14,7 +14,7 @@ import Animated, {
 
 import { makeStyles, Text, Touchable, useMotion } from '@/ui';
 
-import type { CellKey } from '../domain/setDraft';
+import { shownText, type CellKey, type Field, type SetDraft } from '../domain/setDraft';
 import { useWorkout, useWorkoutStore } from './WorkoutContext';
 
 const BLINK_MS = 500;
@@ -39,6 +39,12 @@ function Cursor() {
   return <Animated.View style={[styles.cursor, style]} />;
 }
 
+/** As one reads it: a time has its colon, an added weight its plus. */
+function typedText(draft: SetDraft | null, cell: CellKey): string {
+  const field = cell.slice(cell.indexOf('.') + 1) as Field;
+  return shownText(field, draft?.cells[cell] ?? '', draft?.load);
+}
+
 interface DraftCellProps {
   readonly cell: CellKey;
   /** Spoken, for example "Seria 2, kilogramy". */
@@ -52,7 +58,7 @@ export const DraftCell = memo(function DraftCell({ cell, label, isSide }: DraftC
   const { t } = useTranslation();
   const styles = useStyles();
   const store = useWorkoutStore();
-  const text = useWorkout((view) => view?.draft?.cells[cell] ?? '');
+  const text = useWorkout((view) => typedText(view?.draft ?? null, cell));
   const isActive = useWorkout((view) => view?.draft?.active === cell);
   return (
     <Touchable

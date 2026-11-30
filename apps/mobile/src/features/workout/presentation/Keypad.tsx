@@ -7,6 +7,7 @@ import { Slot } from '@/composition/modules';
 import { Card, makeStyles, PrimaryButton } from '@/ui';
 
 import type { Key } from '../domain/setDraft';
+import { canTime } from './canTime';
 import { NumberKeys } from './NumberKeys';
 import { useWorkout, useWorkoutStore } from './WorkoutContext';
 
@@ -31,11 +32,16 @@ function MainButton({ onPrimary }: KeypadProps) {
     reps: t('workout.nextReps'),
     weight: t('workout.nextWeight'),
     right: t('workout.nextRight'),
+    time: t('workout.nextTime'),
+    distance: t('workout.nextDistance'),
   };
+  const isTiming = useWorkout((view) => view?.timing != null);
+  const begins = useWorkout(canTime);
+  const timed = isTiming ? t('workout.timed.stop') : begins ? t('workout.timed.start') : null;
   return (
     <PrimaryButton
-      label={isDone ? onward : labels[step]}
-      isDisabled={!isDone && step === 'wait'}
+      label={isDone ? onward : (timed ?? labels[step])}
+      isDisabled={!isDone && timed === null && step === 'wait'}
       isQuiet
       height={size.workoutButton}
       onPress={onPrimary}
@@ -59,7 +65,8 @@ function useHasKeys(): boolean {
     const timer = setTimeout(() => setHiddenFor(exercise), HIDE_AFTER_MS);
     return () => clearTimeout(timer);
   }, [isDone, exercise]);
-  return !isDone || hiddenFor !== exercise;
+  const isTiming = useWorkout((view) => view?.timing != null);
+  return !isTiming && (!isDone || hiddenFor !== exercise);
 }
 
 export function Keypad({ onPrimary }: KeypadProps) {

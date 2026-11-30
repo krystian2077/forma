@@ -4,17 +4,13 @@ import type { IsoWeekday } from '@/core/domain/LocalDate';
 import { pluralForm } from '@/platform/format/plural';
 
 import { UNKNOWN_EXERCISE } from '../domain/overview';
-import { textsOf, type SetValues } from '../domain/setDraft';
+import { sideText, type SetValues } from '../domain/setDraft';
 
 const FIRST_CHIPS = 2;
-const NBSP = ' ';
 
 /** "45 × 12", or "20 × 10 / 17,5 × 9" for two sides. */
-export function valuesText(values: SetValues): string {
-  return Object.values(textsOf(values))
-    .map((side) => [side?.kg, side?.reps].filter(Boolean).join(`${NBSP}×${NBSP}`))
-    .join(' / ');
-}
+export const valuesText = (values: SetValues): string =>
+  Object.values(values).map(sideText).join(' / ');
 
 /** A plan may arrive before the library that names its exercises. */
 const known = (names: readonly string[]) => names.filter((name) => name !== UNKNOWN_EXERCISE);

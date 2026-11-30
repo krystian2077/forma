@@ -262,6 +262,13 @@ Robocze:
 - **R-96. Miesiąc w skrócie nie pokazuje „19 z 20” ani „pełnych tygodni”** [robocza]: planu sprzed tygodni apka nie zna. Zamiast tego: treningi, serie, tony, największy progres i rekordy.
 - **R-97. Notatka zapisuje się, gdy kończysz pisać**, bez przycisku [robocza]. Idzie do synchronizacji razem z treningiem (kolumna `note` już była).
 - **R-98. Szacowany maks zastępuje kafelek „Razy” na karcie ćwiczenia** [robocza]; liczony z najlepszych powtórzeń przy każdym ciężarze, do 12 powtórzeń.
+- **R-99. Masa ciała: kolejne serie idą tak jak ostatnia** (sama, + obciążenie, guma) [robocza]; poprawiana seria i skrót „Jak seria” przynoszą swój rodzaj.
+- **R-100. Serie z gumą nie liczą się do rekordów ani do objętości** [robocza]: większe odciążenie to łatwiejsza seria, więc porównanie z innymi byłoby fałszywe. W Historii widać je z minusem. Rekord „najmniejszego odciążenia” (docs/09) poczeka na potrzebę.
+- **R-101. Czas: jeden przycisk „Start → Zakończ serię”**, a wpisanie ręczne zawsze możliwe [robocza]. Moment startu jest zapisany, więc zabicie apki nie przerywa pomiaru. Po celu jedna wibracja i liczy dalej.
+- **R-102. Cardio ma czas i dystans (dystans nieobowiązkowy)**, wpisywane tą samą klawiaturą [robocza]. Nachylenie, poziom i tętno przyjdą z zegarkiem (Sesja 12/14).
+- **R-103. Rekordy i wykres czasu oraz dystansu jeszcze nie powstały** [robocza]; serie są w szczegółach treningu i w CSV (dwie nowe kolumny).
+- **R-104. Serie jednego ćwiczenia zrobione na różne sposoby można w poprawce tylko obejrzeć** [robocza]; nic się im nie stanie.
+- **R-105. W „Który trening dziś?” jest „Trening bez planu”** [robocza]; prowadzi do tego samego ekranu co „Zacznę od razu”, gdzie można też zacząć pusty.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 

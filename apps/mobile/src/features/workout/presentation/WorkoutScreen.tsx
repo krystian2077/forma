@@ -24,12 +24,16 @@ import {
   useMotion,
 } from '@/ui';
 
+import type { PrimaryResult } from '../application/workoutContract';
+import { canTime } from './canTime';
 import { Elapsed } from './Elapsed';
 import { ExerciseHeader } from './ExerciseHeader';
 import { GridFooter } from './GridFooter';
 import { Keypad } from './Keypad';
+import { LoadSwitch } from './LoadSwitch';
 import { RowScroll } from './RowScroll';
 import { SetGrid } from './SetGrid';
+import { TimedSet } from './TimedSet';
 import { useWorkout, useWorkoutStore } from './WorkoutContext';
 
 const KEEP_AWAKE = 'workout';
@@ -148,6 +152,15 @@ function useAutoNext(): { plan: () => void; cancel: () => void } {
   return { plan, cancel };
 }
 
+/** A set measured by time begins and ends with the same button, unless the time is typed. */
+function mainAction(store: ReturnType<typeof useWorkoutStore>): PrimaryResult {
+  const view = store.view();
+  if (view?.timing != null) return store.kinds.stopTiming();
+  if (!canTime(view)) return store.primary();
+  store.kinds.startTiming();
+  return { kind: 'moved' };
+}
+
 function usePrimary(): () => void {
   const store = useWorkoutStore();
   const router = useRouter();
@@ -160,7 +173,7 @@ function usePrimary(): () => void {
       else store.go(next);
       return;
     }
-    const result = store.primary();
+    const result = mainAction(store);
     if (result.kind === 'none') return;
     if (result.kind === 'moved') haptics.selection();
     else haptics.setSaved();
@@ -193,6 +206,8 @@ function Exercise() {
     <Animated.View key={key} {...slide} style={styles.exercise}>
       <RowScroll>
         <ExerciseHeader />
+        {isSkipped ? null : <LoadSwitch />}
+        {isSkipped ? null : <TimedSet />}
         {isSkipped ? null : <SetGrid />}
         {isSkipped ? null : <GridFooter />}
         <WithoutGrid />

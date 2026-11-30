@@ -1,7 +1,7 @@
 import type { ExerciseId } from '../domain/Session';
 import { nextStep, type SetDraft, type SetValues, type Step } from '../domain/setDraft';
 import { quickRepeat, rowsOf, type QuickRepeat, type Row } from '../domain/setGrid';
-import { draftIn, gridOf, isDone, type ExerciseState } from './exerciseState';
+import { draftIn, gridOf, isDone, shapeIn, type ExerciseState } from './exerciseState';
 import type { Progress, Workout, WorkoutExercise } from './workout';
 
 export interface WorkoutView {
@@ -15,6 +15,8 @@ export interface WorkoutView {
   readonly rows: readonly Row[];
   readonly draft: SetDraft | null;
   readonly isEditing: boolean;
+  /** When the set being timed began, in milliseconds. */
+  readonly timing: number | null;
   readonly step: Step;
   readonly repeat: QuickRepeat | null;
   readonly nextName: string | null;
@@ -31,6 +33,7 @@ export interface Running {
   readonly states: readonly ExerciseState[];
 }
 
+const SHAPED = new WeakMap<WorkoutExercise, WorkoutExercise>();
 const WAIT: Step = { kind: 'wait' };
 
 export const withState = (running: Running, state: ExerciseState): Running => ({
@@ -79,11 +82,24 @@ const lastActivity = ({ workout, states }: Running): number =>
       workout.startedAt.getTime(),
     );
 
+/** With the shape its next set has. The same object when nothing changed. */
+function withShape(state: ExerciseState): WorkoutExercise {
+  const { exercise } = state;
+  const shape = shapeIn(state);
+  if (shape === exercise.shape) return exercise;
+  const known = SHAPED.get(exercise);
+  if (known?.shape === shape) return known;
+  const shaped = { ...exercise, shape };
+  SHAPED.set(exercise, shaped);
+  return shaped;
+}
+
 export function createView(running: Running, context: ViewContext): WorkoutView | null {
   const { workout, index, states } = running;
   const state = states[index];
   if (!state) return null;
-  const { exercise, progress } = state;
+  const { progress } = state;
+  const exercise = withShape(state);
   const draft = draftIn(state);
   const grid = exercise.shape && gridOf(state);
   return {
@@ -97,6 +113,7 @@ export function createView(running: Running, context: ViewContext): WorkoutView 
     rows: grid ? sameRows(rowsOf(grid), context.before) : [],
     draft,
     isEditing: progress.editing !== null,
+    timing: progress.timing ?? null,
     step: draft ? nextStep(draft) : WAIT,
     repeat: grid && quickRepeat(grid, context.last(exercise.exerciseId)),
     nextName: nextNameOf(running),

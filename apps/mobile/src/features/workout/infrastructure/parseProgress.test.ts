@@ -5,6 +5,7 @@ const good = {
   current: 1,
   exercises: {
     a: NO_PROGRESS,
+    c: { ...NO_PROGRESS, load: 'band', timing: 5 },
     b: { ...NO_PROGRESS, draft: { cells: { 'both.kg': '4' }, active: 'both.kg', isFresh: false } },
   },
 };
@@ -22,6 +23,8 @@ describe('stored progress', () => {
     ['an exercise that is not one', { current: 0, exercises: { a: 5 } }],
     ['a fraction of a row', broken({ extra: 0.5 })],
     ['no warm-up sets', broken({ openWarmups: undefined })],
+    ['a load nobody knows', broken({ load: 'rocket' })],
+    ['a moment that is not one', broken({ timing: 'now' })],
     ['a draft without cells', broken({ draft: { active: 'both.kg' } })],
     ['a correction without a cell', broken({ editDraft: { cells: {} } })],
   ])('is ignored with %s', (_, data) => expect(parseProgress(data)).toBeNull());
