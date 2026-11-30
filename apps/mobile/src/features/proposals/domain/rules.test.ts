@@ -122,11 +122,21 @@ describe('a plateau', () => {
 });
 
 describe('a swap done again and again', () => {
-  const swaps = (times: number) => [{ from: 'row', to: { id: 'tbar', name: 'T-bar' }, times }];
+  const swaps = (times: number) => [
+    { from: 'row', itemId: null, to: { id: 'tbar', name: 'T-bar' }, times },
+  ];
 
   it('is proposed for good after the third time', () => {
     expect(told({ items: [item()], swaps: swaps(2) })).toEqual([]);
     expect(told({ items: [item()], swaps: swaps(3) })).toEqual(['swap:row:tbar']);
+  });
+
+  it('is proposed where it was done', () => {
+    const items = [item({ itemId: 'a' }), item({ itemId: 'b' })];
+    const place = (itemId: string | null) =>
+      proposalsFrom(facts({ items, swaps: swaps(3).map((one) => ({ ...one, itemId })) }))[0]
+        ?.itemId;
+    expect([place('b'), place('a'), place('gone'), place(null)]).toEqual(['b', 'a', 'a', 'a']);
   });
 
   it('is not when the other one is in the plan, or the first one no longer is', () => {

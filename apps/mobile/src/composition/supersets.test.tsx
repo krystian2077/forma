@@ -85,6 +85,20 @@ describe('a workout with a superset', () => {
     expect(resting()).toBe(true);
   });
 
+  it('counts rounds by those who are still going', () => {
+    const [first, second] = PAIR.map((one, index) => ({ ...one, sets: index === 0 ? 4 : 2 }));
+    const world = started([first, second].flatMap((one) => (one ? [one] : [])));
+    const round = () => world.store.view()?.superset?.round;
+    world.store.go(1);
+    world.store.skip();
+    world.store.go(0);
+    expect(round()).toBe(1);
+    world.save('60', '12');
+    expect(round()).toBe(2);
+    world.save('60', '12');
+    expect(round()).toBe(3);
+  });
+
   it('an ordinary exercise says its number', async () => {
     await show(started(), <WorkoutScreen />, ON);
     expect(screen.getByText('Ćwiczenie 1 z 3')).toBeTruthy();

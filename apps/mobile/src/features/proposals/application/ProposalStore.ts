@@ -38,7 +38,10 @@ interface Dependencies {
 const SNOOZED_MS = 7 * 86_400_000;
 
 /** Propositions to the plan: worked out when somebody looks, and never carried out by themselves. */
+const DAY_MS = 86_400_000;
+
 export class ProposalStore {
+  private day = 0;
   private cached: readonly Proposal[] | null = null;
   private readonly listeners = new Set<() => void>();
 
@@ -58,8 +61,11 @@ export class ProposalStore {
   };
 
   readonly open = (): readonly Proposal[] => {
-    if (this.cached) return this.cached;
     const { repository, facts, now } = this.deps;
+    // Some of them come with time alone, so a new day is worked out anew.
+    const day = Math.floor(now() / DAY_MS);
+    if (this.cached && this.day === day) return this.cached;
+    this.day = day;
     const answers = repository.all();
     const isOpen = ({ key }: Proposal) =>
       answers.every(

@@ -69,6 +69,12 @@ it.each([
   ['Nagrzej do 180 stopni', null],
   ['Wymieszaj', null],
   ['0 minut', null],
+  ['Gotuj 1,5 godziny', 5400],
+  ['Piecz 1.5 h', 5400],
+  ['Piecz 1 godz. 30 min', 5400],
+  ['Piecz 1 h i 15 min', 4500],
+  ['Piecz 2 godziny. Studź 30 min', 7200],
+  ['Czekaj 99999999999999 minut', 86_400],
 ])('"%s" takes %s seconds', (step, seconds) => {
   expect(timerOf(step)).toBe(seconds);
 });

@@ -124,6 +124,7 @@ export function lastDays(supplements: readonly Supplement[], day: Day, count: nu
 export function endOf(supplement: Supplement, { date, training, taken }: Day): LocalDate | null {
   const { left, id } = supplement;
   if (left === null) return null;
+  if (left <= 0) return date;
   let rest = left;
   // What was taken today is already out of the package.
   for (let ahead = isTaken({ taken, date }, id) ? 1 : 0; ahead < LONGEST; ahead += 1) {
@@ -147,6 +148,9 @@ export const reminderDays = (
 export const isComplete = ({ name, dose, days, weekdays }: SupplementForm): boolean =>
   name.trim() !== '' && dose > 0 && (days !== 'weekdays' || weekdays.length > 0);
 
+/** Whole signs: half of an emoji is nothing the server would take. */
+const letters = (word: string, count: number): string => [...word].slice(0, count).join('');
+
 /** "Witamina D" is "D", "Omega-3" is "O3", "Kreatyna" is "Kr". */
 export function abbrOf(name: string): string {
   const words = name
@@ -154,6 +158,8 @@ export function abbrOf(name: string): string {
     .split(/[\s-]+/)
     .filter(Boolean);
   const [first = '', second] = words;
-  if (!second) return first.slice(0, 2);
-  return /^(witamina|vitamin)$/i.test(first) ? second.slice(0, 3) : `${first[0]}${second[0]}`;
+  if (!second) return letters(first, 2);
+  return /^(witamina|vitamin)$/i.test(first)
+    ? letters(second, 3)
+    : `${letters(first, 1)}${letters(second, 1)}`;
 }

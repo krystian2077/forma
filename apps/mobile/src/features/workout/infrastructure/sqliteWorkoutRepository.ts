@@ -210,19 +210,20 @@ class SqliteWorkoutRepository implements WorkoutRepository {
 
   plannedDays() {
     const rows = this.db
-      .select({ day: planDays })
+      .select({ day: planDays, since: plans.start_date })
       .from(planDays)
       .innerJoin(plans, eq(plans.id, planDays.plan_id))
       .where(and(eq(plans.status, 'active'), isNull(plans.deleted_at), isNull(planDays.deleted_at)))
       .orderBy(asc(planDays.position))
       .all();
-    return rows.map(({ day }) => {
+    return rows.map(({ day, since }) => {
       const items = this.itemsOf(day.id);
       return {
         id: day.id,
         name: day.name,
         weekdays: day.weekdays as IsoWeekday[],
         position: day.position,
+        since,
         exercises: items.map((item) => describeExercise(this.db, item.exercise_id).name),
         sets: items.reduce((sum, item) => sum + item.sets, 0),
       };

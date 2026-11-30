@@ -185,3 +185,43 @@ describe('the list to choose from', () => {
     ]);
   });
 });
+
+describe('a shifted week', () => {
+  const PLAN_135 = [day('a', [1], 0), day('b', [3], 1), day('c', [5], 2)];
+  const told = (today: LocalDate, shift: { from: number; by: number }, days = PLAN_135) =>
+    overviewOf({ today, days, sessions: [], shift })
+      .upcoming.map(({ day: { id }, weekday }) => `${id}${weekday}`)
+      .join(' ');
+
+  it('is over on Sunday: the next week goes as planned', () => {
+    expect(told(MONDAY.plusDays(6), { from: 1, by: 1 })).toBe('a1 b3 c5');
+    expect(told(MONDAY.plusDays(1), { from: 1, by: 1 })).toBe('b4 c6 a1');
+  });
+
+  it('what fell out of it comes back in the next one', () => {
+    expect(told(MONDAY.plusDays(3), { from: 1, by: 3 })).toBe('b6 a1 c5');
+  });
+});
+
+describe('a plan that is new', () => {
+  const since = (text: string) => PLAN.map((one) => ({ ...one, since: text }));
+  const TUESDAY = MONDAY.plusDays(1);
+
+  it('missed nothing before it was there', () => {
+    expect(overview(TUESDAY, [], since('2026-11-29')).missed?.day.id).toBe('upper');
+    expect(overview(TUESDAY, [], since('2026-11-30')).missed).toBeNull();
+    expect(overview(TUESDAY, [], since('2026-12-01')).missed).toBeNull();
+  });
+
+  it('is not shifted by an answer about another one', () => {
+    const weekdays = (text: string) => {
+      const days = since(text);
+      const shift = { from: 1, by: 1 };
+      return overviewOf({ today: TUESDAY, days, sessions: [], shift }).week.map(
+        ({ weekday }) => weekday,
+      );
+    };
+    expect(weekdays('2026-11-29')).toEqual([2, 3, 4, 5, 6]);
+    expect(weekdays('2026-12-01')).toEqual([1, 2, 3, 4, 5]);
+  });
+});

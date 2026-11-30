@@ -71,7 +71,9 @@ export function supersetOf(running: Running): SupersetView | null {
   const mark = members[0]?.state.exercise.superset;
   if (!mark) return null;
   const rounds = Math.max(...members.map(({ state }) => state.exercise.plannedSets));
-  const started = Math.min(...members.map(doneIn)) + 1;
+  // Who is done, or left out, does not hold the others back.
+  const going = members.filter(({ state }) => !isDone(state));
+  const started = Math.min(...(going.length > 0 ? going : members).map(doneIn)) + 1;
   return {
     mark,
     round: Math.min(rounds, started),

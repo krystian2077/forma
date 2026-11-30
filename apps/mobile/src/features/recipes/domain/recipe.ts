@@ -70,15 +70,28 @@ export function ingredientsOf(
 const HOUR = 3600;
 const MINUTE = 60;
 
+/** Nothing is cooked for longer, and the server takes no endless number. */
+const LONGEST = 24 * HOUR;
+const TIME = /(?:\d+(?:[.,]\d+)?\s*[-–—]\s*)?(\d+(?:[.,]\d+)?)\s*(min|godz|h\b|sek|s\b)[a-z]*\.?/;
+const REST = /^\s*(?:i\s+)?(\d+)\s*min/;
+
+const secondsOf = (number = '', unit = ''): number => {
+  const seconds = unit === 'min' ? MINUTE : /^[gh]/.test(unit) ? HOUR : 1;
+  return Math.round(Number(number.replace(',', '.')) * seconds);
+};
+
 /** A time named in a step, in seconds; of "5–6 min" the longer one. */
 export function timerOf(step: string): number | null {
   const text = plain(step);
-  if (/\bpol godziny\b/.test(text)) return HOUR / 2;
-  const match = /(?:\d+\s*[-–—]\s*)?(\d+)\s*(min|godz|h\b|sek|s\b)/.exec(text);
-  if (!match) return /\bgodzine\b/.test(text) ? HOUR : null;
-  const unit = match[2] ?? '';
-  const seconds = unit === 'min' ? MINUTE : /^[gh]/.test(unit) ? HOUR : 1;
-  return Number(match[1]) * seconds || null;
+  const match = TIME.exec(text);
+  if (!match) {
+    if (/\bpol godziny\b/.test(text)) return HOUR / 2;
+    return /\bgodzine\b/.test(text) ? HOUR : null;
+  }
+  const isHours = /^[gh]/.test(match[2] ?? '');
+  const rest = isHours ? REST.exec(text.slice(match.index + match[0].length)) : null;
+  const seconds = secondsOf(match[1], match[2]) + (rest ? secondsOf(rest[1], 'min') : 0);
+  return seconds > 0 ? Math.min(LONGEST, seconds) : null;
 }
 
 /** For a day of training: the one after a workout with the most protein. */

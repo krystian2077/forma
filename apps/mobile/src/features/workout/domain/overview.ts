@@ -14,6 +14,8 @@ export interface PlannedDay {
   /** Names, in the order of the plan. */
   readonly exercises: readonly string[];
   readonly sets: number;
+  /** Since when the plan is used; what was before it nobody missed. */
+  readonly since?: string | null;
 }
 
 export interface FinishedSession {
@@ -118,12 +120,36 @@ function todayOf(week: readonly WeekTile[], input: OverviewInput): Today | null 
   };
 }
 
-const daysTo = ({ weekday }: Tile, today: LocalDate): number =>
-  (weekday - today.isoWeekday - 1 + DAYS_IN_WEEK) % DAYS_IN_WEEK;
+/** Each training once: later in this week, shifted if it is, and otherwise in the next one. */
+function upcomingOf(
+  tiles: readonly Tile[],
+  shift: Shift | null,
+  today: LocalDate,
+): readonly Tile[] {
+  return tiles
+    .map((tile) => {
+      const [later] = shifted([tile], shift).tiles;
+      return later && later.weekday > today.isoWeekday
+        ? { tile: later, inDays: later.weekday }
+        : { tile, inDays: tile.weekday + DAYS_IN_WEEK };
+    })
+    .sort((a, b) => a.inDays - b.inDays)
+    .slice(0, UPCOMING)
+    .map(({ tile }) => tile);
+}
 
 /** Everything the main screen and the choice of a training show. */
 export function overviewOf(input: OverviewInput): Overview {
-  const { today, days, shift = null } = input;
+  const { today, days } = input;
+  const isOfPlan = ({ weekday }: { readonly weekday: number }) =>
+    (days[0]?.since ?? '') <
+    today
+      .startOfWeek()
+      .plusDays(weekday - 1)
+      .toString();
+  // An answer about another plan says nothing about this one.
+  const given = input.shift ?? null;
+  const shift = given && isOfPlan({ weekday: given.from }) ? given : null;
   const { tiles, dropped } = shifted(tilesOf(days), shift);
   const done = doneTiles(tiles, input);
   const week = tiles.map((tile) => ({ ...tile, state: stateOf(tile, done, today) }));
@@ -138,8 +164,8 @@ export function overviewOf(input: OverviewInput): Overview {
     today: todayOf(week, input),
     week,
     doneCount: done.size,
-    upcoming: [...tiles].sort((a, b) => daysTo(a, today) - daysTo(b, today)).slice(0, UPCOMING),
-    missed: missedIn(week, today, shift),
+    upcoming: upcomingOf(tilesOf(days), shift, today),
+    missed: missedIn(week.filter(isOfPlan), today, shift),
     dropped,
     choices: [
       ...tiles.map(({ day, weekday }) => choose(day, weekday)),

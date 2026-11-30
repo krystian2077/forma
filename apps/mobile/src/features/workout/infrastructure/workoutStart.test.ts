@@ -108,6 +108,7 @@ describe('the plan for the main screen', () => {
         weekdays: [1, 3],
         position: 0,
         exercises: ['Lat pulldown', 'Full name of squat', 'Full name of push_up'],
+        since: null,
         sets: 4,
       },
     ]);

@@ -2,7 +2,7 @@ import type { Payload, Schemas } from '@forma/api';
 import { and, asc, desc, eq, isNull } from 'drizzle-orm';
 
 import type { IdGenerator } from '@/core/application/IdGenerator';
-import type { IsoWeekday, LocalDate } from '@/core/domain/LocalDate';
+import { LocalDate, type IsoWeekday } from '@/core/domain/LocalDate';
 import type { LocalDatabase } from '@/platform/db/LocalDatabase';
 import { contentItems } from '@/platform/db/schema/content';
 import { planDays, planItems, plans } from '@/platform/db/schema/plan';
@@ -142,7 +142,8 @@ class SqlitePlan implements PlanRepository {
     if (!row || row.deleted_at !== null || row.status === 'active') return;
     this.deps.local.transaction(() => {
       this.archiveAll();
-      this.savePlan(row, { status: 'active', archived_at: null });
+      const start_date = LocalDate.fromInstant(new Date(this.deps.now())).toString();
+      this.savePlan(row, { status: 'active', archived_at: null, start_date });
     });
   }
 
@@ -250,7 +251,10 @@ class SqlitePlan implements PlanRepository {
     this.activePlans().forEach((row) => this.savePlan(row, change));
   }
 
-  private savePlan(row: PlanRow, change: Pick<PlanRow, 'status' | 'archived_at'>): void {
+  private savePlan(
+    row: PlanRow,
+    change: Pick<PlanRow, 'status' | 'archived_at'> & Partial<Pick<PlanRow, 'start_date'>>,
+  ): void {
     const { deleted_at: _, ...payload } = payloadOf(row);
     this.deps.local.save('plans', row.id, { ...payload, ...change });
   }

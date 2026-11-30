@@ -139,6 +139,14 @@ describe('one recipe', () => {
     });
   });
 
+  it('follows a correction of the servings until somebody chose a number', async () => {
+    const shown = await show(await withRecipe(), <RecipeScreen />);
+    await act(async () => shown.recipes.save('recipe-1', { ...FORM, servings: 4 }));
+    expect(line(/^Pierś z kurczaka, 400.g$/)).toBeTruthy();
+    await tap('Porcje: mniej');
+    expect(line(/^Pierś z kurczaka, 300.g$/)).toBeTruthy();
+  });
+
   it('ingredients are ticked off one by one', async () => {
     await show(await withRecipe(), <RecipeScreen />);
     await fireEvent.press(line('Sól'));

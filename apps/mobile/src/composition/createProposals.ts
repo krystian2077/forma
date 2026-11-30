@@ -38,6 +38,11 @@ type Item = PlanDay['items'][number];
 const DAY_MS = 86_400_000;
 const SWAPS_DAYS = 28;
 
+function mostFrequent<Value>(values: readonly (Value | null)[]): Value | null {
+  const count = (one: Value | null) => values.filter((other) => other === one).length;
+  return [...values].sort((a, b) => count(b) - count(a))[0] ?? null;
+}
+
 /** Joins the plan, the history and the library: proposals know none of them. */
 export function createProposals(deps: Dependencies): ProposalStore {
   const { local, ids, clock, plan, history, catalog } = deps;
@@ -109,7 +114,11 @@ export function createProposals(deps: Dependencies): ProposalStore {
 
   function swaps(): Facts['swaps'] {
     const rows = local.db
-      .select({ from: sessionExercises.swapped_from_id, to: sessionExercises.exercise_id })
+      .select({
+        from: sessionExercises.swapped_from_id,
+        to: sessionExercises.exercise_id,
+        itemId: sessionExercises.plan_item_id,
+      })
       .from(sessionExercises)
       .innerJoin(sessions, eq(sessions.id, sessionExercises.session_id))
       .where(
@@ -127,8 +136,9 @@ export function createProposals(deps: Dependencies): ProposalStore {
       const [from = '', to = ''] = pair.split(' ');
       const exercise = catalog.find(to);
       if (!exercise) return [];
-      const times = rows.filter((row) => row.from === from && row.to === to).length;
-      return [{ from, to: { id: to, name: exercise.shortName }, times }];
+      const same = rows.filter((row) => row.from === from && row.to === to);
+      const itemId = mostFrequent(same.map((row) => row.itemId));
+      return [{ from, itemId, to: { id: to, name: exercise.shortName }, times: same.length }];
     });
   }
 
