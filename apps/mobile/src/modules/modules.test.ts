@@ -96,6 +96,7 @@ describe('a module', () => {
       'workoutNote',
       'monthSummary',
       'supplements',
+      'recipes',
     ]);
     expect(values.get('modules.voice')).toBeUndefined();
   });

@@ -49,6 +49,7 @@ import {
   ProfileStore,
   type BodyWeight,
 } from '@/features/profile';
+import { createSqliteRecipes, type RecipeRepository } from '@/features/recipes';
 import type { SupplementStore } from '@/features/supplements';
 import { createSqliteReminders, ReminderStore, type Notifier } from '@/features/reminders';
 import { LocalDatabase } from '@/platform/db/LocalDatabase';
@@ -102,6 +103,7 @@ export interface AccountScope {
   readonly layouts: LayoutStore;
   readonly proposals: ProposalStore;
   readonly supplements: SupplementStore;
+  readonly recipes: RecipeRepository;
   readonly sync: Synchronizer;
   /** Begins talking to the server; called after the first frame. */
   start(): void;
@@ -263,6 +265,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     reminders,
     proposals,
     supplements,
+    recipes: createSqliteRecipes({ local, ids: deps.ids, now }),
     layouts: new LayoutStore(createSqliteLayouts({ local, userId, now })),
     sync,
     start() {

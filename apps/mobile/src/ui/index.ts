@@ -56,3 +56,4 @@ export { EditBar } from './EditBar';
 export { FittedChart } from './charts/FittedChart';
 export { CardFace } from './CardFace';
 export { Meter } from './Meter';
+export { FormField, FormPart } from './FormParts';

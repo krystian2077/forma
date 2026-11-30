@@ -6,5 +6,5 @@ export const recipes: ModuleManifest = {
   section: 'body',
   isOnByDefault: false,
   presets: ['all'],
-  stage: 'stage3',
+  stage: 'mvp',
 };

@@ -7,7 +7,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { IsoWeekday } from '@/core/domain/LocalDate';
 import { usePlanTexts } from '@/features/plan';
-import { Chip, FormBar, makeStyles, Segmented, TextButton, useHaptics } from '@/ui';
+import {
+  Chip,
+  FormBar,
+  FormField,
+  FormPart,
+  makeStyles,
+  Segmented,
+  TextButton,
+  useHaptics,
+} from '@/ui';
 
 import {
   abbrOf,
@@ -18,7 +27,6 @@ import {
   usualTime,
   type SupplementForm,
 } from '../domain/supplement';
-import { Field, Part } from './FormParts';
 import { Optional, type PartProps } from './OptionalPart';
 import { useAskForReminders, useCabinet, useSupplementStore } from './SupplementContext';
 import { useSupplementTexts } from './useSupplementTexts';
@@ -66,8 +74,8 @@ function Name({ form: { name }, onChange, onKnown }: PartProps & { onKnown: () =
   const { t } = useTranslation();
   const styles = useStyles();
   return (
-    <Part title={t('supplements.name')}>
-      <Field
+    <FormPart title={t('supplements.name')}>
+      <FormField
         label={t('supplements.name')}
         value={name}
         maxLength={LONGEST_NAME}
@@ -89,7 +97,7 @@ function Name({ form: { name }, onChange, onKnown }: PartProps & { onKnown: () =
           );
         })}
       </View>
-    </Part>
+    </FormPart>
   );
 }
 
@@ -98,8 +106,8 @@ function Dose({ form, onChange }: PartProps) {
   const { unitText } = useSupplementTexts();
   const [text, setText] = useState(doseText(form.dose));
   return (
-    <Part title={t('supplements.dose')}>
-      <Field
+    <FormPart title={t('supplements.dose')}>
+      <FormField
         label={t('supplements.dose')}
         value={text}
         isNumber
@@ -114,7 +122,7 @@ function Dose({ form, onChange }: PartProps) {
         onChange={(unit) => onChange({ unit })}
         options={UNITS.map((value) => ({ value, label: unitText(value) }))}
       />
-    </Part>
+    </FormPart>
   );
 }
 
@@ -130,7 +138,7 @@ function When({ form: { when, days, weekdays }, onChange }: PartProps) {
     });
   return (
     <>
-      <Part title={t('supplements.whenTitle')}>
+      <FormPart title={t('supplements.whenTitle')}>
         <View style={styles.chips}>
           {TIMES.map((one) => (
             <Chip
@@ -147,8 +155,8 @@ function When({ form: { when, days, weekdays }, onChange }: PartProps) {
             />
           ))}
         </View>
-      </Part>
-      <Part title={t('supplements.daysTitle')}>
+      </FormPart>
+      <FormPart title={t('supplements.daysTitle')}>
         <Segmented
           accessibilityLabel={t('supplements.daysTitle')}
           value={days}
@@ -167,7 +175,7 @@ function When({ form: { when, days, weekdays }, onChange }: PartProps) {
             ))}
           </View>
         ) : null}
-      </Part>
+      </FormPart>
     </>
   );
 }
@@ -176,7 +184,7 @@ function Colors({ form: { color }, onChange }: PartProps) {
   const { t } = useTranslation();
   const styles = useStyles();
   return (
-    <Part title={t('supplements.color')}>
+    <FormPart title={t('supplements.color')}>
       <View style={styles.chips}>
         {ACCENT_NAMES.map((name) => (
           <Chip
@@ -187,7 +195,7 @@ function Colors({ form: { color }, onChange }: PartProps) {
           />
         ))}
       </View>
-    </Part>
+    </FormPart>
   );
 }
 
@@ -239,14 +247,14 @@ export function SupplementFormScreen() {
         <When form={form} onChange={change} />
         <Optional form={form} onChange={change} />
         <Colors form={form} onChange={change} />
-        <Part title={t('supplements.note')}>
-          <Field
+        <FormPart title={t('supplements.note')}>
+          <FormField
             label={t('supplements.note')}
             value={form.note}
             maxLength={LONGEST_NOTE}
             onChange={(note) => change({ note })}
           />
-        </Part>
+        </FormPart>
         {known ? (
           <TextButton label={t('supplements.remove')} isDestructive onPress={remove} />
         ) : null}
