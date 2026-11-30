@@ -53,6 +53,7 @@ describe('empty states', () => {
       'Ja: profil i ustawienia',
       'Wybierz gotowy plan',
       'Ułóż własny',
+      'Zacznę od razu',
     ]);
   });
 

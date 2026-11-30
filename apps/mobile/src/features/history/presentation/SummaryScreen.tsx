@@ -10,6 +10,7 @@ import { formatLongDate } from '@/platform/format/format';
 import {
   AccentSurface,
   Appear,
+  Card,
   Glow,
   InvertedButton,
   makeStyles,
@@ -79,9 +80,10 @@ function useBlocks(isFirst: boolean): readonly Block[] {
 interface ContentProps {
   readonly summary: Summary;
   readonly onDone: () => void;
+  readonly onKeep: () => void;
 }
 
-function Content({ summary, onDone }: ContentProps) {
+function Content({ summary, onDone, onKeep }: ContentProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const styles = useStyles();
@@ -102,8 +104,13 @@ function Content({ summary, onDone }: ContentProps) {
             <SummaryBlock block={block} />
           </Appear>
         ))}
-        {isFirst ? (
+        {summary.workout.planDayId === null ? (
           <Appear index={blocks.length + 1}>
+            <KeepAsDay onKeep={onKeep} />
+          </Appear>
+        ) : null}
+        {isFirst ? (
+          <Appear index={blocks.length + 2}>
             <FirstNote />
           </Appear>
         ) : null}
@@ -121,6 +128,21 @@ function Content({ summary, onDone }: ContentProps) {
   );
 }
 
+/** OnbZapiszJakoPlan: asked only here, only once, and only about a workout that is in no plan. */
+function KeepAsDay({ onKeep }: { readonly onKeep: () => void }) {
+  const { t } = useTranslation();
+  const styles = useStyles();
+  return (
+    <Card style={styles.keep}>
+      <Text variant="bodyRowStrong">{t('summary.keepTitle')}</Text>
+      <Text variant="footnote" color="textSecondary">
+        {t('summary.keepNote')}
+      </Text>
+      <SecondaryButton label={t('summary.keep')} onPress={onKeep} />
+    </Card>
+  );
+}
+
 interface GoneProps {
   readonly onDone: () => void;
 }
@@ -135,13 +157,19 @@ function Gone({ onDone }: GoneProps) {
 interface SummaryScreenProps {
   readonly id: string;
   readonly onDone: () => void;
+  /** Makes a day of the plan out of a workout that is in none. */
+  readonly onKeep: () => void;
 }
 
 /** A6 Podsumowanie, and K3 after the first workout. */
-export const SummaryScreen = ({ id, onDone }: SummaryScreenProps) => (
+export const SummaryScreen = ({ id, onDone, onKeep }: SummaryScreenProps) => (
   <SummaryProvider id={id}>
     {(summary) =>
-      summary ? <Content summary={summary} onDone={onDone} /> : <Gone onDone={onDone} />
+      summary ? (
+        <Content summary={summary} onDone={onDone} onKeep={onKeep} />
+      ) : (
+        <Gone onDone={onDone} />
+      )
     }
   </SummaryProvider>
 );
@@ -163,4 +191,5 @@ const useStyles = makeStyles(({ colors }) => ({
     paddingHorizontal: layout.screenMargin,
   },
   done: { flex: 1 },
+  keep: { marginTop: spacing.x16, padding: spacing.x16, gap: spacing.x10 },
 }));

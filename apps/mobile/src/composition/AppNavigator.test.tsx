@@ -17,17 +17,28 @@ function page(name: string) {
   return Page;
 }
 
-async function setUp(startsSignedIn: boolean) {
-  let setSignedIn: (isSignedIn: boolean) => void = () => undefined;
+type Stage = Parameters<typeof AppNavigator>[0]['stage'];
+
+async function setUp(start: boolean | Stage) {
+  let setStage: (stage: Stage) => void = () => undefined;
+  const first = typeof start === 'string' ? start : start ? 'app' : 'signedOut';
   function Root() {
-    const [isSignedIn, set] = useState(startsSignedIn);
-    setSignedIn = set;
-    return <AppNavigator isSignedIn={isSignedIn} />;
+    const [stage, set] = useState<Stage>(first);
+    setStage = set;
+    return <AppNavigator stage={stage} />;
   }
   await renderRouter({
     _layout: Root,
     '(tabs)/index': page('tabs'),
     '(auth)/welcome': page('welcome'),
+    '(auth)/loading': page('loading'),
+    'onboarding/name': page('name'),
+    'onboarding/color': page('color'),
+    'onboarding/start': page('start'),
+    programs: page('programs'),
+    'plan/own': page('own'),
+    'start/quick': page('quick'),
+    'start/workout': page('quick workout'),
     'workout/session': page('workout'),
     'workout/finish': page('finish'),
     'workout/customize': page('customize'),
@@ -42,9 +53,11 @@ async function setUp(startsSignedIn: boolean) {
     '(dev)/gallery': page('gallery'),
     '(dev)/gallery-sheet': page('sheet'),
   });
-  const change = (isSignedIn: boolean) => act(async () => setSignedIn(isSignedIn));
+  const change = (isSignedIn: boolean) =>
+    act(async () => setStage(isSignedIn ? 'app' : 'signedOut'));
+  const become = (stage: Stage) => act(async () => setStage(stage));
   const open = () => act(async () => router.push('/gallery'));
-  return { change, open };
+  return { change, become, open };
 }
 
 describe('the gates of the app', () => {
@@ -128,6 +141,49 @@ describe('the gates of the app', () => {
     await change(false);
     expect(screen.queryByText(name)).toBeNull();
     expect(screen.getByText('welcome')).toBeTruthy();
+  });
+
+  it('lead somebody new through the questions and into the app, without a way back', async () => {
+    const { become } = await setUp('signedOut');
+    await become('loading');
+    expect(screen.getByText('loading')).toBeTruthy();
+    await become('onboarding');
+    expect(screen.getByText('name')).toBeTruthy();
+    expect(router.canGoBack()).toBe(false);
+    await act(async () => router.push('/onboarding/color'));
+    await act(async () => router.push('/onboarding/start'));
+    expect(screen.getByText('start')).toBeTruthy();
+    await become('app');
+    expect(screen.getByText('tabs')).toBeTruthy();
+    expect(screen.queryByText('start')).toBeNull();
+    expect(router.canGoBack()).toBe(false);
+  });
+
+  it.each([
+    ['/programs', 'programs'],
+    ['/plan/own', 'own'],
+    ['/start/quick', 'quick'],
+  ] as const)('lead on to %s, with the tabs behind it', async (address, name) => {
+    const { become } = await setUp('onboarding');
+    await act(async () => router.push('/onboarding/start'));
+    await become('app');
+    await act(async () => router.push(address));
+    expect(screen.getByText(name)).toBeTruthy();
+    await act(async () => router.back());
+    expect(screen.getByText('tabs')).toBeTruthy();
+  });
+
+  it('keep the app closed while the questions last', async () => {
+    await setUp('onboarding');
+    await act(async () => router.push('/programs'));
+    expect(screen.queryByText('programs')).toBeNull();
+  });
+
+  it('let somebody who was here before straight in', async () => {
+    const { become } = await setUp('loading');
+    await become('app');
+    expect(screen.getByText('tabs')).toBeTruthy();
+    expect(screen.queryByText('loading')).toBeNull();
   });
 
   it('close a running workout after signing out', async () => {

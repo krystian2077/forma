@@ -62,6 +62,12 @@ export function MenuSheet() {
       leadsOn: true,
       onPress: () => router.replace('/workout/swap'),
     });
+  items.push({
+    label: t('workout.addExercise'),
+    symbol: 'plus',
+    leadsOn: true,
+    onPress: () => router.replace('/workout/add'),
+  });
   if (last)
     items.push({
       label: t('workout.removeLast'),

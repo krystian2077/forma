@@ -8,7 +8,8 @@
     "title": "Zacznijmy od planu",
     "description": "Ułóż plan w minutę, wybierz gotowy albo zrób trening od razu.",
     "browsePrograms": "Wybierz gotowy plan",
-    "own": "Ułóż własny"
+    "own": "Ułóż własny",
+    "now": "Zacznę od razu"
   },
   "emptyPlan": {
     "description": "Wybierz gotowy plan albo ułóż własny."
@@ -258,7 +259,8 @@
     "swapSpan": "Na jak długo",
     "swapToday": "Tylko dziś",
     "swapAlways": "Na stałe w planie",
-    "swapDo": "Zamień"
+    "swapDo": "Zamień",
+    "addExercise": "Dodaj ćwiczenie"
   },
   "done": "Gotowe",
   "back": "Wstecz",
@@ -299,7 +301,10 @@
       "many": "Najmocniejszy trening „{{name}}” od {{count}} tygodni."
     },
     "ready": "{{name}}: {{sets}} × {{reps}} we wszystkich seriach — następnym razem możesz podnieść ciężar.",
-    "firstNote": "Od następnego razu zobaczysz tu porównanie z poprzednim treningiem i strzałki postępu. Dzisiejsze wyniki to Twój punkt startowy."
+    "firstNote": "Od następnego razu zobaczysz tu porównanie z poprzednim treningiem i strzałki postępu. Dzisiejsze wyniki to Twój punkt startowy.",
+    "keepTitle": "Zapisać go jako dzień planu?",
+    "keepNote": "Następnym razem będzie czekał w Planie. Pytam tylko tutaj.",
+    "keep": "Zapisz w planie"
   },
   "badges": {
     "first": "Pierwsza odznaka",
@@ -817,5 +822,81 @@
   "csv": {
     "columns": "Data,Trening,Ćwiczenie,Seria,Strona,Rozgrzewka,kg,Powtórzenia",
     "yes": "tak"
+  },
+  "onboarding": {
+    "step": "Krok {{step}} z {{all}}",
+    "loading": "Pobieram Twoje dane…",
+    "next": "Dalej",
+    "nameTitle": "Cześć!\nJak masz na imię?",
+    "nameLead": "Imię bierzemy z konta Apple. Możesz je zmienić.",
+    "nameLeadUnknown": "Możesz też zostawić puste.",
+    "colorTitle": "Wybierz kolor",
+    "colorLead": "Cała aplikacja zmieni się od razu.",
+    "colorNote": "Zmienisz go w każdej chwili w Ustawieniach.",
+    "startTitle": "Jak chcesz zacząć?",
+    "startLead": "Każdą opcję zmienisz później w zakładce Plan.",
+    "later": "Rozejrzę się najpierw",
+    "way": {
+      "own": {
+        "title": "Wpiszę swój plan",
+        "detail": "Wklej go z notatek albo wpisz ręcznie."
+      },
+      "program": {
+        "title": "Wybiorę gotowy plan",
+        "detail": "Full Body, Góra/Dół, Push/Pull/Legs i inne. Możesz go zmieniać."
+      },
+      "now": {
+        "title": "Zacznę od razu",
+        "detail": "Ułożę trening na teraz, plan może poczekać."
+      }
+    }
+  },
+  "ownPlan": {
+    "title": "Twój plan",
+    "paste": "Wklej tekst",
+    "pasteDetail": "Najszybciej: z notatek albo z czatu",
+    "byHand": "Wpiszę ręcznie",
+    "byHandDetail": "Dzień po dniu",
+    "note": "Wystarczy jeden dzień. Resztę dodasz, kiedy zechcesz."
+  },
+  "paste": {
+    "title": "Wklej plan",
+    "lead": "Rozpoznam dni, ćwiczenia, serie i ciężary.",
+    "example": "Pn – góra\nlat pulldown 3x10 45kg\nwiosłowanie hantlem 3x12\n\nWt – nogi\nrdl 3x8 50",
+    "found": "Rozpoznane",
+    "from": "rozpoznane z „{{text}}”",
+    "which": "które to ćwiczenie?",
+    "new": "nowe, dodam do Twojej bazy",
+    "other": "Inne",
+    "noName": "Trening",
+    "add": "Dodaj do planu ({{days}})",
+    "addNothing": "Dodaj do planu"
+  },
+  "quick": {
+    "title": "Co dziś trenujesz?",
+    "lead": "Ułożę krótki trening na teraz. Każde ćwiczenie możesz zamienić.",
+    "focus": {
+      "full": "Całe ciało",
+      "legs": "Pośladki i nogi",
+      "upper": "Góra",
+      "back": "Plecy",
+      "push": "Klatka i barki",
+      "arms": "Ręce i brzuch"
+    },
+    "where": "Gdzie ćwiczysz",
+    "place": {
+      "gym": "Siłownia",
+      "home": "Dom z hantlami",
+      "none": "Bez sprzętu"
+    },
+    "howLong": "Ile masz czasu",
+    "noLimit": "Bez limitu",
+    "show": "Pokaż trening",
+    "byMyself": "Wybiorę ćwiczenia samodzielnie",
+    "free": "Trening",
+    "nothingYet": "Dodaj pierwsze ćwiczenie.",
+    "swap": "Zamień",
+    "start": "Zacznij trening",
+    "note": "Ciężary wpiszesz przy pierwszej serii. Plan się nie zmieni."
   }
 }

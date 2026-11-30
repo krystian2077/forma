@@ -23,6 +23,7 @@ import { MANIFESTS, RELEASED_STAGES } from '@/modules/registry';
 import { i18n } from '@/platform/i18n/i18n';
 import { HapticsProvider } from '@/ui';
 
+import type { Stage } from './Arrival';
 import type { AccountScope } from './AccountScope';
 import { AccountScopeProvider } from './AccountScopeContext';
 import { Appearance } from './Appearance';
@@ -47,8 +48,14 @@ function useLanguage(scope: AccountScope | null): void {
   }, [language]);
 }
 
+const useStage = (scope: AccountScope | null): Stage | 'signedOut' =>
+  useSyncExternalStore(
+    scope?.arrival.subscribe ?? noProfile,
+    () => scope?.arrival.current() ?? 'signedOut',
+  );
+
 interface AppProvidersProps {
-  readonly children: (isSignedIn: boolean) => ReactNode;
+  readonly children: (stage: Stage | 'signedOut') => ReactNode;
 }
 
 export function AppProviders({ children }: AppProvidersProps) {
@@ -60,6 +67,7 @@ export function AppProviders({ children }: AppProvidersProps) {
     [settings],
   );
   useLanguage(scope);
+  const stage = useStage(scope);
 
   // Effects run after the first frame was committed.
   useEffect(() => app.startBackground(), [app]);
@@ -79,7 +87,7 @@ export function AppProviders({ children }: AppProvidersProps) {
                           <CorrectionProvider store={scope?.correction ?? null}>
                             <PlanProvider services={scope?.plan ?? null}>
                               <PersonProvider person={scope}>
-                                <Appearance>{children(scope !== null)}</Appearance>
+                                <Appearance>{children(stage)}</Appearance>
                               </PersonProvider>
                             </PlanProvider>
                           </CorrectionProvider>

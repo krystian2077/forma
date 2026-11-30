@@ -37,7 +37,7 @@ function Preview() {
   );
 }
 
-function Accents() {
+export function Accents() {
   const { t } = useTranslation();
   const styles = useStyles();
   const { choice, change } = useThemeControls();

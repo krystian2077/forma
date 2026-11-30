@@ -128,7 +128,7 @@ export function createFakeAccount() {
   };
   const remover = { remove: jest.fn() };
   return {
-    scope: { sync, remover },
+    scope: { sync, remover, ownExercises: { add: jest.fn(() => 'own'), remove: jest.fn() } },
     active: {
       signOut: jest.fn(async () => undefined),
       eraseAndSignOut: jest.fn(async () => undefined),

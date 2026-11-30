@@ -1,6 +1,6 @@
 export { AccountScreen } from './presentation/AccountScreen';
 export { RemoveAccountScreen } from './presentation/RemoveAccountScreen';
-export { AppearanceScreen } from './presentation/AppearanceScreen';
+export { Accents, AppearanceScreen } from './presentation/AppearanceScreen';
 export { HelpScreen } from './presentation/HelpScreen';
 export { ModuleScreen } from './presentation/ModuleScreen';
 export { ModulesScreen } from './presentation/ModulesScreen';

@@ -93,6 +93,17 @@ export class DayEditor {
     return true;
   }
 
+  /** A draft that never becomes a day: the workout one is about to do (Zacznę od razu). */
+  openDraft(name: string, items: readonly Pick<PlanItem, 'exerciseId' | 'sets' | 'reps'>[]): void {
+    this.openNew(null);
+    this.rename(name);
+    for (const { exerciseId, sets, reps } of items) {
+      if (!this.add(exerciseId)) continue;
+      const last = this.current?.items.at(-1);
+      if (last) this.change(last.id, { sets, reps });
+    }
+  }
+
   /** How many of them the library knew. */
   addAll(items: readonly ProgramItem[]): number {
     const known = items.flatMap((item) => {

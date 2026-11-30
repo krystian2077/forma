@@ -12,6 +12,7 @@ export { useWorkout, useWorkoutStore, WorkoutProvider } from './presentation/Wor
 export { WorkoutScreen } from './presentation/WorkoutScreen';
 export { DiscardSheet, FinishSheet, MenuSheet, TechniqueSheet } from './presentation/WorkoutSheets';
 export { SwapSheet } from './presentation/SwapSheet';
+export { AddToWorkoutSheet } from './presentation/AddExercise';
 export { NoPlanScreen } from './presentation/NoPlanScreen';
 export { overviewOf, type PlannedDay } from './domain/overview';
 export { CorrectionStore } from './application/CorrectionStore';

@@ -18,12 +18,19 @@ describe('an account', () => {
     const second = (await createPhone(person)).launch();
     app.start();
     second.start();
+    expect(app.arrival.current()).toBe('loading');
     await until(() => app.person.view() !== null && second.person.view() !== null);
+    expect(app.arrival.current()).toBe('onboarding');
+    expect(second.arrival.current()).toBe('onboarding');
 
     expect(app.person.change({ name: 'Ewa', heightMm: 1680, goal: 'strength' })).toBe(true);
+    app.person.change({ onboardingStep: 'done' });
+    expect(app.arrival.current()).toBe('app');
     app.bodyWeight.save('2026-11-30', 61_400);
     await reached(app, second, () => second.person.view()?.name === 'Ewa');
     expect(second.person.view()).toMatchObject({ heightMm: 1680, goal: 'strength' });
+    // Answered on one phone, so the other one does not ask.
+    expect(second.arrival.current()).toBe('app');
     await until(() => second.bodyWeight.all()[0]?.grams === 61_400);
 
     phone.setOnline(false);

@@ -6,6 +6,7 @@ import { ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { IsoWeekday } from '@/core/domain/LocalDate';
+import { useHistory, type HistoryRepository } from '@/features/history';
 import { useEquipmentName } from '@/features/library';
 import {
   Card,
@@ -21,6 +22,7 @@ import {
   useTheme,
 } from '@/ui';
 
+import type { DayEditor } from '../application/DayEditor';
 import type { PlanDay } from '../domain/planDay';
 import { useDayEditor, useEditedDay, usePlanExercises } from './PlanContext';
 import { usePlanTexts } from './usePlanTexts';
@@ -188,20 +190,40 @@ function Content({ day }: { readonly day: PlanDay }) {
   );
 }
 
+type Params = {
+  readonly id: string;
+  /** A new day may begin with an exercise, or with everything that was just trained. */
+  readonly exercise?: string;
+  readonly session?: string;
+};
+
+function copyWorkout(editor: DayEditor, history: HistoryRepository, session: string): void {
+  editor.rename(history.workout(session)?.name ?? '');
+  for (const { exerciseId, sets } of history.exercisesOf(session)) {
+    const count = new Set(sets.map(({ place }) => place)).size;
+    if (count > 0 && editor.add(exerciseId)) {
+      const item = editor.view()?.items.at(-1);
+      if (item) editor.change(item.id, { sets: count });
+    }
+  }
+}
+
 /** B4 EdycjaTreningu. Everything happens on a copy until "Zapisz". */
 export function DayScreen() {
   const router = useRouter();
   const styles = useStyles();
-  const { id = '', exercise } = useLocalSearchParams<{ id: string; exercise?: string }>();
+  const { id = '', exercise, session } = useLocalSearchParams<Params>();
+  const { repository } = useHistory();
   const editor = useDayEditor();
   const day = useEditedDay();
   useEffect(() => {
     if (id === 'new') {
       editor.openNew(null);
       if (exercise) editor.add(exercise);
+      if (session) copyWorkout(editor, repository, session);
     } else if (!editor.open(id)) router.back();
     // Opened once for the address; what happens later is the work of the person.
-  }, [editor, id, exercise, router]);
+  }, [editor, id, exercise, session, repository, router]);
   return day ? <Content day={day} /> : <View style={styles.screen} />;
 }
 
