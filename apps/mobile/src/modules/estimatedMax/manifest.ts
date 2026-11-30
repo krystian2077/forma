@@ -1,4 +1,5 @@
 import type { ModuleManifest } from '../contract/ModuleManifest';
+import { maxCard } from './maxCard';
 
 export const estimatedMax: ModuleManifest = {
   id: 'estimatedMax',
@@ -6,5 +7,6 @@ export const estimatedMax: ModuleManifest = {
   section: 'progress',
   isOnByDefault: false,
   presets: ['gym', 'all'],
-  stage: 'stage2',
+  stage: 'mvp',
+  cards: [maxCard],
 };

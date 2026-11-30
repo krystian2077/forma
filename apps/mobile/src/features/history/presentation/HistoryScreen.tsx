@@ -1,8 +1,8 @@
-import { spacing } from '@forma/design';
+import { layout, spacing } from '@forma/design';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { useModule } from '@/composition/modules';
 import { useToday } from '@/composition/useToday';
@@ -24,18 +24,25 @@ function Views() {
   const styles = useStyles();
   const { isEnabled: hasRecords } = useModule('records');
   const { isEnabled: hasBalance } = useModule('balance');
+  const { isEnabled: hasMonth } = useModule('monthSummary');
   const ways = [
     ...(hasRecords ? [['history.records', '/history/records'] as const] : []),
     ...(hasBalance ? [['history.balance', '/history/balance'] as const] : []),
+    ...(hasMonth ? [['history.month', '/history/month'] as const] : []),
   ];
   if (ways.length === 0) return null;
   return (
-    <View style={styles.chips}>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={styles.chipRow}
+      contentContainerStyle={styles.chips}
+    >
       <Chip label={t('history.workouts')} isSelected onPress={() => undefined} />
       {ways.map(([label, href]) => (
         <Chip key={href} label={t(label)} isSelected={false} onPress={() => router.push(href)} />
       ))}
-    </View>
+    </ScrollView>
   );
 }
 
@@ -113,7 +120,8 @@ export function HistoryScreen() {
 }
 
 const useStyles = makeStyles(() => ({
-  chips: { flexDirection: 'row', gap: spacing.x8, marginTop: spacing.x14 },
+  chipRow: { flexGrow: 0, marginTop: spacing.x14, marginHorizontal: -layout.screenMargin },
+  chips: { gap: spacing.x8, paddingHorizontal: layout.screenMargin },
   card: { marginTop: spacing.x14 },
   section: { marginTop: spacing.x26, gap: spacing.x12 },
   none: { paddingHorizontal: spacing.x4 },

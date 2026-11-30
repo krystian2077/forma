@@ -1,4 +1,5 @@
 import type { ModuleManifest } from '../contract/ModuleManifest';
+import { monthCard } from './monthCard';
 
 export const monthSummary: ModuleManifest = {
   id: 'monthSummary',
@@ -6,5 +7,6 @@ export const monthSummary: ModuleManifest = {
   section: 'progress',
   isOnByDefault: false,
   presets: ['all'],
-  stage: 'stage2',
+  stage: 'mvp',
+  cards: [monthCard],
 };

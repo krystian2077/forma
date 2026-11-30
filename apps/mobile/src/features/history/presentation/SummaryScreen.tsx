@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Slot } from '@/composition/modules';
 import { useSetting } from '@/features/settings';
 import { formatLongDate } from '@/platform/format/format';
 import {
@@ -95,6 +96,8 @@ function Content({ summary, onDone, onKeep }: ContentProps) {
       <ScrollView
         contentContainerStyle={[styles.content, { paddingTop: top + spacing.x6 }]}
         showsVerticalScrollIndicator={false}
+        keyboardDismissMode="interactive"
+        automaticallyAdjustKeyboardInsets
       >
         <Appear>
           <Head summary={summary} />
@@ -104,6 +107,7 @@ function Content({ summary, onDone, onKeep }: ContentProps) {
             <SummaryBlock block={block} />
           </Appear>
         ))}
+        <Slot name="summary.end" />
         {summary.workout.planDayId === null ? (
           <Appear index={blocks.length + 1}>
             <KeepAsDay onKeep={onKeep} />

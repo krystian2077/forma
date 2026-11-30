@@ -34,6 +34,7 @@ const PUSHED = [
   'history/[id]',
   'history/records',
   'history/balance',
+  'history/month',
   'exercise/[id]',
   'library',
   'programs',

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import type { ModuleId } from '@/core/domain/ModuleId';
+import { useSetting } from '@/features/settings';
 import { useModule, useModules } from '@/composition/modules';
 import {
   IconSquare,
@@ -13,12 +14,37 @@ import {
   ScreenFooter,
   ScreenPush,
   SecondaryButton,
+  Segmented,
   SettingsGroup,
+  SettingsSectionLabel,
   Text,
   type SymbolName,
 } from '@/ui';
 
 import { FlagRow, RestStepper } from './SettingRows';
+
+const CHOICES = {
+  plates: { key: 'plates.bar', values: ['20', '15', '10'] },
+  estimatedMax: { key: 'estimatedMax.formula', values: ['epley', 'brzycki'] },
+} as const;
+
+function Choice({ id }: { readonly id: keyof typeof CHOICES }) {
+  const { t } = useTranslation();
+  const styles = useStyles();
+  const { key, values } = CHOICES[id];
+  const [value, setValue] = useSetting(key);
+  return (
+    <View style={styles.own}>
+      <SettingsSectionLabel title={t(`settings.choice.${id}`)} />
+      <Segmented<string>
+        accessibilityLabel={t(`settings.choice.${id}`)}
+        value={value}
+        onChange={(next) => setValue(next as typeof value)}
+        options={values.map((one) => ({ value: one, label: t(`settings.choiceOf.${one}`) }))}
+      />
+    </View>
+  );
+}
 
 /** Settings that belong to a module; they are of no use while it is off. */
 function Own({ id }: { readonly id: ModuleId }) {
@@ -31,6 +57,7 @@ function Own({ id }: { readonly id: ModuleId }) {
       </View>
     );
   }
+  if (id === 'plates' || id === 'estimatedMax') return <Choice id={id} />;
   if (id === 'records') {
     return (
       <SettingsGroup title={t('settings.moduleSettings')}>
@@ -56,6 +83,10 @@ const PLACES: Readonly<Partial<Record<ModuleId, readonly ('workout' | 'summary' 
     restTimer: ['workout'],
     records: ['summary', 'history'],
     balance: ['history'],
+    plates: ['workout'],
+    estimatedMax: ['history'],
+    workoutNote: ['summary', 'history'],
+    monthSummary: ['history'],
   };
 
 const PLACE_ICONS = {

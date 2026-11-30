@@ -4,7 +4,7 @@ import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { useModule } from '@/composition/modules';
+import { Slot, useModule } from '@/composition/modules';
 import { formatClock, formatLongDate, formatTime } from '@/platform/format/format';
 import { Card, ListGroup, makeStyles, ScreenPush, Text, Touchable } from '@/ui';
 
@@ -141,6 +141,7 @@ function Content({ workout, exercises, withRecord }: ContentProps) {
           </Text>
         </Card>
       )}
+      <Slot name="details.end" />
     </ScreenPush>
   );
 }

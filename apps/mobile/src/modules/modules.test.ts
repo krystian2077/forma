@@ -83,7 +83,17 @@ describe('a module', () => {
     const { modules, values, active } = setUp(RELEASED_STAGES);
     modules.applyPreset('all');
     expect(modules.available().map(({ id }) => id)).toEqual(active());
-    expect(active()).toEqual(['quickRepeat', 'machineSetting', 'restTimer', 'records', 'balance']);
+    expect(active()).toEqual([
+      'quickRepeat',
+      'machineSetting',
+      'restTimer',
+      'plates',
+      'records',
+      'estimatedMax',
+      'balance',
+      'workoutNote',
+      'monthSummary',
+    ]);
     expect(values.get('modules.voice')).toBeUndefined();
   });
 
@@ -91,8 +101,11 @@ describe('a module', () => {
     const { modules } = setUp(RELEASED_STAGES);
     modules.applyPreset('gym');
     expect(modules.currentPreset()).toBe('gym');
-    expect(modules.presets()).toEqual(['simple', 'gym']);
-    expect(modules.changesOf('simple')).toEqual({ on: [], off: ['restTimer'] });
+    expect(modules.presets()).toEqual(['simple', 'gym', 'all']);
+    expect(modules.changesOf('simple')).toEqual({
+      on: [],
+      off: ['restTimer', 'plates', 'estimatedMax', 'workoutNote'],
+    });
   });
 
   it('is kept under the key from docs/06', () => {

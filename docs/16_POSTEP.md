@@ -58,6 +58,14 @@ _(wpisuj tutaj, z datą)_
 
 ## Wpisy
 
+### 30.11.2026 — Sesja 9, część 3: talerze, szacowany maks, notatka, miesiąc
+**Zrobione:** cztery moduły etapu 2: Talerze na sztangę (gryf do wyboru), Szacowany maks (Epley/Brzycki, karta ćwiczenia i karta Historii), Notatka do treningu (podsumowanie, szczegóły, karta), Miesiąc w skrócie (ekran, karta). Wszystkie domyślnie wyłączone; zestaw „Na siłownię” ma teraz 8 modułów, „Wszystko” 9.
+
+**Sprawdzone:** ok. 75 nowych testów, 22 mutacje (3 przeżyły, drobne), podgląd.
+**Nie sprawdzone:** pisanie notatki na iPhonie (klawiatura nie może jej zasłonić).
+
+**Do zrozumienia:** moduł nie zna kompozycji. Gdy potrzebuje „dzisiejszego miesiąca”, dostaje hook od funkcjonalności (`useCurrentMonth`), a granicy pilnuje lint.
+
 ### 30.11.2026 — Sesja 9, część 2: sekcje Planu, widok Tydzień, moduł Bilans
 **Zrobione:** Plan → Lista | Tydzień (bloki z czasem, przeciąganie po przytrzymaniu, zamiana miejsc), sekcje (Następny trening, Bilans planu, Mapa mięśni, Czas tygodnia) z edycją i widokiem domyślnym; moduł Bilans tygodnia: ekran, spostrzeżenia, karta. „Nowy trening” jest teraz przyciskiem pod listą.
 
