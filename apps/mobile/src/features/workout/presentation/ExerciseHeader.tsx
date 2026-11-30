@@ -34,6 +34,7 @@ export function ExerciseHeader() {
   const exercise = useWorkout((view) => view?.exercise ?? null);
   const index = useWorkout((view) => view?.index ?? 0);
   const count = useWorkout((view) => view?.count ?? 0);
+  const superset = useWorkout((view) => view?.superset ?? null);
   if (!exercise) return null;
   const { equipment, name, shape } = exercise;
   const plan = planText(exercise);
@@ -42,7 +43,13 @@ export function ExerciseHeader() {
     <View style={styles.header}>
       <View style={styles.texts}>
         <Text variant="footnoteStrong" color="textSecondary">
-          {t('workout.exerciseOf', { number: index + 1, count })}
+          {superset
+            ? t('workout.superset.round', {
+                mark: superset.mark,
+                round: superset.round,
+                rounds: superset.rounds,
+              })
+            : t('workout.exerciseOf', { number: index + 1, count })}
         </Text>
         <Text variant="title1" accessibilityRole="header">
           {name}

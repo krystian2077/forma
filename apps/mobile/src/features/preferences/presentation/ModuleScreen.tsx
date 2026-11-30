@@ -84,6 +84,7 @@ const PLACES: Readonly<Partial<Record<ModuleId, readonly ('workout' | 'summary' 
     records: ['summary', 'history'],
     balance: ['history'],
     plates: ['workout'],
+    supersets: ['workout'],
     estimatedMax: ['history'],
     workoutNote: ['summary', 'history'],
     monthSummary: ['history'],

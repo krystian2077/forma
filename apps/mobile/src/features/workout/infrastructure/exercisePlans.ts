@@ -74,12 +74,15 @@ const repsOf = (item: PlanItem | undefined): ExercisePlan['reps'] => {
   return from != null && to != null ? [from, to] : null;
 };
 
+const orNull = <Value>(value: Value | null | undefined): Value | null => value ?? null;
+
 const ofItem = (item: PlanItem | undefined) => ({
-  planItemId: item?.id ?? null,
+  planItemId: orNull(item?.id),
   plannedSets: item?.sets ?? FREE_SETS,
   reps: repsOf(item),
-  seconds: item?.duration_s ?? null,
-  rest: item?.rest_s ?? null,
+  seconds: orNull(item?.duration_s),
+  rest: orNull(item?.rest_s),
+  superset: orNull(item?.superset_group),
 });
 
 export function exercisePlan(db: Database, source: PlanSource): ExercisePlan {

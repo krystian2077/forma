@@ -20,6 +20,8 @@ export interface ExercisePlan {
   readonly reps: readonly [number, number] | null;
   /** How long a set takes; null when it is not measured by time. */
   readonly seconds: number | null;
+  /** Shared by the exercises done in turns. */
+  readonly superset: string | null;
   /** Seconds between sets; null when the plan does not say. */
   readonly rest: number | null;
   /** Null for a kind of set this version does not know. */

@@ -7,11 +7,16 @@ import type { WorkoutDependencies } from './workoutContract';
 
 export type StartResult = 'Started' | 'AlreadyActive' | 'NothingToDo';
 
-type Dependencies = Pick<WorkoutDependencies, 'repository' | 'clock' | 'ids'>;
+type Dependencies = Pick<WorkoutDependencies, 'repository' | 'clock' | 'ids' | 'hasSupersets'>;
+
+const withoutSupersets = (blueprint: Blueprint): Blueprint => ({
+  ...blueprint,
+  exercises: blueprint.exercises.map((one) => ({ ...one, superset: null })),
+});
 
 /** A workout from whatever describes it. */
 export function begin(
-  { repository, clock, ids }: Dependencies,
+  { repository, clock, ids, hasSupersets }: Dependencies,
   read: (repository: WorkoutRepository) => Blueprint | null,
 ): StartResult {
   const blueprint = read(repository);
@@ -21,7 +26,7 @@ export function begin(
     id: createId(ids.next()),
     date: LocalDate.fromInstant(startedAt),
     startedAt,
-    blueprint,
+    blueprint: hasSupersets?.() ? blueprint : withoutSupersets(blueprint),
     exerciseIds: blueprint.exercises.map(() => createId(ids.next())),
   });
   return 'Started';

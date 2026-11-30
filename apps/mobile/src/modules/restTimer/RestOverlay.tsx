@@ -60,9 +60,10 @@ function useRestTimer(): RestTimer {
   const [timer] = useState(() => timerOf(store, haptics));
   useEffect(
     () =>
-      store.onSaved(({ isWarmup, isExerciseDone, rest }) => {
+      store.onSaved(({ isWarmup, isExerciseDone, rest, isRoundOpen }) => {
         const isOver = isExerciseDone && store.next() === null;
-        if (!isWarmup && !isOver) timer.start(rest ?? settings.get('training.restDefault'));
+        const isRest = !isWarmup && !isOver && !isRoundOpen;
+        if (isRest) timer.start(rest ?? settings.get('training.restDefault'));
       }),
     [store, settings, timer],
   );

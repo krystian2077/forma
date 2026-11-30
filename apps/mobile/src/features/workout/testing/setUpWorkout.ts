@@ -30,6 +30,10 @@ export function setUp(items: Parameters<typeof addDay>[2] = ITEMS) {
   const setOnFinished = (next: typeof onFinished) => {
     onFinished = next;
   };
+  let areSupersetsOn = true;
+  const setSupersets = (isOn: boolean) => {
+    areSupersetsOn = isOn;
+  };
   const repository = createSqliteWorkoutRepository(phone.local);
   const createStore = () =>
     new WorkoutStore({
@@ -38,6 +42,7 @@ export function setUp(items: Parameters<typeof addDay>[2] = ITEMS) {
       ids: { next: () => `id-${(count += 1)}` },
       defer: (work) => later(work),
       onFinished: (id) => onFinished(id),
+      hasSupersets: () => areSupersetsOn,
     });
   const store = createStore();
   const advance = (milliseconds: number) => {
@@ -73,6 +78,7 @@ export function setUp(items: Parameters<typeof addDay>[2] = ITEMS) {
     neverLater,
     later: setLater,
     setOnFinished,
+    setSupersets,
   };
 }
 

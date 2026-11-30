@@ -3,7 +3,7 @@ import { MINUTE, started } from '../testing/setUpWorkout';
 describe('saving a set', () => {
   it('writes it, with the totals, and goes on', () => {
     const { save, rows, storedSets, session } = started();
-    expect(save('45', '12')).toEqual({ kind: 'saved', isExerciseDone: false });
+    expect(save('45', '12')).toEqual({ kind: 'saved', isExerciseDone: false, turn: null });
     expect(storedSets()).toMatchObject([
       { weight_g: 45_000, reps: 12, position: 0, side: 'both', is_warmup: false },
     ]);
@@ -20,7 +20,7 @@ describe('saving a set', () => {
   it('tells when the exercise is done', () => {
     const { save } = started();
     save('45', '12');
-    expect(save('45', '11')).toEqual({ kind: 'saved', isExerciseDone: true });
+    expect(save('45', '11')).toEqual({ kind: 'saved', isExerciseDone: true, turn: null });
   });
 
   it('does nothing while something is missing', () => {
@@ -71,7 +71,7 @@ describe('a warm-up set', () => {
     const { store, save, rows, session, storedSets } = started();
     store.addWarmup();
     expect(rows()).toEqual(['R active', '1 future', '2 future']);
-    expect(save('20', '10')).toEqual({ kind: 'saved', isExerciseDone: false });
+    expect(save('20', '10')).toEqual({ kind: 'saved', isExerciseDone: false, turn: null });
     expect(rows()).toEqual(['R saved', '1 active', '2 future']);
     expect(storedSets()).toMatchObject([{ is_warmup: true, position: 0 }]);
     expect(session()).toMatchObject({ total_sets: 0, total_volume_g: 0 });
@@ -85,7 +85,7 @@ describe('an added set', () => {
     save('45', '12');
     store.addSet();
     expect(rows()).toEqual(['1 saved', '2 saved', '3 active']);
-    expect(save('40', '12')).toEqual({ kind: 'saved', isExerciseDone: true });
+    expect(save('40', '12')).toEqual({ kind: 'saved', isExerciseDone: true, turn: null });
   });
 });
 

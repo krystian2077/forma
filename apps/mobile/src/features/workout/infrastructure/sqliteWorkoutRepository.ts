@@ -92,7 +92,7 @@ class SqliteWorkoutRepository implements WorkoutRepository {
         total_sets: 0,
         source: 'phone',
       });
-      blueprint.exercises.forEach(({ exerciseId, planItemId, setType }, position) => {
+      blueprint.exercises.forEach(({ exerciseId, planItemId, setType, superset }, position) => {
         const exercise = exerciseIds[position];
         if (!exercise) throw new Error('Every exercise needs an id');
         this.local.save('session_exercises', exercise, {
@@ -102,6 +102,7 @@ class SqliteWorkoutRepository implements WorkoutRepository {
           position,
           plan_item_id: planItemId,
           skipped: false,
+          superset_group: superset,
           set_type: setType,
         });
       });
@@ -285,6 +286,8 @@ class SqliteWorkoutRepository implements WorkoutRepository {
         item: items.find(({ id }) => id === row.plan_item_id),
       }),
       id: createId(row.id),
+      // As it was when the workout began, whatever happens to the plan meanwhile.
+      superset: row.superset_group,
       isSkipped: row.skipped,
       saved: this.setsOf(row.id),
     }));

@@ -2,7 +2,9 @@ import type { ExerciseId } from '../domain/Session';
 import { nextStep, type SetDraft, type SetValues, type Step } from '../domain/setDraft';
 import { quickRepeat, rowsOf, type QuickRepeat, type Row } from '../domain/setGrid';
 import { draftIn, gridOf, isDone, shapeIn, type ExerciseState } from './exerciseState';
-import type { Progress, Workout, WorkoutExercise } from './workout';
+import type { Running } from './running';
+import { supersetOf, type SupersetView } from './superset';
+import type { Progress, WorkoutExercise } from './workout';
 
 export interface WorkoutView {
   readonly id: string;
@@ -20,17 +22,12 @@ export interface WorkoutView {
   readonly step: Step;
   readonly repeat: QuickRepeat | null;
   readonly nextName: string | null;
+  readonly superset: SupersetView | null;
   readonly canUndo: boolean;
   /** Without a single set the workout would leave no trace. */
   readonly isEmpty: boolean;
   /** The last set, or the start. Milliseconds. */
   readonly lastActivityAt: number;
-}
-
-export interface Running {
-  readonly workout: Workout;
-  readonly index: number;
-  readonly states: readonly ExerciseState[];
 }
 
 const SHAPED = new WeakMap<WorkoutExercise, WorkoutExercise>();
@@ -94,6 +91,12 @@ function withShape(state: ExerciseState): WorkoutExercise {
   return shaped;
 }
 
+/** Digits do not change it, so the strip above the sets is not drawn again. */
+function sameSuperset(next: SupersetView | null, before: WorkoutView | null): SupersetView | null {
+  const known = before?.superset ?? null;
+  return JSON.stringify(known) === JSON.stringify(next) ? known : next;
+}
+
 export function createView(running: Running, context: ViewContext): WorkoutView | null {
   const { workout, index, states } = running;
   const state = states[index];
@@ -117,6 +120,7 @@ export function createView(running: Running, context: ViewContext): WorkoutView 
     step: draft ? nextStep(draft) : WAIT,
     repeat: grid && quickRepeat(grid, context.last(exercise.exerciseId)),
     nextName: nextNameOf(running),
+    superset: sameSuperset(supersetOf(running), context.before),
     canUndo: context.canUndo,
     isEmpty: states.every((one) => one.exercise.saved.length === 0),
     lastActivityAt: lastActivity(running),

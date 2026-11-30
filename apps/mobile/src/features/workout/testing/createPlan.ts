@@ -10,6 +10,7 @@ interface Item {
   readonly setType?: 'weight_reps' | 'reps_only' | 'bodyweight' | 'time' | 'cardio';
   readonly isUnilateral?: boolean;
   readonly shortName?: string;
+  readonly superset?: string;
 }
 
 export function addExercise({ db }: Phone, item: Item): void {
@@ -50,6 +51,7 @@ export function addDay(phone: Phone, id: string, items: readonly Item[]): void {
       rest_s: item.rest ?? null,
       unilateral: item.isUnilateral ?? null,
       warmup_sets: 0,
+      superset_group: item.superset ?? null,
     });
   });
 }

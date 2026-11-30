@@ -2,6 +2,7 @@ import { spacing } from '@forma/design';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { useModule } from '@/composition/modules';
 import {
   ListGroup,
   ListRow,
@@ -17,6 +18,7 @@ import {
 } from '@/ui';
 
 import { changeReps, changeRest, changeSets, changeWidth, type PlanItem } from '../domain/planDay';
+import { canJoin, labelIn } from '../domain/superset';
 import { useDayEditor, useEditedDay, usePlanExercises } from './PlanContext';
 import { usePlanTexts } from './usePlanTexts';
 
@@ -99,6 +101,33 @@ function Kind({ item: { id, setType } }: ItemProps) {
   );
 }
 
+/** "Superseria z następnym", as long as the module is on. */
+function Superset({ id }: { readonly id: string }) {
+  const { t } = useTranslation();
+  const editor = useDayEditor();
+  const day = useEditedDay();
+  const { isEnabled } = useModule('supersets');
+  if (!isEnabled || !day) return null;
+  const label = labelIn(day, id);
+  const next = canJoin(day, id);
+  if (!label && !next) return null;
+  return (
+    <ListGroup>
+      {next ? (
+        <ListRow title={t('plan.superset.join')} isAction onPress={() => editor.join(id)} />
+      ) : null}
+      {label ? (
+        <ListRow
+          title={t('plan.superset.split')}
+          value={label}
+          isAction
+          onPress={() => editor.split(id)}
+        />
+      ) : null}
+    </ListGroup>
+  );
+}
+
 function ItemContent({ item }: ItemProps) {
   const { t } = useTranslation();
   const router = useRouter();
@@ -121,6 +150,7 @@ function ItemContent({ item }: ItemProps) {
           }
         />
       </ListGroup>
+      <Superset id={id} />
       <Pair>
         <SecondaryButton
           label={t('plan.replace')}

@@ -280,7 +280,11 @@
       "band": "z gumą",
       "note": "Rekord i postęp liczą się z dodatkowym ciężarem"
     },
-    "free": "Trening bez planu"
+    "free": "Trening bez planu",
+    "superset": {
+      "round": "Superseria {{mark}} · runda {{round}} z {{rounds}}",
+      "member": "{{label}}, {{name}}, zrobione serie: {{done}}"
+    }
   },
   "done": "Gotowe",
   "back": "Wstecz",
@@ -506,7 +510,11 @@
     "weekHint": "Przytrzymaj i przeciągnij trening na inny dzień. Wysokość bloku to czas treningu.",
     "earlier": "Dzień wcześniej",
     "later": "Dzień później",
-    "shortMinutes": "{{count}}′"
+    "shortMinutes": "{{count}}′",
+    "superset": {
+      "join": "Superseria z następnym",
+      "split": "Rozłącz superserię"
+    }
   },
   "library": {
     "add": "Dodaj",
