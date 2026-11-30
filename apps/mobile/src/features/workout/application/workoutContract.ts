@@ -6,7 +6,12 @@ import type { StoredSet, WorkoutRepository } from './workout';
 
 export type PrimaryResult =
   | { readonly kind: 'none' | 'moved' | 'updated' }
-  | { readonly kind: 'saved'; readonly isExerciseDone: boolean };
+  | {
+      readonly kind: 'saved';
+      readonly isExerciseDone: boolean;
+      /** Whose turn it is in the superset. */
+      readonly turn: number | null;
+    };
 
 export interface WorkoutDependencies {
   readonly repository: WorkoutRepository;
@@ -14,6 +19,8 @@ export interface WorkoutDependencies {
   readonly ids: IdGenerator;
   /** Runs later, after the frame that answers the touch. */
   readonly defer: (work: () => void) => void;
+  /** Supersets are a module; a workout begun without it has none. */
+  readonly hasSupersets?: () => boolean;
   /** The workout is stored as finished. */
   readonly onFinished?: (id: SessionId) => void;
 }
@@ -23,6 +30,8 @@ export interface SavedEvent {
   readonly isWarmup: boolean;
   readonly isExerciseDone: boolean;
   readonly rest: number | null;
+  /** In the middle of a round nobody rests. */
+  readonly isRoundOpen: boolean;
 }
 
 /** What was removed last. */

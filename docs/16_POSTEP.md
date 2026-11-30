@@ -15,7 +15,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 6 | Podsumowanie i Historia | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpisy) |
 | 7 | Plan i biblioteka | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 kod gotowy; czeka: konto Apple Developer, TestFlight, scenariusze na iPhonie, polityka prywatności |
-| 9 | Personalizacja i typy serii | ⬜ |
+| 9 | Personalizacja i typy serii | 🟡 kod gotowy; czeka: scenariusze na iPhonie (5 wpisów) |
 | 10 | Inteligencja | ⬜ |
 | 11 | Suplementy, przepisy, ciało, udostępnianie | ⬜ |
 | 12 | iOS natywnie | ⬜ |
@@ -57,6 +57,18 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 30.11.2026 — Sesja 9, część 5: superserie i obwody (koniec Sesji 9)
+**Zrobione:** moduł Superserie: łączenie ćwiczeń w dniu planu (A1, A2…, obwody 3+), rozłączanie i porządkowanie przy przesuwaniu i usuwaniu; w treningu runda, pasek uczestników, automatyczna kolej, przerwa po rundzie. Zestaw „Na siłownię” ma teraz 9 modułów, „Wszystko” 10.
+
+**Sesja 9 — czego z zakresu nie ma:** sekcje Propozycje i Postęp planu (Sesja 10), karty Suplementy/Aktywność (Sesje 11–12), nachylenie i tętno w cardio (zegarek), rekordy czasu i dystansu.
+
+**Sprawdzone:** ok. 45 nowych testów, 22 mutacje (3 przeżyły: jedna domknięta, dwie równoważne), podgląd.
+**Nie sprawdzone:** cała Sesja 9 na iPhonie.
+
+**Scenariusz na iPhonie:** Moduły → Superserie → Plan → dzień → pierwsze ćwiczenie → „Superseria z następnym” → Zapisz → trening: po każdej serii apka przechodzi A1 → A2 → A1, a przerwa pojawia się dopiero po A2.
+
+**Do zrozumienia:** kolej to jedna reguła („najmniej serii, przy remisie wcześniejszy”), więc pary, obwody, nierówne serie, pominięcia i start od środka nie potrzebują osobnych przypadków.
 
 ### 30.11.2026 — Sesja 9, część 4: rodzaje serii
 **Zrobione:** masa ciała (sama, z obciążeniem, z gumą), czas (pierścień, Start/Zakończ, +15 s, wpisanie ręczne), cardio (czas i dystans), wszystko także na strony, w poprawce treningu, w szczegółach i w CSV. Do tej pory 18 z 163 ćwiczeń w bazie nie dało się w ogóle zapisać.

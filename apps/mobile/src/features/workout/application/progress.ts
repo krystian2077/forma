@@ -2,7 +2,8 @@ import type { ExerciseId } from '../domain/Session';
 import type { SetValues } from '../domain/setDraft';
 import { NO_PROGRESS } from './exerciseState';
 import type { WorkoutRepository } from './workout';
-import { progressOf, type Running } from './workoutView';
+import { progressOf } from './workoutView';
+import type { Running } from './running';
 
 interface KeeperDependencies {
   readonly repository: Pick<WorkoutRepository, 'keepProgress'>;

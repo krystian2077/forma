@@ -58,7 +58,7 @@ const search = (text: string) =>
 
 describe('the settings', () => {
   it.each([
-    ['Moduły, 4 z 9 włączonych', '/settings/modules'],
+    ['Moduły, 4 z 10 włączonych', '/settings/modules'],
     ['Wygląd, Niebieski · ciemny', '/settings/appearance'],
     ['Wibracje i ruch, Pełne', '/settings/motion'],
     ['Domyślna przerwa, 6:00', '/settings/training'],
@@ -174,6 +174,7 @@ describe('modules', () => {
     await toggle('Timer przerwy', true);
     expect(modules.isActive('restTimer')).toBe(true);
     await toggle('Talerze na sztangę', true);
+    await toggle('Superserie i obwody', true);
     expect(screen.queryByText('Do włączenia · w trakcie treningu')).toBeNull();
     await toggle('Rekordy i odznaki', false);
     expect(screen.getByText('Do włączenia · postępy')).toBeTruthy();
@@ -187,8 +188,8 @@ describe('modules', () => {
   it('ask before a preset changes anything', async () => {
     await show(setUp(), <ModulesScreen />);
     expect(screen.getByRole('button', { name: 'Prosty, 4' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Wszystko, 9' })).toBeTruthy();
-    await tap('Na siłownię, 8');
+    expect(screen.getByRole('button', { name: 'Wszystko, 10' })).toBeTruthy();
+    await tap('Na siłownię, 9');
     expect(router.push).toHaveBeenCalledWith({
       pathname: '/settings/preset',
       params: { preset: 'gym' },
@@ -200,7 +201,7 @@ describe('modules', () => {
     const { modules, turn } = await show(setUp(), <PresetSheet />);
     expect(
       screen.getByText(
-        'Włączy: Timer przerwy, Talerze na sztangę, Szacowany maks, Notatka do treningu.',
+        'Włączy: Timer przerwy, Superserie i obwody, Talerze na sztangę, Szacowany maks, Notatka do treningu.',
       ),
     ).toBeTruthy();
     expect(screen.queryByText(/^Wyłączy/)).toBeNull();

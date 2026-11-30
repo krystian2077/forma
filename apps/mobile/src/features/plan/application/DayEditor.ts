@@ -4,6 +4,7 @@ import type { IsoWeekday } from '@/core/domain/LocalDate';
 import * as days from '../domain/planDay';
 import type { PlanDay, PlanItem } from '../domain/planDay';
 import { toPlanItem, type ProgramItem } from '../domain/program';
+import { join, split, tidy } from '../domain/superset';
 import type { PlanExercises, PlanRepository } from './ports';
 
 interface EditorDependencies {
@@ -76,8 +77,11 @@ export class DayEditor {
   readonly toggle = (weekday: IsoWeekday): void =>
     this.update((day) => days.toggleWeekday(day, weekday));
   readonly move = (from: number, to: number): void =>
-    this.update((day) => days.moveItem(day, from, to));
-  readonly removeItem = (id: string): void => this.update((day) => days.removeItem(day, id));
+    this.update((day) => tidy(days.moveItem(day, from, to)));
+  readonly removeItem = (id: string): void => this.update((day) => tidy(days.removeItem(day, id)));
+  /** With the exercise after it. */
+  readonly join = (id: string): void => this.update((day) => join(day, id));
+  readonly split = (id: string): void => this.update((day) => split(day, id));
   readonly change = (id: string, change: Partial<PlanItem>): void =>
     this.update((day) => days.changeItem(day, id, change));
 

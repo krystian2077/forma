@@ -280,7 +280,11 @@
       "band": "with a band",
       "note": "Records and progress count the added weight"
     },
-    "free": "A workout without a plan"
+    "free": "A workout without a plan",
+    "superset": {
+      "round": "Superset {{mark}} · round {{round}} of {{rounds}}",
+      "member": "{{label}}, {{name}}, sets done: {{done}}"
+    }
   },
   "done": "Done",
   "back": "Back",
@@ -506,7 +510,11 @@
     "weekHint": "Hold a workout and drag it to another day. The height of a block is its time.",
     "earlier": "A day earlier",
     "later": "A day later",
-    "shortMinutes": "{{count}}′"
+    "shortMinutes": "{{count}}′",
+    "superset": {
+      "join": "Superset with the next one",
+      "split": "Split the superset"
+    }
   },
   "library": {
     "add": "Add",

@@ -1,4 +1,5 @@
 import type { ModuleManifest } from '../contract/ModuleManifest';
+import { SupersetStrip } from './SupersetStrip';
 
 export const supersets: ModuleManifest = {
   id: 'supersets',
@@ -6,5 +7,6 @@ export const supersets: ModuleManifest = {
   section: 'during',
   isOnByDefault: false,
   presets: ['gym', 'all'],
-  stage: 'stage2',
+  stage: 'mvp',
+  slots: { 'workout.belowHeader': SupersetStrip },
 };

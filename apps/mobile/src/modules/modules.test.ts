@@ -87,6 +87,7 @@ describe('a module', () => {
       'quickRepeat',
       'machineSetting',
       'restTimer',
+      'supersets',
       'plates',
       'records',
       'estimatedMax',
@@ -104,7 +105,7 @@ describe('a module', () => {
     expect(modules.presets()).toEqual(['simple', 'gym', 'all']);
     expect(modules.changesOf('simple')).toEqual({
       on: [],
-      off: ['restTimer', 'plates', 'estimatedMax', 'workoutNote'],
+      off: ['restTimer', 'supersets', 'plates', 'estimatedMax', 'workoutNote'],
     });
   });
 

@@ -152,6 +152,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     ids: deps.ids,
     defer: (work) => void deps.timers.after(0, work),
     onFinished: (id) => history.onFinished(id),
+    hasSupersets: () => settings.getFlag('modules.supersets') ?? false,
   });
   const correction = new CorrectionStore({
     repository: createSqliteCorrection(local, deps.ids),

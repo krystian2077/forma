@@ -269,6 +269,9 @@ Robocze:
 - **R-103. Rekordy i wykres czasu oraz dystansu jeszcze nie powstały** [robocza]; serie są w szczegółach treningu i w CSV (dwie nowe kolumny).
 - **R-104. Serie jednego ćwiczenia zrobione na różne sposoby można w poprawce tylko obejrzeć** [robocza]; nic się im nie stanie.
 - **R-105. W „Który trening dziś?” jest „Trening bez planu”** [robocza]; prowadzi do tego samego ekranu co „Zacznę od razu”, gdzie można też zacząć pusty.
+- **R-106. Superseria na ekranie serii: jedno ćwiczenie naraz**, nad siatką pasek A1/A2, a po zapisaniu serii apka sama przechodzi dalej (0,35 s) [robocza]. Makieta ma oba ćwiczenia jedno pod drugim; jedno naraz zostawia te same duże pola i działa też dla stron, czasu i obwodów. Kto zacznie pisać, ten zostaje.
+- **R-107. Przerwa dopiero po rundzie**, długości z planu ostatniego ćwiczenia [robocza]; osobnego ustawienia „po rundzie 2:00” nie ma. Kolej ma zawsze ten, kto zrobił najmniej serii, więc nierówne liczby serii też działają.
+- **R-108. Trening zapamiętuje superserie z chwili startu** (zmiana planu ani modułu go nie rusza); bez modułu zaczyna się bez nich, a plan je zachowuje [robocza].
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 

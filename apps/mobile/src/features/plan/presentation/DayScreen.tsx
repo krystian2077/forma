@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { IsoWeekday } from '@/core/domain/LocalDate';
 import { useHistory, type HistoryRepository } from '@/features/history';
+import { useModule } from '@/composition/modules';
 import { useEquipmentName } from '@/features/library';
 import {
   Card,
@@ -24,6 +25,7 @@ import {
 
 import type { DayEditor } from '../application/DayEditor';
 import type { PlanDay } from '../domain/planDay';
+import { labelIn } from '../domain/superset';
 import { useDayEditor, useEditedDay, usePlanExercises } from './PlanContext';
 import { usePlanTexts } from './usePlanTexts';
 
@@ -97,12 +99,18 @@ function Exercises({ day }: { readonly day: PlanDay }) {
   const exercises = usePlanExercises();
   const equipmentName = useEquipmentName();
   const { item: itemText } = usePlanTexts();
+  const { isEnabled: hasSupersets } = useModule('supersets');
   const rows = day.items.map((item) => {
     const exercise = exercises.find(item.exerciseId);
     return {
       id: item.id,
       title: exercise?.name ?? t('plan.unknown'),
-      subtitle: itemText(item, exercise, equipmentName(exercise?.equipment ?? '')),
+      subtitle: [
+        hasSupersets ? labelIn(day, item.id) : null,
+        itemText(item, exercise, equipmentName(exercise?.equipment ?? '')),
+      ]
+        .filter(Boolean)
+        .join(' · '),
       control: null,
       onPress: () => router.push({ pathname: '/plan/item', params: { id: item.id } }),
     };

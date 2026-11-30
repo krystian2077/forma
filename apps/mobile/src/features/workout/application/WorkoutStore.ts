@@ -7,7 +7,6 @@ import {
   afterSaving,
   draftIn,
   edits,
-  isDone,
   NO_PROGRESS,
   patch,
   placeFor,
@@ -20,16 +19,11 @@ import {
 } from './exerciseState';
 import { LastValues, loadRunning, ProgressKeeper } from './progress';
 import { changeLoad, SetKinds } from './setKinds';
+import { outcomeOf } from './outcome';
 import { append, begin, type StartResult } from './begin';
 import type { PrimaryResult, SavedEvent, Undo, WorkoutDependencies } from './workoutContract';
-import {
-  createView,
-  nextIndex,
-  progressOf,
-  withState,
-  type Running,
-  type WorkoutView,
-} from './workoutView';
+import { createView, nextIndex, progressOf, withState, type WorkoutView } from './workoutView';
+import type { Running } from './running';
 
 /** The running workout. Every saved set is in the database before the screen shows it as done. */
 export class WorkoutStore {
@@ -223,10 +217,9 @@ export class WorkoutStore {
     const after = afterSaving(state, set);
     this.commit(after, () => repository.saveSet(state.exercise.id, set));
     if (isUpdate) return { kind: 'updated' };
-    const isExerciseDone = isDone(after);
-    const event = { isWarmup: set.isWarmup, isExerciseDone, rest: state.exercise.rest };
+    const { event, result } = outcomeOf(this.running, after, set);
     this.savedListeners.forEach((listener) => listener(event));
-    return { kind: 'saved', isExerciseDone };
+    return result;
   }
 
   private setSkipped(isSkipped: boolean): void {
