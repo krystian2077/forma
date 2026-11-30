@@ -221,6 +221,17 @@ Robocze:
 - **R-65. Edycja dnia i Własne ćwiczenie bez gestu cofania** [robocza]: przesunięcie skasowałoby wpisane zmiany bez pytania.
 - **R-66. Dzień z programu trafia na sugerowany dzień tygodnia**, a gdy zajęty, na pierwszy wolny [robocza].
 
+### Sesja 8 — Ja, Ustawienia, Konto (30.11.2026, podjęte samodzielnie w nocy, do przejrzenia)
+
+- **R-67. W Ustawieniach są tylko rzeczy, które już działają** [robocza]. Czekają: podpowiedzi (Sesja 10), funty i typ nowego ćwiczenia (Sesja 9), dźwięki, ikona w kolorze apki (Sesja 12), Apple Watch (Sesja 14), język angielski (Sesja 15, bo treści są po polsku), własna wielkość tekstu (obsługuje ją iOS).
+- **R-68. Zestawy modułów pokazują tylko to, co wydane** [robocza]: dziś „Prosty” (3) i „Na siłownię” (4); „Wszystko” wróci, gdy będzie się różnić. Zestaw nie włącza modułów jeszcze niewydanych, więc nowe moduły są po aktualizacji wyłączone (docs/06 §1).
+- **R-69. Profil tworzy telefon po pierwszej pełnej synchronizacji**, gdy na serwerze go nie ma [robocza]. Wiersz ma id konta, więc dwa telefony zapiszą ten sam. „Z Formą od” to pierwszy trening albo dzień utworzenia.
+- **R-70. Waga to ręczne pomiary**, jeden na dzień (poprawka zastępuje). Dane z Apple Zdrowie nie biorą udziału i nigdy nie wychodzą z telefonu [robocza].
+- **R-71. Eksport CSV jest, importu nie ma** [robocza]: import cudzych plików wymaga dopasowania nazw ćwiczeń i decyzji, co z duplikatami. Osobne zadanie.
+- **R-72. Usunięcie konta: najpierw serwer, potem telefon** [robocza]. Bez sieci albo po błędzie nic nie znika.
+- **R-73. Wyszukiwarka ustawień jest w miejscu pola**, bez osobnego ekranu [robocza]; przełączniki działają w wynikach.
+- **TODO(krystian):** adres do kontaktu, polityka prywatności i regulamin. Do tego czasu wierszy nie ma w Koncie ani w Pomocy (App Store ich wymaga).
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).
