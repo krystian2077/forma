@@ -13,7 +13,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 4 | Treści: ćwiczenia, mapa mięśni, plany | 🟡 kod gotowy; czeka: ocena na iPhonie, przegląd opisów przez trenera |
 | 5 | Trening (rdzeń) | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
 | 6 | Podsumowanie i Historia | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpisy) |
-| 7 | Plan i biblioteka | ⬜ |
+| 7 | Plan i biblioteka | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | ⬜ |
 | 9 | Personalizacja i typy serii | ⬜ |
 | 10 | Inteligencja | ⬜ |
@@ -57,6 +57,23 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 30.11.2026 — Sesja 7: plan i biblioteka
+**Zrobione:** zakładka Plan, edycja dnia (nazwa, dni, kolejność przeciąganiem, serie, powtórzenia, przerwa, typ, L/P), biblioteka z wyszukiwarką i partiami, karta ćwiczenia z „Dodaj do planu”, Dodaj do planu, własne ćwiczenie, brak wyników, katalog i szczegóły gotowych planów („Weź dzień”, „Użyj całego planu”), archiwum, zamiana w trakcie treningu (tylko dziś / na stałe, z wyszukiwarką). Zniknęły martwe przyciski „Ułóż plan” i „Pusty trening”.
+
+**Sprawdzone:** ok. 190 nowych testów, 53 mutacje (13 przeżyło pierwszy przebieg; po testach zostały drobiazgi), każdy z 10 gotowych planów daje się użyć w całości, E2E na żywym Django: plan, edycja, własne ćwiczenie, zamiana planu i przywrócenie docierają na drugi telefon. Ekrany obejrzane w podglądzie. Dodanie ćwiczenia z biblioteki: Plan → Ćwiczenia → + → Dodaj (4 dotknięcia).
+**Nie sprawdzone:** cokolwiek na iPhonie: przeciąganie kolejności, klawiatura systemowa przy polach, płynność listy 163 ćwiczeń, VoiceOver.
+
+**Scenariusz na iPhonie:**
+1. Plan → Góra: zmień nazwę, dni i kolejność, „Zapisz”; Main pokazuje zmianę.
+2. Dotknij ćwiczenia: serie, powtórzenia, przerwa, „Zamień”.
+3. Plan → Ćwiczenia → „+” → „Dodaj”. Wpisz „hip thrust kula” → „Dodaj „Hip thrust kula””.
+4. Gotowe plany → Full Body → „Użyj całego planu”; potem Archiwum → „Przywróć”.
+5. W trakcie treningu „…” → Zamień: „Tylko dziś” i „Na stałe w planie”.
+
+**Do zrozumienia:**
+- **Zapis tylko tego, co się zmieniło.** Edytor porównuje wiersze, więc zmiana jednej serii wysyła jeden rekord, a nie cały dzień.
+- **Kompozycja łączy funkcjonalności.** Biblioteka nie zna planu; `LibraryRoute` mówi jej tylko, co pokazać przy ćwiczeniu i co zrobić po dotknięciu.
 
 ### 30.11.2026 — Sesja 6, część 3: Historia
 **Zrobione:** Historia (kalendarz z przesuwaniem miesięcy, wykres najczęstszego ćwiczenia, lista), szczegóły treningu, poprawianie i usuwanie zakończonego treningu, Rekordy i odznaki (moduł), karta ćwiczenia z wykresem i techniką.
