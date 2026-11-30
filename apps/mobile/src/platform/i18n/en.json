@@ -1160,5 +1160,71 @@
       "few": "{{count}} new records this month.",
       "many": "{{count}} new records this month."
     }
+  },
+  "forMe": {
+    "title": "Make a plan for me",
+    "short": "a few questions and done",
+    "lead": "The plan is put together from the library by proven rules. You can change everything in it later.",
+    "days": "Days a week",
+    "time": "Time of a workout",
+    "minutes": {
+      "45": "45 min",
+      "60": "60 min",
+      "90": "90 min+"
+    },
+    "goalTitle": "Goal",
+    "goal": {
+      "strength": "Strength",
+      "physique": "Physique",
+      "fitness": "Fitness"
+    },
+    "goalNote": {
+      "strength": "heavier, fewer reps",
+      "physique": "8–12 reps",
+      "fitness": "in general"
+    },
+    "wanted": "What you care about most · at most {{count}}",
+    "gym": "My gym",
+    "group": {
+      "barbell": "Barbells",
+      "smith": "Smith machine",
+      "dumbbell": "Dumbbells",
+      "cable": "Cables",
+      "machine": "Machines",
+      "band": "Bands",
+      "kettlebell": "Kettlebell"
+    },
+    "limits": "I would rather spare",
+    "limit": {
+      "knees": "Knees",
+      "back": "Lower back",
+      "shoulders": "Shoulders"
+    },
+    "safety": "With an illness or an injury ask a doctor or a physiotherapist first.",
+    "make": "Make the plan",
+    "making": "Putting it together…",
+    "ready": "Your plan is ready",
+    "weekly": "Weekly sets",
+    "begin": "Begin this plan",
+    "archives": "The present plan goes to the archive, the history stays",
+    "planName": "Plan for me",
+    "day": {
+      "full": "Full body",
+      "upper": "Upper",
+      "lower": "Lower",
+      "push": "Push",
+      "pull": "Pull",
+      "legs": "Legs",
+      "glutes": "Glutes"
+    },
+    "why": {
+      "physique": "{{days}}: every large part at least twice and 10 sets a week, where growth begins.",
+      "strength": "{{days}}: heavy compound exercises, 4 sets of 4–6, with long rests.",
+      "fitness": "{{days}}: more repetitions, shorter rests, the whole body in balance.",
+      "wanted": "{{part}}: {{sets}} a week, because you chose it.",
+      "nothing": "The weight of the body only.",
+      "limits": "Without exercises that load the places you named.",
+      "broken": "With this equipment not every part gets as many sets as it could use."
+    }
   }
 }

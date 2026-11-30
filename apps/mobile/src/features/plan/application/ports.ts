@@ -32,6 +32,12 @@ export interface PlanExercises {
   byKey(key: string): PlanExercise | null;
 }
 
+/** Where a whole plan came from. */
+export interface PlanOrigin {
+  readonly name: string;
+  readonly program: Pick<Program, 'id' | 'version' | 'weeks'> | null;
+}
+
 export interface PlanRepository {
   /** Null until there is one. */
   current(): Plan | null;
@@ -40,7 +46,7 @@ export interface PlanRepository {
   saveDay(day: PlanDay): void;
   removeDay(id: string): void;
   /** Every other plan goes to the archive. */
-  begin(program: Program, days: readonly PlanDay[], from: LocalDate): void;
+  begin(origin: PlanOrigin, days: readonly PlanDay[], from: LocalDate): void;
   /** The newest first. */
   archived(): readonly ArchivedPlan[];
   restore(planId: string): void;

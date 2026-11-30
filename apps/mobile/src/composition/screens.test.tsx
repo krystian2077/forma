@@ -46,11 +46,12 @@ describe('empty states', () => {
     jest.restoreAllMocks();
   });
 
-  it('workout shows the date of the clock and two ways to start', async () => {
+  it('workout shows the date of the clock and the ways to start', async () => {
     await renderWith(createFixedContainer(monday).container, <NoPlanScreen />);
     expect(screen.getByText('Poniedziałek, 30 listopada')).toBeTruthy();
     expect(screen.getAllByRole('button').map((b) => b.props['accessibilityLabel'])).toEqual([
       'Ja: profil i ustawienia',
+      'Ułóż plan dla mnie',
       'Wybierz gotowy plan',
       'Ułóż własny',
       'Zacznę od razu',

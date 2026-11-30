@@ -16,7 +16,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 7 | Plan i biblioteka | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 kod gotowy; czeka: konto Apple Developer, TestFlight, scenariusze na iPhonie, polityka prywatności |
 | 9 | Personalizacja i typy serii | 🟡 kod gotowy; czeka: scenariusze na iPhonie (5 wpisów) |
-| 10 | Inteligencja | ⬜ |
+| 10 | Inteligencja | 🟡 część 1: generator planu |
 | 11 | Suplementy, przepisy, ciało, udostępnianie | ⬜ |
 | 12 | iOS natywnie | ⬜ |
 | 13 | Wpis głosem | ⬜ |
@@ -57,6 +57,16 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 30.11.2026 — Sesja 10, część 1: plan dla mnie
+**Zrobione:** generator planu (2–6 dni, 45/60/90 min, siła/sylwetka/sprawność, priorytety, sprzęt, ograniczenia), ekrany „Ułóż plan dla mnie” i „Twój plan jest gotowy” z rozkładem, seriami na partię i „dlaczego”; wejścia w Planie i na ekranach bez planu.
+
+**Sprawdzone:** ok. 520 nowych testów na prawdziwej bazie ćwiczeń: wszystkie 45 kombinacji × 6 zestawów sprzętu spełniają te same reguły co gotowe plany (wyjątek: sam ciężar ciała, gdzie pilnowany jest kształt i sprzęt), priorytety, ograniczenia, determinizm. Najdłuższy plan liczy się 0,13 s na komputerze; na iPhonie nie zmierzone.
+**Nie sprawdzone:** jakość planów okiem trenera; czas na iPhonie.
+
+**Scenariusz na iPhonie:** Plan → Ułóż plan dla mnie → 4 dni, Pośladki i Plecy → Ułóż plan → przeczytaj „dlaczego” → Zacznij ten plan. Stary plan jest w Archiwum.
+
+**Do zrozumienia:** reguły jakości są jedne. Te same funkcje sprawdzają gotowe plany w CI, liczą koszt w generatorze i piszą uczciwe „nie każda partia dostanie tyle serii”.
 
 ### 30.11.2026 — Sesja 9, część 5: superserie i obwody (koniec Sesji 9)
 **Zrobione:** moduł Superserie: łączenie ćwiczeń w dniu planu (A1, A2…, obwody 3+), rozłączanie i porządkowanie przy przesuwaniu i usuwaniu; w treningu runda, pasek uczestników, automatyczna kolej, przerwa po rundzie. Zestaw „Na siłownię” ma teraz 9 modułów, „Wszystko” 10.

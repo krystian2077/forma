@@ -40,6 +40,8 @@ const PUSHED = [
   'programs',
   'programs/[id]',
   'plan/archive',
+  'plan/for-me',
+  'plan/ready',
   'plan/paste',
   'start/quick',
   'start/workout',

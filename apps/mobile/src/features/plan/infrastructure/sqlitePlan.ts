@@ -7,7 +7,7 @@ import type { LocalDatabase } from '@/platform/db/LocalDatabase';
 import { contentItems } from '@/platform/db/schema/content';
 import { planDays, planItems, plans } from '@/platform/db/schema/plan';
 
-import type { ArchivedPlan, Plan, PlanRepository } from '../application/ports';
+import type { ArchivedPlan, Plan, PlanOrigin, PlanRepository } from '../application/ports';
 import { minutesOf, type PlanDay, type PlanItem } from '../domain/planDay';
 import type { Program } from '../domain/program';
 import { toProgram } from './toProgram';
@@ -102,17 +102,17 @@ class SqlitePlan implements PlanRepository {
     });
   }
 
-  begin(program: Program, days: readonly PlanDay[], from: LocalDate): void {
+  begin({ name, program }: PlanOrigin, days: readonly PlanDay[], from: LocalDate): void {
     this.deps.local.transaction(() => {
       this.archiveAll();
       const id = this.deps.ids.next();
       this.deps.local.save('plans', id, {
         created_at: this.deps.now(),
-        name: program.name,
-        source: 'program',
-        program_id: program.id,
-        program_version: program.version,
-        length_weeks: program.weeks,
+        name,
+        source: program ? 'program' : 'generated',
+        program_id: program?.id ?? null,
+        program_version: program?.version ?? null,
+        length_weeks: program?.weeks ?? null,
         start_date: from.toString(),
         status: 'active',
       });

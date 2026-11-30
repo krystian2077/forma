@@ -2,6 +2,7 @@ import type { Clock } from '@/core/application/Clock';
 import type { IdGenerator } from '@/core/application/IdGenerator';
 import { LocalDate, type IsoWeekday } from '@/core/domain/LocalDate';
 
+import type { GeneratedDay } from '../domain/planRequest';
 import { addItem, newItem, replaced, type PlanDay } from '../domain/planDay';
 import {
   freeWeekday,
@@ -11,13 +12,18 @@ import {
   type ProgramDay,
 } from '../domain/program';
 import { moveInWeek } from '../domain/week';
-import type { ArchivedPlan, Plan, PlanExercises, PlanRepository } from './ports';
+import type { ArchivedPlan, Plan, PlanOrigin, PlanExercises, PlanRepository } from './ports';
 
 export interface PlanDependencies {
   readonly repository: PlanRepository;
   readonly exercises: PlanExercises;
   readonly ids: IdGenerator;
   readonly clock: Clock;
+}
+
+/** A generated day with the name it has on the screen. */
+export interface NamedDay extends Pick<GeneratedDay, 'key' | 'weekday' | 'items'> {
+  readonly name: string;
 }
 
 interface Cached {
@@ -97,8 +103,26 @@ export class PlanStore {
     const weekdays = weekdaysOfDays(program);
     const days = program.days.map((day, index) => this.copy(day, weekdays[index] ?? []));
     if (days.some(({ items }) => items.length === 0)) return false;
-    this.deps.repository.begin(program, days, LocalDate.fromInstant(this.deps.clock.now()));
+    this.begin({ name: program.name, program }, days);
     return true;
+  }
+
+  /** A plan put together for this person. False when the library does not know an exercise. */
+  useGenerated(name: string, days: readonly NamedDay[]): boolean {
+    const copies = days.map(({ items, weekday, ...day }) =>
+      this.copy(
+        { ...day, items: items.map((item) => ({ ...item, durationS: null, isUnilateral: null })) },
+        [weekday],
+      ),
+    );
+    const isWhole = copies.every(({ items }, index) => items.length === days[index]?.items.length);
+    if (!isWhole || copies.length === 0) return false;
+    this.begin({ name, program: null }, copies);
+    return true;
+  }
+
+  private begin(origin: PlanOrigin, days: readonly PlanDay[]): void {
+    this.deps.repository.begin(origin, days, LocalDate.fromInstant(this.deps.clock.now()));
   }
 
   /** At the end of the plan; without one they begin it. */

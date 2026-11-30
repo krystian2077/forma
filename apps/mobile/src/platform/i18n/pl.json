@@ -1160,5 +1160,71 @@
       "few": "{{count}} nowe rekordy w tym miesiącu.",
       "many": "{{count}} nowych rekordów w tym miesiącu."
     }
+  },
+  "forMe": {
+    "title": "Ułóż plan dla mnie",
+    "short": "kilka pytań i gotowe",
+    "lead": "Plan ułoży się z bazy ćwiczeń według sprawdzonych zasad. Potem zmienisz w nim wszystko.",
+    "days": "Ile dni w tygodniu",
+    "time": "Ile czasu na trening",
+    "minutes": {
+      "45": "45 min",
+      "60": "60 min",
+      "90": "90 min+"
+    },
+    "goalTitle": "Cel",
+    "goal": {
+      "strength": "Siła",
+      "physique": "Sylwetka",
+      "fitness": "Sprawność"
+    },
+    "goalNote": {
+      "strength": "ciężej, mniej powt.",
+      "physique": "8–12 powt.",
+      "fitness": "ogólnie"
+    },
+    "wanted": "Na czym Ci zależy najbardziej · najwyżej {{count}}",
+    "gym": "Moja siłownia",
+    "group": {
+      "barbell": "Sztangi",
+      "smith": "Suwnica Smitha",
+      "dumbbell": "Hantle",
+      "cable": "Wyciągi",
+      "machine": "Maszyny",
+      "band": "Gumy",
+      "kettlebell": "Kettlebell"
+    },
+    "limits": "Wolę nie obciążać",
+    "limit": {
+      "knees": "Kolana",
+      "back": "Dół pleców",
+      "shoulders": "Barki"
+    },
+    "safety": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą.",
+    "make": "Ułóż plan",
+    "making": "Układam…",
+    "ready": "Twój plan jest gotowy",
+    "weekly": "Serie tygodniowo",
+    "begin": "Zacznij ten plan",
+    "archives": "Obecny plan trafi do archiwum, historia zostaje",
+    "planName": "Plan dla mnie",
+    "day": {
+      "full": "Całe ciało",
+      "upper": "Góra",
+      "lower": "Dół",
+      "push": "Wyciskanie",
+      "pull": "Przyciąganie",
+      "legs": "Nogi",
+      "glutes": "Pośladki"
+    },
+    "why": {
+      "physique": "{{days}}: każda duża partia co najmniej 2 razy i 10 serii tygodniowo, bo to dolna granica dla wzrostu mięśni.",
+      "strength": "{{days}}: ciężkie ćwiczenia wielostawowe w 4 seriach po 4–6, z długą przerwą.",
+      "fitness": "{{days}}: więcej powtórzeń, krótsze przerwy, całe ciało w równowadze.",
+      "wanted": "{{part}}: {{sets}} tygodniowo, bo to Twój wybór.",
+      "nothing": "Sam ciężar ciała, bez sprzętu.",
+      "limits": "Bez ćwiczeń, które mocno obciążają wskazane miejsca.",
+      "broken": "Z tym sprzętem nie każda partia dostanie tyle serii, ile by się przydało."
+    }
   }
 }
