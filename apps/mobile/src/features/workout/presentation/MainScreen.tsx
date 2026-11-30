@@ -81,7 +81,7 @@ function TodayCard({ today }: Pick<Overview, 'today'>) {
         ) : null}
       </View>
       {today ? <ExerciseChips day={today.day} /> : null}
-      {today && !today.isDone ? (
+      {today && !today.isDone && today.day.exercises.length > 0 ? (
         <PrimaryButton label={t('workout.start')} symbol="play.fill" onPress={start} />
       ) : null}
     </HeroCard>

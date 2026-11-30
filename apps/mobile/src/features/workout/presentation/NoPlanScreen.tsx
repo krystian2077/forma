@@ -1,24 +1,18 @@
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { useToday } from '@/composition/useToday';
 import { formatLongDate } from '@/platform/format/format';
 import { useIsOffline } from '@/platform/network/useIsOffline';
-import {
-  Appear,
-  EmptyState,
-  OfflinePill,
-  PrimaryButton,
-  ScreenTab,
-  SecondaryButton,
-  TextButton,
-} from '@/ui';
+import { Appear, EmptyState, OfflinePill, PrimaryButton, ScreenTab, SecondaryButton } from '@/ui';
 
 const TOP_GAP = 60;
 
-/** K1 StartBezPlanu. The buttons get their destinations with Sessions 5, 7 and 10. */
+/** K1 StartBezPlanu. The plan made of questions and the empty workout join later (docs/02). */
 export function NoPlanScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
   const today = useToday();
   const isOffline = useIsOffline();
   return (
@@ -33,9 +27,14 @@ export function NoPlanScreen() {
             title={t('noPlan.title')}
             description={t('noPlan.description')}
           >
-            <PrimaryButton label={t('noPlan.createPlan')} symbol="sparkle" />
-            <SecondaryButton label={t('noPlan.browsePrograms')} />
-            <TextButton label={t('noPlan.emptyWorkout')} />
+            <PrimaryButton
+              label={t('noPlan.browsePrograms')}
+              onPress={() => router.push('/programs')}
+            />
+            <SecondaryButton
+              label={t('noPlan.own')}
+              onPress={() => router.push({ pathname: '/plan/day/[id]', params: { id: 'new' } })}
+            />
           </EmptyState>
         </Appear>
       </View>

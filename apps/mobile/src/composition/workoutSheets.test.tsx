@@ -1,5 +1,6 @@
 import { ScrollView } from 'react-native';
 import type * as KeepAwakeModule from 'expo-keep-awake';
+import { planItems } from '@/platform/db/schema/plan';
 import { contentItems } from '@/platform/db/schema/content';
 import { act, fireEvent, screen, within } from '@testing-library/react-native';
 
@@ -25,6 +26,9 @@ jest.mock('react-native/Libraries/Renderer/shims/ReactFabric', () => ({
   default: { findHostInstance_DEPRECATED: () => ({ __nativeTag: 1 }) },
 }));
 
+const planned = ({ db }: ReturnType<typeof started>) =>
+  db.select().from(planItems).all()[0]?.exercise_id;
+
 describe('the menu and the end', () => {
   it('skips an exercise and takes it up again', async () => {
     const world = started();
@@ -39,8 +43,50 @@ describe('the menu and the end', () => {
   it('swaps the exercise for a substitute', async () => {
     const world = started();
     await show(world, <SwapSheet />);
-    await tap('Przysiad, wyciąg');
+    expect(screen.getByRole('radio', { name: 'Przysiad, wyciąg' })).toBeChecked();
+    await tap('Zamień');
     expect(world.store.view()?.exercise.exerciseId).toBe('squat');
+    expect(planned(world)).toBe('pulldown');
+  });
+
+  it('swaps it for good', async () => {
+    const world = started();
+    await show(world, <SwapSheet />);
+    const [picker] = screen.container.queryAll((one) => one.type === 'Picker');
+    await act(async () => picker?.props['onSelectionChange']('always'));
+    await tap('Zamień');
+    expect(world.store.view()?.exercise.exerciseId).toBe('squat');
+    expect(planned(world)).toBe('squat');
+  });
+
+  it('never offers the exercise itself, and takes the one that was chosen', async () => {
+    const world = setUp([{ key: 'squat', sets: 1 }]);
+    world.store.start('day');
+    await show(world, <SwapSheet />);
+    await fireEvent.changeText(screen.getByLabelText('Szukaj w bazie'), 'squat');
+    expect(screen.queryByRole('radio', { name: 'Przysiad, wyciąg' })).toBeNull();
+  });
+
+  it('a day without exercises is not offered', async () => {
+    const world = setUp([]);
+    await show(world, <ChooseScreen />);
+    expect(screen.queryByLabelText(/Góra/)).toBeNull();
+  });
+
+  it('a day without exercises has nothing to start', async () => {
+    const world = setUp([]);
+    await show(world, <MainScreen />);
+    expect(screen.getByRole('header', { name: 'Góra' })).toBeTruthy();
+    expect(screen.queryByText('Rozpocznij trening')).toBeNull();
+  });
+
+  it('finds by name what is not a substitute', async () => {
+    const world = started();
+    await show(world, <SwapSheet />);
+    await fireEvent.changeText(screen.getByLabelText('Szukaj w bazie'), 'zzzzzz');
+    expect(screen.getByRole('button', { name: 'Zamień' })).toBeDisabled();
+    await fireEvent.changeText(screen.getByLabelText('Szukaj w bazie'), 'squat');
+    expect(screen.getByRole('button', { name: 'Zamień' })).toBeEnabled();
   });
 
   it('chooses another workout', async () => {

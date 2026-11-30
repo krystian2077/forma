@@ -3,10 +3,9 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { useEquipmentName, useExercise, useSubstitutes } from '@/features/library';
+import { useExercise } from '@/features/library';
 import {
   BodyMap,
-  ExerciseThumb,
   IconSquare,
   ListGroup,
   ListRow,
@@ -41,7 +40,6 @@ export function MenuSheet() {
   const store = useWorkoutStore();
   const name = useName();
   const exercise = useWorkout((view) => view?.exercise ?? null);
-  const substitutes = useSubstitutes(useExerciseId());
   if (!exercise) return null;
   const close = (work: () => void) => () => {
     router.back();
@@ -57,7 +55,7 @@ export function MenuSheet() {
         }
       : { label: t('workout.skip'), symbol: 'forward.end', onPress: close(() => store.skip()) },
   ];
-  if (exercise.saved.length === 0 && substitutes.length > 0)
+  if (exercise.saved.length === 0)
     items.push({
       label: t('workout.swap'),
       symbol: 'arrow.triangle.swap',
@@ -80,37 +78,6 @@ export function MenuSheet() {
             icon={<IconSquare symbol={symbol} tone="neutral" />}
             onPress={onPress}
             isAction={!leadsOn}
-          />
-        ))}
-      </ListGroup>
-    </Sheet>
-  );
-}
-
-export function SwapSheet() {
-  const { t } = useTranslation();
-  const router = useRouter();
-  const store = useWorkoutStore();
-  const haptics = useHaptics();
-  const substitutes = useSubstitutes(useExerciseId());
-  const equipmentName = useEquipmentName();
-  const swap = (id: string) => {
-    if (store.swap(id)) haptics.selection();
-    router.back();
-  };
-  return (
-    <Sheet title={t('workout.swap')} closeLabel={t('close')} onClose={() => router.back()}>
-      <ListGroup>
-        {substitutes.map((exercise) => (
-          <ListRow
-            key={exercise.id}
-            title={exercise.shortName}
-            subtitle={equipmentName(exercise.equipmentDetail ?? exercise.equipment)}
-            icon={
-              <ExerciseThumb main={exercise.primaryMuscles} helping={exercise.secondaryMuscles} />
-            }
-            onPress={() => swap(exercise.id)}
-            isAction
           />
         ))}
       </ListGroup>

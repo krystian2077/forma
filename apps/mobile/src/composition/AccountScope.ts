@@ -8,9 +8,11 @@ import {
   ContentUpdater,
   createApiContentGateway,
   createExerciseNotes,
+  createOwnExercises,
   createSqliteLibrary,
   type ExerciseCatalog,
   type ExerciseNotes,
+  type OwnExercises,
 } from '@/features/library';
 import {
   createSqliteProfileReader,
@@ -31,10 +33,12 @@ import {
   type WorkoutRepository,
 } from '@/features/workout';
 import type { HistoryStore } from '@/features/history';
+import type { PlanServices } from '@/features/plan';
 import { LocalDatabase } from '@/platform/db/LocalDatabase';
 import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
 
 import { createHistory } from './createHistory';
+import { createPlan } from './createPlan';
 
 export interface ScopeDependencies {
   readonly session: AuthSession;
@@ -67,6 +71,8 @@ export interface AccountScope {
   readonly workout: WorkoutStore;
   readonly history: HistoryStore;
   readonly correction: CorrectionStore;
+  readonly plan: PlanServices;
+  readonly ownExercises: OwnExercises;
   readonly sync: Synchronizer;
   /** Begins talking to the server; called after the first frame. */
   start(): void;
@@ -136,6 +142,8 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     repository: workouts,
     onContent: (listener) => void library.exercises.subscribe(listener),
   });
+  const now = () => clock.now().getTime();
+  const plan = createPlan({ local, catalog: library.exercises, ids: deps.ids, clock });
   // A workout that another phone started.
   local.subscribe((tables) => {
     if (tables.has('sessions') && !workout.view()) workout.reload();
@@ -166,6 +174,8 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     workout,
     history: history.store,
     correction,
+    plan,
+    ownExercises: createOwnExercises({ local, ids: deps.ids, now }),
     sync,
     start() {
       if (stopWatching) return;

@@ -9,8 +9,27 @@ const SHEETS = [
   'workout/technique',
   'workout/machine',
   'history/add-exercise',
+  'plan/item',
+  'plan/add',
 ];
-const SHORT_SHEETS = ['workout/menu', 'workout/finish', 'workout/discard', 'history/remove'];
+const SHORT_SHEETS = [
+  'workout/menu',
+  'workout/finish',
+  'workout/discard',
+  'history/remove',
+  'plan/remove',
+];
+const PUSHED = [
+  'history/[id]',
+  'history/records',
+  'exercise/[id]',
+  'library',
+  'programs',
+  'programs/[id]',
+  'plan/archive',
+];
+/** Left only by their own buttons: a swipe would throw away what was typed. */
+const FORMS = ['plan/day/[id]', 'library/own'];
 
 /** Which screens exist for whom. */
 export function AppNavigator({ isSignedIn }: { readonly isSignedIn: boolean }) {
@@ -25,10 +44,13 @@ export function AppNavigator({ isSignedIn }: { readonly isSignedIn: boolean }) {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="workout/session" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="workout/customize" options={{ presentation: 'fullScreenModal' }} />
-          <Stack.Screen name="history/[id]" />
-          <Stack.Screen name="history/records" />
           <Stack.Screen name="history/edit" options={{ presentation: 'fullScreenModal' }} />
-          <Stack.Screen name="exercise/[id]" />
+          {PUSHED.map((name) => (
+            <Stack.Screen key={name} name={name} />
+          ))}
+          {FORMS.map((name) => (
+            <Stack.Screen key={name} name={name} options={{ gestureEnabled: false }} />
+          ))}
           {SHEETS.map((name) => (
             <Stack.Screen key={name} name={name} options={sheetOptions(theme)} />
           ))}

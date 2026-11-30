@@ -12,38 +12,6 @@ import { useCorrectionStore } from './CorrectionContext';
 const STEP_MINUTES = 5;
 const STEP_ICON = 14;
 
-interface BarProps {
-  readonly onCancel: () => void;
-  readonly onSave: () => void;
-  readonly canSave: boolean;
-}
-
-export function Bar({ onCancel, onSave, canSave }: BarProps) {
-  const { t } = useTranslation();
-  const styles = useStyles();
-  return (
-    <View style={styles.bar}>
-      <Touchable accessibilityLabel={t('workout.cancel')} hitSlop={12} onPress={onCancel}>
-        <Text color="accent">{t('workout.cancel')}</Text>
-      </Touchable>
-      <Text variant="bodyRowStrong" accessibilityRole="header">
-        {t('correction.title')}
-      </Text>
-      <Touchable
-        accessibilityLabel={t('done')}
-        accessibilityState={{ disabled: !canSave }}
-        disabled={!canSave}
-        hitSlop={12}
-        onPress={onSave}
-      >
-        <Text variant="bodyRowStrong" color={canSave ? 'accent' : 'textTertiary'}>
-          {t('done')}
-        </Text>
-      </Touchable>
-    </View>
-  );
-}
-
 interface LineProps {
   readonly title: string;
   readonly icon: ReactNode;
@@ -115,13 +83,6 @@ export function When({ startedAt, seconds }: Pick<Correction, 'startedAt' | 'sec
 const ICON_COLORS = { date: settingsIconColors.supersets, time: settingsIconColors.rest };
 
 const useStyles = makeStyles(({ colors }) => ({
-  bar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    minHeight: layout.minTouchTarget,
-    paddingHorizontal: layout.screenMargin,
-  },
   line: {
     flexDirection: 'row',
     alignItems: 'center',

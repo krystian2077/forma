@@ -9,6 +9,7 @@ import {
 } from '@/features/settings';
 import { createExerciseNotes, LibraryProvider, type Exercise } from '@/features/library';
 import { HistoryProvider } from '@/features/history';
+import { PlanProvider } from '@/features/plan';
 import {
   CorrectionProvider,
   CorrectionStore,
@@ -25,6 +26,7 @@ import '@/platform/i18n/i18n';
 import { HapticsProvider } from '@/ui';
 
 import { createHistory } from '../createHistory';
+import { createPlan } from '../createPlan';
 import type { Container } from '../container';
 import { ContainerProvider } from '../ContainerProvider';
 import { ModulesProvider } from '../modules';
@@ -50,7 +52,11 @@ type World = ReturnType<typeof setUp>;
 
 const other = {
   id: 'squat',
+  key: 'squat',
   shortName: 'Przysiad',
+  setType: 'weight_reps',
+  isUnilateral: false,
+  isOwn: false,
   namePl: 'Przysiad ze sztangą',
   nameEn: 'Squat',
   aliases: [],
@@ -81,7 +87,7 @@ function libraryOf({ local }: World) {
   return {
     exercises: {
       all,
-      find: (id: string) => (id in MACHINES ? machine(id) : null),
+      find: (id: string) => (id in MACHINES ? machine(id) : id === other.id ? other : null),
       substitutesOf: all,
       subscribe: () => silent,
     },
@@ -123,15 +129,24 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     ids,
     onCorrected: history.onCorrected,
   });
+  const library = libraryOf(world);
+  const plan = createPlan({
+    local: world.local,
+    catalog: library.exercises,
+    ids: { next: () => `planned-${(added += 1)}` },
+    clock: container.clock,
+  });
   const view = await render(
     <ContainerProvider container={container}>
       <SettingsProvider store={settings}>
         <ModulesProvider modules={modules}>
           <HapticsProvider haptics={container.haptics}>
-            <LibraryProvider library={libraryOf(world)}>
+            <LibraryProvider library={library}>
               <HistoryProvider history={history.store}>
                 <WorkoutProvider services={{ workout: world.store, agenda }}>
-                  <CorrectionProvider store={correction}>{page}</CorrectionProvider>
+                  <CorrectionProvider store={correction}>
+                    <PlanProvider services={plan}>{page}</PlanProvider>
+                  </CorrectionProvider>
                 </WorkoutProvider>
               </HistoryProvider>
             </LibraryProvider>
@@ -143,7 +158,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
   const turn = (id: 'quickRepeat' | 'records', isOn: boolean) =>
     act(async () => modules.setOn(id, isOn));
   const setting = (key: SettingKey) => settings.get(key);
-  return { ...view, turn, setting, correction, history };
+  return { ...view, turn, setting, correction, history, plan };
 }
 
 export const resting = { 'modules.restTimer': true };

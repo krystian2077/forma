@@ -1,22 +1,13 @@
-import { createApi } from '@forma/api';
-
-import { openAccountScope, type AccountScope } from '@/composition/AccountScope';
-import { ok } from '@/core/domain/Result';
-import { AuthSession, createApiAccountGateway, createSignIn } from '@/features/account';
-import { createFakeStore } from '@/features/account/testing/fakes';
+import type { AccountScope } from '@/composition/AccountScope';
 import type { WorkoutStore } from '@/features/workout';
 import type { Key } from '@/features/workout/domain/setDraft';
 import type { PlannedDay } from '@/features/workout/domain/overview';
 import { badges, sessions, sets } from '@/platform/db/schema/training';
 import { outbox } from '@/platform/db/schema/sync';
-import { createLocalDatabase } from '@/platform/db/testing/createTestDatabase';
-import { phoneTimers } from '@/platform/timers/phoneTimers';
 
 import { nodeFetch } from './nodeFetch';
+import { APPLE, createPhone, reached, running, until } from './phone';
 import { uuid } from './samples';
-
-const API = process.env['FORMA_E2E_API'] ?? '';
-const APPLE = process.env['FORMA_E2E_APPLE'] ?? '';
 
 jest.mock('expo-sqlite/kv-store', () => ({ Storage: {} }));
 jest.mock('expo-secure-store', () => ({}));
@@ -24,71 +15,7 @@ jest.mock('expo-apple-authentication', () => ({}));
 jest.mock('expo-crypto', () => ({}));
 jest.mock('@react-native-community/netinfo', () => ({}));
 
-const running: (() => void)[] = [];
 const person = `workout-${uuid()}`;
-
-async function signIn() {
-  const anonymous = createApi({ baseUrl: API, accessToken: () => undefined, fetch: nodeFetch });
-  const gateway = createApiAccountGateway(anonymous);
-  const apple = {
-    async request() {
-      const nonce = uuid();
-      const url = `${APPLE}/identity?nonce=${nonce}&sub=${person}`;
-      const identityToken = await nodeFetch(new Request(url)).then((answer) => answer.text());
-      return ok({ identityToken, authorizationCode: person, nonce, fullName: 'Ada' });
-    },
-  };
-  const session = new AuthSession(createFakeStore().store, gateway);
-  const result = await createSignIn({ apple, gateway })();
-  if (!result.ok) throw new Error(result.error);
-  session.start(result.value);
-  return { session, userId: result.value.account.userId };
-}
-
-async function createPhone() {
-  const { session, userId } = await signIn();
-  const { db } = createLocalDatabase(Date.now());
-  let isOnline = true;
-  /** Every launch of the app works on the same file. */
-  const launch = () => {
-    let isAlive = true;
-    const scope = openAccountScope(userId, {
-      session,
-      clock: { now: () => new Date() },
-      ids: { next: uuid },
-      baseUrl: API,
-      open: () => ({ db, close: () => undefined, erase: () => undefined }),
-      send: (request) =>
-        isOnline ? nodeFetch(request) : Promise.reject(new TypeError('Airplane mode')),
-      timers: {
-        ...phoneTimers,
-        after: (milliseconds, work) => phoneTimers.after(milliseconds, () => isAlive && work()),
-      },
-      watch: () => () => undefined,
-      onCrash: (error) => {
-        throw error;
-      },
-    });
-    /** Nobody says goodbye to a killed app: no flush, no close, nothing runs any more. */
-    const kill = () => {
-      isAlive = false;
-      scope.sync.stop();
-    };
-    running.push(kill);
-    return { ...scope, kill };
-  };
-  const setOnline = (next: boolean) => {
-    isOnline = next;
-  };
-  return { db, userId, launch, setOnline };
-}
-
-async function until(isTrue: () => boolean): Promise<void> {
-  for (let attempt = 0; attempt < 200 && !isTrue(); attempt += 1) {
-    await new Promise((resolve) => setTimeout(resolve, 50));
-  }
-  expect(isTrue()).toBe(true);
-}
 
 const type = (store: WorkoutStore, text: string) =>
   [...text].forEach((key) => store.press(key as Key));
@@ -140,19 +67,12 @@ function correctFirstSet({ correction }: AccountScope, id: string, kg: string): 
   expect(correction.save()).toBe(true);
 }
 
-/** Until what one phone has sent is on the other one. */
-async function reached(from: AccountScope, to: AccountScope, check: () => boolean) {
-  await until(() => from.local.db.select().from(outbox).all().length === 0);
-  to.sync.request();
-  await until(check);
-}
-
 describe('a whole workout', () => {
   // A failed test leaves apps that would try to reach the server for ever.
   afterEach(() => running.forEach((kill) => kill()));
 
   it('is done offline, survives a killed app and reaches the second phone', async () => {
-    const phone = await createPhone();
+    const phone = await createPhone(person);
     const seeded = await nodeFetch(new Request(`${APPLE}/control/seed?user=${phone.userId}`));
     expect(seeded.status).toBe(200);
 
@@ -202,7 +122,7 @@ describe('a whole workout', () => {
     // Read after the server gave every row its version.
     const stored = storedSets();
 
-    const second = await createPhone();
+    const second = await createPhone(person);
     const tablet = second.launch();
     tablet.start();
     await until(() => tablet.agenda.get().sessions.length === 1);

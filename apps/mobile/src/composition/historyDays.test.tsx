@@ -92,7 +92,7 @@ describe('what differs from day to day', () => {
     await unmount();
     world.doOne(null, '9');
     await show(world, <RecordsScreen />);
-    const [picker] = screen.root?.queryAll((one) => one.type === 'Picker') ?? [];
+    const [picker] = screen.container.queryAll((one) => one.type === 'Picker');
     await act(async () => picker?.props['onSelectionChange']('reps'));
     const rows = screen
       .getAllByRole('button')

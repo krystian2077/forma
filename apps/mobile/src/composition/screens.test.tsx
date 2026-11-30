@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { AppState } from 'react-native';
 
 import { EmptyHistoryScreen } from '@/features/history';
-import { EmptyPlanScreen } from '@/features/plan';
 import { NoPlanScreen } from '@/features/workout';
 import '@/platform/i18n/i18n';
 
@@ -47,13 +46,12 @@ describe('empty states', () => {
     jest.restoreAllMocks();
   });
 
-  it('workout shows the date of the clock and the three ways to start', async () => {
+  it('workout shows the date of the clock and two ways to start', async () => {
     await renderWith(createFixedContainer(monday).container, <NoPlanScreen />);
     expect(screen.getByText('Poniedziałek, 30 listopada')).toBeTruthy();
     expect(screen.getAllByRole('button').map((b) => b.props['accessibilityLabel'])).toEqual([
-      'Ułóż plan dla mnie',
       'Wybierz gotowy plan',
-      'Pusty trening',
+      'Ułóż własny',
     ]);
   });
 
@@ -81,12 +79,6 @@ describe('empty states', () => {
     );
     expect(screen.getByText(pill)).toBeTruthy();
     mockIsOffline = false;
-  });
-
-  it('plan has no date and no empty workout', async () => {
-    await renderWith(createFixedContainer(monday).container, <EmptyPlanScreen />);
-    expect(screen.queryByText('Poniedziałek, 30 listopada')).toBeNull();
-    expect(screen.queryByText('Pusty trening')).toBeNull();
   });
 
   it('history invites to the first workout', async () => {
