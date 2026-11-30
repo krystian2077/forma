@@ -7,6 +7,7 @@ export { createSqliteWorkoutRepository } from './infrastructure/sqliteWorkoutRep
 export { createSqliteSessionRepository } from './infrastructure/sqliteSessionRepository';
 export { ThisWeek } from './presentation/WeekTiles';
 export { Upcoming } from './presentation/Upcoming';
+export { gramsTyped } from './presentation/gramsTyped';
 export { useWorkoutTexts } from './presentation/useWorkoutTexts';
 export { ChooseScreen } from './presentation/ChooseScreen';
 export { MainScreen } from './presentation/MainScreen';

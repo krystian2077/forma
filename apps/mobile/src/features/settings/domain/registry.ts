@@ -51,6 +51,8 @@ export const SETTINGS = {
   'training.restDefault': seconds(360, LONGEST_REST_S),
   'training.lastResultAtSet': flag(false),
   'training.newExerciseType': choice(SET_TYPES, 'auto'),
+  'plates.bar': choice(['20', '15', '10'], '20'),
+  'estimatedMax.formula': choice(['epley', 'brzycki'], 'epley'),
   'plan.view': choice(['list', 'week'], 'list'),
   'hints.returnAfterBreak': flag(true),
   'hints.missedDay': flag(true),

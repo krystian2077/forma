@@ -1,4 +1,5 @@
 import type { ModuleManifest } from '../contract/ModuleManifest';
+import { PlatesLine } from './PlatesLine';
 
 export const plates: ModuleManifest = {
   id: 'plates',
@@ -6,5 +7,6 @@ export const plates: ModuleManifest = {
   section: 'during',
   isOnByDefault: false,
   presets: ['gym', 'all'],
-  stage: 'stage2',
+  stage: 'mvp',
+  slots: { 'workout.belowHeader': PlatesLine },
 };

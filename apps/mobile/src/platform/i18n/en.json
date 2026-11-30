@@ -359,7 +359,9 @@
     "lastTimes": "Last times",
     "recordsTitle": "Records",
     "mistake": "Common mistake: {{text}}",
-    "balance": "Balance"
+    "balance": "Balance",
+    "month": "Month",
+    "max": "Est. max"
   },
   "correction": {
     "title": "Edit workout",
@@ -710,6 +712,17 @@
       "workoutEnd": "Success",
       "recordEffect": "A flash in the summary",
       "crashReports": "Without names, weights and results"
+    },
+    "choice": {
+      "plates": "Weight of the bar",
+      "estimatedMax": "Formula"
+    },
+    "choiceOf": {
+      "20": "20 kg",
+      "15": "15 kg",
+      "10": "10 kg",
+      "epley": "Epley",
+      "brzycki": "Brzycki"
     }
   },
   "me": {
@@ -942,7 +955,10 @@
       "planBalance": "Balance of the plan",
       "muscleMap": "Muscle map",
       "weekTime": "Time of a week",
-      "balance": "Week balance"
+      "balance": "Week balance",
+      "estimatedMax": "Estimated max",
+      "notes": "Notes",
+      "month": "The month in brief"
     },
     "detail": {
       "thisWeek": "bar of days",
@@ -958,7 +974,10 @@
       "planBalance": "weekly sets of each part",
       "muscleMap": "the body by the plan",
       "weekTime": "how long the plan takes",
-      "balance": "sets of each part"
+      "balance": "sets of each part",
+      "estimatedMax": "strength over time",
+      "notes": "the latest ones",
+      "month": "summary of a month"
     },
     "category": {
       "progress": "Progress",
@@ -1094,6 +1113,24 @@
         "title": "More pulling than pushing"
       },
       "pushAndPull": "pushing {{push}}, pulling {{pull}}"
+    }
+  },
+  "plates": {
+    "perSide": "On each side: {{kg}} kg",
+    "nearest": "nearest {{kg}} kg"
+  },
+  "note": {
+    "title": "Workout note",
+    "placeholder": "e.g. my knee hurt"
+  },
+  "month": {
+    "title": "The month in brief",
+    "progress": "The most progress",
+    "before": "against the best before",
+    "records": {
+      "one": "{{count}} new record this month.",
+      "few": "{{count}} new records this month.",
+      "many": "{{count}} new records this month."
     }
   }
 }

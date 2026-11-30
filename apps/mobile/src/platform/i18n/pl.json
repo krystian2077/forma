@@ -359,7 +359,9 @@
     "lastTimes": "Ostatnie razy",
     "recordsTitle": "Rekordy",
     "mistake": "Częsty błąd: {{text}}",
-    "balance": "Bilans"
+    "balance": "Bilans",
+    "month": "Miesiąc",
+    "max": "Szac. maks"
   },
   "correction": {
     "title": "Popraw trening",
@@ -710,6 +712,17 @@
       "workoutEnd": "Wibracja sukcesu",
       "recordEffect": "Błysk w podsumowaniu",
       "crashReports": "Bez imienia, ciężarów i wyników"
+    },
+    "choice": {
+      "plates": "Ciężar gryfu",
+      "estimatedMax": "Wzór"
+    },
+    "choiceOf": {
+      "20": "20 kg",
+      "15": "15 kg",
+      "10": "10 kg",
+      "epley": "Epley",
+      "brzycki": "Brzycki"
     }
   },
   "me": {
@@ -942,7 +955,10 @@
       "planBalance": "Bilans planu",
       "muscleMap": "Mapa mięśni",
       "weekTime": "Czas tygodnia",
-      "balance": "Bilans tygodnia"
+      "balance": "Bilans tygodnia",
+      "estimatedMax": "Szacowany maks",
+      "notes": "Notatki",
+      "month": "Miesiąc w skrócie"
     },
     "detail": {
       "thisWeek": "pasek dni",
@@ -958,7 +974,10 @@
       "planBalance": "serie tygodniowo na partię",
       "muscleMap": "sylwetka według planu",
       "weekTime": "ile minut zajmuje plan",
-      "balance": "serie na partię"
+      "balance": "serie na partię",
+      "estimatedMax": "siła w czasie",
+      "notes": "ostatnie wpisy",
+      "month": "podsumowanie miesiąca"
     },
     "category": {
       "progress": "Postępy",
@@ -1094,6 +1113,24 @@
         "title": "Więcej przyciągania niż wyciskania"
       },
       "pushAndPull": "wyciskanie {{push}}, przyciąganie {{pull}}"
+    }
+  },
+  "plates": {
+    "perSide": "Na stronę: {{kg}} kg",
+    "nearest": "najbliżej {{kg}} kg"
+  },
+  "note": {
+    "title": "Notatka do treningu",
+    "placeholder": "np. bolało kolano"
+  },
+  "month": {
+    "title": "Miesiąc w skrócie",
+    "progress": "Największy progres",
+    "before": "do najlepszego wcześniej",
+    "records": {
+      "one": "{{count}} nowy rekord w tym miesiącu.",
+      "few": "{{count}} nowe rekordy w tym miesiącu.",
+      "many": "{{count}} nowych rekordów w tym miesiącu."
     }
   }
 }

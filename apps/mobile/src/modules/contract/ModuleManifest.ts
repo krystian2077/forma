@@ -10,6 +10,8 @@ export type SlotName =
   | 'workout.overlay'
   | 'summary.records'
   | 'summary.badges'
+  | 'summary.end'
+  | 'details.end'
   | 'settings.moduleScreens'
   | 'tabbar.tabs';
 

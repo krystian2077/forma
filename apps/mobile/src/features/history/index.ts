@@ -3,6 +3,14 @@ export { LONGEST_REST_MS, readinessOf, type Readiness } from './domain/readiness
 export { weeksInARow, weeksUpTo } from './domain/weeks';
 export { PinnedCard, usePinnedSummary } from './presentation/PinnedCard';
 export { PinnedScreen } from './presentation/PinnedScreen';
+export { bestMax, maxes } from './domain/estimatedMax';
+export { parsePinned } from './domain/pinned';
+export { CalendarCard } from './presentation/CalendarCard';
+export { isSameMonth, monthOf, shiftMonth, type Month } from './domain/calendar';
+export { TilesOf } from './presentation/SummaryParts';
+export type { PastWorkout } from './application/ports';
+export { volumeText } from './presentation/useHistoryTexts';
+export { useCurrentMonth, useHasRecords } from './presentation/useCurrentMonth';
 export { award } from './application/award';
 export type { HistoryRepository } from './application/ports';
 export type { HistoryStore } from './application/HistoryStore';

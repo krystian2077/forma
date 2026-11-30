@@ -6,6 +6,7 @@ import { View } from 'react-native';
 
 import { useModule } from '@/composition/modules';
 import { useEquipmentName, useExercise } from '@/features/library';
+import { useSetting } from '@/features/settings';
 import { formatShortDate } from '@/platform/format/format';
 import {
   BodyMap,
@@ -20,6 +21,7 @@ import {
   Text,
 } from '@/ui';
 
+import { bestMax } from '../domain/estimatedMax';
 import type { ExerciseRecords } from '../domain/records';
 import { useHistory, useHistoryVersion } from './HistoryContext';
 import { ProgressCard } from './ProgressCard';
@@ -98,7 +100,10 @@ function Reached({ records }: ReachedProps) {
   const { t } = useTranslation();
   const styles = useStyles();
   const { isEnabled: hasRecords } = useModule('records');
+  const { isEnabled: hasMax } = useModule('estimatedMax');
+  const [formula] = useSetting('estimatedMax.formula');
   const { heaviest, points, most } = records;
+  const max = hasMax ? bestMax(most, formula) : null;
   const last = points.at(-1);
   const best = heaviest
     ? { value: kilograms(heaviest.grams), unit: 'kg' }
@@ -113,7 +118,9 @@ function Reached({ records }: ReachedProps) {
             ? [{ label: t('history.best'), color: 'record' as const, ...best }]
             : []),
           { label: t('history.last'), value: liftText(last.grams, last.reps) },
-          { label: t('history.times'), value: String(points.length) },
+          max === null
+            ? { label: t('history.times'), value: String(points.length) }
+            : { label: t('history.max'), value: kilograms(max), unit: 'kg' },
         ]}
       />
     </View>

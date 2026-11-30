@@ -136,6 +136,12 @@ export function kilogramsText(grams: number): string {
   return decimals ? `${whole}${COMMA}${decimals}` : whole;
 }
 
+/** The weight in the row being typed; the one of the side it is typed for. */
+export function typedGrams(draft: SetDraft): number | null {
+  const text = draft.cells[`${sideOf(draft.active)}.kg`];
+  return text ? gramsOf(text) : null;
+}
+
 /** Null while a cell is missing. */
 export function valuesOf(draft: SetDraft): SetValues | null {
   const cells = orderOf(draft);

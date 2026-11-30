@@ -257,6 +257,11 @@ Robocze:
 - **R-91. Blok tygodnia ma najwyżej 240 pt** [robocza]: przy przerwach po 6 minut trening trwa ponad 100 minut i 4 pt na minutę nie mieściły się na ekranie.
 - **R-92. Bilans liczy plan albo ostatnie 7 dni treningów** (przełącznik) [robocza]; „zastój” i „najszybszy progres” z makiety należą do Inteligentnego planu (Sesja 10).
 - **R-93. Skończony moduł etapu 2 dostaje etap `mvp` w manifeście** [robocza], dzięki czemu wydaje się po jednym, a niedokończone zostają niewidoczne.
+- **R-94. Talerze stoją jedną linijką pod nazwą ćwiczenia**, nie kartą pod siatką [robocza]: pod siatką chowała je klawiatura. Widać je tylko przy sztandze; w trakcie pisania liczą wpisywany ciężar, potem ten z ostatniej serii.
+- **R-95. Talerze: komplet 25–1,25 kg, wybiera się tylko gryf** (20/15/10) [robocza]; lista dostępnych talerzy z docs/06 poczeka na potrzebę.
+- **R-96. Miesiąc w skrócie nie pokazuje „19 z 20” ani „pełnych tygodni”** [robocza]: planu sprzed tygodni apka nie zna. Zamiast tego: treningi, serie, tony, największy progres i rekordy.
+- **R-97. Notatka zapisuje się, gdy kończysz pisać**, bez przycisku [robocza]. Idzie do synchronizacji razem z treningiem (kolumna `note` już była).
+- **R-98. Szacowany maks zastępuje kafelek „Razy” na karcie ćwiczenia** [robocza]; liczony z najlepszych powtórzeń przy każdym ciężarze, do 12 powtórzeń.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 

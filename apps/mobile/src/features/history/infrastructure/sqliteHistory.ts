@@ -139,6 +139,26 @@ class SqliteHistory implements HistoryRepository {
       .flatMap(toWorkout);
   }
 
+  noteOf(sessionId: string) {
+    return this.sessionRow(sessionId)?.note ?? '';
+  }
+
+  keepNote(sessionId: string, note: string) {
+    const row = this.sessionRow(sessionId);
+    const text = note.trim();
+    if (!row || (row.note ?? '') === text) return;
+    const { id, updated_at: _at, version: _version, deleted_at: _deleted, ...payload } = row;
+    this.deps.local.save('sessions', id, { ...payload, note: text || null });
+  }
+
+  private sessionRow(id: string) {
+    return this.db
+      .select()
+      .from(sessions)
+      .where(and(eq(sessions.id, id), isFinished))
+      .get();
+  }
+
   exercisesOf(sessionId: string) {
     const rows = this.db
       .select()

@@ -46,6 +46,9 @@ export interface HistoryRepository {
   workout(id: string): PastWorkout | null;
   /** The latest first. */
   workouts(): readonly PastWorkout[];
+  /** What the person wrote about a workout; empty when nothing. */
+  noteOf(sessionId: string): string;
+  keepNote(sessionId: string, note: string): void;
   exercisesOf(sessionId: string): readonly PastExercise[];
   nameOf(exerciseId: string): string;
   /** Done in the most workouts; of equally frequent ones the latest. */
