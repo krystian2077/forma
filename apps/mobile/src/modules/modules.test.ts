@@ -84,7 +84,15 @@ describe('a module', () => {
     modules.applyPreset('all');
     expect(modules.available().map(({ id }) => id)).toEqual(active());
     expect(active()).toEqual(['quickRepeat', 'machineSetting', 'restTimer', 'records']);
-    expect(values.get('modules.voice')).toBe(true);
+    expect(values.get('modules.voice')).toBeUndefined();
+  });
+
+  it('that is not released does not decide which preset it is', () => {
+    const { modules } = setUp(RELEASED_STAGES);
+    modules.applyPreset('gym');
+    expect(modules.currentPreset()).toBe('gym');
+    expect(modules.presets()).toEqual(['simple', 'gym']);
+    expect(modules.changesOf('simple')).toEqual({ on: [], off: ['restTimer'] });
   });
 
   it('is kept under the key from docs/06', () => {

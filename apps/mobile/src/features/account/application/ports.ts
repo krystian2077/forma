@@ -45,6 +45,11 @@ export interface AccountGateway {
   signOut(accessToken: string): Promise<void>;
 }
 
+export interface AccountRemover {
+  /** For ever, on the server, with everything on it. */
+  remove(): Promise<Result<null, GatewayError>>;
+}
+
 /** Read before the first frame, so it answers at once. */
 export interface SessionStore {
   load(): StoredSession | null;
