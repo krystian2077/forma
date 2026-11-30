@@ -60,6 +60,9 @@ function shapeOf(setType: SetType, isUnilateral: boolean): DraftShape | null {
   return isKnown ? { kind: setType, isUnilateral } : null;
 }
 
+/** Of an exercise that no plan describes. */
+const FREE_SETS = 3;
+
 interface PlanSource {
   readonly exerciseId: string;
   readonly setType: SetType;
@@ -81,7 +84,7 @@ export function exercisePlan(db: Database, source: PlanSource): ExercisePlan {
     planItemId: item?.id ?? null,
     name,
     equipment,
-    plannedSets: item?.sets ?? 0,
+    plannedSets: item?.sets ?? FREE_SETS,
     reps: repsOf(item),
     rest: item?.rest_s ?? null,
     shape: shapeOf(setType, planned ?? isUnilateral),

@@ -49,6 +49,34 @@ class SqliteWorkoutRepository implements WorkoutRepository {
     return { planDayId, name: day.name, exercises };
   }
 
+  freeBlueprint(name: string, exerciseIds: readonly string[]) {
+    const exercises = exerciseIds.flatMap((exerciseId) => {
+      const setType = setTypeOf(this.db, exerciseId);
+      return setType ? [exercisePlan(this.db, { exerciseId, setType, item: undefined })] : [];
+    });
+    return { planDayId: null, name, exercises };
+  }
+
+  append: WorkoutRepository['append'] = (session, { id, exerciseId, at }) => {
+    const setType = setTypeOf(this.db, exerciseId);
+    if (!setType) return;
+    const last = this.db
+      .select({ position: sessionExercises.position })
+      .from(sessionExercises)
+      .where(eq(sessionExercises.session_id, session))
+      .orderBy(desc(sessionExercises.position))
+      .get();
+    this.local.save('session_exercises', id, {
+      created_at: at,
+      session_id: session,
+      exercise_id: exerciseId,
+      position: (last?.position ?? -1) + 1,
+      plan_item_id: null,
+      skipped: false,
+      set_type: setType,
+    });
+  };
+
   start({ id, date, startedAt, blueprint, exerciseIds }: NewWorkout): void {
     const created_at = startedAt.getTime();
     this.local.transaction(() => {

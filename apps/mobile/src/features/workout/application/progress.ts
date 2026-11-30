@@ -43,13 +43,13 @@ export class LastValues {
 
   constructor(private readonly repository: Pick<WorkoutRepository, 'lastValues'>) {}
 
-  of(id: ExerciseId): SetValues | null {
+  readonly of = (id: ExerciseId): SetValues | null => {
     const known = this.known.get(id);
     if (known !== undefined) return known;
     const values = this.repository.lastValues(id);
     this.known.set(id, values);
     return values;
-  }
+  };
 
   forget(): void {
     this.known.clear();

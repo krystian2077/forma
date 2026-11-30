@@ -39,7 +39,8 @@ export interface Workout {
 }
 
 export interface Blueprint {
-  readonly planDayId: string;
+  /** Null for a workout that is in no plan. */
+  readonly planDayId: string | null;
   readonly name: string;
   readonly exercises: readonly ExercisePlan[];
 }
@@ -50,6 +51,12 @@ export interface NewWorkout {
   readonly startedAt: Date;
   readonly blueprint: Blueprint;
   readonly exerciseIds: readonly SessionExerciseId[];
+}
+
+export interface Appended {
+  readonly id: SessionExerciseId;
+  readonly exerciseId: string;
+  readonly at: number;
 }
 
 /** What is not saved yet, kept on this phone only. */
@@ -72,7 +79,11 @@ export interface WorkoutRepository {
   atomically(work: () => void): void;
   /** Null when the day is gone or empty. */
   blueprint(planDayId: string): Blueprint | null;
+  /** Of exercises chosen by hand; the unknown ones are left out. */
+  freeBlueprint(name: string, exerciseIds: readonly string[]): Blueprint;
   start(workout: NewWorkout): void;
+  /** At the end of the running workout. */
+  append(session: SessionId, exercise: Appended): void;
   /** The latest one, should two phones have started one each. */
   active(): Workout | null;
   /** Writes the set with the totals of its session, all or nothing. */
