@@ -39,6 +39,14 @@ describe('an ingredient', () => {
     },
   );
 
+  it.each([`2 szt${'u'.repeat(40)} mąki`, `Mąka 2 szt${'u'.repeat(40)}`])(
+    'a unit is never longer than the server takes: %s',
+    (line) => {
+      expect(parseIngredient(line).unit.length).toBeLessThanOrEqual(20);
+      expect(parseIngredient(line).name).toContain('ąk');
+    },
+  );
+
   it('empty lines are nothing, and there is an end to everything', () => {
     expect(parseIngredients('Sól\n\n - \n Pieprz ')).toHaveLength(2);
     expect(parseIngredients('Sól\n'.repeat(200))).toHaveLength(100);

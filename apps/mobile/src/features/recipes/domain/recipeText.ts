@@ -3,7 +3,8 @@ import { THOUSAND, type Ingredient } from './recipe';
 const BULLET = /^\s*(?:[-–—•*·]|\d{1,2}[.)](?=\s))\s*/;
 const FRACTIONS: Readonly<Record<string, string>> = { '½': '0.5', '¼': '0.25', '¾': '0.75' };
 const NUMBER = String.raw`\d+\s*/\s*\d+|\d+(?:[.,]\d+)?`;
-const UNIT = String.raw`kg|dag|ml|g|l|łyż\p{L}*|szkl\p{L}*|szt\p{L}*\.?|ząb\p{L}*|opak\p{L}*\.?|szczyp\p{L}*|plast\p{L}*|garś\p{L}*|pusz\p{L}*|kost\p{L}*`;
+// The server takes 20 letters of a unit, and no real one has more.
+const UNIT = String.raw`kg|dag|ml|g|l|łyż\p{L}{0,14}|szkl\p{L}{0,14}|szt\p{L}{0,14}\.?|ząb\p{L}{0,14}|opak\p{L}{0,14}\.?|szczyp\p{L}{0,14}|plast\p{L}{0,14}|garś\p{L}{0,14}|pusz\p{L}{0,14}|kost\p{L}{0,14}`;
 const FIRST = new RegExp(`^(${NUMBER})\\s*(${UNIT})?(?=\\s)\\s*(\\p{L}.*)$`, 'iu');
 const LAST = new RegExp(`^(.*\\p{L}.*?)[\\s,:–—-]+(${NUMBER})\\s*(${UNIT})?$`, 'iu');
 const LONGEST_INGREDIENT = 70;
