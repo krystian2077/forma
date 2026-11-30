@@ -4,7 +4,15 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { pluralForm } from '@/platform/format/plural';
-import { CircleButton, ExerciseThumb, makeStyles, Symbol, Text, Touchable } from '@/ui';
+import {
+  CircleButton,
+  ExerciseThumb,
+  makeStyles,
+  Symbol,
+  Text,
+  Touchable,
+  useLargeText,
+} from '@/ui';
 
 import type { Exercise } from '../domain/Exercise';
 import { useEquipmentName } from './useEquipmentName';
@@ -43,6 +51,40 @@ interface ExerciseRowProps extends Actions {
   readonly badge: string | null;
 }
 
+function Badge({ text }: { readonly text: string }) {
+  const styles = useStyles();
+  return (
+    <View style={styles.badge} accessibilityElementsHidden>
+      <Text variant="captionStrong" color="accent">
+        {text}
+      </Text>
+    </View>
+  );
+}
+
+interface TrailingProps {
+  readonly exercise: Exercise;
+  readonly badge: string | null;
+  readonly onAdd: Actions['onAdd'];
+}
+
+function Trailing({ exercise, badge, onAdd }: TrailingProps) {
+  const { t } = useTranslation();
+  const isLarge = useLargeText();
+  if (badge) return isLarge ? null : <Badge text={badge} />;
+  if (!onAdd) return <Symbol name="chevron.right" size={CHEVRON} color="textQuaternary" />;
+  return (
+    <CircleButton
+      symbol="plus"
+      color="accent"
+      diameter={ADD}
+      iconSize={14}
+      accessibilityLabel={`${t('library.add')}: ${exercise.namePl}`}
+      onPress={() => onAdd(exercise)}
+    />
+  );
+}
+
 export const ExerciseRow = memo(function ExerciseRow({
   row,
   badge,
@@ -55,6 +97,7 @@ export const ExerciseRow = memo(function ExerciseRow({
   const { exercise, isFirst, isLast } = row;
   const { namePl, shortName, primaryMuscles, secondaryMuscles } = exercise;
   const equipment = equipmentName(exercise.equipmentDetail ?? exercise.equipment);
+  const isLarge = useLargeText();
   const parts = [
     shortName === namePl ? '' : shortName,
     equipment,
@@ -77,26 +120,10 @@ export const ExerciseRow = memo(function ExerciseRow({
             <Text variant="footnote" color="textSecondary" numberOfLines={1}>
               {detail}
             </Text>
+            {isLarge && badge ? <Badge text={badge} /> : null}
           </View>
         </Touchable>
-        {badge ? (
-          <View style={styles.badge} accessibilityElementsHidden>
-            <Text variant="captionStrong" color="accent">
-              {badge}
-            </Text>
-          </View>
-        ) : onAdd ? (
-          <CircleButton
-            symbol="plus"
-            color="accent"
-            diameter={ADD}
-            iconSize={14}
-            accessibilityLabel={`${t('library.add')}: ${namePl}`}
-            onPress={() => onAdd(exercise)}
-          />
-        ) : (
-          <Symbol name="chevron.right" size={CHEVRON} color="textQuaternary" />
-        )}
+        {<Trailing exercise={exercise} badge={badge} onAdd={onAdd} />}
       </View>
     </View>
   );
@@ -142,6 +169,7 @@ const useStyles = makeStyles(({ colors }) => ({
   },
   texts: { flex: 1, minWidth: 0, gap: spacing.x2 },
   badge: {
+    alignSelf: 'flex-start',
     paddingHorizontal: 9,
     paddingVertical: spacing.x4,
     borderRadius: 9,

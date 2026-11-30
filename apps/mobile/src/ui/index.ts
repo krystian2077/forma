@@ -47,3 +47,6 @@ export * from './theme/ThemeProvider';
 export * from './theme/makeStyles';
 export * from './scrollInto';
 export * from './useAnnouncement';
+
+export * from './Pair';
+export { useLargeText } from './useLargeText';

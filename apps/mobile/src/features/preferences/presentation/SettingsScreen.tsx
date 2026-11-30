@@ -13,6 +13,7 @@ import {
   IconSquare,
   ListRow,
   makeStyles,
+  Pair,
   ScreenPush,
   SearchField,
   SettingsGroup,
@@ -36,12 +37,7 @@ interface TileProps {
 function Tile({ title, detail, symbol, color, onPress }: TileProps) {
   const styles = useStyles();
   return (
-    <Touchable
-      accessibilityLabel={`${title}, ${detail}`}
-      scale="card"
-      onPress={onPress}
-      style={styles.half}
-    >
+    <Touchable accessibilityLabel={`${title}, ${detail}`} scale="card" onPress={onPress}>
       <Card style={styles.card}>
         <IconSquare symbol={symbol} size={36} color={color} />
         <View>
@@ -66,7 +62,7 @@ function Tiles() {
   const all = modules.available();
   const on = all.filter(({ id }) => modules.isActive(id)).length;
   return (
-    <View style={styles.tiles}>
+    <Pair style={styles.tiles}>
       <Tile
         title={t('settings.modules')}
         detail={t('settings.modulesOn', { on, all: all.length })}
@@ -88,7 +84,7 @@ function Tiles() {
         color={settingsIconColors.haptics}
         onPress={() => router.push('/settings/motion')}
       />
-    </View>
+    </Pair>
   );
 }
 
@@ -190,8 +186,7 @@ export function SettingsScreen() {
 
 const useStyles = makeStyles(() => ({
   search: { marginTop: spacing.x12 },
-  tiles: { flexDirection: 'row', gap: spacing.x10, marginTop: spacing.x14 },
-  half: { flex: 1 },
+  tiles: { marginTop: spacing.x14 },
   card: { flex: 1, padding: spacing.x12, gap: spacing.x10 },
   reset: { marginTop: spacing.x14 },
   version: { marginTop: spacing.x14 },

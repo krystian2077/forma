@@ -1,7 +1,7 @@
 import { spacing } from '@forma/design';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useWindowDimensions, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Slot } from '@/composition/modules';
 import { formatClock, formatDayMonth } from '@/platform/format/format';
@@ -11,6 +11,7 @@ import {
   Note,
   SectionHeader,
   StatTile,
+  useLargeText,
   Symbol,
   Text,
   type TextColor,
@@ -23,7 +24,6 @@ import { useHistoryTexts, volumeText } from './useHistoryTexts';
 
 const ARROW = 14;
 /** Three tiles in a row do not fit a word of this size. */
-const LARGE_TEXT = 1.3;
 
 /** A section owns the space above it: one that is empty must not leave a gap. */
 export function Section({ children }: { readonly children: ReactNode }) {
@@ -42,8 +42,7 @@ interface Tile {
 /** Side by side, and one under another when the text is large. */
 export function TilesOf({ tiles }: { readonly tiles: readonly Tile[] }) {
   const styles = useStyles();
-  const { fontScale } = useWindowDimensions();
-  const isStacked = fontScale > LARGE_TEXT;
+  const isStacked = useLargeText();
   return (
     <View style={[styles.tiles, isStacked && styles.stacked]}>
       {tiles.map((tile) => (
