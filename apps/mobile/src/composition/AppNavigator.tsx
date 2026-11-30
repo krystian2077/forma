@@ -9,6 +9,7 @@ const SHEETS = [
   'workout/swap',
   'workout/technique',
   'workout/machine',
+  'workout/recovery',
   'workout/add',
   'history/add-exercise',
   'cards/add',

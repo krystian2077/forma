@@ -95,9 +95,11 @@ const thisWeek: CardDefinition = {
   },
   Card({ size }: CardProps) {
     const { t } = useTranslation();
-    const { week, doneCount } = useOverview();
+    const { week, doneCount, missed, dropped } = useOverview();
     const { text } = useWeek();
-    if (size === 'large') return <ThisWeek week={week} doneCount={doneCount} />;
+    if (size === 'large') {
+      return <ThisWeek week={week} doneCount={doneCount} missed={missed} dropped={dropped} />;
+    }
     return (
       <CardFace title={t('cards.name.thisWeek')} value={text}>
         <Segments />

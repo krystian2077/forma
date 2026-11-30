@@ -13,6 +13,7 @@ import type { Overview, PlannedDay } from '../domain/overview';
 import { HeroCard } from './HeroCard';
 import { MeButton } from './MeButton';
 import { NoPlanScreen } from './NoPlanScreen';
+import { RecoveryLine } from './RecoveryLine';
 import { RunningCard } from './RunningCard';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { useOverview, useWorkout, useWorkoutStore } from './WorkoutContext';
@@ -80,6 +81,7 @@ function TodayCard({ today }: Pick<Overview, 'today'>) {
           </Text>
         ) : null}
       </View>
+      <RecoveryLine />
       {today ? <ExerciseChips day={today.day} /> : null}
       {today && !today.isDone && today.day.exercises.length > 0 ? (
         <PrimaryButton label={t('workout.start')} symbol="play.fill" onPress={start} />

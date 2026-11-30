@@ -8,6 +8,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import { Card, makeStyles, SectionHeader, Text, useSpring } from '@/ui';
 
 import type { Overview, WeekTile } from '../domain/overview';
+import { MissedDay } from './MissedDay';
 import { useWorkoutTexts } from './useWorkoutTexts';
 
 const DOT = 8;
@@ -53,7 +54,9 @@ function Tile({ tile, isSeen }: { readonly tile: WeekTile; readonly isSeen: bool
   );
 }
 
-export function ThisWeek({ week, doneCount }: Pick<Overview, 'week' | 'doneCount'>) {
+type ThisWeekProps = Pick<Overview, 'week' | 'doneCount' | 'missed' | 'dropped'>;
+
+export function ThisWeek({ week, doneCount, missed, dropped }: ThisWeekProps) {
   const { t } = useTranslation();
   const styles = useStyles();
   const [isSeen, setIsSeen] = useState(false);
@@ -74,6 +77,7 @@ export function ThisWeek({ week, doneCount }: Pick<Overview, 'week' | 'doneCount
           <Tile key={`${tile.weekday} ${tile.day.id}`} tile={tile} isSeen={isSeen} />
         ))}
       </View>
+      <MissedDay missed={missed} dropped={dropped} />
     </View>
   );
 }

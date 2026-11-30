@@ -6,7 +6,7 @@ import { makeStyles, ScreenPush, SettingsGroup, Text } from '@/ui';
 
 import { FlagRow, RestStepper } from './SettingRows';
 
-/** D4. Hints join with Session 10, pounds and the kind of a new exercise with Session 9. */
+/** D4. */
 export function TrainingSettingsScreen() {
   const { t } = useTranslation();
   const styles = useStyles();
@@ -18,6 +18,11 @@ export function TrainingSettingsScreen() {
       <SettingsGroup title={t('settings.sets')}>
         <FlagRow id="warmupSets" settingKey="training.warmupSets" />
         <FlagRow id="firstSetFromLast" settingKey="training.firstSetFromLast" />
+      </SettingsGroup>
+      <SettingsGroup title={t('settings.hints')}>
+        <FlagRow id="returnAfterBreak" settingKey="hints.returnAfterBreak" />
+        <FlagRow id="missedDay" settingKey="hints.missedDay" />
+        <FlagRow id="exerciseChart" settingKey="hints.exerciseChart" />
       </SettingsGroup>
       <View style={styles.rest}>
         <RestStepper />

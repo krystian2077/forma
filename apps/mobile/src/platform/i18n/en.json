@@ -140,6 +140,15 @@
       "5": "Friday",
       "6": "Saturday",
       "7": "Sunday"
+    },
+    "on": {
+      "1": "On Monday",
+      "2": "On Tuesday",
+      "3": "On Wednesday",
+      "4": "On Thursday",
+      "5": "On Friday",
+      "6": "On Saturday",
+      "7": "On Sunday"
     }
   },
   "workout": {
@@ -728,6 +737,18 @@
       "remove": {
         "title": "Delete account",
         "synonyms": "erase, gdpr"
+      },
+      "returnAfterBreak": {
+        "title": "Back after a break",
+        "synonyms": "break, lighter, illness, holiday, hint"
+      },
+      "missedDay": {
+        "title": "A missed day",
+        "synonyms": "move, skipped, hint"
+      },
+      "exerciseChart": {
+        "title": "Chart of an exercise",
+        "synonyms": "progress, hint"
       }
     },
     "hint": {
@@ -739,7 +760,10 @@
       "restEnd": "Three times",
       "workoutEnd": "Success",
       "recordEffect": "A flash in the summary",
-      "crashReports": "Without names, weights and results"
+      "crashReports": "Without names, weights and results",
+      "returnAfterBreak": "A lighter “Like last time” after 2 weeks",
+      "missedDay": "One line under the week",
+      "exerciseChart": "A small chart next to the sets"
     },
     "choice": {
       "plates": "Weight of the bar",
@@ -751,7 +775,8 @@
       "10": "10 kg",
       "epley": "Epley",
       "brzycki": "Brzycki"
-    }
+    },
+    "hints": "Hints"
   },
   "me": {
     "open": "Me: profile and settings",
@@ -1226,5 +1251,18 @@
       "limits": "Without exercises that load the places you named.",
       "broken": "With this equipment not every part gets as many sets as it could use."
     }
+  },
+  "hints": {
+    "lighter": "Back after a break: “Like last time” {{percent}}% lighter",
+    "sameWeights": "Back after a break: the weights as before",
+    "change": "Change",
+    "recovery": "Back after a break",
+    "recoveryNote": "“Like last time” will be this much lighter. The fields are empty anyway.",
+    "asBefore": "As before the break",
+    "by": "{{percent}}% lighter",
+    "missed": "{{when}} there was no {{name}}. Do it today and move the rest?",
+    "shift": "Move",
+    "leave": "Leave",
+    "dropped": "No place left this week for: {{names}}."
   }
 }

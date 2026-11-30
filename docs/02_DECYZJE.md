@@ -280,6 +280,9 @@ Robocze:
 - **R-111. Gdy sprzęt nie pozwala spełnić reguł, plan i tak powstaje, a „dlaczego” mówi to wprost** [robocza]. Dotyczy tylko samego ciężaru ciała.
 - **R-112. Najwyżej dwa priorytety**; trzeci zastępuje pierwszy [robocza]. Sprzęt i ograniczenia wybiera się chipami na tym samym ekranie, po grupach („Sztangi” to też łamana), nie po 34 maszynach.
 - **R-113. „Zacznij ten plan” od razu**, dni tygodnia jak w szablonie; „Dostosuj” i „Ułóż jeszcze raz” to po prostu edycja w Planie i cofnięcie do pytań [robocza].
+- **R-114. Powrót po przerwie zmienia tylko „Jak ostatnio”**; działa do pierwszego treningu po przerwie, nie przez tydzień [robocza]. Wybór (0/10/15/20%) należy do tej jednej przerwy. Ciężary zaokrąglane w dół do 2,5 kg (poniżej 10 kg do 0,5).
+- **R-115. Opuszczony dzień: jedna odpowiedź na tydzień**, pytanie stoi w karcie „Ten tydzień” [robocza]; kto usunął tę kartę, nie zobaczy pytania. Przesunięcie rusza wszystko od opuszczonego dnia i tylko w tym tygodniu; co się nie mieści, jest nazwane w jednej linijce.
+- **R-116. Wykres przy ćwiczeniu to jedna linijka pod nazwą**, od 3 treningów [robocza]; duży z makiety nie mieścił się nad klawiaturą razem z ustawieniem maszyny i superserią.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 

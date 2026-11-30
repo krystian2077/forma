@@ -36,6 +36,13 @@ const list = (): Setting<string> => ({
     typeof candidate === 'string' && candidate.length <= MAX_LIST && LIST.test(candidate),
 });
 
+/** A short note of the app to itself. */
+const note = (pattern: RegExp): Setting<string> => ({
+  default: '',
+  accepts: (candidate): candidate is string =>
+    typeof candidate === 'string' && (candidate === '' || pattern.test(candidate)),
+});
+
 const MAX_LIST = 200;
 const LIST = /^(-?[a-zA-Z]+(,-?[a-zA-Z]+)+)?$/;
 const LONGEST_REST_S = 3600;
@@ -57,6 +64,8 @@ export const SETTINGS = {
   'hints.returnAfterBreak': flag(true),
   'hints.missedDay': flag(true),
   'hints.exerciseChart': flag(true),
+  'hints.recovery': note(/^\d{4}-\d{2}-\d{2}:\d{1,2}$/),
+  'hints.shift': note(/^\d{4}-\d{2}-\d{2}:[1-7]:[0-6]$/),
   'summary.repsInfo': flag(true),
   'summary.sections': list(),
   'appearance.accent': choice(ACCENTS, 'blue'),

@@ -35,6 +35,8 @@ export function useWorkoutTexts() {
       `${exercises(exerciseCount)} · ${sets(setCount)}`,
     ago,
     weekdayShort: (weekday: IsoWeekday) => t(`weekday.short.${weekday}`),
+    /** "w poniedziałek" */
+    weekdayOn: (weekday: IsoWeekday) => t(`weekday.on.${weekday}`),
     weekdayLong: (weekday: IsoWeekday) => t(`weekday.long.${weekday}`),
     /** "RDL, leg press, leg extension" and "+2", apart: only the names may be cut. */
     list: (names: readonly string[], shown: number) => {

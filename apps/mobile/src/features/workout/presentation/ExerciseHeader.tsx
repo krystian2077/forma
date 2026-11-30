@@ -9,6 +9,7 @@ import { formatClockShort, formatRange } from '@/platform/format/format';
 import { CircleButton, makeStyles, Text } from '@/ui';
 
 import type { WorkoutExercise } from '../application/workout';
+import { ExerciseTrend } from './ExerciseTrend';
 import { useWorkout } from './WorkoutContext';
 
 const NBSP = ' ';
@@ -78,6 +79,7 @@ export function ExerciseHeader() {
           ) : null}
         </View>
         <Slot name="workout.belowHeader" />
+        <ExerciseTrend />
       </View>
       <View style={styles.buttons}>
         <CircleButton
