@@ -1,0 +1,173 @@
+import { and, eq, gte, isNotNull, isNull } from 'drizzle-orm';
+
+import { LocalDate } from '@/core/domain/LocalDate';
+import type { Clock } from '@/core/application/Clock';
+import type { IdGenerator } from '@/core/application/IdGenerator';
+import {
+  bestMax,
+  bySession,
+  isReadyForMore,
+  performances,
+  wholeLifts,
+  type HistoryRepository,
+} from '@/features/history';
+import { loadOf, partOfMuscle, type ExerciseCatalog } from '@/features/library';
+import type { PlanDay, PlanStore } from '@/features/plan';
+import {
+  createSqliteProposals,
+  ProposalStore,
+  type Facts,
+  type PlanAccess,
+  type Planned,
+  type Session,
+} from '@/features/proposals';
+import type { LocalDatabase } from '@/platform/db/LocalDatabase';
+import { sessionExercises, sessions } from '@/platform/db/schema/training';
+
+interface Dependencies {
+  readonly local: LocalDatabase;
+  readonly ids: IdGenerator;
+  readonly clock: Clock;
+  readonly plan: PlanStore;
+  readonly history: HistoryRepository;
+  readonly catalog: ExerciseCatalog;
+}
+
+type Item = PlanDay['items'][number];
+
+const DAY_MS = 86_400_000;
+const SWAPS_DAYS = 28;
+
+/** Joins the plan, the history and the library: proposals know none of them. */
+export function createProposals(deps: Dependencies): ProposalStore {
+  const { local, ids, clock, plan, history, catalog } = deps;
+
+  const daysAgo = (date: string): number => {
+    const parsed = LocalDate.parse(date);
+    return parsed.ok ? parsed.value.daysUntil(LocalDate.fromInstant(clock.now())) : 0;
+  };
+
+  function sessionsOf(exerciseId: string): readonly Session[] {
+    return bySession(performances(history.setsOf(exerciseId))).flatMap((done) => {
+      const lifts = wholeLifts(done);
+      const [first] = lifts;
+      if (!first) return [];
+      return [
+        {
+          date: first.date,
+          daysAgo: daysAgo(first.date),
+          max: bestMax(lifts, 'epley') ?? 0,
+          grams: Math.max(...lifts.map(({ grams }) => grams)),
+          totalReps: done.reduce((sum, { totalReps }) => sum + totalReps, 0),
+        },
+      ];
+    });
+  }
+
+  function readyOf({ exerciseId, sets, reps }: Item): Planned['ready'] {
+    if (!reps) return null;
+    const last = bySession(performances(history.setsOf(exerciseId))).at(-1) ?? [];
+    const target = { sets, mostReps: reps[1] };
+    return isReadyForMore(last, target) ? { sets, reps: reps[1] } : null;
+  }
+
+  const inPlan = (exerciseId: string) => plan.has(exerciseId);
+
+  function plannedOf(item: Item, dayName: string): Planned[] {
+    const exercise = catalog.find(item.exerciseId);
+    if (!exercise) return [];
+    const [main] = exercise.primaryMuscles;
+    const other = catalog.substitutesOf(item.exerciseId).find(({ id }) => !inPlan(id));
+    return [
+      {
+        itemId: item.id,
+        exerciseId: item.exerciseId,
+        name: exercise.shortName,
+        dayName,
+        sets: item.sets,
+        part: main ? partOfMuscle(main) : null,
+        isDumbbell: exercise.equipment === 'dumbbell',
+        sessions: sessionsOf(item.exerciseId),
+        ready: readyOf(item),
+        substitute: other ? { id: other.id, name: other.shortName } : null,
+      },
+    ];
+  }
+
+  function load(days: readonly PlanDay[]) {
+    return loadOf(
+      days.flatMap(({ items, weekdays }) =>
+        items.flatMap(({ exerciseId, sets }) => {
+          const exercise = catalog.find(exerciseId);
+          if (!exercise) return [];
+          const { primaryMuscles: main, secondaryMuscles: helping } = exercise;
+          return [{ main, helping, sets: sets * Math.max(1, weekdays.length) }];
+        }),
+      ),
+    );
+  }
+
+  function swaps(): Facts['swaps'] {
+    const rows = local.db
+      .select({ from: sessionExercises.swapped_from_id, to: sessionExercises.exercise_id })
+      .from(sessionExercises)
+      .innerJoin(sessions, eq(sessions.id, sessionExercises.session_id))
+      .where(
+        and(
+          isNotNull(sessionExercises.swapped_from_id),
+          isNull(sessionExercises.deleted_at),
+          isNull(sessions.deleted_at),
+          eq(sessions.status, 'finished'),
+          gte(sessions.started_at, clock.now().getTime() - SWAPS_DAYS * DAY_MS),
+        ),
+      )
+      .all();
+    const pairs = [...new Set(rows.map(({ from, to }) => `${from} ${to}`))];
+    return pairs.flatMap((pair) => {
+      const [from = '', to = ''] = pair.split(' ');
+      const exercise = catalog.find(to);
+      if (!exercise) return [];
+      const times = rows.filter((row) => row.from === from && row.to === to).length;
+      return [{ from, to: { id: to, name: exercise.shortName }, times }];
+    });
+  }
+
+  function facts(): Facts {
+    const current = plan.plan();
+    const days = current?.days ?? [];
+    const begun = current?.createdAt ?? clock.now().getTime();
+    return {
+      items: days.flatMap(({ items, name }) => items.flatMap((item) => plannedOf(item, name))),
+      planId: current?.id ?? '',
+      planDays: Math.floor((clock.now().getTime() - begun) / DAY_MS),
+      load: load(days),
+      swaps: swaps(),
+    };
+  }
+
+  /** The whole item is kept, so that bringing it back does not depend on what was changed. */
+  const changing = (itemId: string, change: () => void) => {
+    const before = plan.item(itemId);
+    if (!before) return null;
+    change();
+    return { ...before };
+  };
+  const access: PlanAccess = {
+    addSets: (itemId, by) =>
+      changing(itemId, () =>
+        plan.changeItem(itemId, { sets: (plan.item(itemId)?.sets ?? 0) + by }),
+      ),
+    replace: (itemId, exerciseId) => changing(itemId, () => void plan.replace(itemId, exerciseId)),
+    bringBack: (itemId, undo) => plan.changeItem(itemId, undo as Partial<Item>),
+  };
+
+  const store = new ProposalStore({
+    repository: createSqliteProposals({ local, ids }),
+    plan: access,
+    facts,
+    lastDone: (exerciseId) => history.setsOf(exerciseId).at(-1)?.startedAt ?? null,
+    now: () => clock.now().getTime(),
+  });
+  plan.subscribe(store.refresh);
+  return store;
+}

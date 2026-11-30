@@ -76,24 +76,25 @@ function Own({ id }: { readonly id: ModuleId }) {
   return null;
 }
 
-const PLACES: Readonly<Partial<Record<ModuleId, readonly ('workout' | 'summary' | 'history')[]>>> =
-  {
-    quickRepeat: ['workout'],
-    machineSetting: ['workout'],
-    restTimer: ['workout'],
-    records: ['summary', 'history'],
-    balance: ['history'],
-    plates: ['workout'],
-    supersets: ['workout'],
-    estimatedMax: ['history'],
-    workoutNote: ['summary', 'history'],
-    monthSummary: ['history'],
-  };
+const PLACES: Readonly<Partial<Record<ModuleId, readonly (keyof typeof PLACE_ICONS)[]>>> = {
+  quickRepeat: ['workout'],
+  machineSetting: ['workout'],
+  restTimer: ['workout'],
+  records: ['summary', 'history'],
+  balance: ['history'],
+  smartPlan: ['plan'],
+  plates: ['workout'],
+  supersets: ['workout'],
+  estimatedMax: ['history'],
+  workoutNote: ['summary', 'history'],
+  monthSummary: ['history'],
+};
 
 const PLACE_ICONS = {
   workout: { symbol: 'play.fill', color: settingsIconColors.start },
   summary: { symbol: 'slider.horizontal.3', color: settingsIconColors.summary },
   history: { symbol: 'chart.xyaxis.line', color: settingsIconColors.account },
+  plan: { symbol: 'list.bullet.rectangle', color: settingsIconColors.modules },
 } as const;
 
 function Content({ id, icon }: { readonly id: ModuleId; readonly icon: string }) {

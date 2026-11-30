@@ -92,6 +92,7 @@ describe('a module', () => {
       'records',
       'estimatedMax',
       'balance',
+      'smartPlan',
       'workoutNote',
       'monthSummary',
     ]);
@@ -105,7 +106,7 @@ describe('a module', () => {
     expect(modules.presets()).toEqual(['simple', 'gym', 'all']);
     expect(modules.changesOf('simple')).toEqual({
       on: [],
-      off: ['restTimer', 'supersets', 'plates', 'estimatedMax', 'workoutNote'],
+      off: ['restTimer', 'supersets', 'plates', 'estimatedMax', 'smartPlan', 'workoutNote'],
     });
   });
 

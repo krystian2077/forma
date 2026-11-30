@@ -283,6 +283,10 @@ Robocze:
 - **R-114. Powrót po przerwie zmienia tylko „Jak ostatnio”**; działa do pierwszego treningu po przerwie, nie przez tydzień [robocza]. Wybór (0/10/15/20%) należy do tej jednej przerwy. Ciężary zaokrąglane w dół do 2,5 kg (poniżej 10 kg do 0,5).
 - **R-115. Opuszczony dzień: jedna odpowiedź na tydzień**, pytanie stoi w karcie „Ten tydzień” [robocza]; kto usunął tę kartę, nie zobaczy pytania. Przesunięcie rusza wszystko od opuszczonego dnia i tylko w tym tygodniu; co się nie mieści, jest nazwane w jednej linijce.
 - **R-116. Wykres przy ćwiczeniu to jedna linijka pod nazwą**, od 3 treningów [robocza]; duży z makiety nie mieścił się nad klawiaturą razem z ustawieniem maszyny i superserią.
+- **R-117. Propozycji nie ma w bazie**: liczą się z planu i historii, gdy ktoś na nie patrzy; w bazie są tylko odpowiedzi [robocza]. Dzięki temu nie istnieje nieaktualna propozycja, a ta sama ma zawsze ten sam klucz.
+- **R-118. „Później” przy progresji wraca po tygodniu; „Zostaw” i „Nie teraz” nie wracają** (przegląd dopiero za kolejne 6 tygodni) [robocza].
+- **R-119. Przyjęta progresja to cel na następny raz**, widoczny w sekcji Następny trening („cel 47,5 kg”), do najbliższego treningu tego ćwiczenia [robocza]. Pola serii dalej puste.
+- **R-120. Lżejszy tydzień (deload) nie powstał** [robocza]: wymaga zmiany serii tylko na tydzień, a plan nie ma takiego pojęcia; zmiana na stałe z „pamiętaj cofnąć” byłaby pułapką. Zakres 6–8 przy zastoju i automatyczny cel też poczekają. Postęp planu (tydzień 4 z 8) również.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 

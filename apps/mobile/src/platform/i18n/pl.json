@@ -652,7 +652,8 @@
     "place": {
       "workout": "W treningu",
       "summary": "W podsumowaniu",
-      "history": "W Historii"
+      "history": "W Historii",
+      "plan": "Plan"
     },
     "willTurnOn": "Włączy: {{names}}.",
     "willTurnOff": "Wyłączy: {{names}}.",
@@ -1011,7 +1012,8 @@
       "balance": "Bilans tygodnia",
       "estimatedMax": "Szacowany maks",
       "notes": "Notatki",
-      "month": "Miesiąc w skrócie"
+      "month": "Miesiąc w skrócie",
+      "proposals": "Propozycje"
     },
     "detail": {
       "thisWeek": "pasek dni",
@@ -1030,7 +1032,8 @@
       "balance": "serie na partię",
       "estimatedMax": "siła w czasie",
       "notes": "ostatnie wpisy",
-      "month": "podsumowanie miesiąca"
+      "month": "podsumowanie miesiąca",
+      "proposals": "jedna linijka z wejściem"
     },
     "category": {
       "progress": "Postępy",
@@ -1102,7 +1105,9 @@
     "lastTime": "ostatnio",
     "today": "dziś",
     "tomorrow": "jutro",
-    "hours": "{{hours}} h {{minutes}} min"
+    "hours": "{{hours}} h {{minutes}} min",
+    "goal": "cel {{kg}} kg",
+    "ofModule": "z modułu {{name}}"
   },
   "pin": {
     "times": {
@@ -1264,5 +1269,46 @@
     "shift": "Przesuń",
     "leave": "Zostaw",
     "dropped": "W tym tygodniu nie mieści się już: {{names}}."
+  },
+  "proposals": {
+    "title": "Propozycje do planu",
+    "lead": "Tylko tutaj. Nic nie zmienia się bez Twojej zgody i każdą zmianę możesz cofnąć.",
+    "accept": "Przyjmij",
+    "later": "Później",
+    "replace": "Zamień",
+    "leave": "Zostaw",
+    "add": "Dodaj",
+    "notNow": "Nie teraz",
+    "undo": "Cofnij",
+    "none": "Nic nie proponuję",
+    "noneNote": "Propozycje pojawiają się tutaj po treningach.",
+    "module": "Moduł Inteligentny plan · do wyłączenia w Modułach",
+    "progression": {
+      "title": "{{name}}: czas na {{kg}} kg",
+      "detail": "{{sets}} × {{reps}} we wszystkich seriach ostatnim razem. Następnym razem {{kg}} kg, zakres od nowa."
+    },
+    "plateau": {
+      "title": "{{name}} stoi od 3 tygodni",
+      "detail": "Bez poprawy ciężaru i powtórzeń. Może pomóc zmiana bodźca: {{other}}."
+    },
+    "swap": {
+      "title": "{{name}} → {{other}}",
+      "detail": "Trzy razy w ostatnim miesiącu zamieniasz to ćwiczenie. Zamienić na stałe?"
+    },
+    "review": {
+      "title": "Przegląd 6 tygodni",
+      "detail": "{{part}}: serii tygodniowo {{sets}}, a od 10 rosną mięśnie. Dodać {{add}} w „{{name}}” ({{day}})?"
+    },
+    "done": {
+      "progression": "{{name}}: cel na następny raz zapisany",
+      "plateau": "{{name}}: zamienione w planie",
+      "swap": "{{name}}: zamienione w planie",
+      "review": "{{name}}: serie dodane"
+    },
+    "count": {
+      "one": "{{count}} propozycja do planu",
+      "few": "{{count}} propozycje do planu",
+      "many": "{{count}} propozycji do planu"
+    }
   }
 }

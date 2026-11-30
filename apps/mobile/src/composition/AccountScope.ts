@@ -42,6 +42,7 @@ import {
 import { createSqliteLayouts, LayoutStore } from '@/features/cards';
 import type { HistoryStore } from '@/features/history';
 import type { PlanServices } from '@/features/plan';
+import type { ProposalStore } from '@/features/proposals';
 import {
   createSqliteBodyWeight,
   createSqliteProfile,
@@ -55,6 +56,7 @@ import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
 import { Arrival } from './Arrival';
 import { createHistory } from './createHistory';
 import { createPlan } from './createPlan';
+import { createProposals } from './createProposals';
 
 export interface ScopeDependencies {
   readonly session: AuthSession;
@@ -96,6 +98,7 @@ export interface AccountScope {
   readonly arrival: Arrival;
   readonly reminders: ReminderStore;
   readonly layouts: LayoutStore;
+  readonly proposals: ProposalStore;
   readonly sync: Synchronizer;
   /** Begins talking to the server; called after the first frame. */
   start(): void;
@@ -188,6 +191,15 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     notifier: deps.notifier,
     onCrash: deps.onCrash,
   });
+  const proposals = createProposals({
+    local,
+    ids: deps.ids,
+    clock,
+    plan: plan.store,
+    history: history.store.repository,
+    catalog: library.exercises,
+  });
+  history.store.changes.subscribe(proposals.refresh);
   const arrival = new Arrival({
     isEmpty: () =>
       (plan.store.plan()?.days.length ?? 0) === 0 &&
@@ -236,6 +248,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     remover: createApiAccountRemover(api),
     arrival,
     reminders,
+    proposals,
     layouts: new LayoutStore(createSqliteLayouts({ local, userId, now })),
     sync,
     start() {

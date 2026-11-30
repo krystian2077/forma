@@ -20,6 +20,7 @@ export {
   type Insight,
   type PartLoad,
 } from './domain/muscleLoad';
+export { partOfMuscle } from './domain/parts';
 export type { Exercise } from './domain/Exercise';
 export { createApiContentGateway } from './infrastructure/apiContentGateway';
 export { appBundle } from './infrastructure/appBundle';

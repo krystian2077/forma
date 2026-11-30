@@ -34,9 +34,14 @@ function Title({ item: { title, subtitle, onPress } }: { readonly item: ReorderI
   const styles = useStyles();
   if (!onPress) {
     return (
-      <Text style={styles.title} accessibilityElementsHidden>
-        {title}
-      </Text>
+      <View style={styles.still} accessibilityElementsHidden>
+        <Text>{title}</Text>
+        {subtitle ? (
+          <Text variant="footnote" color="textSecondary">
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
     );
   }
   return (
@@ -118,6 +123,6 @@ const useStyles = makeStyles(({ colors }) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { flex: 1, paddingRight: spacing.x12 },
+  still: { flex: 1, paddingRight: spacing.x12, gap: spacing.x2 },
   texts: { flex: 1, gap: spacing.x2, paddingVertical: spacing.x6 },
 }));

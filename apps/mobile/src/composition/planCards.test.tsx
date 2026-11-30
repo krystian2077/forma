@@ -114,12 +114,21 @@ describe('editing the sections', () => {
       'Bilans planu true',
       'Mapa mięśni false',
       'Czas tygodnia false',
+      'Propozycje false',
     ]);
     expect(screen.getByText('Sekcje pod planem · 2 z 4')).toBeTruthy();
     await act(async () => native(shown, 'Toggle')[0]?.props.onIsOnChange(false));
     expect(toggles(shown)[0]).toBe('Bilans planu true');
     await act(async () => native(shown, 'Toggle')[3]?.props.onIsOnChange(true));
     expect(toggles(shown)[1]).toMatch(/true$/);
+  });
+
+  it('a section of a module turns it on', async () => {
+    const shown = await planned(<SectionsScreen />);
+    expect(shown.modules.isActive('smartPlan')).toBe(false);
+    await act(async () => native(shown, 'Toggle')[4]?.props.onIsOnChange(true));
+    expect(shown.modules.isActive('smartPlan')).toBe(true);
+    expect(toggles(shown)[2]).toBe('Propozycje true');
   });
 
   it('says when there is no place for more, and restores', async () => {
