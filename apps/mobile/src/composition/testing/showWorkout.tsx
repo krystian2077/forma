@@ -8,6 +8,7 @@ import {
   type SettingKey,
 } from '@/features/settings';
 import { createExerciseNotes, LibraryProvider, type Exercise } from '@/features/library';
+import { CardsProvider, createSqliteLayouts, LayoutStore } from '@/features/cards';
 import { HistoryProvider } from '@/features/history';
 import { PlanProvider } from '@/features/plan';
 import { createSqliteReminders, ReminderProvider, ReminderStore } from '@/features/reminders';
@@ -40,6 +41,7 @@ import type { AccountScope } from '../AccountScope';
 import { AccountScopeProvider } from '../AccountScopeContext';
 import type { ActiveAccount } from '../ActiveAccount';
 import type { Container } from '../container';
+import { CARDS } from '../cards/catalog';
 import { ContainerProvider } from '../ContainerProvider';
 import { ModulesProvider } from '../modules';
 
@@ -182,6 +184,9 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     ids: { next: () => `weight-${(added += 1)}` },
     now: () => START,
   });
+  const layouts = new LayoutStore(
+    createSqliteLayouts({ local: world.local, userId: USER, now: () => START }),
+  );
   const account = createFakeAccount();
   const notifier = {
     isAllowed: jest.fn(async () => true),
@@ -214,7 +219,9 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
                               active={account.active as unknown as ActiveAccount}
                               scope={account.scope as unknown as AccountScope}
                             >
-                              <Appearance>{page}</Appearance>
+                              <CardsProvider account={{ layouts }} catalog={CARDS}>
+                                <Appearance>{page}</Appearance>
+                              </CardsProvider>
                             </AccountScopeProvider>
                           </AccountProvider>
                         </PersonProvider>
@@ -245,6 +252,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     modules,
     reminders,
     notifier,
+    layouts,
   };
 }
 

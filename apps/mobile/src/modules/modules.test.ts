@@ -130,7 +130,7 @@ describe('slots', () => {
   const Second = () => null;
   const manifests = [
     manifest('records', { slots: { 'summary.records': First } }),
-    manifest('balance', { slots: { 'summary.records': Second, 'plan.sections': Second } }),
+    manifest('balance', { slots: { 'summary.records': Second, 'tabbar.tabs': Second } }),
     manifest('voice', { slots: { 'summary.records': First }, stage: 'stage2' }),
   ];
 
@@ -140,7 +140,7 @@ describe('slots', () => {
       { id: 'records', Component: First },
       { id: 'balance', Component: Second },
     ]);
-    expect(modules.contributions('home.cards')).toEqual([]);
+    expect(modules.contributions('settings.moduleScreens')).toEqual([]);
   });
 
   it('show nothing of a module that is off', () => {

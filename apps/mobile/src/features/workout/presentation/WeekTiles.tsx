@@ -79,7 +79,7 @@ export function ThisWeek({ week, doneCount }: Pick<Overview, 'week' | 'doneCount
 }
 
 const useStyles = makeStyles(({ colors }) => ({
-  section: { marginTop: spacing.x26, gap: spacing.x12 },
+  section: { marginTop: spacing.x14, gap: spacing.x12 },
   week: { flexDirection: 'row', gap: spacing.x8 },
   tile: { flex: 1, borderWidth: 1.5 },
   tileToday: { borderColor: colors.accent },

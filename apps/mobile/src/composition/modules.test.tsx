@@ -32,7 +32,7 @@ async function setUp() {
           <Text>behind the gate</Text>
         </ModuleGate>
         <Slot name="summary.records" />
-        <Slot name="home.cards" />
+        <Slot name="settings.moduleScreens" />
       </ModulesProvider>
     </SettingsProvider>,
   );

@@ -1,6 +1,11 @@
 export type { BodyWeight } from './application/BodyWeight';
 export { ProfileStore, type Goal, type Profile } from './application/ProfileStore';
 export { MeScreen } from './presentation/MeScreen';
-export { PersonProvider, useProfile, useProfileStore } from './presentation/ProfileContext';
+export {
+  PersonProvider,
+  useBodyWeight,
+  useProfile,
+  useProfileStore,
+} from './presentation/ProfileContext';
 export { GoalSheet, HeightSheet, NameSheet, WeightSheet } from './presentation/ProfileSheets';
 export { createSqliteBodyWeight, createSqliteProfile } from './infrastructure/sqliteProfile';

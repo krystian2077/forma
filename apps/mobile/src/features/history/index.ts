@@ -1,4 +1,8 @@
 export { badgeShelf, type ShelfBadge } from './domain/badgeShelf';
+export { LONGEST_REST_MS, readinessOf, type Readiness } from './domain/readiness';
+export { weeksInARow, weeksUpTo } from './domain/weeks';
+export { PinnedCard, usePinnedSummary } from './presentation/PinnedCard';
+export { PinnedScreen } from './presentation/PinnedScreen';
 export { award } from './application/award';
 export type { HistoryRepository } from './application/ports';
 export type { HistoryStore } from './application/HistoryStore';

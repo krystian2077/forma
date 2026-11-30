@@ -6,7 +6,7 @@ import { View } from 'react-native';
 
 import { useModule } from '@/composition/modules';
 import { useToday } from '@/composition/useToday';
-import { useEquipmentName, useExercise } from '@/features/library';
+import { CardGrid, CustomizePill } from '@/features/cards';
 import { formatClock, formatLongDate } from '@/platform/format/format';
 import { Appear, Chip, ListGroup, ListRow, makeStyles, ScreenTab, SectionHeader, Text } from '@/ui';
 
@@ -15,34 +15,7 @@ import { isSameMonth, monthOf, type Month } from '../domain/calendar';
 import { CalendarCard } from './CalendarCard';
 import { EmptyHistoryScreen } from './EmptyHistoryScreen';
 import { useHistory, useHistoryVersion } from './HistoryContext';
-import { ProgressCard } from './ProgressCard';
 import { volumeText } from './useHistoryTexts';
-
-/** Until cards can be pinned (Session 9): the exercise done most often. */
-function useFavorite() {
-  const { repository, records } = useHistory();
-  const version = useHistoryVersion();
-  return useMemo(() => {
-    const id = version >= 0 ? repository.favoriteExercise() : null;
-    return id ? { id, name: repository.nameOf(id), records: records.of(id) } : null;
-  }, [repository, records, version]);
-}
-
-function Favorite() {
-  const router = useRouter();
-  const favorite = useFavorite();
-  const exercise = useExercise(favorite?.id ?? '');
-  const equipmentName = useEquipmentName();
-  if (!favorite || favorite.records.points.length < 2) return null;
-  return (
-    <ProgressCard
-      name={favorite.name}
-      detail={exercise ? equipmentName(exercise.equipmentDetail ?? exercise.equipment) : ''}
-      records={favorite.records}
-      onOpen={() => router.push({ pathname: '/exercise/[id]', params: { id: favorite.id } })}
-    />
-  );
-}
 
 /** A1 opens what is under the finger; the records are a module and may be off. */
 function Views() {
@@ -95,7 +68,7 @@ function Workouts({ workouts, onOpen }: WorkoutsProps) {
   );
 }
 
-/** C1 Historia. Cards of the person's own choice join in Session 9. */
+/** C1 Historia. */
 export function HistoryScreen() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -113,15 +86,23 @@ export function HistoryScreen() {
   );
   if (all.length === 0) return <EmptyHistoryScreen />;
   return (
-    <ScreenTab title={t('tabs.history')} hasGlow={false}>
+    <ScreenTab
+      title={t('tabs.history')}
+      hasGlow={false}
+      action={
+        <CustomizePill
+          onPress={() =>
+            router.push({ pathname: '/cards/[screen]', params: { screen: 'history' } })
+          }
+        />
+      }
+    >
       <Views />
       <Appear style={styles.card}>
         <CalendarCard month={month} workouts={shown} onMonth={setChosen} onOpen={open} />
       </Appear>
-      <Appear index={1} style={styles.card}>
-        <Favorite />
-      </Appear>
-      <Appear index={2}>
+      <CardGrid screen="history" />
+      <Appear index={1}>
         <Workouts workouts={shown} onOpen={open} />
       </Appear>
     </ScreenTab>

@@ -50,3 +50,8 @@ export * from './useAnnouncement';
 
 export * from './Pair';
 export { useLargeText } from './useLargeText';
+export { EditCard, LockedCard } from './EditCard';
+export { useDrag, type Drag } from './useReorder';
+export { EditBar } from './EditBar';
+export { FittedChart } from './charts/FittedChart';
+export { CardFace } from './CardFace';

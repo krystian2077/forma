@@ -243,6 +243,16 @@ Robocze:
 - **R-80. Zgoda na powiadomienia pada przy dodaniu pierwszego przypomnienia** [robocza]. Odmowa niczego nie blokuje: przypomnienie zostaje, a na ekranie jest jedna linijka z drogą do Ustawień iPhone'a.
 - **R-81. Przypomnienia dzwonią na każdym telefonie tego konta, który dał zgodę**; po wylogowaniu telefon milknie [robocza]. Najwyżej 60 powiadomień tygodniowo, bo iOS po cichu gubi nadmiar powyżej 64.
 
+### Sesja 9 — karty (30.11.2026, podjęte samodzielnie w nocy, do przejrzenia)
+
+- **R-82. Karta Waga nie wymaga modułu** [robocza]: wagę zapisuje się już w Ja, więc karta bez modułu ma sens. Moduły „Waga i zdjęcia” i „Waga ze Zdrowia” dołożą swoje źródła.
+- **R-83. „Dostosuj ekran” stoi na końcu ekranu głównego zawsze**, nie tylko po zmianie układu [robocza]. Samo przytrzymanie karty jest nie do odkrycia.
+- **R-84. Zmiana układu działa od razu; „Gotowe” tylko wychodzi**, „Przywróć” wraca do układu domyślnego [robocza], tak jak w ustawieniach.
+- **R-85. Karta wyłączonego modułu znika, ale zachowuje miejsce**; karta z nowszej wersji apki też [robocza]. Limit 4 liczy tylko to, co widać.
+- **R-86. Regularność = tygodnie z rzędu z co najmniej jednym treningiem**; bieżący tydzień tylko dodaje [robocza]. Planu sprzed tygodni apka nie zna, więc „plan trzymany” byłby zgadywaniem.
+- **R-87. „Ten tydzień” i „Plan” też mają wersję Małą** (liczba z paskiem, następny trening) [robocza], bo makieta pokazuje przy nich przełącznik.
+- **R-88. Galeria nie ma chipa „Polecane”**: powód polecenia stoi przy karcie [robocza]. Karty nieskończonych modułów (Suplementy, Aktywność) nie są pokazywane.
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

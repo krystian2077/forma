@@ -913,5 +913,111 @@
     "remove": "Delete reminder",
     "on": "on: {{count}}",
     "none": "none"
+  },
+  "cards": {
+    "name": {
+      "weekGoal": "Week goal",
+      "thisWeek": "This week",
+      "plan": "Plan",
+      "weight": "Weight",
+      "lastWorkout": "Last workout",
+      "ready": "Ready to train",
+      "lastRecord": "Last record",
+      "pinned": "Pinned exercises",
+      "volume": "Weekly volume",
+      "regularity": "Regularity",
+      "recentRecords": "Latest records",
+      "bodyWeight": "Weight"
+    },
+    "detail": {
+      "thisWeek": "bar of days",
+      "plan": "the next 3 days",
+      "weight": "30 day trend",
+      "lastWorkout": "name, day and time",
+      "ready": "rested muscles",
+      "lastRecord": "what and when",
+      "pinned": "1–3 charts",
+      "volume": "sets in a week",
+      "regularity": "weeks in a row"
+    },
+    "category": {
+      "progress": "Progress",
+      "body": "Body",
+      "plan": "Plan"
+    },
+    "title": {
+      "home": "Main screen",
+      "history": "History",
+      "plan": "Plan sections"
+    },
+    "lead": {
+      "home": "Drag to change the order. Today’s workout stays on top, so that starting is always one touch.",
+      "history": "The calendar and the list stay. Between them there is room for 4 cards.",
+      "plan": "A plan is a tool, so the training days are always on top. Below them you turn on at most 4 sections that help to plan."
+    },
+    "locked": {
+      "today": {
+        "title": "Today’s workout",
+        "detail": "always on top"
+      },
+      "calendar": {
+        "title": "Calendar",
+        "detail": "always on top"
+      },
+      "days": {
+        "title": "Training days",
+        "detail": "always on top"
+      }
+    },
+    "why": {
+      "weight": "you weigh yourself regularly",
+      "pinned": "you often do {{name}}",
+      "regularity": "{{weeks}} of training in a row"
+    },
+    "restore": "Restore",
+    "add": "Add a card",
+    "all": "All",
+    "remove": "Remove card",
+    "size": "Size of the card",
+    "small": "Small",
+    "large": "Large",
+    "choose": "Choose",
+    "noData": "appears once there is data",
+    "withModule": "Also turns on the module {{name}}",
+    "recommendedFor": "Recommended: {{why}}",
+    "full": "You have all {{most}} cards. Remove one to add another.",
+    "count": "{{count}} of {{most}}",
+    "holdHint": "holding a card opens this too",
+    "customize": "Customize",
+    "customizeScreen": "Customize screen",
+    "next": "Next: {{when}}",
+    "inMonth": "{{change}} in 30 days",
+    "allReady": "Everything",
+    "resting": "Resting",
+    "weeks": {
+      "one": "{{count}} week",
+      "few": "{{count}} weeks",
+      "many": "{{count}} weeks"
+    },
+    "lastWeek": "last: {{text}}",
+    "lastWeeks": "the last {{count}} weeks",
+    "inARow": "in a row",
+    "everyWeek": "a workout in every week"
+  },
+  "pin": {
+    "times": {
+      "one": "{{count}} workout",
+      "few": "{{count}} workouts",
+      "many": "{{count}} workouts"
+    },
+    "lastly": "last {{weight}} kg",
+    "searchExercise": "Search an exercise",
+    "pinLead": "Choose up to {{most}}. The ones you do most often come first.",
+    "chartShows": "The chart shows",
+    "picked": "Chosen {{count}} of {{most}}",
+    "measure": {
+      "weight": "Weight",
+      "volume": "Volume"
+    }
   }
 }

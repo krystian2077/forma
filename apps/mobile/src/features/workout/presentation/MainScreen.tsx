@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { useToday } from '@/composition/useToday';
+import { CardGrid, CustomizePill } from '@/features/cards';
 import { formatLongDate } from '@/platform/format/format';
 import { useIsOffline } from '@/platform/network/useIsOffline';
 import { Appear, makeStyles, OfflinePill, PrimaryButton, ScreenTab, Text, Touchable } from '@/ui';
@@ -13,9 +14,7 @@ import { HeroCard } from './HeroCard';
 import { MeButton } from './MeButton';
 import { NoPlanScreen } from './NoPlanScreen';
 import { RunningCard } from './RunningCard';
-import { Upcoming } from './Upcoming';
 import { useWorkoutTexts } from './useWorkoutTexts';
-import { ThisWeek } from './WeekTiles';
 import { useOverview, useWorkout, useWorkoutStore } from './WorkoutContext';
 
 function OtherTraining() {
@@ -92,6 +91,7 @@ function TodayCard({ today }: Pick<Overview, 'today'>) {
 /** A1 Main. */
 export function MainScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
   const styles = useStyles();
   const today = useToday();
   const isOffline = useIsOffline();
@@ -109,17 +109,19 @@ export function MainScreen() {
       <Appear style={styles.first}>
         {isRunning ? <RunningCard /> : <TodayCard today={overview.today} />}
       </Appear>
-      <Appear index={1}>
-        <ThisWeek week={overview.week} doneCount={overview.doneCount} />
-      </Appear>
-      <Appear index={2}>
-        <Upcoming upcoming={overview.upcoming} />
-      </Appear>
+      <CardGrid screen="home" />
+      <View style={styles.customize}>
+        <CustomizePill
+          label={t('cards.customizeScreen')}
+          onPress={() => router.push({ pathname: '/cards/[screen]', params: { screen: 'home' } })}
+        />
+      </View>
     </ScreenTab>
   );
 }
 
 const useStyles = makeStyles(({ colors }) => ({
+  customize: { alignItems: 'center', marginTop: spacing.x26 },
   first: { marginTop: spacing.x22 },
   heroTexts: { gap: spacing.x6 },
   spread: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

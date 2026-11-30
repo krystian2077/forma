@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 
+import type { CardDefinition } from '@/core/presentation/CardDefinition';
 import type { ModuleId } from '@/core/domain/ModuleId';
 
 /** The places of the core a module may add something to (docs/17 §2.4). */
@@ -9,9 +10,6 @@ export type SlotName =
   | 'workout.overlay'
   | 'summary.records'
   | 'summary.badges'
-  | 'home.cards'
-  | 'history.cards'
-  | 'plan.sections'
   | 'settings.moduleScreens'
   | 'tabbar.tabs';
 
@@ -30,5 +28,7 @@ export interface ModuleManifest {
   readonly stage: Stage;
   readonly requires?: readonly ModuleId[];
   readonly permissions?: readonly Permission[];
+  /** Cards this module adds to the screens that are put together by the person. */
+  readonly cards?: readonly CardDefinition[];
   readonly slots?: Readonly<Partial<Record<SlotName, ComponentType>>>;
 }

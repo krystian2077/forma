@@ -41,7 +41,7 @@ jest.mock('@shopify/react-native-skia', () => ({
 jest.mock('react-native-gesture-handler', () => {
   const pan = new Proxy({}, { get: () => () => pan });
   return {
-    Gesture: { Pan: () => pan },
+    Gesture: { Pan: () => pan, LongPress: () => pan },
     GestureDetector: ({ children }) => children,
     GestureHandlerRootView: 'GestureHandlerRootView',
   };
