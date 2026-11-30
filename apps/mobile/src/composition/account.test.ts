@@ -1,20 +1,14 @@
-import { AuthSession } from '@/features/account';
-import { createFakeGateway, createFakeStore, signedIn } from '@/features/account/testing/fakes';
+import { signedIn } from '@/features/account/testing/fakes';
 import { profile } from '@/platform/db/schema/account';
-import { createTestDatabase } from '@/platform/db/testing/createTestDatabase';
-import type { Database } from '@/platform/db/Database';
 
-import { openAccountScope, type ScopeDependencies } from './AccountScope';
-import { ActiveAccount } from './ActiveAccount';
+import { ADA, BOB, setUpScopes as setUp } from './testing/setUpScopes';
+import type { ActiveAccount } from './ActiveAccount';
 
 jest.mock('expo-sqlite/kv-store', () => ({ Storage: {} }));
 jest.mock('expo-secure-store', () => ({}));
 jest.mock('expo-apple-authentication', () => ({}));
 jest.mock('expo-crypto', () => ({}));
 jest.mock('@react-native-community/netinfo', () => ({}));
-
-const ADA = '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b21';
-const BOB = '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b22';
 
 /** As if it had come from the server: making one would be an edit of its own. */
 const haveProfile = (active: ActiveAccount) => {
@@ -29,85 +23,6 @@ const haveProfile = (active: ActiveAccount) => {
     local.touch('profile');
   });
 };
-
-function setUp() {
-  const { store } = createFakeStore();
-  const { gateway } = createFakeGateway();
-  const session = new AuthSession(store, gateway);
-  const files = new Map<string, Database>();
-  const events: string[] = [];
-  const requests: (string | null)[] = [];
-  const delays: number[] = [];
-  const contentRequests: string[] = [];
-  let now = 1_000;
-  const opportunities: (() => void)[] = [];
-  let refused = '';
-  const deps: ScopeDependencies = {
-    session,
-    clock: { now: () => new Date(now) },
-    ids: { next: () => `id-${Math.random()}` },
-    baseUrl: 'https://api.example',
-    open: (userId) => {
-      events.push(`open ${userId === ADA ? 'ada' : 'bob'}`);
-      const db = files.get(userId) ?? createTestDatabase();
-      files.set(userId, db);
-      return {
-        db,
-        close: () => events.push('close'),
-        erase: () => {
-          events.push('erase');
-          files.delete(userId);
-        },
-      };
-    },
-    send: (request) => {
-      if (request.url.includes('/content/')) contentRequests.push(request.url);
-      if (request.url.includes('/content/'))
-        return Promise.resolve(Response.json({ exercises: 0, programs: 0 }));
-      const token = request.headers.get('Authorization');
-      requests.push(token);
-      if (token === refused) return Promise.resolve(new Response('{}', { status: 401 }));
-      return Promise.resolve(Response.json({ changes: [], cursor: null, has_more: false }));
-    },
-    notifier: {
-      isAllowed: () => Promise.resolve(false),
-      ask: () => Promise.resolve(false),
-      replace: () => Promise.resolve(),
-    },
-    timers: {
-      after: (delay) => {
-        delays.push(delay);
-        return () => undefined;
-      },
-      breathe: () => Promise.resolve(),
-    },
-    watch: (onOpportunity) => {
-      opportunities.push(onOpportunity);
-      return () => events.push('unwatch');
-    },
-    bundle: () => ({ hash: 'none', items: () => [{ id: 'x', data: { version: 1 } }] }),
-    onCrash: (error) => events.push(String(error)),
-  };
-  const createActive = () => new ActiveAccount(session, (userId) => openAccountScope(userId, deps));
-  const refuse = (token: string) => {
-    refused = token;
-  };
-  const setNow = (time: number) => {
-    now = time;
-  };
-  return {
-    contentRequests,
-    setNow,
-    refuse,
-    delays,
-    opportunities,
-    session,
-    events,
-    requests,
-    createActive,
-    active: createActive(),
-  };
-}
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
 const accent = 'appearance.accent';

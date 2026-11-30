@@ -178,6 +178,7 @@ describe('the gallery', () => {
   it('a card of a module turns it on, and says so before', async () => {
     const { layouts, modules } = await show(setUp(), <AddCardSheet />, {
       'modules.records': false,
+      'modules.supplements': true,
     });
     await fireEvent.press(tile(/^Ostatni rekord.*Włączy też moduł/));
     expect(modules.isActive('records')).toBe(true);

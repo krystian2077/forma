@@ -1,7 +1,7 @@
 import { effects, layout, radius, size, spacing, tabIconSelectScale } from '@forma/design';
 import { BlurView } from 'expo-blur';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View, type LayoutRectangle } from 'react-native';
+import { StyleSheet, useWindowDimensions, View, type LayoutRectangle } from 'react-native';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -24,6 +24,8 @@ export interface TabBarItem {
   readonly symbol: SymbolName;
 }
 
+const SMALLEST_WIDTH = 375;
+
 interface TabBarProps {
   readonly items: readonly TabBarItem[];
   readonly activeKey: string;
@@ -36,6 +38,9 @@ interface TabBarProps {
 export function TabBar({ items, activeKey, onSelect, onLongPress }: TabBarProps) {
   const styles = useStyles();
   const { scheme } = useTheme();
+  const { width, fontScale } = useWindowDimensions();
+  // Four names in larger letters would not fit between the edges.
+  const isTight = items.length > 3 && (fontScale > 1 || width < SMALLEST_WIDTH);
   const [frames, setFrames] = useState<Readonly<Record<string, LayoutRectangle>>>({});
   return (
     <View pointerEvents="box-none" style={styles.dock}>
@@ -65,6 +70,7 @@ export function TabBar({ items, activeKey, onSelect, onLongPress }: TabBarProps)
               isActive={item.key === activeKey}
               onSelect={onSelect}
               onLongPress={onLongPress}
+              isTight={isTight}
             />
           </Animated.View>
         ))}
@@ -97,9 +103,10 @@ interface TabProps {
   readonly isActive: boolean;
   readonly onSelect: (key: string) => void;
   readonly onLongPress: (() => void) | undefined;
+  readonly isTight: boolean;
 }
 
-function Tab({ item, isActive, onSelect, onLongPress }: TabProps) {
+function Tab({ item, isActive, onSelect, onLongPress, isTight }: TabProps) {
   const styles = useStyles();
   const springTo = useSpring();
   const scale = useSharedValue(1);
@@ -119,7 +126,7 @@ function Tab({ item, isActive, onSelect, onLongPress }: TabProps) {
       scale="none"
       onPress={() => onSelect(item.key)}
       onLongPress={onLongPress}
-      style={styles.tab}
+      style={isTight ? styles.tight : styles.tab}
     >
       <Animated.View style={iconStyle}>
         <Symbol name={item.symbol} size={size.tabIcon} color={color} weight="medium" />
@@ -174,5 +181,11 @@ const useStyles = makeStyles(({ colors }) => ({
     gap: 3,
     paddingVertical: spacing.x8,
     paddingHorizontal: spacing.x20,
+  },
+  tight: {
+    alignItems: 'center',
+    gap: 3,
+    paddingVertical: spacing.x8,
+    paddingHorizontal: spacing.x10,
   },
 }));

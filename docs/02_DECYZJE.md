@@ -288,6 +288,14 @@ Robocze:
 - **R-119. Przyjęta progresja to cel na następny raz**, widoczny w sekcji Następny trening („cel 47,5 kg”), do najbliższego treningu tego ćwiczenia [robocza]. Pola serii dalej puste.
 - **R-120. Lżejszy tydzień (deload) nie powstał** [robocza]: wymaga zmiany serii tylko na tydzień, a plan nie ma takiego pojęcia; zmiana na stałe z „pamiętaj cofnąć” byłaby pułapką. Zakres 6–8 przy zastoju i automatyczny cel też poczekają. Postęp planu (tydzień 4 z 8) również.
 
+### Sesja 11 — suplementy (30.11.2026, podjęte samodzielnie w nocy, do przejrzenia)
+
+- **R-121. Pory to: rano, przed treningiem, z obiadem, po treningu, wieczorem** [robocza]; godzina i przypomnienie są tylko tam, gdzie pora ją ma (08:00, 13:00, 21:00 na start). „Własnej pory” z docs/07 nie ma: godzinę można zmienić.
+- **R-122. Dni z rzędu liczą tylko dni, w które suplement wypadał**; dziś niczego nie przerywa [robocza]. „Dni treningowe” idą za obecnym planem, więc po zmianie planu wstecz też.
+- **R-123. Odhaczenie odejmuje porcję, cofnięcie oddaje** [robocza]; liczenie porcji włącza się w formularzu. Data końca to wyliczenie, a przypomnienia „kończy się” jeszcze nie ma: lokalne powiadomienia apki wracają co tydzień, a to byłoby jednorazowe.
+- **R-124. Suplementy w formularzu mają typową dawkę wpisaną z góry**, bez żadnych zaleceń; pod listą stoi zdanie, że apka nic nie zaleca [robocza, do przejrzenia przed App Store]. Stosu, serii i treści edukacyjnych nie ma.
+- **R-125. Odhaczyć można tylko dzisiaj** [robocza]; poprawianie minionych dni poczeka na potrzebę.
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

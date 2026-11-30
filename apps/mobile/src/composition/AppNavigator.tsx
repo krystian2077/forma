@@ -42,6 +42,7 @@ const PUSHED = [
   'programs/[id]',
   'plan/archive',
   'plan/proposals',
+  'supplements/[id]',
   'plan/for-me',
   'plan/ready',
   'plan/paste',
@@ -60,7 +61,7 @@ const PUSHED = [
   'settings/reminders',
 ];
 /** Left only by their own buttons: a swipe would throw away what was typed. */
-const FORMS = ['plan/day/[id]', 'library/own'];
+const FORMS = ['plan/day/[id]', 'library/own', 'supplements/edit'];
 
 /** Which screens exist for whom. */
 interface AppNavigatorProps {

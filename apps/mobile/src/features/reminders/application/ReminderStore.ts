@@ -20,6 +20,8 @@ export interface Notifier {
 
 interface ReminderDependencies {
   readonly repository: ReminderRepository;
+  /** What else rings, for example supplements. */
+  readonly others?: () => readonly Reminder[];
   readonly notifier: Notifier;
   readonly onCrash: (error: unknown) => void;
 }
@@ -64,6 +66,14 @@ export class ReminderStore {
     this.deps.repository.setEnabled(id, isEnabled);
   }
 
+  /** For those who ring along: asks for a permission, and rings from then on. */
+  async request(): Promise<void> {
+    if (await this.deps.notifier.ask()) this.schedule();
+  }
+
+  /** Something that rings along changed. */
+  readonly refresh = (): void => this.schedule();
+
   remove(id: string): void {
     this.deps.repository.remove(id);
   }
@@ -82,7 +92,8 @@ export class ReminderStore {
   }
 
   private schedule(): void {
-    if (!this.isClosed) this.queue(triggersOf(this.all()));
+    const others = this.deps.others?.() ?? [];
+    if (!this.isClosed) this.queue(triggersOf([...this.all(), ...others]));
   }
 
   /** One after another: two replacements at the same time would leave both. */
