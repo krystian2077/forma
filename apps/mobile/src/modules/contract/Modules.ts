@@ -46,14 +46,42 @@ export class Modules {
   }
 
   applyPreset(preset: Preset): void {
-    for (const { id, presets } of this.deps.manifests) {
+    // What is not finished stays untouched: a new module is always off (docs/06 §1).
+    for (const { id, presets } of this.available()) {
       this.deps.flags.setFlag(keyOf(id), presets.includes(preset));
     }
   }
 
-  /** Null for an arrangement of the person's own. */
+  /** Only those that differ, as long as many modules are not finished yet. */
+  presets(): readonly Preset[] {
+    const contents = (preset: Preset) =>
+      this.available()
+        .filter(({ presets }) => presets.includes(preset))
+        .map(({ id }) => id)
+        .join();
+    return PRESETS.filter(
+      (preset, index) =>
+        PRESETS.findIndex((other) => contents(other) === contents(preset)) === index,
+    );
+  }
+
+  /** What a preset would switch, of what there is. */
+  changesOf(preset: Preset): {
+    readonly on: readonly ModuleId[];
+    readonly off: readonly ModuleId[];
+  } {
+    const changing = this.available().filter(
+      (manifest) => this.isOn(manifest) !== manifest.presets.includes(preset),
+    );
+    const [on, off] = [true, false].map((isIn) =>
+      changing.filter(({ presets }) => presets.includes(preset) === isIn).map(({ id }) => id),
+    );
+    return { on: on ?? [], off: off ?? [] };
+  }
+
+  /** Null for an arrangement of the person's own. Modules nobody can see do not count. */
   currentPreset(): Preset | null {
-    const { manifests } = this.deps;
+    const manifests = this.available();
     const matches = (preset: Preset) =>
       manifests.every((manifest) => this.isOn(manifest) === manifest.presets.includes(preset));
     return PRESETS.find(matches) ?? null;

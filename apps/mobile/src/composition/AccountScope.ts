@@ -2,7 +2,12 @@ import { createApi, type ApiClient } from '@forma/api';
 
 import type { Clock } from '@/core/application/Clock';
 import type { IdGenerator } from '@/core/application/IdGenerator';
-import { createAuthorizedFetch, type AuthSession } from '@/features/account';
+import {
+  createApiAccountRemover,
+  createAuthorizedFetch,
+  type AccountRemover,
+  type AuthSession,
+} from '@/features/account';
 import {
   appBundle,
   ContentUpdater,
@@ -34,6 +39,12 @@ import {
 } from '@/features/workout';
 import type { HistoryStore } from '@/features/history';
 import type { PlanServices } from '@/features/plan';
+import {
+  createSqliteBodyWeight,
+  createSqliteProfile,
+  ProfileStore,
+  type BodyWeight,
+} from '@/features/profile';
 import { LocalDatabase } from '@/platform/db/LocalDatabase';
 import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
 
@@ -73,6 +84,9 @@ export interface AccountScope {
   readonly correction: CorrectionStore;
   readonly plan: PlanServices;
   readonly ownExercises: OwnExercises;
+  readonly person: ProfileStore;
+  readonly bodyWeight: BodyWeight;
+  readonly remover: AccountRemover;
   readonly sync: Synchronizer;
   /** Begins talking to the server; called after the first frame. */
   start(): void;
@@ -144,6 +158,12 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
   });
   const now = () => clock.now().getTime();
   const plan = createPlan({ local, catalog: library.exercises, ids: deps.ids, clock });
+  const person = new ProfileStore(createSqliteProfile(local, userId));
+  sync.subscribe(() => {
+    if (sync.current().last !== 'Done') return;
+    const first = history.store.repository.workouts().at(-1)?.startedAt;
+    person.ensure(deps.session.current()?.displayName ?? '', first ?? now());
+  });
   // A workout that another phone started.
   local.subscribe((tables) => {
     if (tables.has('sessions') && !workout.view()) workout.reload();
@@ -176,6 +196,9 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     correction,
     plan,
     ownExercises: createOwnExercises({ local, ids: deps.ids, now }),
+    person,
+    bodyWeight: createSqliteBodyWeight({ local, ids: deps.ids, now }),
+    remover: createApiAccountRemover(api),
     sync,
     start() {
       if (stopWatching) return;

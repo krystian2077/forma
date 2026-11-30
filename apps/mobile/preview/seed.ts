@@ -123,3 +123,18 @@ export function seedHistory(local: LocalDatabase, now: Date, weeks: number): voi
     }
   });
 }
+
+/** As if it had come from the server. */
+export function seedProfile(local: LocalDatabase): void {
+  local.save('profile', 'profile', {
+    created_at: Date.UTC(2026, 6, 1),
+    display_name: 'Ada',
+    height_mm: null,
+    birth_year: null,
+    goal: null,
+    weight_unit: 'kg',
+    distance_unit: 'km',
+    locale: 'pl',
+    onboarding_step: 'done',
+  });
+}

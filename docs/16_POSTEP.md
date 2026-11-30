@@ -14,7 +14,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 5 | Trening (rdzeń) | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
 | 6 | Podsumowanie i Historia | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpisy) |
 | 7 | Plan i biblioteka | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
-| 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | ⬜ |
+| 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 część 1: Ja, Ustawienia, Moduły, Konto |
 | 9 | Personalizacja i typy serii | ⬜ |
 | 10 | Inteligencja | ⬜ |
 | 11 | Suplementy, przepisy, ciało, udostępnianie | ⬜ |
@@ -57,6 +57,25 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 30.11.2026 — Sesja 8, część 1: Ja, Ustawienia, Moduły, Konto
+**Zrobione:** Ja (imię, wzrost, cel, waga z wykresem, sumy), Ustawienia z wyszukiwarką i synonimami, Trening, Wygląd (8 kolorów na żywo, motyw, tło), Wibracje i ruch, Moduły z zestawami i stronami modułów, Konto (stan kopii, ponowne logowanie, eksport CSV, wylogowanie, usunięcie konta), Pomoc, „Przywróć prosty układ”.
+
+**Sprawdzone:** ok. 130 nowych testów, 35 mutacji (5 przeżyło, po testach została jedna para zabezpieczeń robiących to samo), E2E na żywym Django: profil i waga na drugim telefonie, usunięcie konta, odmowa dla drugiego telefonu, ponowna rejestracja na pustym koncie. Ekrany obejrzane w podglądzie.
+**E2E znalazło błąd:** serwer nie tworzy profilu, więc „Moje dane” nigdy by się nie pojawiły (R-69).
+**Nowa zależność:** `expo-file-system` (plik CSV do arkusza udostępniania, ADR 0045).
+**Nie sprawdzone:** cokolwiek na iPhonie, w tym arkusz udostępniania pliku i usunięcie konta u prawdziwego Apple.
+
+**Scenariusz na iPhonie:**
+1. Trening → ikona osoby: imię, wzrost, waga.
+2. Ustawienia → Wygląd: każdy kolor, jasny motyw, grafitowe tło.
+3. Ustawienia → wpisz „odpoczynek” i „zapis”, przełącz w wynikach.
+4. Moduły → „Na siłownię” → Zastosuj; timer działa w treningu.
+5. Konto → Eksportuj dane → zapisz w Plikach i otwórz w Excelu albo Numbers.
+
+**Do zrozumienia:**
+- **Kolejność przy kasowaniu.** Gdyby telefon wyczyścił się pierwszy, a serwer odmówił, konto zostałoby bez możliwości usunięcia z apki.
+- **Formuły w CSV.** Arkusz kalkulacyjny wykona tekst zaczynający się od „=”, dlatego eksport go unieszkodliwia.
 
 ### 30.11.2026 — Sesja 7: plan i biblioteka
 **Zrobione:** zakładka Plan, edycja dnia (nazwa, dni, kolejność przeciąganiem, serie, powtórzenia, przerwa, typ, L/P), biblioteka z wyszukiwarką i partiami, karta ćwiczenia z „Dodaj do planu”, Dodaj do planu, własne ćwiczenie, brak wyników, katalog i szczegóły gotowych planów („Weź dzień”, „Użyj całego planu”), archiwum, zamiana w trakcie treningu (tylko dziś / na stałe, z wyszukiwarką). Zniknęły martwe przyciski „Ułóż plan” i „Pusty trening”.

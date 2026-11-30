@@ -50,6 +50,7 @@ describe('empty states', () => {
     await renderWith(createFixedContainer(monday).container, <NoPlanScreen />);
     expect(screen.getByText('Poniedziałek, 30 listopada')).toBeTruthy();
     expect(screen.getAllByRole('button').map((b) => b.props['accessibilityLabel'])).toEqual([
+      'Ja: profil i ustawienia',
       'Wybierz gotowy plan',
       'Ułóż własny',
     ]);

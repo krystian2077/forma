@@ -1,5 +1,6 @@
 import { AuthSession } from '@/features/account';
 import { createFakeGateway, createFakeStore, signedIn } from '@/features/account/testing/fakes';
+import { profile } from '@/platform/db/schema/account';
 import { createTestDatabase } from '@/platform/db/testing/createTestDatabase';
 import type { Database } from '@/platform/db/Database';
 
@@ -14,6 +15,20 @@ jest.mock('@react-native-community/netinfo', () => ({}));
 
 const ADA = '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b21';
 const BOB = '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b22';
+
+/** As if it had come from the server: making one would be an edit of its own. */
+const haveProfile = (active: ActiveAccount) => {
+  const local = active.current()?.local;
+  local?.transaction(() => {
+    const row = { id: 'p', created_at: 1, updated_at: 1, version: 1, display_name: 'Ada' };
+    const units = { weight_unit: 'kg', distance_unit: 'km' } as const;
+    local.db
+      .insert(profile)
+      .values({ ...row, ...units, locale: 'pl', onboarding_step: 'done' })
+      .run();
+    local.touch('profile');
+  });
+};
 
 function setUp() {
   const { store } = createFakeStore();
@@ -178,6 +193,7 @@ describe('the active account', () => {
   it('synchronizes when the phone sees an opportunity and soon after an edit', async () => {
     const { active, session, requests, opportunities, delays } = setUp();
     session.start(signedIn(ADA));
+    haveProfile(active);
     active.start();
     active.start();
     expect(opportunities).toHaveLength(1);
@@ -187,6 +203,16 @@ describe('the active account', () => {
     expect(requests).toHaveLength(2);
     active.current()?.settings.set(accent, 'pink');
     expect(delays).toHaveLength(1);
+  });
+
+  it('makes the profile after the first pull, not before', async () => {
+    const { active, session } = setUp();
+    session.start(signedIn(ADA));
+    expect(active.current()?.person.view()).toBeNull();
+    active.start();
+    expect(active.current()?.person.view()).toBeNull();
+    await settle();
+    expect(active.current()?.person.view()).toMatchObject({ name: 'Ada', since: 1_000 });
   });
 
   it('renews a refused token by itself', async () => {

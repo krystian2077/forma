@@ -48,3 +48,4 @@ Format: [MADR](https://adr.github.io/madr/). Product decisions stay in [docs/02]
 | 0042 | [Screen that stays on](0042-keep-awake.md) | accepted |
 | 0043 | [Records on the phone](0043-records-computed-on-the-phone.md) | accepted |
 | 0044 | [Browser preview](0044-browser-preview.md) | accepted |
+| 0045 | [CSV through the share sheet](0045-csv-through-the-share-sheet.md) | accepted |

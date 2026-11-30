@@ -528,5 +528,294 @@
     "adductors": "Przywodziciele",
     "abductors": "Odwodziciele",
     "calves": "Łydki"
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "search": "Szukaj w ustawieniach",
+    "nothingFound": "Nic takiego nie ma. Spróbuj innego słowa.",
+    "modules": "Moduły",
+    "modulesOn": "{{on}} z {{all}} włączonych",
+    "modulesCount": "modułów: {{count}}",
+    "appearance": "Wygląd",
+    "motion": "Wibracje i ruch",
+    "training": "Trening",
+    "trainingDetail": "start, serie, przerwa",
+    "summary": "Podsumowanie",
+    "summaryDetail": "co widzisz po treningu",
+    "account": "Konto i dane",
+    "accountDetail": "kopia, eksport, prywatność",
+    "help": "Pomoc",
+    "helpDetail": "pytania i odpowiedzi",
+    "frequent": "Najczęściej zmieniane",
+    "all": "Wszystko",
+    "reset": "Przywróć prosty układ",
+    "resetNote": "Wyłącza dodatki i wraca do ustawień startowych. Dane zostają.",
+    "resetTitle": "Przywrócić prosty układ?",
+    "resetDetail": "Zostaną włączone tylko moduły z zestawu Prosty, a podsumowanie wróci do układu startowego. Treningi, plan i rekordy zostają.",
+    "version": "Forma {{version}}",
+    "start": "Start",
+    "sets": "Serie",
+    "restNote": "Gdy ćwiczenie w planie nie ma własnej przerwy. Działa z modułem Timer przerwy.",
+    "preview": "Podgląd",
+    "previewName": "Góra",
+    "color": "Kolor aplikacji",
+    "mode": {
+      "dark": "Ciemny",
+      "light": "Jasny",
+      "system": "Jak system"
+    },
+    "background": {
+      "black": "Czarne",
+      "graphite": "Grafitowe"
+    },
+    "animations": {
+      "full": "Pełne",
+      "calm": "Spokojne",
+      "none": "Bez"
+    },
+    "haptics": "Wibracje",
+    "record": "Rekord",
+    "reduceMotionNote": "Gdy w iPhonie włączysz „Ogranicz ruch”, animacje są zawsze spokojne.",
+    "preset": {
+      "simple": "Prosty",
+      "gym": "Na siłownię",
+      "all": "Wszystko"
+    },
+    "on": "Włączone",
+    "section": {
+      "during": "Do włączenia · w trakcie treningu",
+      "progress": "Do włączenia · postępy",
+      "body": "Do włączenia · ciało i zdrowie",
+      "sharing": "Do włączenia · dzielenie się"
+    },
+    "modulesLead": "Zacznij od zestawu, potem przełączaj pojedynczo. Wyłączony moduł znika z apki, dane zostają.",
+    "modulesFooter": "Nowe moduły pojawiają się tu wyłączone. Nic nie włącza się samo.",
+    "turnOn": "Włącz moduł",
+    "turnOff": "Wyłącz moduł",
+    "moduleNote": "Przełączysz w każdej chwili. Dane zostają.",
+    "moduleSettings": "Ustawienia modułu",
+    "where": "Gdzie się pojawi",
+    "place": {
+      "workout": "W treningu",
+      "summary": "W podsumowaniu",
+      "history": "W Historii"
+    },
+    "willTurnOn": "Włączy: {{names}}.",
+    "willTurnOff": "Wyłączy: {{names}}.",
+    "applyPreset": "Zastosuj",
+    "item": {
+      "keepAwake": {
+        "title": "Ekran nie gaśnie",
+        "synonyms": "wygaszanie, blokada, ekran"
+      },
+      "warmupSets": {
+        "title": "Serie rozgrzewkowe",
+        "synonyms": "rozgrzewka, wstępne"
+      },
+      "firstSetFromLast": {
+        "title": "Pierwsza seria",
+        "synonyms": "jak ostatnio, kopiuj, powtórz"
+      },
+      "restDefault": {
+        "title": "Domyślna przerwa",
+        "synonyms": "odpoczynek, pauza, timer"
+      },
+      "repsInfo": {
+        "title": "„3 × 12 we wszystkich seriach”",
+        "synonyms": "progresja, informacja"
+      },
+      "sections": {
+        "title": "Sekcje podsumowania",
+        "synonyms": "kolejność, dostosuj, kafelki"
+      },
+      "accent": {
+        "title": "Kolor aplikacji",
+        "synonyms": "motyw, barwa, akcent"
+      },
+      "mode": {
+        "title": "Motyw",
+        "synonyms": "ciemny, jasny, noc, kolor"
+      },
+      "background": {
+        "title": "Tło",
+        "synonyms": "czarne, grafitowe, oled"
+      },
+      "setSaved": {
+        "title": "Zapis serii",
+        "synonyms": "wibracje, haptyka"
+      },
+      "record": {
+        "title": "Nowy rekord",
+        "synonyms": "wibracje, haptyka"
+      },
+      "restEnd": {
+        "title": "Koniec przerwy",
+        "synonyms": "wibracje, haptyka, odpoczynek"
+      },
+      "workoutEnd": {
+        "title": "Koniec treningu",
+        "synonyms": "wibracje, haptyka"
+      },
+      "animations": {
+        "title": "Animacje",
+        "synonyms": "ruch, płynność, ogranicz"
+      },
+      "recordEffect": {
+        "title": "Efekt przy rekordzie",
+        "synonyms": "błysk, konfetti"
+      },
+      "copy": {
+        "title": "Kopia na koncie",
+        "synonyms": "synchronizacja, chmura, backup"
+      },
+      "export": {
+        "title": "Eksportuj dane",
+        "synonyms": "csv, kopia, pobierz"
+      },
+      "crashReports": {
+        "title": "Zgłaszanie awarii",
+        "synonyms": "sentry, błędy, prywatność"
+      },
+      "signOut": {
+        "title": "Wyloguj się",
+        "synonyms": "wyjdź, konto"
+      },
+      "remove": {
+        "title": "Usuń konto",
+        "synonyms": "skasuj, rodo"
+      }
+    },
+    "hint": {
+      "keepAwake": "W trakcie treningu",
+      "warmupSets": "Przycisk „+ Rozgrzewka” pod seriami",
+      "firstSetFromLast": "„Jak ostatnio” przy pierwszej serii",
+      "setSaved": "Średnia wibracja",
+      "record": "Wibracja sukcesu",
+      "restEnd": "Trzy wibracje",
+      "workoutEnd": "Wibracja sukcesu",
+      "recordEffect": "Błysk w podsumowaniu",
+      "crashReports": "Bez imienia, ciężarów i wyników"
+    }
+  },
+  "me": {
+    "open": "Ja: profil i ustawienia",
+    "noName": "Twoje imię",
+    "since": "Z Formą od {{date}}",
+    "workouts": {
+      "one": "trening",
+      "few": "treningi",
+      "many": "treningów"
+    },
+    "lifted": "podniesione",
+    "records": {
+      "one": "rekord",
+      "few": "rekordy",
+      "many": "rekordów"
+    },
+    "data": "Moje dane",
+    "height": "Wzrost",
+    "weight": "Waga",
+    "weighed": "z {{date}}",
+    "goal": "Cel",
+    "goals": {
+      "strength": "Siła",
+      "physique": "Sylwetka",
+      "fitness": "Sprawność"
+    },
+    "none": "dodaj",
+    "mine": "Moje",
+    "where": "Twoje dane są na tym iPhonie i na Twoim koncie Forma",
+    "name": "Imię",
+    "cm": "cm",
+    "byOneCm": "Co 1 cm",
+    "byTenCm": "Co 10 cm",
+    "byHundredG": "Co 0,1 kg",
+    "byKg": "Co 1 kg",
+    "weightChart": "Waga z ostatnich 30 dni"
+  },
+  "account": {
+    "apple": "Zalogowano przez Apple",
+    "noPassword": "bez hasła",
+    "sync": "Synchronizacja",
+    "copy": "Kopia na koncie",
+    "copyState": {
+      "running": "synchronizuję…",
+      "done": "aktualna",
+      "waiting": "czeka na połączenie. Dane są bezpieczne na telefonie.",
+      "signedOut": "sesja wygasła. Dane są bezpieczne na telefonie.",
+      "failed": "nie udało się. Dane są bezpieczne na telefonie."
+    },
+    "tryAgain": "Spróbuj",
+    "signInAgain": "Zaloguj",
+    "data": "Twoje dane",
+    "export": "Eksportuj dane",
+    "exportFailed": "Nie udało się przygotować pliku.",
+    "privacy": "Prywatność",
+    "signOut": "Wyloguj się",
+    "signOutDetail": "Dane zostają na tym iPhonie do następnego logowania",
+    "remove": "Usuń konto",
+    "removeDetail": "Usuwa konto i wszystkie dane z serwera",
+    "removeTitle": "Usunąć konto?",
+    "irreversible": "Tego nie da się cofnąć.",
+    "willRemove": "Usuniemy",
+    "gone": {
+      "account": "Konto i kopię treningów z serwera",
+      "plans": "Plany, rekordy, pomiary i ustawienia, także z tego iPhone’a",
+      "apple": "Połączenie z Zaloguj się przez Apple"
+    },
+    "willStay": "Nie dotykamy",
+    "health": "Danych w Apple Zdrowie. Są Twoje i zostają.",
+    "firstExport": "Najpierw pobierz kopię",
+    "firstExportDetail": "wszystkie treningi w pliku CSV",
+    "removeForever": "Usuń konto na zawsze",
+    "removing": "Usuwam…",
+    "removeError": {
+      "Offline": "Brak połączenia. Nic nie zostało usunięte.",
+      "Refused": "Sesja wygasła. Zaloguj się ponownie w Koncie i spróbuj jeszcze raz. Nic nie zostało usunięte.",
+      "ServerFailed": "Serwer nie odpowiedział. Nic nie zostało usunięte."
+    },
+    "stay": "Zostaję"
+  },
+  "help": {
+    "frequent": "Najczęstsze pytania",
+    "about": "Informacje",
+    "version": "Wersja",
+    "library": "Baza ćwiczeń",
+    "libraryDetail": "Opisy własne, wersja robocza",
+    "free": "Forma jest darmowa. Bez reklam, bez subskrypcji.",
+    "offline": {
+      "question": "Czy Forma działa bez internetu?",
+      "answer": "Tak. Wszystko zapisuje się na telefonie, a kopia na koncie uzupełnia się, gdy wróci sieć."
+    },
+    "fields": {
+      "question": "Dlaczego pola przy serii są puste?",
+      "answer": "Żeby wpisać to, co naprawdę zrobisz. Poprzednią serię skopiujesz jednym dotknięciem „Jak seria 1”, a stare wyniki są w Historii."
+    },
+    "swap": {
+      "question": "Maszyna jest zajęta. Co teraz?",
+      "answer": "W treningu dotknij „…” i „Zamień ćwiczenie”. Zmienisz je tylko dziś albo na stałe w planie."
+    },
+    "correct": {
+      "question": "Jak poprawić skończony trening?",
+      "answer": "Historia → trening → Edytuj. Rekordy i wykresy przeliczą się same."
+    },
+    "move": {
+      "question": "Mam nowego iPhone’a. Co z danymi?",
+      "answer": "Zaloguj się tym samym kontem Apple. Treningi, plan i ustawienia pobiorą się same."
+    }
+  },
+  "accent": {
+    "blue": "Niebieski",
+    "pink": "Różowy",
+    "purple": "Fioletowy",
+    "indigo": "Indygo",
+    "mint": "Miętowy",
+    "green": "Zielony",
+    "orange": "Pomarańczowy",
+    "red": "Czerwony"
+  },
+  "csv": {
+    "columns": "Data,Trening,Ćwiczenie,Seria,Strona,Rozgrzewka,kg,Powtórzenia",
+    "yes": "tak"
   }
 }

@@ -7,6 +7,8 @@ import { formatLongDate } from '@/platform/format/format';
 import { useIsOffline } from '@/platform/network/useIsOffline';
 import { Appear, EmptyState, OfflinePill, PrimaryButton, ScreenTab, SecondaryButton } from '@/ui';
 
+import { MeButton } from './MeButton';
+
 const TOP_GAP = 60;
 
 /** K1 StartBezPlanu. The plan made of questions and the empty workout join later (docs/02). */
@@ -16,7 +18,12 @@ export function NoPlanScreen() {
   const today = useToday();
   const isOffline = useIsOffline();
   return (
-    <ScreenTab title={t('tabs.workout')} eyebrow={formatLongDate(today)} hasGlow={false}>
+    <ScreenTab
+      title={t('tabs.workout')}
+      eyebrow={formatLongDate(today)}
+      hasGlow={false}
+      action={<MeButton />}
+    >
       {/* Moves to the set screen, its place in the mockup, with Session 5. */}
       <OfflinePill isVisible={isOffline} label={t('offline')} />
       <View style={{ marginTop: TOP_GAP }}>
