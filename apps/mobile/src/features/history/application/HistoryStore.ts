@@ -5,4 +5,9 @@ import type { RecordKeeper } from './RecordKeeper';
 export interface HistoryStore {
   readonly repository: HistoryRepository;
   readonly records: RecordKeeper;
+  /** Not during a workout: until its end the past stays as it was. */
+  readonly changes: {
+    version(): number;
+    subscribe(listener: () => void): () => void;
+  };
 }

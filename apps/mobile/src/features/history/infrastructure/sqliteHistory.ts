@@ -159,6 +159,28 @@ class SqliteHistory implements HistoryRepository {
     }));
   }
 
+  nameOf(exerciseId: string): string {
+    return this.deps.nameOf(exerciseId);
+  }
+
+  favoriteExercise(): string | null {
+    const row = this.db
+      .select({ id: sessionExercises.exercise_id })
+      .from(sets)
+      .innerJoin(sessionExercises, eq(sessionExercises.id, sets.session_exercise_id))
+      .innerJoin(sessions, eq(sessions.id, sessionExercises.session_id))
+      .where(isAlive)
+      .groupBy(sessionExercises.exercise_id)
+      .orderBy(
+        desc(sql`count(distinct ${sessions.id})`),
+        desc(sql`max(${sessions.started_at})`),
+        asc(sessionExercises.exercise_id),
+      )
+      .limit(1)
+      .get();
+    return row?.id ?? null;
+  }
+
   badges() {
     return this.db
       .select()

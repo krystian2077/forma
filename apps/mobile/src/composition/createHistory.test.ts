@@ -42,6 +42,45 @@ function withHistory(world = setUp()) {
   return { ...world, history, workout, onCrash, kept, kinds, doOne };
 }
 
+describe('a correction', () => {
+  it('counts again at once, also while another workout is running', () => {
+    const { doOne, history, local, workout } = withHistory();
+    doOne();
+    const heard = jest.fn();
+    workout.start('day');
+    history.store.changes.subscribe(heard);
+    const before = history.store.changes.version();
+    const [set] = history.store.repository.setsOf('pulldown');
+    local.remove('sets', set?.id ?? '');
+    expect(heard).not.toHaveBeenCalled();
+    history.onCorrected(['pulldown']);
+    expect(history.store.records.of('pulldown').heaviest).toBeNull();
+    expect(history.store.changes.version()).toBeGreaterThan(before);
+    expect(heard).toHaveBeenCalled();
+  });
+
+  it('that changes no record is heard of as well', () => {
+    const { doOne, history } = withHistory();
+    doOne();
+    const heard = jest.fn();
+    const stop = history.store.changes.subscribe(heard);
+    history.onCorrected([]);
+    expect(heard).toHaveBeenCalledTimes(1);
+    stop();
+    history.onCorrected([]);
+    expect(heard).toHaveBeenCalledTimes(1);
+  });
+
+  it('from another phone is heard of before its records are counted', () => {
+    const { doOne, history, local } = withHistory();
+    doOne();
+    const heard = jest.fn();
+    history.store.changes.subscribe(heard);
+    local.remove('sets', history.store.repository.setsOf('pulldown')[0]?.id ?? '');
+    expect(heard).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('the end of a workout', () => {
   it('leaves records and badges behind before anything else is drawn', () => {
     const { doOne, kept, kinds, history } = withHistory();

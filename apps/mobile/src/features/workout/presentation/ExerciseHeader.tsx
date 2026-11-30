@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Slot } from '@/composition/modules';
+import { useEquipmentName } from '@/features/library';
 import { formatRange } from '@/platform/format/format';
 import { CircleButton, makeStyles, Text } from '@/ui';
 
@@ -17,13 +18,14 @@ export function ExerciseHeader() {
   const { t } = useTranslation();
   const router = useRouter();
   const styles = useStyles();
+  const equipmentName = useEquipmentName();
   const exercise = useWorkout((view) => view?.exercise ?? null);
   const index = useWorkout((view) => view?.index ?? 0);
   const count = useWorkout((view) => view?.count ?? 0);
   if (!exercise) return null;
   const { reps, plannedSets, equipment, name, shape } = exercise;
   const plan = reps ? `${plannedSets}${NBSP}×${NBSP}${formatRange(reps[0], reps[1])}` : '';
-  const kind = capitalized(equipment);
+  const kind = capitalized(equipmentName(equipment));
   return (
     <View style={styles.header}>
       <View style={styles.texts}>

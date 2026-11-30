@@ -129,6 +129,24 @@ function doEverything(store: WorkoutStore): void {
 const recordsOfAll = ({ history }: AccountScope, session = '') =>
   history.repository.exercisesOf(session).map(({ exerciseId }) => history.records.of(exerciseId));
 
+function correctFirstSet({ correction }: AccountScope, id: string, kg: string): void {
+  expect(correction.open(id)).toBe(true);
+  const [exercise] = correction.view()?.exercises ?? [];
+  const [set] = exercise?.sets ?? [];
+  if (!exercise || !set) throw new Error('Nothing to correct');
+  const cell = exercise.shape?.isUnilateral ? 'left.kg' : 'both.kg';
+  correction.touch({ exercise: exercise.key, set: set.key, cell });
+  for (const key of kg) correction.press(key as Key);
+  expect(correction.save()).toBe(true);
+}
+
+/** Until what one phone has sent is on the other one. */
+async function reached(from: AccountScope, to: AccountScope, check: () => boolean) {
+  await until(() => from.local.db.select().from(outbox).all().length === 0);
+  to.sync.request();
+  await until(check);
+}
+
 describe('a whole workout', () => {
   // A failed test leaves apps that would try to reach the server for ever.
   afterEach(() => running.forEach((kill) => kill()));
@@ -173,9 +191,9 @@ describe('a whole workout', () => {
         .all()
         .map(({ kind, level }) => `${kind} ${level}`)
         .sort();
-    const [session] = app.history.repository.workouts();
+    const id = app.history.repository.workouts()[0]?.id ?? '';
     expect(kindsOf(phone)).toContain('start null');
-    expect(recordsOfAll(app, session?.id).every(({ events }) => events.length === 0)).toBe(true);
+    expect(recordsOfAll(app, id).every(({ events }) => events.length === 0)).toBe(true);
 
     phone.setOnline(true);
     app.start();
@@ -190,12 +208,33 @@ describe('a whole workout', () => {
     await until(() => tablet.agenda.get().sessions.length === 1);
     // Records do not travel: the second phone counts them from the same sets.
     await tablet.history.records.refresh();
-    expect(recordsOfAll(tablet, session?.id)).toEqual(recordsOfAll(app, session?.id));
+    expect(recordsOfAll(tablet, id)).toEqual(recordsOfAll(app, id));
     expect(kindsOf(second)).toEqual(kindsOf(phone));
-    tablet.close();
-    app.close();
     const byId = (rows: typeof stored) => [...rows].sort((a, b) => (a.id < b.id ? -1 : 1));
     expect(byId(second.db.select().from(sets).all())).toEqual(byId(stored));
     expect(totalOf(second)).toBe(total);
+
+    correctFirstSet(app, id, '250');
+    const heaviest = ({ history }: AccountScope) =>
+      history.repository
+        .exercisesOf(id)
+        .map(({ exerciseId }) => history.records.of(exerciseId).heaviest?.grams);
+    expect(heaviest(app)[0]).toBe(250_000);
+    await reached(app, tablet, () => totalOf(second) === totalOf(phone));
+    await tablet.history.records.refresh();
+    expect(totalOf(second)).not.toBe(total);
+    expect(heaviest(tablet)).toEqual(heaviest(app));
+
+    expect(app.correction.open(id)).toBe(true);
+    app.correction.remove();
+    expect(heaviest(app)).toEqual([]);
+    await reached(app, tablet, () => tablet.history.repository.workouts().length === 0);
+    await tablet.history.records.refresh();
+    expect(tablet.history.repository.knownFingerprints().size).toBe(0);
+    expect(tablet.agenda.get().sessions).toEqual([]);
+    // What was earned stays, also when the workout is gone (D-35).
+    expect(kindsOf(second)).toContain('start null');
+    tablet.close();
+    app.close();
   });
 });

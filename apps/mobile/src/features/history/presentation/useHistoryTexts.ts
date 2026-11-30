@@ -4,6 +4,7 @@ import { formatNumber } from '@/platform/format/format';
 import { pluralForm } from '@/platform/format/plural';
 
 import type { EarnedBadge } from '../application/ports';
+import type { Measure } from '../domain/calendar';
 import type { Comparison } from '../domain/comparison';
 import type { RecordEvent } from '../domain/records';
 
@@ -35,6 +36,8 @@ export function useHistoryTexts() {
       const text = `${signed(difference)}${NBSP}${reps}`;
       return kind === 'total' ? t('summary.inTotal', { text }) : text;
     },
+    difference: (measure: Measure, value: number): string =>
+      measure === 'weight' ? `${signed(value / GRAMS)}${NBSP}kg` : `${signed(value)}${NBSP}${reps}`,
     record: ({ kind, grams, reps: count }: RecordEvent): string => {
       if (kind === 'weight') return `${kilograms(grams)}${NBSP}kg`;
       const text = `${count}${NBSP}${reps}`;

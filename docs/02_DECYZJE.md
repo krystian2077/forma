@@ -199,6 +199,13 @@ Robocze:
 - **R-47. Nagłówek ćwiczenia przewija się razem z seriami** [robocza]: na iPhonie SE i przy dużym tekście zostawało półtora wiersza. Na iPhonie 16 Pro przy trzech seriach nic się nie przewija.
 - **R-48. „Cofnij” pojawia się w miejscu „Dalej: …”** [robocza]: osobna linijka wypychała „+ Seria” pod klawiaturę.
 
+- **R-49. Karta na ekranie Historii to ćwiczenie robione w największej liczbie treningów** [robocza], do czasu przypinania kart w Sesji 9. Bez dwóch treningów z tym ćwiczeniem karty nie ma.
+- **R-50. Poprawka: kolejność zmienia się w osobnym widoku** (uchwyt przy nazwie → lista do przeciągania) [robocza]: przeciąganie całych kart z polami do wpisywania myliłoby się z przewijaniem.
+- **R-51. W Poprawce klawiatura pojawia się dopiero po dotknięciu pola** i znika po „Wpisane” [robocza].
+- **R-52. Półka odznak pokazuje najwyższy zdobyty stopień i następny** [robocza]; liczba „6 z 12” dotyczy tego, co widać.
+- **R-53. Usunięcie treningu nie zabiera odznak** [robocza], wynika z D-35.
+- **R-54. Sprzęt bez opisu ma polską nazwę rodzaju** („masa ciała”) [robocza]: wcześniej widać było klucz „bodyweight”.
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

@@ -19,4 +19,9 @@ export {
 } from './presentation/WorkoutSheets';
 export { NoPlanScreen } from './presentation/NoPlanScreen';
 export { overviewOf, type PlannedDay } from './domain/overview';
+export { CorrectionStore } from './application/CorrectionStore';
+export { createSqliteCorrection } from './infrastructure/sqliteCorrection';
+export { CorrectionProvider } from './presentation/CorrectionContext';
+export { CorrectionScreen } from './presentation/CorrectionScreen';
+export { AddExerciseSheet, RemoveWorkoutSheet } from './presentation/CorrectionSheets';
 export { describeExercise } from './infrastructure/exercisePlans';

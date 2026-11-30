@@ -47,6 +47,9 @@ export interface HistoryRepository {
   /** The latest first. */
   workouts(): readonly PastWorkout[];
   exercisesOf(sessionId: string): readonly PastExercise[];
+  nameOf(exerciseId: string): string;
+  /** Done in the most workouts; of equally frequent ones the latest. */
+  favoriteExercise(): string | null;
 
   badges(): readonly EarnedBadge[];
   hasBadge(key: string): boolean;

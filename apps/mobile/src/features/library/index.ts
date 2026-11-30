@@ -5,6 +5,7 @@ export { createApiContentGateway } from './infrastructure/apiContentGateway';
 export { appBundle } from './infrastructure/appBundle';
 export { createExerciseNotes } from './infrastructure/exerciseNotes';
 export { createSqliteLibrary } from './infrastructure/sqliteContentStore';
+export { useEquipmentName } from './presentation/useEquipmentName';
 export {
   LibraryProvider,
   useExercise,

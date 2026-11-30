@@ -89,3 +89,28 @@ export const Picker = ({ label, selection, onSelectionChange, children }: Picker
     </View>
   );
 };
+
+interface DatePickerProps {
+  readonly title: string;
+  readonly selection: Date;
+  readonly onDateChange: (date: Date) => void;
+}
+
+const two = (value: number) => String(value).padStart(2, '0');
+
+/** The picker of the browser; looks different, returns the same. */
+export const DatePicker = ({ title, selection, onDateChange }: DatePickerProps) => {
+  const day = `${selection.getFullYear()}-${two(selection.getMonth() + 1)}-${two(selection.getDate())}`;
+  return (
+    <input
+      type="datetime-local"
+      aria-label={title}
+      value={`${day}T${two(selection.getHours())}:${two(selection.getMinutes())}`}
+      onChange={({ currentTarget }) => {
+        const date = new Date(currentTarget.value);
+        if (!Number.isNaN(date.getTime())) onDateChange(date);
+      }}
+      style={{ background: COLORS.off, color: COLORS.knob, border: 0, borderRadius: 8, padding: 6 }}
+    />
+  );
+};

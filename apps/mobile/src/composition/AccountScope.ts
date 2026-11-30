@@ -23,6 +23,8 @@ import {
   createSqliteSessionRepository,
   createAgenda,
   createSqliteWorkoutRepository,
+  CorrectionStore,
+  createSqliteCorrection,
   WorkoutStore,
   type Agenda,
   type SessionRepository,
@@ -64,6 +66,7 @@ export interface AccountScope {
   readonly workouts: WorkoutRepository;
   readonly workout: WorkoutStore;
   readonly history: HistoryStore;
+  readonly correction: CorrectionStore;
   readonly sync: Synchronizer;
   /** Begins talking to the server; called after the first frame. */
   start(): void;
@@ -123,6 +126,11 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     defer: (work) => void deps.timers.after(0, work),
     onFinished: (id) => history.onFinished(id),
   });
+  const correction = new CorrectionStore({
+    repository: createSqliteCorrection(local, deps.ids),
+    ids: deps.ids,
+    onCorrected: (ids) => history.onCorrected(ids),
+  });
   const agenda = createAgenda({
     local,
     repository: workouts,
@@ -157,6 +165,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     workouts,
     workout,
     history: history.store,
+    correction,
     sync,
     start() {
       if (stopWatching) return;

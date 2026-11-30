@@ -5,7 +5,16 @@ import { useWindowDimensions, View } from 'react-native';
 
 import { Slot } from '@/composition/modules';
 import { formatClock, formatDayMonth } from '@/platform/format/format';
-import { ListGroup, makeStyles, Note, SectionHeader, StatTile, Symbol, Text } from '@/ui';
+import {
+  ListGroup,
+  makeStyles,
+  Note,
+  SectionHeader,
+  StatTile,
+  Symbol,
+  Text,
+  type TextColor,
+} from '@/ui';
 
 import type { Summary, SummaryRow } from '../application/summary';
 import type { Block, TileId } from '../domain/summaryLayout';
@@ -22,11 +31,30 @@ export function Section({ children }: { readonly children: ReactNode }) {
   return <View style={styles.section}>{children}</View>;
 }
 
-function Tiles({ tiles }: { readonly tiles: readonly TileId[] }) {
-  const { t } = useTranslation();
+interface Tile {
+  readonly label: string;
+  readonly value: string;
+  readonly unit?: string;
+  readonly color?: TextColor;
+  readonly isRolling?: boolean;
+}
+
+/** Side by side, and one under another when the text is large. */
+export function TilesOf({ tiles }: { readonly tiles: readonly Tile[] }) {
   const styles = useStyles();
   const { fontScale } = useWindowDimensions();
   const isStacked = fontScale > LARGE_TEXT;
+  return (
+    <View style={[styles.tiles, isStacked && styles.stacked]}>
+      {tiles.map((tile) => (
+        <StatTile key={tile.label} {...tile} style={isStacked ? styles.tileStacked : styles.tile} />
+      ))}
+    </View>
+  );
+}
+
+function Tiles({ tiles }: { readonly tiles: readonly TileId[] }) {
+  const { t } = useTranslation();
   const { workout } = useSummary();
   const values: Record<TileId, { value: string; unit?: string }> = {
     time: { value: formatClock(workout.seconds) },
@@ -34,17 +62,13 @@ function Tiles({ tiles }: { readonly tiles: readonly TileId[] }) {
     sets: { value: String(workout.sets) },
   };
   return (
-    <View style={[styles.tiles, isStacked && styles.stacked]}>
-      {tiles.map((tile) => (
-        <StatTile
-          key={tile}
-          label={t(`summary.sections.${tile}`)}
-          {...values[tile]}
-          isRolling
-          style={isStacked ? styles.tileStacked : styles.tile}
-        />
-      ))}
-    </View>
+    <TilesOf
+      tiles={tiles.map((tile) => ({
+        label: t(`summary.sections.${tile}`),
+        ...values[tile],
+        isRolling: true,
+      }))}
+    />
   );
 }
 

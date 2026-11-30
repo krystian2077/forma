@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from 'react';
 
 import type { HistoryStore } from '../application/HistoryStore';
 import { summaryOf, type Summary } from '../application/summary';
@@ -19,6 +19,12 @@ export function useHistory(): HistoryStore {
   const history = useContext(HistoryContext);
   if (!history) throw new Error('A history needs somebody signed in');
   return history;
+}
+
+/** Another number after every change of the past: a correction, or another phone. */
+export function useHistoryVersion(): number {
+  const { changes } = useHistory();
+  return useSyncExternalStore(changes.subscribe, changes.version);
 }
 
 interface SummaryProviderProps {

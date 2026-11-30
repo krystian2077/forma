@@ -39,7 +39,7 @@ describe('the menu and the end', () => {
   it('swaps the exercise for a substitute', async () => {
     const world = started();
     await show(world, <SwapSheet />);
-    await tap('Przysiad, cable');
+    await tap('Przysiad, wyciąg');
     expect(world.store.view()?.exercise.exerciseId).toBe('squat');
   });
 

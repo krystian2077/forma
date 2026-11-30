@@ -12,7 +12,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 3 | Dane w apce, logowanie, rejestry | 🟡 kod gotowy; czeka: sprawdzenie na iPhonie (lista we wpisie) |
 | 4 | Treści: ćwiczenia, mapa mięśni, plany | 🟡 kod gotowy; czeka: ocena na iPhonie, przegląd opisów przez trenera |
 | 5 | Trening (rdzeń) | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
-| 6 | Podsumowanie i Historia | 🟡 części 1 i 2 z 3 (silnik, podsumowanie); Historia w części 3 |
+| 6 | Podsumowanie i Historia | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpisy) |
 | 7 | Plan i biblioteka | ⬜ |
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | ⬜ |
 | 9 | Personalizacja i typy serii | ⬜ |
@@ -57,6 +57,26 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 30.11.2026 — Sesja 6, część 3: Historia
+**Zrobione:** Historia (kalendarz z przesuwaniem miesięcy, wykres najczęstszego ćwiczenia, lista), szczegóły treningu, poprawianie i usuwanie zakończonego treningu, Rekordy i odznaki (moduł), karta ćwiczenia z wykresem i techniką.
+
+**Sprawdzone:** ok. 110 nowych testów, w tym ekrany na prawdziwym magazynie i SQLite oraz prawdziwy router; 40 mutacji (pierwszy przebieg przepuścił 13, po testach i jednym uproszczeniu zostały trzy: rozgrzewka, której nie da się jeszcze wpisać, remis w rekordzie powtórzeń i zabezpieczenie zapisu za wyłączonym przyciskiem); E2E na żywym Django: poprawiona seria zmienia rekord na obu telefonach, a usunięty trening znika też na drugim; każdy ekran obejrzany w podglądzie.
+**Podgląd znalazł:** dodana seria była pod klawiaturą (lista przewija się teraz do wpisywanej serii) i „bodyweight” zamiast „masa ciała”.
+**Nie sprawdzone:** cokolwiek na iPhonie, w tym systemowy wybór daty, przesuwanie miesięcy palcem, przeciąganie kolejności, VoiceOver.
+
+**Scenariusz na iPhonie:**
+1. Historia: przesuń palcem kalendarz na październik i z powrotem; dotknij dnia z treningiem.
+2. „Edytuj”, popraw ciężar, „Gotowe”: zmienia się objętość, rekord i wykres.
+3. „Edytuj”, „−” przy serii, „Anuluj”: nic się nie zmieniło.
+4. Zmień datę i czas trwania; trening przechodzi na inny dzień kalendarza.
+5. „+ Ćwiczenie”, wpisz serię; zmień kolejność uchwytem.
+6. „Usuń trening” pyta w arkuszu; po potwierdzeniu wracasz do Historii.
+7. Rekordy → ćwiczenie → wykres Ciężar / Powt.
+
+**Do zrozumienia:**
+- **Kopia robocza.** Poprawka dzieje się na kopii w pamięci, więc „Anuluj” nie musi niczego cofać, a zapis jest jedną transakcją.
+- **Numer wersji zamiast kopiowania danych.** Ekrany subskrybują jedną liczbę i czytają bazę od nowa, gdy się zmieni.
 
 ### 29.11.2026 — Sesja 6, część 2: podsumowanie
 **Zrobione:** Podsumowanie, Pierwszy trening, Dostosuj (przeciąganie, VoiceOver), rekordy i odznaki jako moduł w dwóch slotach, karta „Niedokończony trening”, animacje 5 (błysk rekordu), 7 (przewijane cyfry na kafelkach) i 13 (kropka dnia po powrocie na Main).
