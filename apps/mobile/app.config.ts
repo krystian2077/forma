@@ -5,7 +5,8 @@ const config: ExpoConfig = {
   slug: 'forma',
   version: '0.1.0',
   scheme: 'forma',
-  platforms: ['ios'],
+  // The browser is only for the preview of developers (ADR 0044).
+  platforms: process.env['FORMA_PREVIEW'] === '1' ? ['ios', 'web'] : ['ios'],
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'automatic',
