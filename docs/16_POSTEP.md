@@ -58,6 +58,17 @@ _(wpisuj tutaj, z datą)_
 
 ## Wpisy
 
+### 30.11.2026 — Sesja 9, część 1: karty ekranu głównego i Historii
+**Zrobione:** wspólny mechanizm kart (tabela `screen_layouts`, synchronizacja, limit 4, Mała/Duża, kolejność, usuwanie, „Przywróć”), tryb edycji z drżeniem, galeria, 7 kart ekranu głównego, 5 kart Historii, przypięte ćwiczenia. Karty modułów dokłada manifest (`cards`). Poprawka: ekrany zakładek mają wysokość ekranu, a nie treści (w podglądzie koniec dłuższego ekranu chował się pod paskiem).
+**Przegląd Etapu 1** na 375×667 z tekstem ×1,6: poprawione paski formularzy, nagłówki, steppery, kafle ustawień, wiersze biblioteki.
+
+**Sprawdzone:** ok. 125 nowych testów, 29 mutacji (10 przeżyło, po dopisaniu testów zostały 3 drobne: kolejność i liczba ostatnich rekordów, kolejność listy przypinania, niewydany moduł), podgląd.
+**Nie sprawdzone:** drżenie, przeciąganie i przytrzymanie karty na iPhonie.
+
+**Scenariusz na iPhonie:** przytrzymaj kartę „Plan” → zmień na Małą, dodaj „Cel tygodnia” → przeciągnij → Gotowe. Historia → Dostosuj → Przypięte ćwiczenia → Wybierz → 3 ćwiczenia.
+
+**Do zrozumienia:** karta to definicja (`CardDefinition`): komponent, hook z podsumowaniem i podgląd. Siatka nic nie wie o treści kart, a karta nic nie wie o siatce, dlatego nowa karta to jeden obiekt w jednym miejscu.
+
 ### 30.11.2026 — Sesja 8, część 3: przypomnienia
 **Zrobione:** Ustawienia → Przypomnienia (treść, godzina, dni, przełącznik, usuwanie), lokalne powiadomienia, zgoda przy pierwszym, stan odmowy; instrukcja TestFlight w docs/00 §6.
 

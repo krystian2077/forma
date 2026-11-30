@@ -1,6 +1,7 @@
 import { usePathname, useRouter, type Href } from 'expo-router';
 import { TabList, TabSlot, TabTrigger, Tabs } from 'expo-router/ui';
 import { useTranslation } from 'react-i18next';
+import { StyleSheet } from 'react-native';
 
 import { TabBar, type TabBarItem } from '@/ui';
 
@@ -31,7 +32,8 @@ export function AppTabs() {
 
   return (
     <Tabs>
-      <TabSlot />
+      {/* Of its own the slot grows with its content, and the last lines end below the screen. */}
+      <TabSlot style={styles.slot} />
       <TabList style={{ display: 'none' }}>
         {ROUTES.map(({ key, href }) => (
           <TabTrigger key={key} name={key} href={href} />
@@ -46,3 +48,5 @@ export function AppTabs() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({ slot: { flex: 1 } });

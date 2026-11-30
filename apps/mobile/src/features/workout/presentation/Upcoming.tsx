@@ -64,7 +64,7 @@ export function Upcoming({ upcoming }: Pick<Overview, 'upcoming'>) {
 }
 
 const useStyles = makeStyles(() => ({
-  section: { marginTop: spacing.x26, gap: spacing.x12 },
+  section: { marginTop: spacing.x14, gap: spacing.x12 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -37,6 +37,7 @@ import {
   type SessionRepository,
   type WorkoutRepository,
 } from '@/features/workout';
+import { createSqliteLayouts, LayoutStore } from '@/features/cards';
 import type { HistoryStore } from '@/features/history';
 import type { PlanServices } from '@/features/plan';
 import {
@@ -92,6 +93,7 @@ export interface AccountScope {
   readonly remover: AccountRemover;
   readonly arrival: Arrival;
   readonly reminders: ReminderStore;
+  readonly layouts: LayoutStore;
   readonly sync: Synchronizer;
   /** Begins talking to the server; called after the first frame. */
   start(): void;
@@ -222,6 +224,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     remover: createApiAccountRemover(api),
     arrival,
     reminders,
+    layouts: new LayoutStore(createSqliteLayouts({ local, userId, now })),
     sync,
     start() {
       if (stopWatching) return;

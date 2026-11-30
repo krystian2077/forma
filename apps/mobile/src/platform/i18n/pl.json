@@ -913,5 +913,111 @@
     "remove": "Usuń przypomnienie",
     "on": "włączone: {{count}}",
     "none": "brak"
+  },
+  "cards": {
+    "name": {
+      "weekGoal": "Cel tygodnia",
+      "thisWeek": "Ten tydzień",
+      "plan": "Plan",
+      "weight": "Waga",
+      "lastWorkout": "Ostatni trening",
+      "ready": "Gotowe do treningu",
+      "lastRecord": "Ostatni rekord",
+      "pinned": "Przypięte ćwiczenia",
+      "volume": "Objętość tygodnia",
+      "regularity": "Regularność",
+      "recentRecords": "Ostatnie rekordy",
+      "bodyWeight": "Waga"
+    },
+    "detail": {
+      "thisWeek": "pasek dni",
+      "plan": "najbliższe 3 dni",
+      "weight": "trend 30 dni",
+      "lastWorkout": "nazwa, dzień i czas",
+      "ready": "mięśnie po odpoczynku",
+      "lastRecord": "co i kiedy",
+      "pinned": "1–3 wykresy",
+      "volume": "serie w tygodniu",
+      "regularity": "tygodnie z rzędu"
+    },
+    "category": {
+      "progress": "Postępy",
+      "body": "Ciało",
+      "plan": "Plan"
+    },
+    "title": {
+      "home": "Ekran główny",
+      "history": "Historia",
+      "plan": "Sekcje Planu"
+    },
+    "lead": {
+      "home": "Przeciągnij, żeby zmienić kolejność. Dzisiejszy trening zostaje na górze, żeby start był zawsze jednym dotknięciem.",
+      "history": "Kalendarz i lista treningów zostają. Między nimi masz miejsce na 4 karty.",
+      "plan": "Plan to narzędzie, więc dni treningowe są zawsze na górze. Pod nimi włączasz najwyżej 4 sekcje, które pomagają układać plan."
+    },
+    "locked": {
+      "today": {
+        "title": "Dzisiejszy trening",
+        "detail": "zawsze na górze"
+      },
+      "calendar": {
+        "title": "Kalendarz",
+        "detail": "zawsze na górze"
+      },
+      "days": {
+        "title": "Dni treningowe",
+        "detail": "zawsze na górze"
+      }
+    },
+    "why": {
+      "weight": "ważysz się regularnie",
+      "pinned": "często robisz {{name}}",
+      "regularity": "trenujesz {{weeks}} z rzędu"
+    },
+    "restore": "Przywróć",
+    "add": "Dodaj kartę",
+    "all": "Wszystkie",
+    "remove": "Usuń kartę",
+    "size": "Wielkość karty",
+    "small": "Mała",
+    "large": "Duża",
+    "choose": "Wybierz",
+    "noData": "pojawi się, gdy będą dane",
+    "withModule": "Włączy też moduł {{name}}",
+    "recommendedFor": "Polecana: {{why}}",
+    "full": "Masz komplet {{most}} kart. Usuń jedną, żeby dodać nową.",
+    "count": "{{count}} z {{most}}",
+    "holdHint": "edycję otworzysz też, przytrzymując kartę",
+    "customize": "Dostosuj",
+    "customizeScreen": "Dostosuj ekran",
+    "next": "Następny: {{when}}",
+    "inMonth": "{{change}} w 30 dni",
+    "allReady": "Wszystko",
+    "resting": "Odpoczywa",
+    "weeks": {
+      "one": "{{count}} tydzień",
+      "few": "{{count}} tygodnie",
+      "many": "{{count}} tygodni"
+    },
+    "lastWeek": "zeszły: {{text}}",
+    "lastWeeks": "ostatnie {{count}} tygodni",
+    "inARow": "z rzędu",
+    "everyWeek": "trening w każdym tygodniu"
+  },
+  "pin": {
+    "times": {
+      "one": "{{count}} trening",
+      "few": "{{count}} treningi",
+      "many": "{{count}} treningów"
+    },
+    "lastly": "ostatnio {{weight}} kg",
+    "searchExercise": "Szukaj ćwiczenia",
+    "pinLead": "Wybierz do {{most}}. Na górze te, które robisz najczęściej.",
+    "chartShows": "Wykres pokazuje",
+    "picked": "Wybrane {{count}} z {{most}}",
+    "measure": {
+      "weight": "Ciężar",
+      "volume": "Objętość"
+    }
   }
 }

@@ -12,6 +12,7 @@ import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AccountProvider } from '@/features/account';
+import { CardsProvider } from '@/features/cards';
 import { HistoryProvider } from '@/features/history';
 import { LibraryProvider } from '@/features/library';
 import { PlanProvider } from '@/features/plan';
@@ -28,6 +29,7 @@ import type { Stage } from './Arrival';
 import type { AccountScope } from './AccountScope';
 import { AccountScopeProvider } from './AccountScopeContext';
 import { Appearance } from './Appearance';
+import { CARDS } from './cards/catalog';
 import { ContainerProvider } from './ContainerProvider';
 import { createApp } from './createApp';
 import { ModulesProvider } from './modules';
@@ -89,7 +91,9 @@ export function AppProviders({ children }: AppProvidersProps) {
                             <PlanProvider services={scope?.plan ?? null}>
                               <ReminderProvider account={scope}>
                                 <PersonProvider person={scope}>
-                                  <Appearance>{children(stage)}</Appearance>
+                                  <CardsProvider account={scope} catalog={CARDS}>
+                                    <Appearance>{children(stage)}</Appearance>
+                                  </CardsProvider>
                                 </PersonProvider>
                               </ReminderProvider>
                             </PlanProvider>

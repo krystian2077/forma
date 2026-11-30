@@ -11,6 +11,7 @@ const SHEETS = [
   'workout/machine',
   'workout/add',
   'history/add-exercise',
+  'cards/add',
   'plan/item',
   'plan/add',
   'me/name',
@@ -73,6 +74,8 @@ export function AppNavigator({ stage }: AppNavigatorProps) {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="workout/session" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="workout/customize" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="cards/[screen]" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="cards/pinned" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="history/edit" options={{ presentation: 'fullScreenModal' }} />
           {PUSHED.map((name) => (
             <Stack.Screen key={name} name={name} />
