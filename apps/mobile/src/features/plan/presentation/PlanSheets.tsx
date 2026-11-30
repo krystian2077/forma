@@ -1,12 +1,12 @@
 import { spacing } from '@forma/design';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 
 import {
   ListGroup,
   ListRow,
   makeStyles,
+  Pair,
   SecondaryButton,
   Segmented,
   Sheet,
@@ -29,46 +29,41 @@ interface ItemProps {
 
 function Amounts({ item }: ItemProps) {
   const { t } = useTranslation();
-  const styles = useStyles();
   const editor = useDayEditor();
   const { duration } = usePlanTexts();
   const { id, sets, reps, durationS, restS } = item;
   const labels = { less: t('plan.less'), more: t('plan.more') };
   return (
     <>
-      <View style={styles.row}>
+      <Pair>
         <Stepper
           label={t('plan.setsLabel')}
           value={String(sets)}
           labels={labels}
           onChange={(by) => editor.change(id, { sets: changeSets(sets, by) })}
-          style={styles.half}
         />
         <Stepper
           label={t('plan.rest')}
           value={duration(restS ?? DEFAULT_REST_S)}
           labels={labels}
           onChange={(by) => editor.change(id, { restS: changeRest(restS, by) })}
-          style={styles.half}
         />
-      </View>
+      </Pair>
       {reps ? (
-        <View style={styles.row}>
+        <Pair>
           <Stepper
             label={t('plan.repsFrom')}
             value={String(reps[0])}
             labels={labels}
             onChange={(by) => editor.change(id, { reps: changeReps(reps, by) })}
-            style={styles.half}
           />
           <Stepper
             label={t('plan.repsTo')}
             value={String(reps[1])}
             labels={labels}
             onChange={(by) => editor.change(id, { reps: changeWidth(reps, by) })}
-            style={styles.half}
           />
-        </View>
+        </Pair>
       ) : null}
       {durationS === null ? null : (
         <Stepper
@@ -107,7 +102,6 @@ function Kind({ item: { id, setType } }: ItemProps) {
 function ItemContent({ item }: ItemProps) {
   const { t } = useTranslation();
   const router = useRouter();
-  const styles = useStyles();
   const editor = useDayEditor();
   const exercise = usePlanExercises().find(item.exerciseId);
   const { id } = item;
@@ -127,7 +121,7 @@ function ItemContent({ item }: ItemProps) {
           }
         />
       </ListGroup>
-      <View style={styles.row}>
+      <Pair>
         <SecondaryButton
           label={t('plan.replace')}
           symbol="arrow.triangle.swap"
@@ -135,9 +129,8 @@ function ItemContent({ item }: ItemProps) {
             router.back();
             router.push({ pathname: '/library', params: { mode: 'replace', item: id } });
           }}
-          style={styles.half}
         />
-      </View>
+      </Pair>
       <TextButton
         label={t('plan.removeExercise')}
         isDestructive
@@ -187,7 +180,5 @@ export function RemoveDaySheet() {
 }
 
 const useStyles = makeStyles(() => ({
-  row: { flexDirection: 'row', gap: spacing.x10 },
-  half: { flex: 1 },
   note: { marginBottom: spacing.x8 },
 }));

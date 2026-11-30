@@ -61,8 +61,10 @@ const useStyles = makeStyles(() => ({
   title: { paddingHorizontal: layout.titleInset, gap: spacing.x4 },
   section: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'baseline',
     justifyContent: 'space-between',
+    columnGap: spacing.x12,
     paddingHorizontal: layout.titleInset,
   },
   label: { paddingHorizontal: layout.settingsLabelInset },

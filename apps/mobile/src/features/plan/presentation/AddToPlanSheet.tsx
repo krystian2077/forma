@@ -9,6 +9,7 @@ import {
   CheckCircle,
   ListGroup,
   makeStyles,
+  Pair,
   PrimaryButton,
   SecondaryButton,
   Sheet,
@@ -69,7 +70,6 @@ interface HowProps {
 function How({ day, exerciseId }: HowProps) {
   const { t } = useTranslation();
   const router = useRouter();
-  const styles = useStyles();
   const haptics = useHaptics();
   const store = usePlanStore();
   const exercise = usePlanExercises().find(exerciseId);
@@ -86,13 +86,12 @@ function How({ day, exerciseId }: HowProps) {
   };
   return (
     <>
-      <View style={styles.row}>
+      <Pair>
         <Stepper
           label={t('plan.setsLabel')}
           value={String(sets)}
           labels={labels}
           onChange={(by) => setHow({ ...how, sets: changeSets(sets, by) })}
-          style={styles.half}
         />
         {reps ? (
           <Stepper
@@ -100,10 +99,9 @@ function How({ day, exerciseId }: HowProps) {
             value={formatRange(...reps)}
             labels={labels}
             onChange={(by) => setHow({ ...how, reps: changeReps(reps, by) })}
-            style={styles.half}
           />
         ) : null}
-      </View>
+      </Pair>
       <Text variant="footnote" color="textSecondary">
         {t('plan.atTheEnd')}
       </Text>
@@ -152,6 +150,4 @@ const useStyles = makeStyles(() => ({
     borderRadius: radius.cardSmall,
   },
   texts: { flex: 1, gap: spacing.x2 },
-  row: { flexDirection: 'row', gap: spacing.x10 },
-  half: { flex: 1 },
 }));

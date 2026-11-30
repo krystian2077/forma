@@ -178,6 +178,7 @@ const useStyles = makeStyles(({ colors }) => ({
   badge: { width: '33.3%', alignItems: 'center', gap: spacing.x8, paddingHorizontal: 3 },
   mark: {
     minWidth: MARK,
+    paddingHorizontal: spacing.x6,
     height: MARK,
     borderRadius: 18,
     borderCurve: 'continuous',
