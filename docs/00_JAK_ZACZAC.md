@@ -88,12 +88,25 @@ i otwierasz apkę na telefonie. Zmiany w kodzie widać od razu.
 
 ## 6. TestFlight dla testerów (po Etapie 1)
 
+**Zanim zaczniesz (robisz Ty, raz):**
+1. Konto Apple Developer (99 USD rocznie) i `eas login`.
+2. Serwer pod publicznym adresem HTTPS (staging z docs/08). Bez niego tester się nie zaloguje. Adres: `eas env:create --name EXPO_PUBLIC_API_URL --environment production`.
+3. App Store Connect → Apps → „+” → nowa aplikacja z identyfikatorem `pl.krystianpotaczek.forma`.
+4. Polityka prywatności pod publicznym adresem (wymagana już przy zewnętrznych testerach).
+
+**Build i wysyłka (z katalogu `apps/mobile`):**
+
 ```powershell
 eas build -p ios --profile production
-eas submit -p ios
 ```
 
-W App Store Connect dodajesz testera wewnętrznego (albo zewnętrznego). Dostaje aplikację TestFlight i instaluje Formę.
+```powershell
+eas submit -p ios --latest
+```
+
+**W App Store Connect:** Twoja aplikacja → TestFlight → poczekaj na „Ready to Submit” (kilka–kilkanaście minut) → Testowanie wewnętrzne → „+” przy grupie → dodaj osobę (musi mieć rolę w Users and Access) → zaznacz build. Osoba dostaje e-mail, instaluje aplikację TestFlight i w niej Formę. Tester zewnętrzny nie potrzebuje roli, ale pierwszy build przechodzi krótką recenzję Apple.
+
+**Przed wysłaniem przejdź scenariusze z docs/15 §3.**
 
 ## 8. Podgląd lokalny na każdym etapie
 

@@ -49,3 +49,4 @@ Format: [MADR](https://adr.github.io/madr/). Product decisions stay in [docs/02]
 | 0043 | [Records on the phone](0043-records-computed-on-the-phone.md) | accepted |
 | 0044 | [Browser preview](0044-browser-preview.md) | accepted |
 | 0045 | [CSV through the share sheet](0045-csv-through-the-share-sheet.md) | accepted |
+| 0046 | [Local notifications](0046-local-notifications.md) | accepted |
