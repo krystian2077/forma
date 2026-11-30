@@ -17,7 +17,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 kod gotowy; czeka: konto Apple Developer, TestFlight, scenariusze na iPhonie, polityka prywatności |
 | 9 | Personalizacja i typy serii | 🟡 kod gotowy; czeka: scenariusze na iPhonie (5 wpisów) |
 | 10 | Inteligencja | 🟡 generator, podpowiedzi, propozycje; brak: lżejszy tydzień, postęp planu; czeka: iPhone |
-| 11 | Suplementy, przepisy, ciało, udostępnianie | 🟡 suplementy gotowe; brak: przepisy, zdjęcia i pomiary, udostępnianie planu |
+| 11 | Suplementy, przepisy, ciało, udostępnianie | 🟡 suplementy i przepisy gotowe; brak: zdjęcia i pomiary, udostępnianie planu |
 | 12 | iOS natywnie | ⬜ |
 | 13 | Wpis głosem | ⬜ |
 | 14 | Apple Watch | ⬜ |
@@ -56,6 +56,12 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 30.11.2026 — Sesja 11, część 2: przepisy
+**Zrobione:** moduł Moje przepisy (domyślnie wyłączony): lista z wyszukiwarką i kategoriami, polecany po treningu, szczegóły z przeliczaniem porcji i odhaczaniem, tryb gotowania z minutnikami i składnikami do kroku, formularz z wklejaniem całego przepisu. Wspólne pola formularzy przeniesione do `ui/FormParts`. Bez nowych zależności.
+**Nie powstało:** zdjęcia przepisów (R-127).
+**Sprawdź na iPhonie:** Moduły → Moje przepisy → Włącz; Ja → Moje przepisy; wklej prawdziwy przepis z notatek i zobacz, czy składniki i kroki trafiły na miejsce; tryb gotowania: minutnik, inny krok, powrót, zablokowanie telefonu na minutę; czy ekran nie gaśnie. Nowy build EAS niepotrzebny.
+**Do zrozumienia:** minutnik nie odejmuje sekund, tylko pamięta godzinę końca i co ćwierć sekundy liczy różnicę. Dlaczego tak: iOS usypia JavaScript w tle, więc „−1 co sekundę” po minucie blokady pokazałoby nieprawdę, a zapisana godzina końca zawsze się zgadza. Tak samo działa przerwa w treningu.
 
 ### 30.11.2026 — Sesja 11, część 1: suplementy
 **Zrobione:** moduł Suplementy (domyślnie wyłączony): czwarta zakładka, odhaczanie, dni z rzędu, ostatnie 7 dni, szczegóły z 4 tygodniami, formularz, zapas w opakowaniu, przypomnienia o porze, karta na Głównej. Wyłączony moduł: nie ma zakładki ani przypomnień, dane zostają. Pasek zakładek mieści cztery nazwy także na iPhonie SE z dużym tekstem. Przy okazji ustabilizowany jeden test generatora, który zależał od szybkości komputera.

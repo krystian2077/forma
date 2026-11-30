@@ -11,6 +11,7 @@ import { createExerciseNotes, LibraryProvider, type Exercise } from '@/features/
 import { CardsProvider, createSqliteLayouts, LayoutStore } from '@/features/cards';
 import { HistoryProvider } from '@/features/history';
 import { PlanProvider } from '@/features/plan';
+import { createSqliteRecipes, RecipeProvider } from '@/features/recipes';
 import { SupplementProvider } from '@/features/supplements';
 import { ProposalProvider } from '@/features/proposals';
 import { createSqliteReminders, ReminderProvider, ReminderStore } from '@/features/reminders';
@@ -194,6 +195,11 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     ask: jest.fn(async () => true),
     replace: jest.fn(async () => undefined),
   };
+  const recipes = createSqliteRecipes({
+    local: world.local,
+    ids: { next: () => `recipe-${(added += 1)}` },
+    now: () => START,
+  });
   const supplements = createSupplements({
     local: world.local,
     ids: { next: () => `supplement-${(added += 1)}` },
@@ -224,18 +230,20 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
                       <ReminderProvider account={{ reminders }}>
                         <ProposalProvider account={{ proposals }}>
                           <SupplementProvider account={{ supplements, reminders }}>
-                            <PersonProvider person={{ person, bodyWeight }}>
-                              <AccountProvider enter={account.enter}>
-                                <AccountScopeProvider
-                                  active={account.active as unknown as ActiveAccount}
-                                  scope={account.scope as unknown as AccountScope}
-                                >
-                                  <CardsProvider account={{ layouts }} catalog={CARDS}>
-                                    <Appearance>{page}</Appearance>
-                                  </CardsProvider>
-                                </AccountScopeProvider>
-                              </AccountProvider>
-                            </PersonProvider>
+                            <RecipeProvider account={{ recipes }}>
+                              <PersonProvider person={{ person, bodyWeight }}>
+                                <AccountProvider enter={account.enter}>
+                                  <AccountScopeProvider
+                                    active={account.active as unknown as ActiveAccount}
+                                    scope={account.scope as unknown as AccountScope}
+                                  >
+                                    <CardsProvider account={{ layouts }} catalog={CARDS}>
+                                      <Appearance>{page}</Appearance>
+                                    </CardsProvider>
+                                  </AccountScopeProvider>
+                                </AccountProvider>
+                              </PersonProvider>
+                            </RecipeProvider>
                           </SupplementProvider>
                         </ProposalProvider>
                       </ReminderProvider>
@@ -268,6 +276,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     layouts,
     proposals,
     supplements,
+    recipes,
   };
 }
 

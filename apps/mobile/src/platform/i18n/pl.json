@@ -655,7 +655,8 @@
       "summary": "W podsumowaniu",
       "history": "W Historii",
       "plan": "Plan",
-      "tab": "Osobna zakładka"
+      "tab": "Osobna zakładka",
+      "me": "Ekran „Ja”"
     },
     "willTurnOn": "Włączy: {{names}}.",
     "willTurnOff": "Wyłączy: {{names}}.",
@@ -1387,6 +1388,65 @@
       "magnesium": "Magnez",
       "omega3": "Omega-3",
       "protein": "Białko"
+    }
+  },
+  "recipes": {
+    "add": "Dodaj",
+    "addFirst": "Dodaj przepis",
+    "new": "Nowy przepis",
+    "edit": "Przepis",
+    "none": "Jeszcze żadnego przepisu",
+    "noneNote": "Wklej przepis z notatek albo wpisz własny. Składniki przeliczą się na dowolną liczbę porcji.",
+    "search": "Nazwa albo składnik",
+    "everything": "Wszystkie",
+    "afterToday": "Po dzisiejszym treningu",
+    "notFound": "Nic takiego nie ma",
+    "minutes": "{{count}} min",
+    "protein": "{{count}} g białka",
+    "portions": "Porcje",
+    "time": "Czas",
+    "name": "Nazwa",
+    "ingredients": "Składniki",
+    "steps": "Przygotowanie",
+    "ingredientsHint": "Jajka 2 sztuki",
+    "stepsHint": "Smaż 3 minuty",
+    "linesHint": "Każdy składnik i każdy krok w osobnej linii. Czas wpisany w kroku („7 minut”) zamieni się w minutnik.",
+    "macros": "Na porcję",
+    "macro": {
+      "kcal": "Kalorie",
+      "protein": "Białko",
+      "carbs": "Węglowodany",
+      "fat": "Tłuszcz"
+    },
+    "paste": "Wklej przepis z tekstu",
+    "pasteHere": "Wklej cały przepis",
+    "arrange": "Ułóż",
+    "cook": "Tryb gotowania",
+    "end": "Zakończ",
+    "awake": "ekran nie gaśnie",
+    "stepOf": "Krok {{step}} z {{all}}",
+    "next": "Następny krok",
+    "nextShort": "Dalej",
+    "finish": "Gotowe",
+    "forStep": "Do tego kroku",
+    "timer": "Minutnik: {{time}}",
+    "fromRecipe": "w przepisie {{time}}",
+    "timerAction": {
+      "start": "Włącz minutnik",
+      "stop": "Zatrzymaj",
+      "again": "Jeszcze raz"
+    },
+    "remove": "Usuń przepis",
+    "category": {
+      "breakfast": "Śniadanie",
+      "lunch": "Obiad",
+      "snack": "Przekąska",
+      "afterWorkout": "Po treningu"
+    },
+    "count": {
+      "one": "{{count}} przepis",
+      "few": "{{count}} przepisy",
+      "many": "{{count}} przepisów"
     }
   }
 }

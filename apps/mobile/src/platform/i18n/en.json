@@ -655,7 +655,8 @@
       "summary": "In the summary",
       "history": "In History",
       "plan": "Plan",
-      "tab": "A tab of its own"
+      "tab": "A tab of its own",
+      "me": "The “Me” screen"
     },
     "willTurnOn": "Turns on: {{names}}.",
     "willTurnOff": "Turns off: {{names}}.",
@@ -1387,6 +1388,65 @@
       "magnesium": "Magnesium",
       "omega3": "Omega-3",
       "protein": "Protein"
+    }
+  },
+  "recipes": {
+    "add": "Add",
+    "addFirst": "Add a recipe",
+    "new": "New recipe",
+    "edit": "Recipe",
+    "none": "No recipes yet",
+    "noneNote": "Paste a recipe from your notes or write your own. Ingredients are counted for any number of servings.",
+    "search": "A name or an ingredient",
+    "everything": "All",
+    "afterToday": "After today’s workout",
+    "notFound": "There is nothing like that",
+    "minutes": "{{count}} min",
+    "protein": "{{count}} g of protein",
+    "portions": "Servings",
+    "time": "Time",
+    "name": "Name",
+    "ingredients": "Ingredients",
+    "steps": "Preparation",
+    "ingredientsHint": "Eggs 2",
+    "stepsHint": "Fry for 3 min",
+    "linesHint": "Every ingredient and every step in a line of its own. A time in a step (“7 min”) becomes a timer.",
+    "macros": "Per serving",
+    "macro": {
+      "kcal": "Calories",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat"
+    },
+    "paste": "Paste a recipe",
+    "pasteHere": "Paste the whole recipe",
+    "arrange": "Arrange",
+    "cook": "Cooking mode",
+    "end": "End",
+    "awake": "the screen stays on",
+    "stepOf": "Step {{step}} of {{all}}",
+    "next": "Next step",
+    "nextShort": "Next",
+    "finish": "Done",
+    "forStep": "For this step",
+    "timer": "Timer: {{time}}",
+    "fromRecipe": "{{time}} in the recipe",
+    "timerAction": {
+      "start": "Start the timer",
+      "stop": "Stop",
+      "again": "Once more"
+    },
+    "remove": "Remove the recipe",
+    "category": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "snack": "Snack",
+      "afterWorkout": "After a workout"
+    },
+    "count": {
+      "one": "{{count}} recipe",
+      "few": "{{count}} recipes",
+      "many": "{{count}} recipes"
     }
   }
 }

@@ -121,6 +121,7 @@ export function MeScreen() {
   const styles = useStyles();
   const profile = useProfile();
   const { isEnabled: hasRecords } = useModule('records');
+  const { isEnabled: hasRecipes } = useModule('recipes');
   return (
     <ScreenPush
       title=""
@@ -140,13 +141,22 @@ export function MeScreen() {
       ) : null}
       <Totals />
       <MyData />
-      {hasRecords ? (
+      {hasRecords || hasRecipes ? (
         <SettingsGroup title={t('me.mine')}>
-          <ListRow
-            title={t('modules.records.name')}
-            icon={<IconSquare symbol="trophy.fill" color={settingsIconColors.reminders} />}
-            onPress={() => router.push('/history/records')}
-          />
+          {hasRecords ? (
+            <ListRow
+              title={t('modules.records.name')}
+              icon={<IconSquare symbol="trophy.fill" color={settingsIconColors.reminders} />}
+              onPress={() => router.push('/history/records')}
+            />
+          ) : null}
+          {hasRecipes ? (
+            <ListRow
+              title={t('modules.recipes.name')}
+              icon={<IconSquare symbol="fork.knife" color={settingsIconColors.units} />}
+              onPress={() => router.push('/recipes')}
+            />
+          ) : null}
         </SettingsGroup>
       ) : null}
       <SettingsGroup>

@@ -2,9 +2,11 @@ import { radius, spacing } from '@forma/design';
 import type { ReactNode } from 'react';
 import { TextInput, View } from 'react-native';
 
-import { makeStyles, SettingsSectionLabel, useTheme } from '@/ui';
+import { SettingsSectionLabel } from './Headers';
+import { makeStyles } from './theme/makeStyles';
+import { useTheme } from './theme/ThemeProvider';
 
-export function Part({
+export function FormPart({
   title,
   children,
 }: {
@@ -20,15 +22,26 @@ export function Part({
   );
 }
 
-interface FieldProps {
+interface FormFieldProps {
   readonly label: string;
   readonly value: string;
   readonly onChange: (text: string) => void;
   readonly isNumber?: boolean;
+  readonly isLong?: boolean;
   readonly maxLength?: number;
+  readonly placeholder?: string;
 }
 
-export function Field({ label, value, onChange, isNumber = false, maxLength }: FieldProps) {
+export function FormField(props: FormFieldProps) {
+  const {
+    label,
+    value,
+    onChange,
+    isNumber = false,
+    isLong = false,
+    maxLength,
+    placeholder,
+  } = props;
   const styles = useStyles();
   const { colors, scheme } = useTheme();
   return (
@@ -39,10 +52,12 @@ export function Field({ label, value, onChange, isNumber = false, maxLength }: F
       keyboardType={isNumber ? 'decimal-pad' : 'default'}
       maxLength={maxLength}
       placeholderTextColor={colors.textTertiary}
-      returnKeyType="done"
+      returnKeyType={isLong ? 'default' : 'done'}
+      multiline={isLong}
+      placeholder={placeholder}
       value={value}
       onChangeText={onChange}
-      style={styles.input}
+      style={[styles.input, isLong && styles.long]}
     />
   );
 }
@@ -58,4 +73,5 @@ const useStyles = makeStyles(({ colors }) => ({
     color: colors.text,
     fontSize: 17,
   },
+  long: { minHeight: 110, paddingVertical: spacing.x12, textAlignVertical: 'top' },
 }));

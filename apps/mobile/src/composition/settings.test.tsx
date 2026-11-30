@@ -58,7 +58,7 @@ const search = (text: string) =>
 
 describe('the settings', () => {
   it.each([
-    ['Moduły, 4 z 12 włączonych', '/settings/modules'],
+    ['Moduły, 4 z 13 włączonych', '/settings/modules'],
     ['Wygląd, Niebieski · ciemny', '/settings/appearance'],
     ['Wibracje i ruch, Pełne', '/settings/motion'],
     ['Domyślna przerwa, 6:00', '/settings/training'],
@@ -188,7 +188,7 @@ describe('modules', () => {
   it('ask before a preset changes anything', async () => {
     await show(setUp(), <ModulesScreen />);
     expect(screen.getByRole('button', { name: 'Prosty, 4' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Wszystko, 12' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Wszystko, 13' })).toBeTruthy();
     await tap('Na siłownię, 10');
     expect(router.push).toHaveBeenCalledWith({
       pathname: '/settings/preset',
