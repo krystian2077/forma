@@ -4,6 +4,7 @@ import { openAccountScope } from '@/composition/AccountScope';
 import { ok } from '@/core/domain/Result';
 import { AuthSession, createApiAccountGateway, createSignIn } from '@/features/account';
 import { createFakeStore } from '@/features/account/testing/fakes';
+import { appBundle } from '@/features/library';
 import { createLocalDatabase } from '@/platform/db/testing/createTestDatabase';
 import { outbox } from '@/platform/db/schema/sync';
 import { phoneTimers } from '@/platform/timers/phoneTimers';
@@ -13,6 +14,9 @@ import { uuid } from './samples';
 
 const API = process.env['FORMA_E2E_API'] ?? '';
 export const APPLE = process.env['FORMA_E2E_APPLE'] ?? '';
+
+// Loaded here: a scope that outlives its test could no longer require anything.
+const bundle = appBundle();
 
 export const running: (() => void)[] = [];
 async function signIn(person: string) {
@@ -49,11 +53,17 @@ export async function createPhone(person: string) {
       open: () => ({ db, close: () => undefined, erase: () => undefined }),
       send: (request) =>
         isOnline ? nodeFetch(request) : Promise.reject(new TypeError('Airplane mode')),
+      notifier: {
+        isAllowed: () => Promise.resolve(false),
+        ask: () => Promise.resolve(false),
+        replace: () => Promise.resolve(),
+      },
       timers: {
         ...phoneTimers,
         after: (milliseconds, work) => phoneTimers.after(milliseconds, () => isAlive && work()),
       },
       watch: () => () => undefined,
+      bundle: () => bundle,
       onCrash: (error) => {
         throw error;
       },
