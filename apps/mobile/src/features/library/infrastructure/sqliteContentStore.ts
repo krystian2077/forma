@@ -1,11 +1,12 @@
 import { eq } from 'drizzle-orm';
 
 import type { LocalDatabase } from '@/platform/db/LocalDatabase';
+import { exercises as ownExercises } from '@/platform/db/schema/account';
 import { contentItems, contentState } from '@/platform/db/schema/content';
 
 import type { ContentItem, ContentKind, ContentStore, ExerciseCatalog } from '../application/ports';
 import type { Exercise } from '../domain/Exercise';
-import { toExercise, type ExerciseData } from './toExercise';
+import { toExercise, toOwnExercise, type ExerciseData } from './toExercise';
 
 const versionOf = (data: Readonly<Record<string, unknown>>): number => Number(data['version'] ?? 0);
 
@@ -15,7 +16,8 @@ export interface SqliteLibrary {
 }
 
 /** One object behind both ports, so the catalog hears about every write of the store. */
-export function createSqliteLibrary({ db }: LocalDatabase): SqliteLibrary {
+export function createSqliteLibrary(local: LocalDatabase): SqliteLibrary {
+  const { db } = local;
   const listeners = new Set<() => void>();
   let cached: { all: readonly Exercise[]; byId: ReadonlyMap<string, Exercise> } | null = null;
 
@@ -43,16 +45,26 @@ export function createSqliteLibrary({ db }: LocalDatabase): SqliteLibrary {
 
   const load = () => {
     const rows = db.select().from(contentItems).where(eq(contentItems.kind, 'exercises')).all();
-    const read = rows.map(({ id, data, is_retired: isRetired }) => ({
+    const shared = rows.map(({ id, data, is_retired: isRetired }) => ({
       isRetired,
       exercise: toExercise(id, data as unknown as ExerciseData),
     }));
+    const own = db
+      .select()
+      .from(ownExercises)
+      .all()
+      .map((row) => ({ isRetired: row.deleted_at !== null, exercise: toOwnExercise(row) }));
+    const read = [...own, ...shared];
     cached = {
       all: read.filter(({ isRetired }) => !isRetired).map(({ exercise }) => exercise),
       byId: new Map(read.map(({ exercise }) => [exercise.id, exercise])),
     };
     return cached;
   };
+
+  local.subscribe((tables) => {
+    if (tables.has('exercises')) announce();
+  });
 
   const store: ContentStore = {
     version: (kind) => stateOf(kind)?.version ?? 0,

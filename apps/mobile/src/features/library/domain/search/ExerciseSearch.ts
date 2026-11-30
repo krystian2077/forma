@@ -103,6 +103,12 @@ export class ExerciseSearch {
     }));
   }
 
+  /** Does anything match as it is written, without guessing at typos? */
+  isExact(text: string): boolean {
+    const query = toTerm(text);
+    return this.entries.some(({ terms }) => scoreLiterals(query, terms) > 0);
+  }
+
   /** The best first. An empty query lists everything, the most popular first. */
   find(text: string): readonly Exercise[] {
     const query = toTerm(text);
