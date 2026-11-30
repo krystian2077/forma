@@ -15,7 +15,7 @@ import { AccountProvider } from '@/features/account';
 import { HistoryProvider } from '@/features/history';
 import { LibraryProvider } from '@/features/library';
 import { languageFor, SettingsProvider } from '@/features/settings';
-import { WorkoutProvider } from '@/features/workout';
+import { CorrectionProvider, WorkoutProvider } from '@/features/workout';
 import { Modules } from '@/modules/contract/Modules';
 import { MANIFESTS, RELEASED_STAGES } from '@/modules/registry';
 import { i18n } from '@/platform/i18n/i18n';
@@ -74,7 +74,9 @@ export function AppProviders({ children }: AppProvidersProps) {
                     <LibraryProvider library={scope}>
                       <HistoryProvider history={scope?.history ?? null}>
                         <WorkoutProvider services={scope}>
-                          <Appearance>{children(scope !== null)}</Appearance>
+                          <CorrectionProvider store={scope?.correction ?? null}>
+                            <Appearance>{children(scope !== null)}</Appearance>
+                          </CorrectionProvider>
                         </WorkoutProvider>
                       </HistoryProvider>
                     </LibraryProvider>

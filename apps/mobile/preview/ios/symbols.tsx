@@ -33,6 +33,8 @@ const PATHS: Record<string, string> = {
   'exclamationmark.triangle': 'M12 4 L21 20 H3 Z M12 10 V14 M12 17 V17.1',
   'wifi.slash': 'M4 9 A12 12 0 0 1 20 9 M7 13 A7 7 0 0 1 17 13 M12 18 V18.1 M4 3 L20 21',
   'trophy.fill': 'M8 4 H16 V10 A4 4 0 0 1 8 10 Z M12 14 V20 M8 20 H16',
+  calendar: 'M4 6 H20 V20 H4 Z M4 10 H20 M8 3 V7 M16 3 V7',
+  timer: 'M12 6 A7 7 0 1 1 11.9 6 M12 13 V9 M9 3 H15',
   'forward.end': 'M6 5 L15 12 L6 19 Z M18 5 V19',
 };
 const UNKNOWN = 'M4 4 H20 V20 H4 Z';

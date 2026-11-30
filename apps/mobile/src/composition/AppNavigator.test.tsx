@@ -10,7 +10,7 @@ import { AppNavigator } from './AppNavigator';
 jest.unmock('expo-router');
 jest.unmock('react-native-safe-area-context');
 const { renderRouter } = jest.requireActual<typeof RouterTesting>('expo-router/testing-library');
-const { router } = jest.requireActual<typeof Router>('expo-router');
+const { router, Stack } = jest.requireActual<typeof Router>('expo-router');
 
 function page(name: string) {
   const Page = () => <Text>{name}</Text>;
@@ -31,6 +31,14 @@ async function setUp(startsSignedIn: boolean) {
     'workout/session': page('workout'),
     'workout/finish': page('finish'),
     'workout/customize': page('customize'),
+    '(tabs)/_layout': () => <Stack />,
+    '(tabs)/history': page('history'),
+    'history/[id]': page('details'),
+    'history/edit': page('edit'),
+    'history/remove': page('remove'),
+    'history/add-exercise': page('add'),
+    'history/records': page('records'),
+    'exercise/[id]': page('exercise'),
     '(dev)/gallery': page('gallery'),
     '(dev)/gallery-sheet': page('sheet'),
   });
@@ -93,6 +101,33 @@ describe('the gates of the app', () => {
     expect(screen.getByText('customize')).toBeTruthy();
     await act(async () => router.back());
     expect(screen.getByText('workout')).toBeTruthy();
+  });
+
+  it('lead from removing a workout straight back to the history', async () => {
+    await setUp(true);
+    await act(async () => router.push('/history'));
+    await act(async () => router.push({ pathname: '/history/[id]', params: { id: 'some' } }));
+    expect(screen.getByText('details')).toBeTruthy();
+    await act(async () => router.push('/history/edit?id=some-workout'));
+    await act(async () => router.push('/history/remove'));
+    expect(screen.getByText('remove')).toBeTruthy();
+    await act(async () => router.dismissTo('/history'));
+    expect(screen.getByText('history')).toBeTruthy();
+    expect(screen.queryByText('details')).toBeNull();
+    expect(screen.queryByText('edit')).toBeNull();
+  });
+
+  it.each([
+    ['/history/records', 'records'],
+    ['/history/add-exercise', 'add'],
+    [{ pathname: '/exercise/[id]', params: { id: 'some' } }, 'exercise'],
+  ] as const)('lead to %j and close it after signing out', async (address, name) => {
+    const { change } = await setUp(true);
+    await act(async () => router.push(address));
+    expect(screen.getByText(name)).toBeTruthy();
+    await change(false);
+    expect(screen.queryByText(name)).toBeNull();
+    expect(screen.getByText('welcome')).toBeTruthy();
   });
 
   it('close a running workout after signing out', async () => {

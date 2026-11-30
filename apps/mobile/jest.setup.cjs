@@ -3,12 +3,14 @@
 jest.mock('expo-blur', () => ({ BlurView: 'BlurView' }));
 jest.mock('expo-symbols', () => ({ SymbolView: 'SymbolView' }));
 jest.mock('@expo/ui/swift-ui', () => ({
+  DatePicker: 'DatePicker',
   Host: 'Host',
   Picker: 'Picker',
   Text: 'Text',
   Toggle: 'Toggle',
 }));
 jest.mock('@expo/ui/swift-ui/modifiers', () => ({
+  datePickerStyle: () => null,
   labelsHidden: () => null,
   pickerStyle: () => null,
   tag: () => null,
@@ -21,7 +23,15 @@ jest.mock('@shopify/react-native-skia', () => ({
   Line: 'Line',
   Path: 'Path',
   Skia: {
-    PathBuilder: { Make: () => ({ addArc: () => undefined, build: () => null }) },
+    PathBuilder: {
+      Make: () => ({
+        addArc: () => undefined,
+        moveTo: () => undefined,
+        lineTo: () => undefined,
+        close: () => undefined,
+        build: () => null,
+      }),
+    },
     XYWHRect: () => null,
   },
   useCanvasRef: () => ({ current: null }),
@@ -46,6 +56,7 @@ jest.mock('react-native-safe-area-context', () => ({
 }));
 jest.mock('expo-router', () => ({
   useFocusEffect: (effect) => require('react').useEffect(effect, [effect]),
+  useLocalSearchParams: () => ({}),
   useRouter: () => ({
     back: () => undefined,
     push: () => undefined,

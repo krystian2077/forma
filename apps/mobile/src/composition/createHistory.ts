@@ -43,18 +43,45 @@ export function createHistory(deps: Dependencies) {
     }
   };
 
+  // Records follow from sets, so they are late: the screens hear of both.
+  let version = 0;
+  const listeners = new Set<() => void>();
+  const announce = () => {
+    version += 1;
+    listeners.forEach((listener) => listener());
+  };
+  records.subscribe(announce);
+
   // While sets are being saved nothing here changes; the end of the workout catches up.
   local.subscribe((tables) => {
-    if (SOURCES.some((table) => tables.has(table)) && !deps.isWorkingOut()) refresh();
+    if (SOURCES.some((table) => tables.has(table)) && !deps.isWorkingOut()) {
+      refresh();
+      announce();
+    }
   });
 
-  const store: HistoryStore = { repository, records };
+  const store: HistoryStore = {
+    repository,
+    records,
+    changes: {
+      version: () => version,
+      subscribe(listener) {
+        listeners.add(listener);
+        return () => void listeners.delete(listener);
+      },
+    },
+  };
   return {
     store,
     /** Right after the end of a workout. */
     onFinished(id: string) {
       settle(id);
       refresh();
+      announce();
+    },
+    onCorrected(exerciseIds: readonly string[]) {
+      records.refreshNow(exerciseIds);
+      announce();
     },
     /** Catches up with whatever a killed app left undone. */
     start() {

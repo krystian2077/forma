@@ -33,6 +33,21 @@ const MONTHS_GENITIVE = [
   'grudnia',
 ] as const;
 
+const MONTHS = [
+  'Styczeń',
+  'Luty',
+  'Marzec',
+  'Kwiecień',
+  'Maj',
+  'Czerwiec',
+  'Lipiec',
+  'Sierpień',
+  'Wrzesień',
+  'Październik',
+  'Listopad',
+  'Grudzień',
+] as const;
+
 export type WeightUnit = 'kg' | 'lb';
 
 // Shifting the decimal exponent avoids 1.005 * 100 = 100.49999.
@@ -82,6 +97,22 @@ export function formatLongDate(date: LocalDate): string {
 /** "23 listopada" */
 export const formatDayMonth = (date: LocalDate): string =>
   `${date.day} ${MONTHS_GENITIVE[date.month - 1]}`;
+
+/** "Listopad 2026" */
+export const formatMonth = ({ year, month }: { year: number; month: number }): string =>
+  `${MONTHS[month - 1]} ${year}`;
+
+/** "5 paź", from a date as it is stored. */
+export function formatShortDate(date: string): string {
+  const [, month, day] = date.split('-').map(Number);
+  return `${day}${NBSP}${(MONTHS_GENITIVE[(month ?? 1) - 1] ?? '').slice(0, 3)}`;
+}
+
+/** The hour on the clock of the phone: "17:05". */
+export function formatTime(at: number): string {
+  const date = new Date(at);
+  return `${date.getHours()}:${String(date.getMinutes()).padStart(2, '0')}`;
+}
 
 /** Hours and minutes of a whole workout: "1:47". */
 export function formatClock(seconds: number): string {

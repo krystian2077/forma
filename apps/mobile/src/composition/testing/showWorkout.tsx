@@ -9,7 +9,13 @@ import {
 } from '@/features/settings';
 import { createExerciseNotes, LibraryProvider, type Exercise } from '@/features/library';
 import { HistoryProvider } from '@/features/history';
-import { createAgenda, WorkoutProvider } from '@/features/workout';
+import {
+  CorrectionProvider,
+  CorrectionStore,
+  createAgenda,
+  createSqliteCorrection,
+  WorkoutProvider,
+} from '@/features/workout';
 import type { setUp } from '@/features/workout/testing/setUpWorkout';
 import { START } from '@/features/workout/testing/setUpWorkout';
 import { Modules } from '@/modules/contract/Modules';
@@ -45,6 +51,11 @@ type World = ReturnType<typeof setUp>;
 const other = {
   id: 'squat',
   shortName: 'Przysiad',
+  namePl: 'Przysiad ze sztangą',
+  nameEn: 'Squat',
+  aliases: [],
+  popularity: 1,
+  technique: { start: 'Stań.', steps: ['Zejdź.', 'Wstań.'], mistakes: [] },
   equipment: 'cable',
   primaryMuscles: ['quads'],
   secondaryMuscles: [],
@@ -105,6 +116,13 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     },
   });
   world.setOnFinished(history.onFinished);
+  let added = 0;
+  const ids = { next: () => `corrected-${(added += 1)}` };
+  const correction = new CorrectionStore({
+    repository: createSqliteCorrection(world.local, ids),
+    ids,
+    onCorrected: history.onCorrected,
+  });
   const view = await render(
     <ContainerProvider container={container}>
       <SettingsProvider store={settings}>
@@ -113,7 +131,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
             <LibraryProvider library={libraryOf(world)}>
               <HistoryProvider history={history.store}>
                 <WorkoutProvider services={{ workout: world.store, agenda }}>
-                  {page}
+                  <CorrectionProvider store={correction}>{page}</CorrectionProvider>
                 </WorkoutProvider>
               </HistoryProvider>
             </LibraryProvider>
@@ -122,9 +140,10 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
       </SettingsProvider>
     </ContainerProvider>,
   );
-  const turn = (id: 'quickRepeat', isOn: boolean) => act(async () => modules.setOn(id, isOn));
+  const turn = (id: 'quickRepeat' | 'records', isOn: boolean) =>
+    act(async () => modules.setOn(id, isOn));
   const setting = (key: SettingKey) => settings.get(key);
-  return { ...view, turn, setting };
+  return { ...view, turn, setting, correction, history };
 }
 
 export const resting = { 'modules.restTimer': true };

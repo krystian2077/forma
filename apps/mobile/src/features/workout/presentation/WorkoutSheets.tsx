@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { useExercise, useSubstitutes } from '@/features/library';
+import { useEquipmentName, useExercise, useSubstitutes } from '@/features/library';
 import {
   BodyMap,
   ExerciseThumb,
@@ -93,6 +93,7 @@ export function SwapSheet() {
   const store = useWorkoutStore();
   const haptics = useHaptics();
   const substitutes = useSubstitutes(useExerciseId());
+  const equipmentName = useEquipmentName();
   const swap = (id: string) => {
     if (store.swap(id)) haptics.selection();
     router.back();
@@ -104,7 +105,7 @@ export function SwapSheet() {
           <ListRow
             key={exercise.id}
             title={exercise.shortName}
-            subtitle={exercise.equipmentDetail ?? exercise.equipment}
+            subtitle={equipmentName(exercise.equipmentDetail ?? exercise.equipment)}
             icon={
               <ExerciseThumb main={exercise.primaryMuscles} helping={exercise.secondaryMuscles} />
             }
