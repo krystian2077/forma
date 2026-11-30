@@ -1,14 +1,16 @@
 import { layout, radius, spacing } from '@forma/design';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import type { IsoWeekday } from '@/core/domain/LocalDate';
+import { CardGrid, CustomizePill } from '@/features/cards';
 import { useExerciseSearch } from '@/features/library';
+import { useSetting } from '@/features/settings';
 import {
   Appear,
   Card,
-  CircleButton,
   EmptyState,
   IconSquare,
   ListGroup,
@@ -18,6 +20,7 @@ import {
   ScreenTab,
   SecondaryButton,
   SectionHeader,
+  Segmented,
   Symbol,
   Text,
   Touchable,
@@ -26,6 +29,7 @@ import {
 
 import type { PlanDay } from '../domain/planDay';
 import { useArchived, usePlan, usePlanExercises, usePrograms } from './PlanContext';
+import { WeekView } from './WeekView';
 import { usePlanTexts } from './usePlanTexts';
 
 const TOP_GAP = 60;
@@ -187,7 +191,9 @@ function NoPlan() {
   );
 }
 
-/** B1 Plan. Sections of one's own choice and the view of a week join in Session 9. */
+type PlanView = 'list' | 'week';
+
+/** B1 Plan. */
 export function PlanScreen() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -195,6 +201,9 @@ export function PlanScreen() {
   const plan = usePlan();
   const { days: daysText, weekdays } = usePlanTexts();
   const days = plan?.days ?? [];
+  const [view] = useSetting('plan.view');
+  const [chosen, setChosen] = useState<PlanView | null>(null);
+  const shown = chosen ?? view;
   if (days.length === 0) {
     return (
       <ScreenTab title={t('tabs.plan')} hasGlow={false}>
@@ -210,23 +219,36 @@ export function PlanScreen() {
       title={t('tabs.plan')}
       eyebrow={eyebrow.filter(Boolean).join(' · ')}
       hasGlow={false}
-      action={
-        <CircleButton
+      action={<CustomizePill onPress={() => router.push('/plan/sections')} />}
+    >
+      <View style={styles.switch}>
+        <Segmented<PlanView>
+          accessibilityLabel={t('cards.defaultView')}
+          value={shown}
+          onChange={setChosen}
+          options={[
+            { value: 'list', label: t('plan.view.list') },
+            { value: 'week', label: t('plan.view.week') },
+          ]}
+        />
+      </View>
+      <Appear key={shown} style={styles.first}>
+        {shown === 'week' ? (
+          <WeekView days={days} />
+        ) : (
+          <ListGroup>
+            {placesOf(days).map(({ weekday, day }) => (
+              <DayRow key={`${weekday} ${day.id}`} weekday={weekday} day={day} />
+            ))}
+          </ListGroup>
+        )}
+        <SecondaryButton
+          label={t('plan.newDay')}
           symbol="plus"
-          color="accent"
-          accessibilityLabel={t('plan.newDay')}
           onPress={() => router.push({ pathname: '/plan/day/[id]', params: { id: 'new' } })}
         />
-      }
-    >
-      <Appear style={styles.first}>
-        <SectionHeader title={plan?.name ?? ''} />
-        <ListGroup>
-          {placesOf(days).map(({ weekday, day }) => (
-            <DayRow key={`${weekday} ${day.id}`} weekday={weekday} day={day} />
-          ))}
-        </ListGroup>
       </Appear>
+      <CardGrid screen="plan" />
       <Appear index={1}>
         <Discover />
         <Archive />
@@ -236,7 +258,8 @@ export function PlanScreen() {
 }
 
 const useStyles = makeStyles(({ colors }) => ({
-  first: { marginTop: spacing.x16, gap: spacing.x10 },
+  switch: { marginTop: spacing.x14 },
+  first: { marginTop: spacing.x14, gap: spacing.x10 },
   section: { marginTop: spacing.x20, gap: spacing.x10 },
   row: {
     flexDirection: 'row',

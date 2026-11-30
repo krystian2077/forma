@@ -83,7 +83,7 @@ describe('a module', () => {
     const { modules, values, active } = setUp(RELEASED_STAGES);
     modules.applyPreset('all');
     expect(modules.available().map(({ id }) => id)).toEqual(active());
-    expect(active()).toEqual(['quickRepeat', 'machineSetting', 'restTimer', 'records']);
+    expect(active()).toEqual(['quickRepeat', 'machineSetting', 'restTimer', 'records', 'balance']);
     expect(values.get('modules.voice')).toBeUndefined();
   });
 

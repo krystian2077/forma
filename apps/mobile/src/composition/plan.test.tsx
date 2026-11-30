@@ -87,7 +87,7 @@ describe('the Plan tab', () => {
       plan.editor.toggle(1);
       plan.editor.save();
     });
-    expect(screen.getByText('Plecy')).toBeTruthy();
+    expect(screen.getByLabelText(/^środa, Plecy/)).toBeTruthy();
     expect(screen.getByText('Twój plan · 1 dzień · śr')).toBeTruthy();
   });
 

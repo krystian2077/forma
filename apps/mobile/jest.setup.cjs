@@ -11,6 +11,7 @@ jest.mock('@expo/ui/swift-ui', () => ({
 }));
 jest.mock('@expo/ui/swift-ui/modifiers', () => ({
   datePickerStyle: () => null,
+  disabled: (disabled) => ({ disabled }),
   labelsHidden: () => null,
   pickerStyle: () => null,
   tag: () => null,

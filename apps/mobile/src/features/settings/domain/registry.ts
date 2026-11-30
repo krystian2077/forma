@@ -51,6 +51,7 @@ export const SETTINGS = {
   'training.restDefault': seconds(360, LONGEST_REST_S),
   'training.lastResultAtSet': flag(false),
   'training.newExerciseType': choice(SET_TYPES, 'auto'),
+  'plan.view': choice(['list', 'week'], 'list'),
   'hints.returnAfterBreak': flag(true),
   'hints.missedDay': flag(true),
   'hints.exerciseChart': flag(true),

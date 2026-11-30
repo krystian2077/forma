@@ -358,7 +358,8 @@
     "progress": "Progress",
     "lastTimes": "Last times",
     "recordsTitle": "Records",
-    "mistake": "Common mistake: {{text}}"
+    "mistake": "Common mistake: {{text}}",
+    "balance": "Balance"
   },
   "correction": {
     "title": "Edit workout",
@@ -474,7 +475,16 @@
       "physique": "physique",
       "fitness": "fitness"
     },
-    "ownName": "My plan"
+    "ownName": "My plan",
+    "view": {
+      "list": "List",
+      "week": "Week"
+    },
+    "free": "free",
+    "weekHint": "Hold a workout and drag it to another day. The height of a block is its time.",
+    "earlier": "A day earlier",
+    "later": "A day later",
+    "shortMinutes": "{{count}}′"
   },
   "library": {
     "add": "Add",
@@ -927,7 +937,12 @@
       "volume": "Weekly volume",
       "regularity": "Regularity",
       "recentRecords": "Latest records",
-      "bodyWeight": "Weight"
+      "bodyWeight": "Weight",
+      "nextWorkout": "Next workout",
+      "planBalance": "Balance of the plan",
+      "muscleMap": "Muscle map",
+      "weekTime": "Time of a week",
+      "balance": "Week balance"
     },
     "detail": {
       "thisWeek": "bar of days",
@@ -938,7 +953,12 @@
       "lastRecord": "what and when",
       "pinned": "1–3 charts",
       "volume": "sets in a week",
-      "regularity": "weeks in a row"
+      "regularity": "weeks in a row",
+      "nextWorkout": "the next day with the last weights",
+      "planBalance": "weekly sets of each part",
+      "muscleMap": "the body by the plan",
+      "weekTime": "how long the plan takes",
+      "balance": "sets of each part"
     },
     "category": {
       "progress": "Progress",
@@ -1002,7 +1022,15 @@
     "lastWeek": "last: {{text}}",
     "lastWeeks": "the last {{count}} weeks",
     "inARow": "in a row",
-    "everyWeek": "a workout in every week"
+    "everyWeek": "a workout in every week",
+    "sections": "Sections under the plan",
+    "fullSections": "You have all {{most}} sections. Turn one off to turn on another.",
+    "defaultView": "Default view",
+    "holdSection": "Hold a section on the Plan screen to come back here.",
+    "lastTime": "last",
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "hours": "{{hours}} h {{minutes}} min"
   },
   "pin": {
     "times": {
@@ -1018,6 +1046,54 @@
     "measure": {
       "weight": "Weight",
       "volume": "Volume"
+    }
+  },
+  "balance": {
+    "title": "Week balance",
+    "lead": {
+      "plan": "Sets of each part of the body by your plan",
+      "done": "Sets of each part of the body in the last 7 days of training"
+    },
+    "source": "Where the sets come from",
+    "byPlan": "By the plan",
+    "byDone": "Done",
+    "weekly": "weekly sets",
+    "none": "none",
+    "line": "The line: 10 sets, where growth begins.",
+    "below": "Below it: {{parts}}.",
+    "most": "The most: {{parts}}.",
+    "least": "The least: {{parts}}.",
+    "legend": "Full color: 10 sets and more. Lighter: fewer.",
+    "empty": "Sets appear after the first workout.",
+    "insights": "Insights",
+    "onDevice": "counted on the phone",
+    "topPart": "{{part}} {{count}}",
+    "level": {
+      "none": "not trained",
+      "little": "too little to grow",
+      "enough": "just right",
+      "much": "a lot"
+    },
+    "insight": {
+      "little": {
+        "title": "{{part}}: few sets",
+        "detail": "{{count}} a week, and growth begins at 10"
+      },
+      "none": {
+        "title": "{{part}}: not a single set",
+        "detail": "in a week: {{count}}"
+      },
+      "most": {
+        "title": "{{part}}: the most sets",
+        "detail": "{{count}} a week"
+      },
+      "push": {
+        "title": "More pushing than pulling"
+      },
+      "pull": {
+        "title": "More pulling than pushing"
+      },
+      "pushAndPull": "pushing {{push}}, pulling {{pull}}"
     }
   }
 }

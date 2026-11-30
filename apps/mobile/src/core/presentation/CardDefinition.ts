@@ -16,6 +16,11 @@ export const CARD_TYPES = [
   'regularity',
   'recentRecords',
   'bodyWeight',
+  'nextWorkout',
+  'planBalance',
+  'muscleMap',
+  'weekTime',
+  'balance',
 ] as const;
 
 export type CardType = (typeof CARD_TYPES)[number];

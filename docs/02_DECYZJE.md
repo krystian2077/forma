@@ -252,6 +252,11 @@ Robocze:
 - **R-86. Regularność = tygodnie z rzędu z co najmniej jednym treningiem**; bieżący tydzień tylko dodaje [robocza]. Planu sprzed tygodni apka nie zna, więc „plan trzymany” byłby zgadywaniem.
 - **R-87. „Ten tydzień” i „Plan” też mają wersję Małą** (liczba z paskiem, następny trening) [robocza], bo makieta pokazuje przy nich przełącznik.
 - **R-88. Galeria nie ma chipa „Polecane”**: powód polecenia stoi przy karcie [robocza]. Karty nieskończonych modułów (Suplementy, Aktywność) nie są pokazywane.
+- **R-89. Seria liczy się partii raz**: 1, gdy któryś jej mięsień główny należy do partii, 0,5 przy pomocniczym [robocza]. Sumowanie po mięśniach (docs/09 §7 dosłownie) podwajałoby np. plecy przy ćwiczeniu na najszerszy i środek pleców. Dolny odcinek sam daje 0,5.
+- **R-90. Przeciągnięcie treningu na zajęty dzień zamienia treningi miejscami** [robocza]; dzień wolny zostaje wolny, a plan nie gubi treningu. Ten sam trening nie stanie dwa razy jednego dnia.
+- **R-91. Blok tygodnia ma najwyżej 240 pt** [robocza]: przy przerwach po 6 minut trening trwa ponad 100 minut i 4 pt na minutę nie mieściły się na ekranie.
+- **R-92. Bilans liczy plan albo ostatnie 7 dni treningów** (przełącznik) [robocza]; „zastój” i „najszybszy progres” z makiety należą do Inteligentnego planu (Sesja 10).
+- **R-93. Skończony moduł etapu 2 dostaje etap `mvp` w manifeście** [robocza], dzięki czemu wydaje się po jednym, a niedokończone zostają niewidoczne.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 

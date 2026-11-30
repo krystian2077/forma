@@ -17,7 +17,7 @@ const card = (type: string, size: CardSize): PlacedCard => ({ type, size, config
 export const DEFAULT_LAYOUTS: Readonly<Record<CardScreen, readonly PlacedCard[]>> = {
   home: [card('thisWeek', 'large'), card('plan', 'large')],
   history: [card('pinned', 'large')],
-  plan: [],
+  plan: [card('nextWorkout', 'large'), card('planBalance', 'large')],
 };
 
 /** Each type at most once; a list from elsewhere may hold anything. */

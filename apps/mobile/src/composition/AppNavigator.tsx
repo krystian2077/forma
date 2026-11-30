@@ -33,6 +33,7 @@ const SHORT_SHEETS = [
 const PUSHED = [
   'history/[id]',
   'history/records',
+  'history/balance',
   'exercise/[id]',
   'library',
   'programs',
@@ -75,6 +76,7 @@ export function AppNavigator({ stage }: AppNavigatorProps) {
           <Stack.Screen name="workout/session" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="workout/customize" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="cards/[screen]" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="plan/sections" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="cards/pinned" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="history/edit" options={{ presentation: 'fullScreenModal' }} />
           {PUSHED.map((name) => (

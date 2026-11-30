@@ -358,7 +358,8 @@
     "progress": "Postęp",
     "lastTimes": "Ostatnie razy",
     "recordsTitle": "Rekordy",
-    "mistake": "Częsty błąd: {{text}}"
+    "mistake": "Częsty błąd: {{text}}",
+    "balance": "Bilans"
   },
   "correction": {
     "title": "Popraw trening",
@@ -474,7 +475,16 @@
       "physique": "sylwetka",
       "fitness": "sprawność"
     },
-    "ownName": "Mój plan"
+    "ownName": "Mój plan",
+    "view": {
+      "list": "Lista",
+      "week": "Tydzień"
+    },
+    "free": "wolne",
+    "weekHint": "Przytrzymaj i przeciągnij trening na inny dzień. Wysokość bloku to czas treningu.",
+    "earlier": "Dzień wcześniej",
+    "later": "Dzień później",
+    "shortMinutes": "{{count}}′"
   },
   "library": {
     "add": "Dodaj",
@@ -927,7 +937,12 @@
       "volume": "Objętość tygodnia",
       "regularity": "Regularność",
       "recentRecords": "Ostatnie rekordy",
-      "bodyWeight": "Waga"
+      "bodyWeight": "Waga",
+      "nextWorkout": "Następny trening",
+      "planBalance": "Bilans planu",
+      "muscleMap": "Mapa mięśni",
+      "weekTime": "Czas tygodnia",
+      "balance": "Bilans tygodnia"
     },
     "detail": {
       "thisWeek": "pasek dni",
@@ -938,7 +953,12 @@
       "lastRecord": "co i kiedy",
       "pinned": "1–3 wykresy",
       "volume": "serie w tygodniu",
-      "regularity": "tygodnie z rzędu"
+      "regularity": "tygodnie z rzędu",
+      "nextWorkout": "najbliższy dzień z ostatnimi ciężarami",
+      "planBalance": "serie tygodniowo na partię",
+      "muscleMap": "sylwetka według planu",
+      "weekTime": "ile minut zajmuje plan",
+      "balance": "serie na partię"
     },
     "category": {
       "progress": "Postępy",
@@ -1002,7 +1022,15 @@
     "lastWeek": "zeszły: {{text}}",
     "lastWeeks": "ostatnie {{count}} tygodni",
     "inARow": "z rzędu",
-    "everyWeek": "trening w każdym tygodniu"
+    "everyWeek": "trening w każdym tygodniu",
+    "sections": "Sekcje pod planem",
+    "fullSections": "Masz komplet {{most}} sekcji. Żeby włączyć inną, wyłącz jedną z nich.",
+    "defaultView": "Widok domyślny",
+    "holdSection": "Przytrzymaj sekcję na ekranie Plan, żeby tu wrócić.",
+    "lastTime": "ostatnio",
+    "today": "dziś",
+    "tomorrow": "jutro",
+    "hours": "{{hours}} h {{minutes}} min"
   },
   "pin": {
     "times": {
@@ -1018,6 +1046,54 @@
     "measure": {
       "weight": "Ciężar",
       "volume": "Objętość"
+    }
+  },
+  "balance": {
+    "title": "Bilans tygodnia",
+    "lead": {
+      "plan": "Serie na partię mięśni według Twojego planu",
+      "done": "Serie na partię mięśni z ostatnich 7 dni treningów"
+    },
+    "source": "Skąd serie",
+    "byPlan": "Według planu",
+    "byDone": "Zrobione",
+    "weekly": "serie tygodniowo",
+    "none": "brak",
+    "line": "Kreska: 10 serii, dolna granica dla wzrostu mięśni.",
+    "below": "Poniżej: {{parts}}.",
+    "most": "Najmocniej: {{parts}}.",
+    "least": "Najmniej: {{parts}}.",
+    "legend": "Pełny kolor: 10 serii i więcej. Jaśniejszy: mniej.",
+    "empty": "Serie pojawią się po pierwszym treningu.",
+    "insights": "Spostrzeżenia",
+    "onDevice": "liczone na telefonie",
+    "topPart": "{{part}} {{count}}",
+    "level": {
+      "none": "nie ćwiczysz",
+      "little": "za mało dla wzrostu mięśni",
+      "enough": "w sam raz",
+      "much": "dużo"
+    },
+    "insight": {
+      "little": {
+        "title": "{{part}}: mało serii",
+        "detail": "tygodniowo {{count}}, a od 10 rosną mięśnie"
+      },
+      "none": {
+        "title": "{{part}}: ani jednej serii",
+        "detail": "w tygodniu: {{count}}"
+      },
+      "most": {
+        "title": "{{part}}: najwięcej serii",
+        "detail": "tygodniowo {{count}}"
+      },
+      "push": {
+        "title": "Więcej wyciskania niż przyciągania"
+      },
+      "pull": {
+        "title": "Więcej przyciągania niż wyciskania"
+      },
+      "pushAndPull": "wyciskanie {{push}}, przyciąganie {{pull}}"
     }
   }
 }

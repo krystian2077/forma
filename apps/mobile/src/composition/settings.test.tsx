@@ -58,7 +58,7 @@ const search = (text: string) =>
 
 describe('the settings', () => {
   it.each([
-    ['Moduły, 3 z 4 włączonych', '/settings/modules'],
+    ['Moduły, 4 z 5 włączonych', '/settings/modules'],
     ['Wygląd, Niebieski · ciemny', '/settings/appearance'],
     ['Wibracje i ruch, Pełne', '/settings/motion'],
     ['Domyślna przerwa, 6:00', '/settings/training'],
@@ -185,10 +185,10 @@ describe('modules', () => {
 
   it('ask before a preset changes anything', async () => {
     await show(setUp(), <ModulesScreen />);
-    expect(screen.getByRole('button', { name: 'Prosty, 3' })).toBeDisabled();
-    // Everything and the gym are the same four modules for now.
-    expect(screen.queryByRole('button', { name: 'Wszystko, 4' })).toBeNull();
-    await tap('Na siłownię, 4');
+    expect(screen.getByRole('button', { name: 'Prosty, 4' })).toBeDisabled();
+    // Everything and the gym are the same five modules for now.
+    expect(screen.queryByRole('button', { name: 'Wszystko, 5' })).toBeNull();
+    await tap('Na siłownię, 5');
     expect(router.push).toHaveBeenCalledWith({
       pathname: '/settings/preset',
       params: { preset: 'gym' },

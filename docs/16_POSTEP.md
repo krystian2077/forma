@@ -58,6 +58,14 @@ _(wpisuj tutaj, z datą)_
 
 ## Wpisy
 
+### 30.11.2026 — Sesja 9, część 2: sekcje Planu, widok Tydzień, moduł Bilans
+**Zrobione:** Plan → Lista | Tydzień (bloki z czasem, przeciąganie po przytrzymaniu, zamiana miejsc), sekcje (Następny trening, Bilans planu, Mapa mięśni, Czas tygodnia) z edycją i widokiem domyślnym; moduł Bilans tygodnia: ekran, spostrzeżenia, karta. „Nowy trening” jest teraz przyciskiem pod listą.
+
+**Sprawdzone:** ok. 75 nowych testów, 21 mutacji (5 przeżyło, 3 domknięte testami), podgląd.
+**Nie sprawdzone:** przeciąganie bloków na iPhonie. Wyłączony przełącznik przy komplecie sekcji (natywny).
+
+**Do zrozumienia:** widoki nie liczą nic same. `loadOf` i `moveInWeek` to czyste funkcje, więc reguły da się sprawdzić bez ekranu, a ekran tylko je rysuje.
+
 ### 30.11.2026 — Sesja 9, część 1: karty ekranu głównego i Historii
 **Zrobione:** wspólny mechanizm kart (tabela `screen_layouts`, synchronizacja, limit 4, Mała/Duża, kolejność, usuwanie, „Przywróć”), tryb edycji z drżeniem, galeria, 7 kart ekranu głównego, 5 kart Historii, przypięte ćwiczenia. Karty modułów dokłada manifest (`cards`). Poprawka: ekrany zakładek mają wysokość ekranu, a nie treści (w podglądzie koniec dłuższego ekranu chował się pod paskiem).
 **Przegląd Etapu 1** na 375×667 z tekstem ×1,6: poprawione paski formularzy, nagłówki, steppery, kafle ustawień, wiersze biblioteki.
