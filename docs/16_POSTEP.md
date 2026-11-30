@@ -14,7 +14,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 5 | Trening (rdzeń) | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
 | 6 | Podsumowanie i Historia | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpisy) |
 | 7 | Plan i biblioteka | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
-| 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 części 1–2: Ja, Ustawienia, Konto, pierwsze uruchomienie |
+| 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 kod gotowy; czeka: konto Apple Developer, TestFlight, scenariusze na iPhonie, polityka prywatności |
 | 9 | Personalizacja i typy serii | ⬜ |
 | 10 | Inteligencja | ⬜ |
 | 11 | Suplementy, przepisy, ciało, udostępnianie | ⬜ |
@@ -57,6 +57,16 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 30.11.2026 — Sesja 8, część 3: przypomnienia
+**Zrobione:** Ustawienia → Przypomnienia (treść, godzina, dni, przełącznik, usuwanie), lokalne powiadomienia, zgoda przy pierwszym, stan odmowy; instrukcja TestFlight w docs/00 §6.
+
+**Sprawdzone:** ok. 40 nowych testów, 23 mutacje (3 przeżyły, po testach żadna), podgląd. **Nowa zależność:** `expo-notifications` (ADR 0046), więc potrzebny będzie build z tą biblioteką; w Expo Go jest.
+**Nie sprawdzone:** czy powiadomienie naprawdę dzwoni na iPhonie; liczba znaków i dźwięk.
+
+**Scenariusz na iPhonie:** Ustawienia → Przypomnienia → „Kreatyna”, za 2 minuty, dzisiejszy dzień → zgoda → zablokuj telefon i poczekaj. Potem wyłącz zgodę w Ustawieniach iPhone'a i wróć do apki: ma być jedna spokojna linijka.
+
+**Do zrozumienia:** podmiany harmonogramu idą jedna po drugiej w kolejce. Dwie naraz zostawiłyby na telefonie obie listy powiadomień.
 
 ### 30.11.2026 — Sesja 8, część 2: pierwsze uruchomienie
 **Zrobione:** imię, kolor i trzy drogi na start; wklejanie planu z rozpoznawaniem dni, ćwiczeń, serii i ciężarów; „Zacznę od razu” (generator treningu na teraz: partia, miejsce, czas, zamiana ćwiczeń); pusty trening; dodawanie ćwiczenia w trakcie; „Zapisz w planie” po treningu spoza planu.

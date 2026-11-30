@@ -45,6 +45,7 @@ import {
   ProfileStore,
   type BodyWeight,
 } from '@/features/profile';
+import { createSqliteReminders, ReminderStore, type Notifier } from '@/features/reminders';
 import { LocalDatabase } from '@/platform/db/LocalDatabase';
 import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
 
@@ -66,6 +67,7 @@ export interface ScopeDependencies {
   readonly watch: (onOpportunity: () => void) => () => void;
   /** The copy of the content in the app; tests bring their own. */
   readonly bundle?: typeof appBundle;
+  readonly notifier: Notifier;
   readonly onCrash: (error: unknown) => void;
 }
 
@@ -89,6 +91,7 @@ export interface AccountScope {
   readonly bodyWeight: BodyWeight;
   readonly remover: AccountRemover;
   readonly arrival: Arrival;
+  readonly reminders: ReminderStore;
   readonly sync: Synchronizer;
   /** Begins talking to the server; called after the first frame. */
   start(): void;
@@ -166,6 +169,11 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     const first = history.store.repository.workouts().at(-1)?.startedAt;
     person.ensure(deps.session.current()?.displayName ?? '', first ?? now());
   });
+  const reminders = new ReminderStore({
+    repository: createSqliteReminders({ local, ids: deps.ids, now }),
+    notifier: deps.notifier,
+    onCrash: deps.onCrash,
+  });
   const arrival = new Arrival({
     isEmpty: () =>
       (plan.store.plan()?.days.length ?? 0) === 0 &&
@@ -189,6 +197,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     history.stop();
     settings.close();
     workout.close();
+    reminders.close();
     arrival.close();
     stopWatching?.();
   };
@@ -212,6 +221,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     bodyWeight: createSqliteBodyWeight({ local, ids: deps.ids, now }),
     remover: createApiAccountRemover(api),
     arrival,
+    reminders,
     sync,
     start() {
       if (stopWatching) return;
@@ -227,6 +237,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
       sync.request();
       updateContent();
       history.start();
+      reminders.start();
     },
     close() {
       release();

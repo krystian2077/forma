@@ -30,6 +30,7 @@ export * from './Stepper';
 export * from './Symbol';
 export * from './TabBar';
 export * from './Text';
+export * from './TimePicker';
 export * from './Toggle';
 export * from './Touchable';
 export * from './body/BodyMap';

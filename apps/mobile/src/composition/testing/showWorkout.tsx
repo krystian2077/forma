@@ -10,6 +10,7 @@ import {
 import { createExerciseNotes, LibraryProvider, type Exercise } from '@/features/library';
 import { HistoryProvider } from '@/features/history';
 import { PlanProvider } from '@/features/plan';
+import { createSqliteReminders, ReminderProvider, ReminderStore } from '@/features/reminders';
 import { AccountProvider } from '@/features/account';
 import {
   createSqliteBodyWeight,
@@ -182,6 +183,20 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     now: () => START,
   });
   const account = createFakeAccount();
+  const notifier = {
+    isAllowed: jest.fn(async () => true),
+    ask: jest.fn(async () => true),
+    replace: jest.fn(async () => undefined),
+  };
+  const reminders = new ReminderStore({
+    repository: createSqliteReminders({
+      local: world.local,
+      ids: { next: () => `reminder-${(added += 1)}` },
+      now: () => START,
+    }),
+    notifier,
+    onCrash: silent,
+  });
   const view = await render(
     <ContainerProvider container={container}>
       <SettingsProvider store={settings}>
@@ -192,16 +207,18 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
                 <WorkoutProvider services={{ workout: world.store, agenda }}>
                   <CorrectionProvider store={correction}>
                     <PlanProvider services={plan}>
-                      <PersonProvider person={{ person, bodyWeight }}>
-                        <AccountProvider enter={account.enter}>
-                          <AccountScopeProvider
-                            active={account.active as unknown as ActiveAccount}
-                            scope={account.scope as unknown as AccountScope}
-                          >
-                            <Appearance>{page}</Appearance>
-                          </AccountScopeProvider>
-                        </AccountProvider>
-                      </PersonProvider>
+                      <ReminderProvider account={{ reminders }}>
+                        <PersonProvider person={{ person, bodyWeight }}>
+                          <AccountProvider enter={account.enter}>
+                            <AccountScopeProvider
+                              active={account.active as unknown as ActiveAccount}
+                              scope={account.scope as unknown as AccountScope}
+                            >
+                              <Appearance>{page}</Appearance>
+                            </AccountScopeProvider>
+                          </AccountProvider>
+                        </PersonProvider>
+                      </ReminderProvider>
                     </PlanProvider>
                   </CorrectionProvider>
                 </WorkoutProvider>
@@ -226,6 +243,8 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     bodyWeight,
     account,
     modules,
+    reminders,
+    notifier,
   };
 }
 

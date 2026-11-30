@@ -69,6 +69,11 @@ function setUp() {
       if (token === refused) return Promise.resolve(new Response('{}', { status: 401 }));
       return Promise.resolve(Response.json({ changes: [], cursor: null, has_more: false }));
     },
+    notifier: {
+      isAllowed: () => Promise.resolve(false),
+      ask: () => Promise.resolve(false),
+      replace: () => Promise.resolve(),
+    },
     timers: {
       after: (delay) => {
         delays.push(delay);

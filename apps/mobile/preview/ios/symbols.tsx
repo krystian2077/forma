@@ -38,6 +38,7 @@ const PATHS: Record<string, string> = {
   'arrow.counterclockwise': 'M5 12 A7 7 0 1 0 8 6 M5 4 V9 H10',
   pencil: 'M4 20 L5 15 L16 4 L20 8 L9 19 Z',
   'doc.on.clipboard': 'M7 5 H17 V20 H7 Z M10 3 H14 V6 H10 Z',
+  'bell.fill': 'M6 17 V11 A6 6 0 0 1 18 11 V17 Z M10 20 H14',
   minus: 'M5 12 H19',
   plus: 'M5 12 H19 M12 5 V19',
   xmark: 'M6 6 L18 18 M18 6 L6 18',
