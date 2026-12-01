@@ -9,7 +9,8 @@
     "content:pack": "node scripts/pack-content.mjs",
     "db:generate": "drizzle-kit generate && node scripts/pack-migrations.mjs",
     "test": "jest",
-    "test:e2e": "jest --config jest.e2e.config.cjs"
+    "test:e2e": "jest --config jest.e2e.config.cjs",
+    "simulate": "jest --config jest.sim.config.cjs"
   },
   "dependencies": {
     "@expo/ui": "~58.0.30",
