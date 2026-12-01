@@ -780,7 +780,13 @@
       "epley": "Epley",
       "brzycki": "Brzycki"
     },
-    "hints": "Hints"
+    "hints": "Hints",
+    "figure": {
+      "title": "The figure of the muscle map",
+      "neutral": "Neutral",
+      "feminine": "Feminine",
+      "masculine": "Masculine"
+    }
   },
   "me": {
     "open": "Me: profile and settings",
@@ -887,7 +893,9 @@
     "move": {
       "question": "I have a new iPhone. What about my data?",
       "answer": "Sign in with the same Apple account. Workouts, plan and settings download on their own."
-    }
+    },
+    "anatomy": "The muscle map",
+    "anatomyDetail": "Computed from BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International; changed (projection, smoothing, proportions). Latissimus dorsi and rectus abdominis were added, for the model has none."
   },
   "accent": {
     "blue": "Blue",

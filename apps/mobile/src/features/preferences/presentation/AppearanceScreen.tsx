@@ -4,7 +4,10 @@ import { useSetting } from '@/features/settings';
 import { View } from 'react-native';
 
 import {
+  BodyFigure,
   Card,
+  FigureContext,
+  FIGURES,
   LineChart,
   makeStyles,
   PrimaryButton,
@@ -16,6 +19,7 @@ import {
   useThemeControls,
 } from '@/ui';
 
+const NONE: readonly string[] = [];
 const SWATCH = 40;
 const RING = 2;
 const TREND = [30, 30, 32.5, 32.5, 35, 35, 40];
@@ -75,6 +79,45 @@ export function Accents() {
   );
 }
 
+const FIGURE_WIDTH = 62;
+const SHOWN = ['quads', 'chest', 'abs', 'shoulders_front', 'biceps'];
+
+/** Chosen by what one sees, and never asked about: the middle one is there from the start. */
+function Figures() {
+  const { t } = useTranslation();
+  const styles = useStyles();
+  const [figure, setFigure] = useSetting('appearance.figure');
+  return (
+    <>
+      <SectionHeader title={t('settings.figure.title')} />
+      <Card style={styles.figures}>
+        {FIGURES.map((one) => (
+          <Touchable
+            key={one}
+            accessibilityRole="radio"
+            accessibilityLabel={t(`settings.figure.${one}`)}
+            accessibilityState={{ checked: one === figure }}
+            feedback="selection"
+            onPress={() => setFigure(one)}
+            style={[styles.figure, one === figure && styles.chosen]}
+          >
+            <FigureContext value={one}>
+              <BodyFigure side="front" width={FIGURE_WIDTH} main={SHOWN} helping={NONE} />
+            </FigureContext>
+            <Text
+              variant="caption"
+              color={one === figure ? 'text' : 'textSecondary'}
+              maxFontSizeMultiplier={1.3}
+            >
+              {t(`settings.figure.${one}`)}
+            </Text>
+          </Touchable>
+        ))}
+      </Card>
+    </>
+  );
+}
+
 /** D6. The icon of the app follows the color with the native modules of Session 12. */
 export function AppearanceScreen() {
   const { t } = useTranslation();
@@ -113,12 +156,24 @@ export function AppearanceScreen() {
             />
           </>
         )}
+        <Figures />
       </View>
     </ScreenPush>
   );
 }
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles(({ colors }) => ({
+  figures: { flexDirection: 'row', justifyContent: 'space-around', padding: spacing.x10 },
+  figure: {
+    alignItems: 'center',
+    gap: spacing.x8,
+    padding: spacing.x10,
+    borderRadius: radius.cardSmall,
+    borderCurve: 'continuous',
+    borderWidth: RING,
+    borderColor: 'transparent',
+  },
+  chosen: { borderColor: colors.accent },
   content: { marginTop: spacing.x14, gap: spacing.x14 },
   preview: { padding: spacing.x18, gap: spacing.x10 },
   accents: {

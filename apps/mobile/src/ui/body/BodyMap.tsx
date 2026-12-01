@@ -4,7 +4,9 @@ import Svg, { Path } from 'react-native-svg';
 
 import { useTheme } from '../theme/ThemeProvider';
 import { BODY_RATIO, bodyPaths, WHOLE_BODY, type BodySide, type Highlights } from './bodyGeometry';
-import { HEAD } from './bodyShapes';
+import { useFigure } from './FigureContext';
+
+const HELPING = 0.5;
 
 interface BodyFigureProps extends Highlights {
   readonly side: BodySide;
@@ -16,13 +18,17 @@ interface BodyFigureProps extends Highlights {
 export function BodyFigure(props: BodyFigureProps) {
   const { side, width, main, helping, height = width * BODY_RATIO, viewBox = WHOLE_BODY } = props;
   const { colors } = useTheme();
-  const paths = useMemo(() => bodyPaths(side, { main, helping }), [side, main, helping]);
+  const figure = useFigure();
+  const paths = useMemo(
+    () => bodyPaths(side, { main, helping }, figure),
+    [side, main, helping, figure],
+  );
   return (
     <Svg width={width} height={height} viewBox={viewBox}>
-      <Path d={HEAD} fill={colors.fill1} />
       <Path d={paths.outline} fill={colors.fill1} />
       <Path d={paths.rest} fill={colors.fill3} />
-      <Path d={paths.helping} fill={colors.accentSoft} />
+      {/* Half of the accent lies between rest and main in every theme; a paler one sank below rest. */}
+      <Path d={paths.helping} fill={colors.accent} fillOpacity={HELPING} />
       <Path d={paths.main} fill={colors.accent} />
     </Svg>
   );

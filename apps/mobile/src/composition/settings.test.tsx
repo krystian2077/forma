@@ -149,7 +149,15 @@ describe('the look', () => {
     await choose('Motyw', 'system');
     await choose('Tło', 'graphite');
     expect(setting('appearance.background')).toBe('graphite');
-    expect(screen.getAllByRole('radio')).toHaveLength(8);
+    expect(screen.getAllByRole('radio')).toHaveLength(8 + 3);
+  });
+
+  it('draws the muscle map on the chosen figure', async () => {
+    const { setting } = await show(setUp(), <AppearanceScreen />);
+    expect(screen.getByRole('radio', { name: 'Neutralna' })).toBeChecked();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Kobieca' }));
+    expect(setting('appearance.figure')).toBe('feminine');
+    expect(screen.getByRole('radio', { name: 'Kobieca' })).toBeChecked();
   });
 });
 

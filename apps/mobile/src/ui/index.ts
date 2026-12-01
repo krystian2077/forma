@@ -34,6 +34,8 @@ export * from './TimePicker';
 export * from './Toggle';
 export * from './Touchable';
 export * from './body/BodyMap';
+export { FigureContext } from './body/FigureContext';
+export { FIGURES, type Figure } from './body/bodyShapes';
 export * from './body/ExerciseThumb';
 export * from './charts/BarChart';
 export * from './charts/LineChart';

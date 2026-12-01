@@ -780,7 +780,13 @@
       "epley": "Epley",
       "brzycki": "Brzycki"
     },
-    "hints": "Podpowiedzi"
+    "hints": "Podpowiedzi",
+    "figure": {
+      "title": "Sylwetka na mapie mięśni",
+      "neutral": "Neutralna",
+      "feminine": "Kobieca",
+      "masculine": "Męska"
+    }
   },
   "me": {
     "open": "Ja: profil i ustawienia",
@@ -887,7 +893,9 @@
     "move": {
       "question": "Mam nowego iPhone’a. Co z danymi?",
       "answer": "Zaloguj się tym samym kontem Apple. Treningi, plan i ustawienia pobiorą się same."
-    }
+    },
+    "anatomy": "Mapa mięśni",
+    "anatomyDetail": "Policzona z modelu BodyParts3D, © The Database Center for Life Science, licencja CC Attribution 4.0 International; zmieniona (rzut, wygładzenie, proporcje). Najszerszy grzbietu i prosty brzucha dodane, bo model ich nie ma."
   },
   "accent": {
     "blue": "Niebieski",

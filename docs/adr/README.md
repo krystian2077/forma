@@ -50,3 +50,4 @@ Format: [MADR](https://adr.github.io/madr/). Product decisions stay in [docs/02]
 | 0044 | [Browser preview](0044-browser-preview.md) | accepted |
 | 0045 | [CSV through the share sheet](0045-csv-through-the-share-sheet.md) | accepted |
 | 0046 | [Local notifications](0046-local-notifications.md) | accepted |
+| 0047 | [Muscle map from BodyParts3D](0047-muscle-map-from-bodyparts3d.md) | accepted |

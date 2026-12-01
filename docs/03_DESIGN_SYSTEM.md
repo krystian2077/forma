@@ -251,6 +251,8 @@ Trening `dumbbell.fill`, Plan `list.bullet.rectangle`, Historia `chart.xyaxis.li
 
 ## 9. Mapa mięśni (element premium)
 
+> **Zmienione (R-138, ADR 0047):** kształty są policzone z modelu anatomicznego, nie rysowane. Obrys `fill1`, niećwiczone `fill3`, pomocnicze akcent z kryciem 0,5, główne akcent. Reszta tej sekcji opisuje pierwszą wersję.
+
 Własna ilustracja SVG (przód i tył), proporcje jak w makiecie (szerokość 40/64/70/78/92). Czyste, geometryczne kształty mięśni, bez realistycznych detali. Kolory jak w `BodyMap`. Używana w: miniaturach ćwiczeń, karcie ćwiczenia (duża), Bilansie, mapie mięśni planu, kafelkach „Co dziś trenujesz?”, galerii kart. Przygotować w Sesji 4 (docs/13).
 
 ## 10. Dostępność (obowiązkowe)

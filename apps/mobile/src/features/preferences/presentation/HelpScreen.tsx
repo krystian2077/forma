@@ -46,6 +46,7 @@ export function HelpScreen() {
       <SettingsGroup title={t('help.about')}>
         <ListRow title={t('help.version')} value={APP_VERSION} />
         <ListRow title={t('help.library')} subtitle={t('help.libraryDetail')} />
+        <ListRow title={t('help.anatomy')} subtitle={t('help.anatomyDetail')} />
       </SettingsGroup>
       <Text variant="footnote" color="textTertiary" align="center" style={styles.footer}>
         {t('help.free')}

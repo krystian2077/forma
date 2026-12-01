@@ -71,6 +71,7 @@ export const SETTINGS = {
   'appearance.accent': choice(ACCENTS, 'blue'),
   'appearance.mode': choice(['dark', 'light', 'system'], 'dark'),
   'appearance.background': choice(['black', 'graphite'], 'black'),
+  'appearance.figure': choice(['neutral', 'feminine', 'masculine'], 'neutral'),
   'appearance.iconFollowsAccent': flag(true),
   'haptics.setSaved': flag(true),
   'haptics.record': flag(true),

@@ -311,6 +311,7 @@ Robocze:
 - **R-135. Dzień kalendarza z dwoma treningami pyta, który otworzyć.**
 - **R-136. Przepisy czytają „pół”, „1 1/2”, „2-3” (większą liczbę), „2 x 150 g” i „łyżka masła”;** łyżki dzielą się do ósmych, a zaokrąglenie w górę nie przekracza 25%. Wyjątek: poniżej najmniejszej miary zostaje ta miara.
 - **R-137. Suplementy nie podpowiadają dawek** (zmienia R-124).
+- **R-138. Mapa mięśni policzona z modelu 3D BodyParts3D** (ADR 0047), zamiast rysunku; sylwetkę (neutralna, kobieca, męska) wybiera się w Wyglądzie, apka o nią nie pyta. Mięśnie pomocnicze mają połowę akcentu zamiast `accentSoft`, bo tamten był ciemniejszy niż mięsień niećwiczony.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
