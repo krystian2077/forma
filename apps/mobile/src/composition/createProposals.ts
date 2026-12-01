@@ -76,13 +76,10 @@ export function createProposals(deps: Dependencies): ProposalStore {
     return isReadyForMore(last, target) ? { sets, reps: reps[1] } : null;
   }
 
-  const inPlan = (exerciseId: string) => plan.has(exerciseId);
-
   function plannedOf(item: Item, dayName: string): Planned[] {
     const exercise = catalog.find(item.exerciseId);
     if (!exercise) return [];
     const [main] = exercise.primaryMuscles;
-    const other = catalog.substitutesOf(item.exerciseId).find(({ id }) => !inPlan(id));
     return [
       {
         itemId: item.id,
@@ -94,7 +91,6 @@ export function createProposals(deps: Dependencies): ProposalStore {
         isDumbbell: exercise.equipment === 'dumbbell',
         sessions: sessionsOf(item.exerciseId),
         ready: readyOf(item),
-        substitute: other ? { id: other.id, name: other.shortName } : null,
       },
     ];
   }

@@ -77,9 +77,12 @@ export function performances(sets: readonly LiftedSet[]): readonly Performance[]
   );
   const places = new Map<string, LiftedSet[]>();
   for (const set of working) {
-    const sides = places.get(set.place);
+    let place = set.place;
+    // Saved by two devices in the same place: two sets, not one.
+    while (places.get(place)?.some(({ side }) => side === set.side)) place += '+';
+    const sides = places.get(place);
     if (sides) sides.push(set);
-    else places.set(set.place, [set]);
+    else places.set(place, [set]);
   }
   return [...places.values()].map((sides) => {
     const sideOf = (side: LiftedSet['side']) => {

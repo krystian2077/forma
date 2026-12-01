@@ -98,14 +98,15 @@ describe('the rest', () => {
     expect(timer.view()).toBeNull();
   });
 
-  it('can be folded and opened, and opens again with the next set', () => {
+  it('begins folded, also after one that was opened', () => {
     const { timer } = setUp();
     timer.start(60);
-    expect(timer.view()?.isOpen).toBe(true);
+    expect(timer.view()?.isOpen).toBe(false);
+    timer.setOpen(true);
     timer.setOpen(false);
     expect(timer.view()?.isOpen).toBe(false);
     timer.start(60);
-    expect(timer.view()?.isOpen).toBe(true);
+    expect(timer.view()?.isOpen).toBe(false);
   });
 
   it('does nothing without a rest', () => {

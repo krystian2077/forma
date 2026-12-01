@@ -175,11 +175,14 @@ export class WorkoutStore {
 
   readonly unskip = (): void => this.setSkipped(false);
 
-  /** Only before the first set: a saved set belongs to the exercise it was done in. */
+  /** A saved set belongs to the exercise it was done in: then the other one is done after it. */
   swap(exerciseId: string): boolean {
     const state = this.state();
-    if (!state || state.exercise.saved.length > 0) return false;
-    if (!this.deps.repository.knows(exerciseId)) return false;
+    if (!state || !this.deps.repository.knows(exerciseId)) return false;
+    if (state.exercise.saved.length > 0) {
+      this.setSkipped(true);
+      return this.append(exerciseId);
+    }
     this.commit({ ...state, progress: NO_PROGRESS }, () =>
       this.deps.repository.swap(state.exercise.id, exerciseId),
     );

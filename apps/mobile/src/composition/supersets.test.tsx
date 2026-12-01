@@ -77,7 +77,7 @@ describe('a workout with a superset', () => {
   it('rests after the round and not inside of it', async () => {
     const world = started(PAIR);
     await show(world, <WorkoutScreen />, { ...ON, 'modules.restTimer': true });
-    const resting = () => screen.queryByText(/przerwa/i, { includeHiddenElements: true }) !== null;
+    const resting = () => screen.queryByRole('button', { name: /^Przerwa/ }) !== null;
     await saveSet('60', '12');
     expect(resting()).toBe(false);
     await wait(400);

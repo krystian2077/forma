@@ -21,8 +21,6 @@ export interface Planned {
   readonly sessions: readonly Session[];
   /** "3 × 12 in every set" the last time; null when it was not. */
   readonly ready: { readonly sets: number; readonly reps: number } | null;
-  /** What could be done instead, and is not in the plan. */
-  readonly substitute: { readonly id: string; readonly name: string } | null;
 }
 
 export interface Facts {
@@ -57,6 +55,7 @@ export type Proposal =
       readonly reps: number;
     })
   | (Base & {
+      /** A plateau is no longer proposed: it could not tell progress from standing still. Answers given before stay. */
       readonly kind: 'plateau' | 'swap';
       readonly to: { readonly id: string; readonly name: string };
     })
@@ -79,9 +78,14 @@ export function nextGrams(grams: number, isDumbbell: boolean): number {
   return grams + (grams < LIGHT_G ? LIGHT_DUMBBELL_STEP_G : DUMBBELL_STEP_G);
 }
 
+/** A bigger step than that has to be earned with repetitions first (docs/22 §3). */
+const LARGEST_STEP = 1.1;
+
 function progression({ ready, sessions, ...item }: Planned): Proposal[] {
   const last = sessions.at(-1);
   if (!ready || !last || last.grams === 0) return [];
+  const grams = nextGrams(last.grams, item.isDumbbell);
+  if (grams > last.grams * LARGEST_STEP) return [];
   const { itemId, exerciseId, name } = item;
   return [
     {
@@ -90,45 +94,10 @@ function progression({ ready, sessions, ...item }: Planned): Proposal[] {
       itemId,
       exerciseId,
       name,
-      grams: nextGrams(last.grams, item.isDumbbell),
+      grams,
       ...ready,
     },
   ];
-}
-
-const STILL_DAYS = 21;
-const FEWEST_SESSIONS = 3;
-
-const isBetter = (one: Session, than: Session): boolean =>
-  one.max > than.max || (one.grams === than.grams && one.totalReps > than.totalReps);
-
-/**
- * Where the standing still began: the last time something got better. It stays the same from week
- * to week, so an answer given once counts until there is something new.
- */
-function startOf(sessions: readonly Session[], from: Session): Session {
-  let start = from;
-  for (const earlier of [...sessions].slice(0, sessions.indexOf(from)).reverse()) {
-    if (isBetter(start, earlier)) break;
-    start = earlier;
-  }
-  return start;
-}
-
-/** Null while the exercise goes on; otherwise the workout it has not got past. */
-export function stuckAt(sessions: readonly Session[]): Session | null {
-  const recent = sessions.filter(({ daysAgo }) => daysAgo < STILL_DAYS);
-  const before = sessions.filter(({ daysAgo }) => daysAgo >= STILL_DAYS).at(-1);
-  if (!before || recent.length < FEWEST_SESSIONS) return null;
-  return recent.some((one) => isBetter(one, before)) ? null : startOf(sessions, before);
-}
-
-function plateau({ sessions, ready, substitute, ...item }: Planned): Proposal[] {
-  const stuck = ready || !substitute ? null : stuckAt(sessions);
-  if (!stuck || !substitute) return [];
-  const { itemId, exerciseId, name } = item;
-  const key = `plateau:${exerciseId}:${stuck.date}`;
-  return [{ kind: 'plateau', key, itemId, exerciseId, name, to: substitute }];
 }
 
 const TIMES = 3;
@@ -179,7 +148,6 @@ export function proposalsFrom(facts: Facts): readonly Proposal[] {
   return [
     ...items.flatMap(progression),
     ...facts.swaps.flatMap((one) => swap(one, facts.items)),
-    ...items.flatMap(plateau),
     ...review(facts),
   ];
 }

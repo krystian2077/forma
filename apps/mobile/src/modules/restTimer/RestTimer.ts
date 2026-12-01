@@ -1,7 +1,7 @@
 export interface RestView {
   readonly total: number;
   readonly endsAt: number;
-  /** Covers the screen; folded it leaves the keypad free. */
+  /** Covers the screen. It begins folded: nothing may cover the keypad unasked. */
   readonly isOpen: boolean;
 }
 
@@ -37,7 +37,7 @@ export class RestTimer {
 
   start(seconds: number): void {
     if (seconds <= 0) return;
-    this.run({ total: seconds, endsAt: this.deps.now() + seconds * SECOND, isOpen: true });
+    this.run({ total: seconds, endsAt: this.deps.now() + seconds * SECOND, isOpen: false });
   }
 
   extend(seconds: number): void {

@@ -24,6 +24,8 @@ jest.mock('react-native/Libraries/Renderer/shims/ReactFabric', () => ({
   default: { findHostInstance_DEPRECATED: () => ({ __nativeTag: 1 }) },
 }));
 
+const openRest = () => fireEvent.press(screen.getByRole('button', { name: /^Przerwa/ }));
+
 describe('the screen of a set', () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
@@ -67,6 +69,9 @@ describe('the screen of a set', () => {
   it('rests after a set, longer on request, and can be folded', async () => {
     await show(started(), <WorkoutScreen />, { ...resting, 'training.restDefault': 90 });
     await saveSet('45', '12');
+    // It begins as a pill: nothing covers the keypad unasked.
+    expect(screen.queryByText(/^z \d/, hidden)).toBeNull();
+    await openRest();
     expect(screen.getByText('z 1:30', hidden)).toBeTruthy();
     await tap('+30 s');
     expect(screen.getByText('z 2:00', hidden)).toBeTruthy();
@@ -81,6 +86,7 @@ describe('the screen of a set', () => {
     await saveSet('45', '12');
     await first.unmount();
     await show(world, <WorkoutScreen />, resting);
+    await openRest();
     expect(screen.getByText('z 6:00', hidden)).toBeTruthy();
     await act(async () => void world.store.finish());
     expect(screen.queryByText('z 6:00', hidden)).toBeNull();
@@ -89,6 +95,7 @@ describe('the screen of a set', () => {
   it('rests as long as the plan says', async () => {
     await show(started([{ key: 'pulldown', rest: 120 }]), <WorkoutScreen />, resting);
     await saveSet('45', '12');
+    await openRest();
     expect(screen.getByText('z 2:00', hidden)).toBeTruthy();
   });
 
