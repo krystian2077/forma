@@ -91,6 +91,7 @@ export function createApp(): App {
       notifier: {
         isAllowed: () => Promise.resolve(true),
         ask: () => Promise.resolve(true),
+        clear: async () => console.info('reminders', 0),
         replace: async (triggers) => console.info('reminders', triggers.length),
       },
       watch: () => () => undefined,

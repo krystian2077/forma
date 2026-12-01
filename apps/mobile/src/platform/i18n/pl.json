@@ -259,7 +259,8 @@
       "fold": "Zwiń przerwę",
       "then": "Dalej",
       "next": "{{name}} · seria {{number}}",
-      "vibration": "wibracja na koniec"
+      "vibration": "wibracja na koniec",
+      "over": "Koniec przerwy"
     },
     "unfinished": "Niedokończony trening",
     "finishAndSave": "Zakończ i zapisz",
@@ -610,7 +611,7 @@
     "version": "Forma {{version}}",
     "start": "Start",
     "sets": "Serie",
-    "restNote": "Gdy ćwiczenie w planie nie ma własnej przerwy. Działa z modułem Timer przerwy.",
+    "restNote": "Gdy ćwiczenie w planie nie ma własnej przerwy. „2–3 min”: 3:00 po ćwiczeniach wielostawowych, 2:00 po pozostałych. Działa z modułem Timer przerwy.",
     "preview": "Podgląd",
     "previewName": "Góra",
     "color": "Kolor aplikacji",
@@ -753,6 +754,10 @@
       "exerciseChart": {
         "title": "Wykres przy ćwiczeniu",
         "synonyms": "postęp, podpowiedź"
+      },
+      "restNotification": {
+        "title": "Powiadomienie o końcu przerwy",
+        "synonyms": "odpoczynek, dźwięk, alarm, timer"
       }
     },
     "hint": {
@@ -767,7 +772,8 @@
       "crashReports": "Bez imienia, ciężarów i wyników",
       "returnAfterBreak": "Lżejsze „Jak ostatnio” po 2 tygodniach",
       "missedDay": "Jedna linijka pod tygodniem",
-      "exerciseChart": "Mały wykres przy serii"
+      "exerciseChart": "Mały wykres przy serii",
+      "restNotification": "Gdy telefon jest zablokowany albo jesteś w innej aplikacji"
     },
     "choice": {
       "plates": "Ciężar gryfu",
@@ -786,7 +792,9 @@
       "neutral": "Neutralna",
       "feminine": "Kobieca",
       "masculine": "Męska"
-    }
+    },
+    "restByExercise": "2–3 min",
+    "restRefused": "Powiadomienia Formy są wyłączone w Ustawieniach iPhone’a"
   },
   "me": {
     "open": "Ja: profil i ustawienia",

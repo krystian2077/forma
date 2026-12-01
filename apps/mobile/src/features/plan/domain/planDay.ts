@@ -27,7 +27,7 @@ export interface PlanDay {
   readonly items: readonly PlanItem[];
 }
 
-export const DEFAULT_REST_S = 360;
+export const DEFAULT_REST_S = 120;
 
 const MOST_SETS = 20;
 const MOST_REPS = 100;

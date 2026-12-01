@@ -2,29 +2,66 @@ import * as notifications from 'expo-notifications';
 
 import { expoNotifier } from './expoNotifier';
 
-jest.mock('expo-notifications', () => ({
-  cancelAllScheduledNotificationsAsync: jest.fn(async () => undefined),
-  getPermissionsAsync: jest.fn(),
-  requestPermissionsAsync: jest.fn(),
-  SchedulableTriggerInputTypes: { WEEKLY: 'weekly' },
-  scheduleNotificationAsync: jest.fn(async () => undefined),
-}));
+jest.mock('expo-notifications', () => {
+  const scheduled = new Map<string, unknown>();
+  return {
+    scheduled,
+    cancelAllScheduledNotificationsAsync: jest.fn(async () => scheduled.clear()),
+    cancelScheduledNotificationAsync: jest.fn(async (id: string) => void scheduled.delete(id)),
+    getAllScheduledNotificationsAsync: jest.fn(async () =>
+      [...scheduled.keys()].map((identifier) => ({ identifier })),
+    ),
+    getPermissionsAsync: jest.fn(),
+    requestPermissionsAsync: jest.fn(),
+    SchedulableTriggerInputTypes: { WEEKLY: 'weekly', DATE: 'date' },
+    scheduleNotificationAsync: jest.fn(async (one: { identifier: string }) => {
+      scheduled.set(one.identifier, one);
+    }),
+  };
+});
 
-const schedule = jest.mocked(notifications.scheduleNotificationAsync);
+const { scheduled } = notifications as unknown as { scheduled: Map<string, unknown> };
+const creatine = { id: 'r', title: 'Kreatyna', weekday: 1, hour: 8, minute: 5 };
+const rest = { name: 'rest', title: 'Koniec przerwy', body: 'Wiosłowanie', at: new Date(5) };
+
+beforeEach(() => scheduled.clear());
 
 it.each([
   [1, 2],
   [6, 7],
   [7, 1],
 ])('day %i of our week is day %i of the phone', async (weekday, expected) => {
-  schedule.mockClear();
-  await expoNotifier.replace([{ id: 'r', title: 'Kreatyna', weekday, hour: 8, minute: 5 }]);
-  expect(notifications.cancelAllScheduledNotificationsAsync).toHaveBeenCalled();
-  expect(schedule).toHaveBeenCalledWith({
-    identifier: 'r',
-    content: { title: 'Kreatyna' },
-    trigger: { type: 'weekly', weekday: expected, hour: 8, minute: 5 },
-  });
+  await expoNotifier.replace([{ ...creatine, id: 'old' }]);
+  await expoNotifier.replace([{ ...creatine, weekday }]);
+  expect([...scheduled.values()]).toEqual([
+    {
+      identifier: 'r',
+      content: { title: 'Kreatyna' },
+      trigger: { type: 'weekly', weekday: expected, hour: 8, minute: 5 },
+    },
+  ]);
+});
+
+it('the end of a rest rings once and survives a new schedule', async () => {
+  await expoNotifier.replace([creatine]);
+  await expoNotifier.ringOnce(rest);
+  await expoNotifier.replace([]);
+  expect([...scheduled.values()]).toEqual([
+    {
+      identifier: 'once:rest',
+      content: { title: 'Koniec przerwy', body: 'Wiosłowanie', sound: 'default' },
+      trigger: { type: 'date', date: new Date(5) },
+    },
+  ]);
+  await expoNotifier.silence('rest');
+  expect(scheduled.size).toBe(0);
+});
+
+it('after signing out nothing is left, not even a rest', async () => {
+  await expoNotifier.replace([creatine]);
+  await expoNotifier.ringOnce(rest);
+  await expoNotifier.clear();
+  expect(scheduled.size).toBe(0);
 });
 
 it('passes on what the system says', async () => {

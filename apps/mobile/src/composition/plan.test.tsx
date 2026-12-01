@@ -198,7 +198,7 @@ describe('one exercise of a day', () => {
     await tap('Powtórzenia od: mniej');
     await tap('Powtórzenia do: więcej');
     await tap('Przerwa: mniej');
-    expect(item()).toMatchObject({ sets: 4, reps: [7, 12], restS: 330 });
+    expect(item()).toMatchObject({ sets: 4, reps: [7, 12], restS: 90 });
   });
 
   it('changes the kind of its sets and both sides', async () => {

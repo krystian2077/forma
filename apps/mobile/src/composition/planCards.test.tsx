@@ -92,7 +92,7 @@ describe('the sections of the plan', () => {
     });
     expect(screen.getByText('Mapa mięśni')).toBeTruthy();
     expect(screen.getByText('Najmocniej: nogi.')).toBeTruthy();
-    expect(screen.getByText('2 h 20 min')).toBeTruthy();
+    expect(screen.getByText('1 h 10 min')).toBeTruthy();
   });
 
   it('without a plan there are none', async () => {

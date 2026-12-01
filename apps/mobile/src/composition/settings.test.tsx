@@ -61,7 +61,7 @@ describe('the settings', () => {
     ['Moduły, 4 z 13 włączonych', '/settings/modules'],
     ['Wygląd, Niebieski · ciemny', '/settings/appearance'],
     ['Wibracje i ruch, Pełne', '/settings/motion'],
-    ['Domyślna przerwa, 6:00', '/settings/training'],
+    ['Domyślna przerwa, 2–3 min', '/settings/training'],
     ['Trening, start, serie, przerwa', '/settings/training'],
     ['Podsumowanie, co widzisz po treningu', '/workout/customize'],
     ['Konto i dane, kopia, eksport, prywatność', '/settings/account'],
@@ -113,12 +113,13 @@ describe('the settings', () => {
 describe('training', () => {
   it('changes the rest by half a minute, never below none', async () => {
     const { setting } = await show(setUp(), <TrainingSettingsScreen />);
-    await tap('Domyślna przerwa: mniej');
-    expect(setting('training.restDefault')).toBe(330);
-    for (let step = 0; step < 14; step += 1) await tap('Domyślna przerwa: mniej');
+    expect(screen.getByText('2–3 min')).toBeTruthy();
+    await tap('Domyślna przerwa: więcej');
     expect(setting('training.restDefault')).toBe(0);
     await tap('Domyślna przerwa: więcej');
     expect(screen.getByText('0:30')).toBeTruthy();
+    for (let step = 0; step < 4; step += 1) await tap('Domyślna przerwa: mniej');
+    expect(screen.getByText('2–3 min')).toBeTruthy();
   });
 });
 
@@ -235,6 +236,18 @@ describe('modules', () => {
     expect(screen.getByText('Domyślna przerwa')).toBeTruthy();
     await tap('Wyłącz moduł');
     expect(modules.isActive('restTimer')).toBe(false);
+  });
+
+  it('ask the system before the end of a rest may ring, and stay off when it refuses', async () => {
+    params({ id: 'restTimer' });
+    const { setting, notifier } = await show(setUp(), <ModuleScreen />);
+    await tap('Włącz moduł');
+    notifier.ask.mockResolvedValueOnce(false);
+    await toggle('Powiadomienie o końcu przerwy', true);
+    expect(setting('training.restNotification')).not.toBe(true);
+    expect(screen.getByText(/wyłączone w Ustawieniach/)).toBeTruthy();
+    await toggle('Powiadomienie o końcu przerwy', true);
+    expect(setting('training.restNotification')).toBe(true);
   });
 
   it.each([

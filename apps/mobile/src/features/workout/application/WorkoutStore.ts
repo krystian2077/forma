@@ -47,6 +47,8 @@ export class WorkoutStore {
     this.load();
   }
 
+  readonly now = (): number => this.deps.clock.now().getTime();
+
   readonly view = (): WorkoutView | null => this.cached;
 
   readonly subscribe = (listener: () => void): (() => void) => {

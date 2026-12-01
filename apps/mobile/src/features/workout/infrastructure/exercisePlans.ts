@@ -17,6 +17,7 @@ interface Description {
   readonly name: string;
   readonly equipment: string;
   readonly isUnilateral: boolean;
+  readonly isCompound: boolean;
 }
 
 /** The part of a content file used here; see `toExercise` of the library. */
@@ -26,10 +27,16 @@ interface ContentData {
   readonly equipment?: string;
   readonly equipment_detail_pl?: string | null;
   readonly unilateral?: boolean;
+  readonly mechanic?: string;
   readonly default_set_type?: SetType;
 }
 
-const UNKNOWN: Description = { name: UNKNOWN_EXERCISE, equipment: '', isUnilateral: false };
+const UNKNOWN: Description = {
+  name: UNKNOWN_EXERCISE,
+  equipment: '',
+  isUnilateral: false,
+  isCompound: false,
+};
 
 /** From the library, or an exercise of the person's own. */
 export function describeExercise(db: Database, id: string): Description {
@@ -40,10 +47,13 @@ export function describeExercise(db: Database, id: string): Description {
       name: data.short_pl ?? data.name_pl ?? UNKNOWN.name,
       equipment: data.equipment_detail_pl ?? data.equipment ?? '',
       isUnilateral: data.unilateral ?? false,
+      isCompound: data.mechanic === 'compound',
     };
   }
   const own = db.select().from(exercises).where(eq(exercises.id, id)).get();
-  return own ? { name: own.name, equipment: own.equipment, isUnilateral: own.unilateral } : UNKNOWN;
+  return own
+    ? { name: own.name, equipment: own.equipment, isUnilateral: own.unilateral, isCompound: false }
+    : UNKNOWN;
 }
 
 /** Null for an exercise nobody knows. */
@@ -87,7 +97,7 @@ const ofItem = (item: PlanItem | undefined) => ({
 
 export function exercisePlan(db: Database, source: PlanSource): ExercisePlan {
   const { exerciseId, setType, item } = source;
-  const { name, equipment, isUnilateral } = describeExercise(db, exerciseId);
+  const { name, equipment, isUnilateral, isCompound } = describeExercise(db, exerciseId);
   // After a swap the item still describes the exercise it was made for.
   const planned = item?.exercise_id === exerciseId ? item.unilateral : null;
   return {
@@ -95,6 +105,7 @@ export function exercisePlan(db: Database, source: PlanSource): ExercisePlan {
     exerciseId: createId(exerciseId),
     name,
     equipment,
+    isCompound,
     shape: shapeOf(setType, planned ?? isUnilateral),
     setType,
   };

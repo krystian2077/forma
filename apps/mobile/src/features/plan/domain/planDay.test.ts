@@ -87,8 +87,8 @@ describe('sets, repetitions and rest', () => {
   });
 
   it.each([
-    [null, 1, 390],
-    [null, -1, 330],
+    [null, 1, 150],
+    [null, -1, 90],
     [0, -1, 0],
     [900, 1, 900],
   ])('%s of rest and %i', (rest, by, expected) => {
@@ -122,7 +122,7 @@ describe('how long it takes', () => {
   it.each([
     [[], 5],
     [[{ sets: 3, restS: 120 }], 15],
-    [[{ sets: 3, restS: null }], 25],
+    [[{ sets: 3, restS: null }], 15],
     [Array.from({ length: 5 }, () => ({ sets: 3, restS: 120 })), 45],
   ])('%j is about %i minutes', (items, expected) => {
     expect(minutesOf(items)).toBe(expected);

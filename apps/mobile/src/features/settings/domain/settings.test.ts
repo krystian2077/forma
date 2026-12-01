@@ -19,14 +19,20 @@ describe('the registry of settings', () => {
   // docs/06 §2: the only things that are off until somebody turns them on.
   it('has exactly these switches off by default', () => {
     const off = keys.filter((key) => SETTINGS[key].default === false);
-    expect(off).toEqual(['training.lastResultAtSet', 'haptics.workoutEnd', 'sounds.enabled']);
+    expect(off).toEqual([
+      'training.restNotification',
+      'training.lastResultAtSet',
+      'haptics.workoutEnd',
+      'sounds.enabled',
+    ]);
   });
 
   it('keeps a valid choice', () => {
     expect(valueOf('appearance.accent', 'pink')).toBe('pink');
     expect(valueOf('training.restDefault', 0)).toBe(0);
     expect(valueOf('training.restDefault', 3600)).toBe(3600);
-    expect(valueOf('training.restDefault', 3601)).toBe(360);
+    expect(valueOf('training.restDefault', 3601)).toBe(-1);
+    expect(valueOf('training.restDefault', -2)).toBe(-1);
     expect(valueOf('haptics.workoutEnd', true)).toBe(true);
   });
 });

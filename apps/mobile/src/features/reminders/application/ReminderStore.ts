@@ -16,6 +16,8 @@ export interface Notifier {
   ask(): Promise<boolean>;
   /** Everything there was before is forgotten. */
   replace(triggers: readonly Trigger[]): Promise<void>;
+  /** Also what is in no schedule. */
+  clear(): Promise<void>;
 }
 
 interface ReminderDependencies {
@@ -67,8 +69,10 @@ export class ReminderStore {
   }
 
   /** For those who ring along: asks for a permission, and rings from then on. */
-  async request(): Promise<void> {
-    if (await this.deps.notifier.ask()) this.schedule();
+  async request(): Promise<boolean> {
+    const isAllowed = await this.deps.notifier.ask();
+    if (isAllowed) this.schedule();
+    return isAllowed;
   }
 
   /** Something that rings along changed. */
@@ -88,7 +92,7 @@ export class ReminderStore {
     this.isClosed = true;
     this.stop();
     this.listeners.clear();
-    this.queue([]);
+    this.last = this.last.then(() => this.deps.notifier.clear()).catch(this.deps.onCrash);
   }
 
   private schedule(): void {

@@ -15,7 +15,7 @@ describe('editing a day', () => {
         ],
       },
     ]);
-    expect(alive.days()[0]).toMatchObject({ position: 0, estimated_minutes: 45, weekdays: [] });
+    expect(alive.days()[0]).toMatchObject({ position: 0, estimated_minutes: 20, weekdays: [] });
   });
 
   it('days follow one another in the same plan', () => {

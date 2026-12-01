@@ -24,6 +24,8 @@ export interface ExercisePlan {
   readonly superset: string | null;
   /** Seconds between sets; null when the plan does not say. */
   readonly rest: number | null;
+  /** Moves more than one joint, so it needs a longer rest. */
+  readonly isCompound: boolean;
   /** Null for a kind of set this version does not know. */
   readonly shape: DraftShape | null;
   readonly setType: 'weight_reps' | 'reps_only' | 'bodyweight' | 'time' | 'cardio';

@@ -79,7 +79,7 @@ describe('the event of a saved set', () => {
     const stop = store.onSaved((event) => heard.push(event));
     save('45', '12');
     expect(heard).toEqual([
-      { isWarmup: false, isExerciseDone: true, rest: 90, isRoundOpen: false },
+      { isWarmup: false, isExerciseDone: true, rest: 90, isCompound: false, isRoundOpen: false },
     ]);
     stop();
     store.go(1);
@@ -94,7 +94,7 @@ describe('the event of a saved set', () => {
     store.addWarmup();
     save('20', '10');
     expect(heard).toEqual([
-      { isWarmup: true, isExerciseDone: false, rest: null, isRoundOpen: false },
+      { isWarmup: true, isExerciseDone: false, rest: null, isCompound: false, isRoundOpen: false },
     ]);
   });
 

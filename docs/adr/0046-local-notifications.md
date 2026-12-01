@@ -19,3 +19,8 @@ and no background task. At most 60 notifications, because iOS drops what exceeds
 ## Consequences
 One more native module, so a new development build is needed (Expo Go has it). Its config plugin
 adds the push entitlement; nothing in the app uses it.
+
+## Amendment (2026-12-02, R-141)
+Notifications that ring once (the end of a rest) have names with the prefix `once:` and are not part
+of the weekly schedule: replacing the schedule leaves them, signing out removes them. Two parts of
+the app may therefore schedule at the same time without knowing about each other.

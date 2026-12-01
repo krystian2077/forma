@@ -33,6 +33,8 @@ export interface Cabinet {
 /** What is taken and when. Read again only after something changed. */
 export class SupplementStore {
   private cached: Cabinet | null = null;
+  /** Ticked while the package was empty: nothing to put back. */
+  private readonly fromNothing = new Set<string>();
   private readonly listeners = new Set<() => void>();
 
   constructor(private readonly deps: Dependencies) {
@@ -71,9 +73,16 @@ export class SupplementStore {
     repository.atomically(() => {
       if (was) repository.untake(id, date);
       else repository.take(id, date);
-      if (left !== null) repository.change(id, { left: Math.max(0, left + (was ? 1 : -1)) });
+      if (left !== null) repository.change(id, { left: this.leftAfter(supplement, was) });
     });
     return !was;
+  }
+
+  private leftAfter({ id, left }: Supplement, was: boolean): number {
+    const now = left ?? 0;
+    if (was) return this.fromNothing.delete(id) ? now : now + 1;
+    if (now === 0) this.fromNothing.add(id);
+    return Math.max(0, now - 1);
   }
 
   save(id: string | null, form: SupplementForm): void {
