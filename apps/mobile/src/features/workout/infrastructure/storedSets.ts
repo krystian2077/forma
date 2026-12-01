@@ -29,14 +29,32 @@ function valuesOf(row: SetRow): SideValues {
   return { grams: weight_g, reps };
 }
 
-/** Two records, left and right, are one set of an exercise done one side at a time. */
+/** After everything there is; the other side of a set that had to move finds it there. */
+function freePosition(
+  rows: readonly SetRow[],
+  found: ReadonlyMap<string, Building>,
+  row: SetRow,
+): number {
+  const same = rows.filter(({ is_warmup }) => is_warmup === row.is_warmup);
+  let position = Math.max(...same.map((one) => one.position)) + 1;
+  while (found.get(`${row.is_warmup} ${position}`)?.ids[row.side]) position += 1;
+  return position;
+}
+
+/**
+ * Two records, left and right, are one set of an exercise done one side at a time. Two records of
+ * the same side in the same place come from two devices: both were done, so both are shown.
+ */
 export function toStoredSets(rows: readonly SetRow[]): StoredSet[] {
   const found = new Map<string, Building>();
   for (const row of rows) {
-    const key = `${row.is_warmup} ${row.position}`;
+    let { position } = row;
+    const keyOf = () => `${row.is_warmup} ${position}`;
+    if (found.get(keyOf())?.ids[row.side]) position = freePosition(rows, found, row);
+    const key = keyOf();
     const set = found.get(key) ?? {
       isWarmup: row.is_warmup,
-      position: row.position,
+      position,
       completedAt: new Date(row.completed_at),
       values: {},
       ids: {},

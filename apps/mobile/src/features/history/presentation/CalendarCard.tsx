@@ -1,5 +1,5 @@
 import { layout, radius, spacing } from '@forma/design';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
@@ -7,8 +7,17 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { useToday } from '@/composition/useToday';
 import type { LocalDate } from '@/core/domain/LocalDate';
-import { formatDayMonth, formatMonth } from '@/platform/format/format';
-import { Card, makeStyles, Symbol, Text, Touchable, useHaptics, useMotion } from '@/ui';
+import { formatDayMonth, formatMonth, formatTime } from '@/platform/format/format';
+import {
+  Card,
+  makeStyles,
+  SecondaryButton,
+  Symbol,
+  Text,
+  Touchable,
+  useHaptics,
+  useMotion,
+} from '@/ui';
 
 import type { PastWorkout } from '../application/ports';
 import { isSameMonth, monthOf, shiftMonth, weeksOf, type Month } from '../domain/calendar';
@@ -23,10 +32,11 @@ interface DayProps {
   readonly date: LocalDate;
   readonly workouts: readonly PastWorkout[];
   readonly isToday: boolean;
-  readonly onOpen: (workout: PastWorkout) => void;
+  /** One of them, or the choice between them. */
+  readonly onPress: () => void;
 }
 
-function Day({ date, workouts, isToday, onOpen }: DayProps) {
+function Day({ date, workouts, isToday, onPress }: DayProps) {
   const styles = useStyles();
   const [workout] = workouts;
   const circle = [styles.circle, isToday && styles.today, workout && styles.done];
@@ -45,10 +55,31 @@ function Day({ date, workouts, isToday, onOpen }: DayProps) {
     <Touchable
       accessibilityLabel={`${formatDayMonth(date)}, ${names}`}
       hitSlop={(layout.minTouchTarget - DAY) / 2}
-      onPress={() => onOpen(workout)}
+      onPress={onPress}
     >
       {number}
     </Touchable>
+  );
+}
+
+interface ChoicesProps {
+  readonly workouts: readonly PastWorkout[];
+  readonly onOpen: (workout: PastWorkout) => void;
+}
+
+/** Two workouts of one day: which of them? */
+function Choices({ workouts, onOpen }: ChoicesProps) {
+  const styles = useStyles();
+  return (
+    <Animated.View entering={FadeIn.duration(200)} style={styles.choices}>
+      {workouts.map((workout) => (
+        <SecondaryButton
+          key={workout.id}
+          label={[workout.name, formatTime(workout.startedAt)].join(' · ')}
+          onPress={() => onOpen(workout)}
+        />
+      ))}
+    </Animated.View>
   );
 }
 
@@ -67,6 +98,14 @@ export function CalendarCard({ month, workouts, onMonth, onOpen }: CalendarCardP
   const isFull = useMotion() === 'full';
   const isCurrent = isSameMonth(month, monthOf(today));
   const weeks = useMemo(() => weeksOf(month), [month]);
+  const [chosen, setChosen] = useState<LocalDate | null>(null);
+  const of = (date: LocalDate) => workouts.filter((one) => one.date.equals(date));
+  const choices = chosen && isSameMonth(month, monthOf(chosen)) ? of(chosen) : [];
+  const press = (date: LocalDate) => {
+    const [first, second] = of(date);
+    if (second) setChosen(date);
+    else if (first) onOpen(first);
+  };
 
   const swipe = useMemo(() => {
     const go = (by: number) => {
@@ -132,9 +171,9 @@ export function CalendarCard({ month, workouts, onMonth, onOpen }: CalendarCardP
                     {date ? (
                       <Day
                         date={date}
-                        workouts={workouts.filter((one) => one.date.equals(date))}
+                        workouts={of(date)}
                         isToday={date.equals(today)}
-                        onOpen={onOpen}
+                        onPress={() => press(date)}
                       />
                     ) : null}
                   </View>
@@ -142,6 +181,7 @@ export function CalendarCard({ month, workouts, onMonth, onOpen }: CalendarCardP
               </View>
             ))}
           </Animated.View>
+          {choices.length > 1 ? <Choices workouts={choices} onOpen={onOpen} /> : null}
         </Card>
       </View>
     </GestureDetector>
@@ -166,6 +206,7 @@ const useStyles = makeStyles(({ colors }) => ({
     justifyContent: 'center',
   },
   arrowOff: { opacity: 0.4 },
+  choices: { gap: spacing.x8, marginTop: spacing.x14 },
   weeks: { gap: spacing.x4, marginTop: spacing.x4 },
   week: { flexDirection: 'row' },
   cell: { flex: 1, alignItems: 'center', minHeight: 14, marginTop: 0 },

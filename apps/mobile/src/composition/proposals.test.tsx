@@ -7,6 +7,7 @@ import { ProposalsScreen } from '@/features/proposals';
 import { setUp, START } from '@/features/workout/testing/setUpWorkout';
 import { plans, proposals as table } from '@/platform/db/schema/plan';
 
+import { addDay, addExercise } from '@/features/workout/testing/createPlan';
 import { container, show as showPage, tap } from './testing/showWorkout';
 
 jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
@@ -60,25 +61,11 @@ function ready() {
   return world;
 }
 
-/** The same thing every week for five weeks. */
-function still() {
-  const world = newPlan();
-  for (let week = 0; week < 5; week += 1) {
-    train(world, ['45', '10'], ['45', '9']);
-    world.advance(7 * DAY - 60_000);
-  }
-  now = START + 29 * DAY;
-  return world;
-}
-
 async function show(...args: Parameters<typeof showPage>) {
   const shown = await showPage(...args);
   await act(async () => shown.history.start());
   return shown;
 }
-
-const item = (shown: Awaited<ReturnType<typeof show>>) =>
-  shown.plan.store.plan()?.days[0]?.items[0];
 
 describe('progression', () => {
   const title = 'Przysiad: czas na 47,5 kg';
@@ -142,36 +129,47 @@ describe('progression', () => {
   });
 });
 
-describe('a plateau', () => {
-  it('replaces the exercise, and brings it back', async () => {
-    const shown = await show(still(), <ProposalsScreen />, ON);
-    expect(screen.getByText('Przysiad stoi od 3 tygodni')).toBeTruthy();
-    await tap('Zamień');
-    expect(item(shown)).toMatchObject({ exerciseId: 'squat', sets: 2 });
-    expect(screen.getByText('Przysiad: zamienione w planie')).toBeTruthy();
-    await tap('Cofnij');
-    expect(item(shown)).toMatchObject({ exerciseId: 'pulldown', sets: 2, reps: [8, 12] });
+describe('a swap done again and again', () => {
+  /** The same exercise on two days; on the second one something else is done, three times. */
+  function swapping() {
+    const world = setUp(ITEMS);
+    addDay(world, 'other-day', ITEMS);
+    addExercise(world, { key: 'squat', shortName: 'Przysiad' });
+    for (let week = 0; week < 3; week += 1) {
+      world.store.start('other-day');
+      expect(world.store.swap('squat')).toBe(true);
+      world.save('45', '10');
+      world.save('45', '9');
+      world.advance(60_000);
+      world.store.finish();
+      world.advance(7 * DAY);
+    }
+    now = START + 21 * DAY;
+    return world;
+  }
+  const exercisesOf = ({ plan }: Awaited<ReturnType<typeof show>>) =>
+    plan.store.plan()?.days.map(({ id, items }) => [id, items[0]?.exerciseId]);
+
+  it('is made for good on the day where it was done, and taken back', async () => {
+    const shown = await show(swapping(), <ProposalsScreen />, ON);
+    const before = exercisesOf(shown);
+    const [proposal] = shown.proposals.open().filter(({ kind }) => kind === 'swap');
+    await act(async () => void (proposal && shown.proposals.accept(proposal)));
+    expect(exercisesOf(shown)).toEqual([
+      ['day', 'pulldown'],
+      ['other-day', 'squat'],
+    ]);
+    await act(async () => proposal && shown.proposals.undo(proposal.key));
+    expect(exercisesOf(shown)).toEqual(before);
   });
 
-  it('needs an exercise that is not in the plan yet', async () => {
-    const world = still();
-    const shown = await show(world, <ProposalsScreen />, ON);
-    expect(shown.proposals.open()).toHaveLength(1);
-    await act(async () => void shown.plan.store.add('day', 'squat', {}));
-    expect(shown.proposals.open()).toEqual([]);
-    expect(screen.getByText('Nic nie proponuję')).toBeTruthy();
-  });
-
-  it('left alone, it does not come back', async () => {
-    const world = still();
-    const shown = await show(world, <ProposalsScreen />, ON);
-    await tap('Zostaw');
-    now += 8 * DAY - 1;
-    world.advance(7 * DAY);
-    await act(async () => train(world, ['45', '10'], ['45', '9']));
-    await act(async () => shown.proposals.refresh());
-    expect(screen.queryByText(/stoi od 3 tygodni/)).toBeNull();
-    expect(item(shown)).toMatchObject({ exerciseId: 'pulldown' });
+  it('declined, it does not come back', async () => {
+    const shown = await show(swapping(), <ProposalsScreen />, ON);
+    const swaps = () => shown.proposals.open().filter(({ kind }) => kind === 'swap');
+    const [proposal] = swaps();
+    expect(proposal).toBeDefined();
+    await act(async () => proposal && shown.proposals.dismiss(proposal));
+    expect(swaps()).toEqual([]);
   });
 });
 
@@ -228,7 +226,7 @@ describe('where they are', () => {
   });
 
   it('nothing changes by itself', async () => {
-    const world = still();
+    const world = ready();
     const before = JSON.stringify(world.repository.plannedDays());
     const shown = await show(world, <ProposalsScreen />, ON);
     expect(shown.proposals.open()).toHaveLength(1);
@@ -251,11 +249,16 @@ describe('where they are', () => {
   });
 
   it('accepting what is no longer in the plan changes nothing', async () => {
-    const world = still();
+    const world = ready();
     const shown = await show(world, <ProposalsScreen />, ON);
     const [first] = shown.proposals.open();
+    const swap = first && {
+      ...first,
+      kind: 'swap' as const,
+      to: { id: 'squat', name: 'Przysiad' },
+    };
     await act(async () => world.local.remove('plan_items', 'day-0'));
-    expect(first && shown.proposals.accept(first)).toBe(false);
+    expect(swap && shown.proposals.accept(swap)).toBe(false);
     expect(world.db.select().from(table).all()).toEqual([]);
   });
 });

@@ -55,13 +55,12 @@ export function MenuSheet() {
         }
       : { label: t('workout.skip'), symbol: 'forward.end', onPress: close(() => store.skip()) },
   ];
-  if (exercise.saved.length === 0)
-    items.push({
-      label: t('workout.swap'),
-      symbol: 'arrow.triangle.swap',
-      leadsOn: true,
-      onPress: () => router.replace('/workout/swap'),
-    });
+  items.push({
+    label: t('workout.swap'),
+    symbol: 'arrow.triangle.swap',
+    leadsOn: true,
+    onPress: () => router.replace('/workout/swap'),
+  });
   items.push({
     label: t('workout.addExercise'),
     symbol: 'plus',

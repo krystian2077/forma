@@ -64,6 +64,12 @@ describe('Historia', () => {
     expect(screen.getByText('Listopad 2026')).toBeTruthy();
     expect(screen.getAllByLabelText(new RegExp(`^Góra, ${WORKOUT}, 0:`))).toHaveLength(2);
     await tap('30 listopada, Góra, Góra');
+    // Two workouts of one day: which of them?
+    expect(router.push).not.toHaveBeenCalled();
+    const choices = screen.getAllByRole('button', { name: /^Góra · \d/ });
+    expect(choices).toHaveLength(2);
+    const [, second] = choices;
+    if (second) await fireEvent.press(second);
     expect(router.push).toHaveBeenCalledWith({
       pathname: '/history/[id]',
       params: { id: expect.any(String) },

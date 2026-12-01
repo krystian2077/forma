@@ -1,4 +1,4 @@
-import { nextGrams, proposalsFrom, stuckAt, type Facts, type Planned, type Session } from './rules';
+import { nextGrams, proposalsFrom, type Facts, type Planned, type Session } from './rules';
 
 const session = (daysAgo: number, kg: number, totalReps = 30): Session => ({
   daysAgo,
@@ -17,7 +17,6 @@ const item = (changes: Partial<Planned> = {}): Planned => ({
   isDumbbell: false,
   sessions: [],
   ready: null,
-  substitute: { id: 'other', name: 'Inne' },
   ...changes,
 });
 const facts = (changes: Partial<Facts> = {}): Facts => ({
@@ -69,55 +68,28 @@ describe('progression', () => {
     expect(told({ items: [item(changes)] })).toEqual([]);
   });
 
+  it.each([
+    [25, false, true],
+    [22.5, false, false],
+    [10, false, false],
+    [8, true, false],
+    [10, true, false],
+    [20, true, true],
+  ])('a step from %s kg (dumbbell: %s) is proposed: %s', (kg, isDumbbell, isProposed) => {
+    const items = [item({ ready, isDumbbell, sessions: [session(2, kg)] })];
+    expect(told({ items })).toHaveLength(isProposed ? 1 : 0);
+  });
+
   it('an exercise on two days is proposed once', () => {
     const one = item({ ready, sessions: [session(2, 45)] });
     expect(told({ items: [one, { ...one, itemId: 'second' }] })).toEqual(['progression:row:day-2']);
   });
 });
 
-describe('a plateau', () => {
-  const still = [session(24, 45), session(17, 45), session(10, 45), session(3, 45)];
-
-  it('is three weeks and three workouts without anything better', () => {
-    expect(stuckAt(still)?.date).toBe('day-24');
-    expect(told({ items: [item({ sessions: still })] })).toEqual(['plateau:row:day-24']);
-  });
-
-  it.each([
-    ['more weight', [...still.slice(0, 3), session(3, 47.5)]],
-    ['more repetitions', [...still.slice(0, 3), session(3, 45, 31)]],
-    ['one better workout in the middle', [still[0], session(17, 47.5), still[2], still[3]]],
-    ['only two workouts', still.slice(0, 3)],
-    ['nothing before', still.slice(1)],
-  ])('is not when there was: %s', (_name, sessions) => {
-    expect(stuckAt(sessions.flatMap((one) => (one ? [one] : [])))).toBeNull();
-  });
-
-  it('is the same one every week, until something gets better', () => {
-    const rising = [session(52, 40), session(45, 42.5), session(38, 45)];
-    const all = [...rising, session(31, 45), ...still];
-    expect(stuckAt(all)?.date).toBe('day-38');
-    const later = all.map((one) => ({ ...one, daysAgo: one.daysAgo + 7 }));
-    expect(stuckAt([...later, { ...session(3, 45), date: 'new' }])?.date).toBe('day-38');
-  });
-
-  it('three weeks ago to the day is before', () => {
-    expect(stuckAt([session(21, 45), session(14, 45), session(7, 45), session(0, 45)])?.date).toBe(
-      'day-21',
-    );
-  });
-
-  it('more repetitions with less weight are not better', () => {
-    const lighter = still.map((one, index) =>
-      index === 0 ? one : { ...one, grams: 40_000, max: 52_000, totalReps: 45 },
-    );
-    expect(stuckAt(lighter)?.date).toBe('day-24');
-  });
-
-  it('needs something to do instead, and gives way to a progression', () => {
-    expect(told({ items: [item({ sessions: still, substitute: null })] })).toEqual([]);
-    const ready = { sets: 3, reps: 12 };
-    expect(told({ items: [item({ sessions: still, ready })] })).toEqual(['progression:row:day-3']);
+describe('standing still', () => {
+  it('is not diagnosed: the rule could not tell it from progress', () => {
+    const sessions = [session(24, 45), session(17, 45), session(10, 45), session(3, 45)];
+    expect(told({ items: [item({ sessions })] })).toEqual([]);
   });
 });
 
@@ -197,14 +169,4 @@ it('twelve weeks of somebody who gets stronger every week propose nothing but pr
     const kinds = proposalsFrom(facts({ items: [item({ sessions })] })).map(({ kind }) => kind);
     expect(kinds).toEqual([]);
   }
-});
-
-it('twelve weeks of somebody who stands still propose a change from the fifth week on', () => {
-  const seen = Array.from({ length: 12 }, (_, week) => {
-    const sessions = Array.from({ length: week + 1 }, (_one, index) =>
-      session((week - index) * 7, 40),
-    );
-    return told({ items: [item({ sessions })] }).length;
-  });
-  expect(seen).toEqual([0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
 });

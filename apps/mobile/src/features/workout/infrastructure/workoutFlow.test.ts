@@ -197,12 +197,16 @@ describe('swapping an exercise', () => {
     expect(store.view()?.exercise.shape?.isUnilateral).toBe(false);
   });
 
-  it('is refused once there is a set: it would belong to another exercise', () => {
+  it('after the first set the other exercise comes next, and the set stays where it was done', () => {
     const { store, save, db, ...phone } = started();
     addExercise({ ...phone, db } as never, { key: 'row' });
     save('45', '12');
-    expect(store.swap('row')).toBe(false);
-    expect(store.view()?.exercise.name).toBe('Lat pulldown');
+    expect(store.swap('row')).toBe(true);
+    expect(store.view()?.exercise).toMatchObject({ exerciseId: 'row', saved: [] });
+    const rows = db.select().from(sessionExercises).all();
+    expect(rows.find(({ exercise_id }) => exercise_id === 'pulldown')?.skipped).toBe(true);
+    expect(phone.storedSets()).toHaveLength(1);
+    expect(store.finish()).toBe('finished');
   });
 
   it('is refused for an exercise nobody knows', () => {
