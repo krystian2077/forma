@@ -34,6 +34,8 @@ export default defineConfig([
     '**/.expo',
     'makieta',
     'docs',
+    // A research tool, not a part of the app; to be cut into pieces together with the engine (docs/22).
+    'apps/mobile/simulation',
     'backend',
     'packages/api/src/schema.ts',
     'apps/mobile/architecture/fixtures',

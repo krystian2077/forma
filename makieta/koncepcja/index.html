@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8" />
+<title>Forma: koncepcja</title>
+<style>
+  :root { --bg:#000; --card:#141416; --card2:#1c1c1f; --line:rgba(255,255,255,.09); --t:#fff; --t2:#a1a1a8; --t3:#85858c; --a:#4c86ff; --soft:rgba(76,134,255,.16); --g:#30d158; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:#0b0b0d; color:var(--t); font:17px/1.29 -apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif; padding:40px; }
+  .row { display:grid; grid-template-columns:repeat(4,402px); gap:56px 40px; }
+  figure { width:402px; } figcaption { margin-top:16px; color:var(--t2); font-size:15px; padding:0 8px; }
+  figcaption b { color:var(--t); display:block; margin-bottom:2px; }
+  .p { position:relative; width:402px; height:874px; background:var(--bg); border-radius:56px; overflow:hidden; border:1px solid #2a2a2e; padding:62px 20px 0; }
+  .in { position:absolute; left:20px; right:20px; } .r { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  h1 { font-size:34px; line-height:41px; letter-spacing:.2px; font-weight:700; } h2 { font-size:28px; line-height:34px; font-weight:700; } h3 { font-size:20px; font-weight:600; }
+  .s { font-size:15px; color:var(--t2); } .c { font-size:13px; color:var(--t3); } .a { color:var(--a); } .g { color:var(--g); }
+  .num { font-family:ui-rounded,"SF Pro Rounded","Segoe UI",sans-serif; font-variant-numeric:tabular-nums; font-weight:700; }
+  .card { background:var(--card); border-radius:24px; padding:20px; border:.5px solid var(--line); } .card + .card { margin-top:12px; }
+  .btn { height:54px; border-radius:27px; background:#2f6be6; display:flex; align-items:center; justify-content:center; font-weight:600; } .q { background:var(--card2); }
+  .one { display:flex; align-items:center; gap:12px; height:52px; padding:0 4px 0 2px; margin:10px 0 14px; } .one i { width:3px; height:26px; border-radius:2px; background:var(--a); } .one span { flex:1; font-size:16px; } .one b { color:var(--a); font-weight:600; font-size:16px; padding:12px 4px; }
+  .w { display:flex; gap:8px; margin-top:14px; } .w div { flex:1; height:54px; border-radius:16px; background:var(--card2); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:13px; gap:4px; color:var(--t2); } .w .on { color:#fff; background:var(--soft); box-shadow:inset 0 0 0 1.5px var(--a); } .w .d::after { content:"✓"; color:var(--a); font-weight:700; } .w .o::after { content:"·"; }
+  .tab { position:absolute; left:50%; transform:translateX(-50%); bottom:26px; display:flex; gap:4px; padding:6px; border-radius:34px; background:rgba(44,44,48,.72); backdrop-filter:blur(24px); border:.5px solid rgba(255,255,255,.14); } .tab div { padding:10px 22px; border-radius:28px; font-size:12px; font-weight:500; color:#c7c7cc; } .tab .on { background:rgba(255,255,255,.12); color:var(--a); }
+  .li { display:flex; justify-content:space-between; gap:12px; padding:14px 0; border-top:.5px solid var(--line); } .li:first-of-type { border:0; padding-top:0; } .li:last-child { padding-bottom:0; }
+  .grid { display:grid; grid-template-columns:52px 1fr 1fr 40px; gap:8px; align-items:center; } .cell { height:54px; border-radius:16px; background:var(--card2); display:flex; align-items:center; justify-content:center; font-size:24px; } .act { box-shadow:inset 0 0 0 2px var(--a); } .e { color:#5c5c63; }
+  .k { display:grid; grid-template-columns:repeat(3,1fr); gap:6px 8px; } .k div { height:46px; border-radius:14px; background:var(--card2); display:flex; align-items:center; justify-content:center; font-size:23px; }
+  .chips { display:flex; gap:8px; } .chip { flex:1; height:40px; border-radius:22px; background:var(--card2); display:flex; align-items:center; justify-content:center; font-weight:600; } .chip.on { background:var(--soft); color:var(--a); box-shadow:inset 0 0 0 1.5px var(--a); }
+  .bar { height:8px; border-radius:4px; background:#2a2a2e; position:relative; margin-top:8px; } .bar i { position:absolute; inset:0 auto 0 0; border-radius:4px; background:var(--a); } .bar u { position:absolute; top:-2px; bottom:-2px; border-left:1.5px solid #6e6e75; border-right:1.5px solid #6e6e75; }
+  .note { border-left:3px solid var(--a); padding:2px 0 2px 14px; } img { display:block; }
+</style>
+<div class="row">
+
+<figure><div class="p"><div class="c">Wtorek, 1 grudnia</div><div class="r"><h1>Trening</h1><div style="width:40px;height:40px;border-radius:20px;background:var(--card2)"></div></div>
+<div class="card" style="margin-top:16px"><div class="r"><span class="c a" style="font-weight:600;letter-spacing:.6px">DZIŚ</span><span class="s">Dziś inaczej</span></div><h2 style="margin-top:8px">Nogi i pośladki</h2><div class="s" style="margin:4px 0 18px">5 ćwiczeń · ok. 52 min w Twoim tempie</div><div class="btn">Rozpocznij trening</div></div>
+<div class="one"><i></i><span>Waga dziś</span><b>Wpisz</b></div>
+<div class="r"><h3>Ten tydzień</h3><span class="s">1 z 4</span></div><div class="w"><div class="d">Pn</div><div class="on o">Wt</div><div class="o">Czw</div><div class="o">Pt</div></div>
+<div class="card" style="margin-top:22px"><div class="r"><h3>Suplementy</h3><span class="s">0 z 2</span></div><div class="s" style="margin-top:6px">Rano: kreatyna, witamina D</div></div>
+<div class="tab"><div class="on">Trening</div><div>Plan</div><div>Historia</div></div></div>
+<figcaption><b>Rano</b>Jeden przycisk, który nigdy się nie przesuwa. Jedna linijka, w której Forma mówi to, co teraz ważne. Karty układasz sam.</figcaption></figure>
+
+<figure><div class="p"><div class="r"><span class="c">2 z 5 · 18:24</span><span class="a" style="font-weight:600">Zakończ</span></div><h2 style="margin-top:10px">Hip thrust</h2>
+<div class="note" style="margin:10px 0 14px"><div style="font-size:16px">„Pauza na górze, łokcie o ławkę.”</div><div class="c">od Ciebie, z piątku</div></div>
+<div class="r s" style="margin-bottom:12px"><span>Ostatnio <b style="color:#fff" class="num">60 × 12 · 60 × 12 · 60 × 11</b></span></div>
+<div class="grid"><span class="s">1</span><div class="cell num">60</div><div class="cell num">12</div><span class="a num">✓</span><span style="font-weight:600">2</span><div class="cell act num e"></div><div class="cell num e">–</div><span class="e">○</span><span class="c">3</span><div class="cell num e" style="opacity:.5">–</div><div class="cell num e" style="opacity:.5">–</div><span class="e">○</span></div>
+<div class="in" style="bottom:400px"><div class="r" style="height:38px"><span class="num" style="font-size:22px">1:42</span><span class="s">Dalej: seria 2</span><span class="a" style="font-weight:600">+30 s &nbsp; Pomiń</span></div></div>
+<div class="in" style="bottom:352px"><div class="chips"><span class="s" style="align-self:center;width:92px">Zapas po 1</span><div class="chip">0</div><div class="chip">1</div><div class="chip on">2</div><div class="chip">3</div><div class="chip">4+</div></div></div>
+<div class="in" style="bottom:298px"><div style="display:grid;grid-template-columns:64px 1fr 64px;gap:8px"><div class="btn q num" style="border-radius:18px;font-size:22px">−</div><div class="btn q num" style="border-radius:18px;color:var(--a)">Jak 1: 60 × 12</div><div class="btn q num" style="border-radius:18px;font-size:22px">+</div></div></div>
+<div class="in" style="bottom:238px"><div class="btn" style="opacity:.45">Zapisz serię</div></div>
+<div class="in" style="bottom:28px;height:202px"><div class="k num"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>,</div><div>0</div><div>⌫</div></div></div></div>
+<figcaption><b>Na siłowni</b>Wiadomość od Ciebie sprzed tygodnia. Puste pola, ostatni wynik zawsze obok. Przerwa i zapas w paskach, nic nie zasłania klawiatury i nic się nie przesuwa.</figcaption></figure>
+
+<figure><div class="p"><div class="c" style="text-align:center">Nogi i pośladki · 51 min · 15 serii</div>
+<h1 style="margin-top:56px;font-size:32px;line-height:39px">Najwięcej dotąd<br />w hip thruście:<br /><span class="a num">62,5 kg × 12</span></h1>
+<div class="card" style="margin-top:34px"><div class="c">NASTĘPNYM RAZEM</div><h3 style="margin:8px 0 4px">RDL 47,5 kg</h3><div class="s">bo trzy razy było 45 × 12 i zostawał zapas</div><div class="a" style="margin-top:14px;font-weight:600">Czeka w Planie, w Propozycjach</div></div>
+<div class="card"><div class="c">NA NASTĘPNY RAZ</div><div style="margin-top:8px;color:var(--t2)">Co zostawić sobie do przeczytania?</div></div>
+<div class="in" style="bottom:54px"><div class="btn">Gotowe</div></div></div>
+<figcaption><b>Po treningu</b>Jedno zdanie. Jedna propozycja z powodem, która czeka w Planie i o nic nie pyta. Jedna wiadomość do siebie. Bez konfetti i pytań.</figcaption></figure>
+
+<figure><div class="p"><h1>Historia</h1><div style="margin:14px 0 18px;font-size:20px;line-height:27px;font-weight:600">Trzy treningi. Nogi i pośladki mają swoje, plecom brakuje 4 serii.</div>
+<div class="card"><div class="r" style="align-items:flex-start"><img src="mapa.svg" width="86" height="245" alt="" /><div style="flex:1"><div class="r s"><span>Pośladki</span><span class="num" style="color:#fff">14</span></div><div class="bar"><u style="left:40%;right:20%"></u><i style="width:56%"></i></div><div class="r s" style="margin-top:14px"><span>Uda</span><span class="num" style="color:#fff">12</span></div><div class="bar"><u style="left:40%;right:20%"></u><i style="width:48%"></i></div><div class="r s" style="margin-top:14px"><span>Plecy</span><span class="num" style="color:#fff">6</span></div><div class="bar"><u style="left:40%;right:20%"></u><i style="width:24%"></i></div><div class="c" style="margin-top:14px">Serie w tygodniu. Kreski: 10–20.</div></div></div></div>
+<div class="card"><div class="c">ROK TEMU O TEJ PORZE</div><div style="margin-top:6px">Pierwsze podciąganie. Dziś: 5.</div></div>
+<div class="card"><div class="li"><div><b>Nogi i pośladki</b><div class="s">dziś · uda 8 · pośladki 7</div></div><span class="s num">51 min</span></div><div class="li"><div><b>Góra</b><div class="s">wczoraj · plecy 6 · barki 5</div></div><span class="s num">48 min</span></div></div>
+<div class="tab"><div>Trening</div><div>Plan</div><div class="on">Historia</div></div></div>
+<figcaption><b>Po tygodniu</b>Najpierw wniosek jednym zdaniem, potem obraz, potem lista. Mapa mięśni rysowana od zera.</figcaption></figure>
+
+</div>
+</html>
