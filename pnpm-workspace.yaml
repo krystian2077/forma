@@ -8,3 +8,6 @@ allowBuilds:
   '@parcel/watcher': false
   # The binary comes from an optional dependency; the script only verifies it.
   esbuild: false
+overrides:
+  # GHSA-ghv9-86vm-4v8m; comes in through the tools of React Native. Gone when they ask for it themselves.
+  cross-spawn@7: ^7.1.2
