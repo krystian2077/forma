@@ -53,21 +53,18 @@ const add = (shown: Shown, changes: Partial<typeof FORM> = {}) =>
   act(async () => shown.supplements.save(null, { ...FORM, ...changes }));
 
 describe('the form', () => {
-  it('one touch fills in what most people take', async () => {
+  it('one touch fills in the name, and never a dose', async () => {
     const shown = await show(setUp(), <SupplementFormScreen />);
-    expect(screen.getByRole('button', { name: 'Dodaj' })).toBeDisabled();
     await tap('Magnez');
-    expect(screen.getByLabelText('Dawka').props['value']).toBe('200');
+    expect(screen.getByLabelText('Dawka').props['value']).toBe('');
+    expect(screen.getByRole('button', { name: 'Dodaj' })).toBeDisabled();
+    await fireEvent.changeText(screen.getByLabelText('Dawka'), '200');
     await tap('Dodaj');
     expect(only(shown)).toMatchObject({
       name: 'Magnez',
       abbr: 'Mg',
+      color: 'purple',
       dose: 200_000,
-      unit: 'mg',
-      when: 'evening',
-      time: '21:00',
-      hasReminder: false,
-      left: null,
     });
     expect(router.back).toHaveBeenCalled();
     expect(shown.notifier.ask).not.toHaveBeenCalled();
@@ -92,6 +89,7 @@ describe('the form', () => {
   it('chosen days need at least one, and are kept in order', async () => {
     const shown = await show(setUp(), <SupplementFormScreen />);
     await tap('Kreatyna');
+    await fireEvent.changeText(screen.getByLabelText('Dawka'), '5');
     const pickers = () => shown.container.queryAll(({ type }) => type === 'Picker');
     await act(async () => pickers()[1]?.props['onSelectionChange']('weekdays'));
     expect(screen.getByRole('button', { name: 'Dodaj' })).toBeDisabled();
@@ -192,6 +190,7 @@ describe('reminders', () => {
   it('the system is asked only when somebody wants to be reminded', async () => {
     const shown = await show(setUp(), <SupplementFormScreen />);
     await tap('Magnez');
+    await fireEvent.changeText(screen.getByLabelText('Dawka'), '200');
     await act(async () =>
       shown.container
         .queryAll(({ type, props }) => type === 'Toggle' && props['label'] === 'Przypomnienie')
@@ -205,6 +204,8 @@ describe('reminders', () => {
   it('around a workout there is no hour, so nothing to remind of', async () => {
     const shown = await show(setUp(), <SupplementFormScreen />);
     await tap('Białko');
+    await fireEvent.changeText(screen.getByLabelText('Dawka'), '30');
+    await tap('Po treningu');
     expect(screen.queryByText('Przypomnienie')).toBeNull();
     await tap('Dodaj');
     expect(only(shown)).toMatchObject({ when: 'post', time: null, hasReminder: false });

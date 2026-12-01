@@ -301,6 +301,17 @@ Robocze:
 - **R-128. Polecany po treningu to przepis z kategorii „Po treningu” o największym białku**, tylko w dzień z planu [robocza].
 - **R-129. Każdy minutnik żyje tak długo jak tryb gotowania**, także gdy czytasz inny krok [robocza]. Po wyjściu z apki wibracji nie ma, ale czas po powrocie się zgadza. Ekran nie gaśnie zawsze, niezależnie od ustawienia treningu.
 
+### Etap A z docs/22 — naprawy (1.12.2026, koncepcja zaakceptowana)
+
+- **R-130. Apka nie diagnozuje zastoju.** Reguła flagowała 64% osób robiących postęp i 71% stojących (300 osób, 26 tygodni). Odpowiedzi dane wcześniej zostają w bazie. Zastępuje R-118 w części o zastoju; przegląd 12-tygodniowy przyjdzie z silnikiem.
+- **R-131. Propozycja większego ciężaru tylko do +10%.** Większy krok ma być zarobiony powtórzeniami, co przyjdzie z silnikiem; do tego czasu przy lekkich hantlach propozycji nie ma.
+- **R-132. Dwie serie zapisane w tym samym miejscu na dwóch urządzeniach to dwie serie**, obie widoczne i liczone.
+- **R-133. Przerwa zaczyna się jako pigułka**, nie zasłania klawiatury; pełny ekran po dotknięciu.
+- **R-134. Ćwiczenie można zamienić także po pierwszej serii:** zrobione serie zostają przy starym, nowe staje na końcu treningu.
+- **R-135. Dzień kalendarza z dwoma treningami pyta, który otworzyć.**
+- **R-136. Przepisy czytają „pół”, „1 1/2”, „2-3” (większą liczbę), „2 x 150 g” i „łyżka masła”;** łyżki dzielą się do ósmych, a zaokrąglenie w górę nie przekracza 25%. Wyjątek: poniżej najmniejszej miary zostaje ta miara.
+- **R-137. Suplementy nie podpowiadają dawek** (zmienia R-124).
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

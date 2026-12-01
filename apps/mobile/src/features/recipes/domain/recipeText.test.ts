@@ -16,6 +16,12 @@ describe('an ingredient', () => {
     ['2 łyżki sosu sojowego', 'sosu sojowego', 2000, 'łyżki'],
     ['1/2 szklanki mleka', 'mleka', 500, 'szklanki'],
     ['½ cytryny', 'cytryny', 500, ''],
+    ['pół szklanki mleka', 'mleka', 500, 'szklanki'],
+    ['1 1/2 szklanki mleka', 'mleka', 1500, 'szklanki'],
+    ['2-3 ząbki czosnku', 'czosnku', 3000, 'ząbki'],
+    ['łyżka masła', 'masła', 1000, 'łyżka'],
+    ['2 x 150 g piersi', 'piersi', 300_000, 'g'],
+    ['Mleko pół szklanki', 'Mleko pół szklanki', 0, ''],
     ['1½ szklanki wody', 'wody', 1500, 'szklanki'],
     ['Banan 2 sztuki', 'Banan', 2000, 'sztuki'],
     ['2 jajka', 'jajka', 2000, ''],
@@ -104,6 +110,20 @@ Przygotowanie:
   it('servings may be in the header', () => {
     expect(parseRecipe('Zupa\nSkładniki (4 porcje)\nSól').servings).toBe(4);
     expect(parseRecipe('Zupa\nSkładniki dla 3 osób\nSól').servings).toBe(3);
+  });
+
+  it.each([
+    ['4 osoby\n1 godz 30 min', 4, 90],
+    ['2 godziny', null, 120],
+    ['3 porcje', 3, null],
+    ['45 min, 2 osób', 2, 45],
+  ])('"%s" above the ingredients', (about, servings, minutes) => {
+    const recipe = parseRecipe(`Zupa\n${about}\nSkładniki\nsól`);
+    expect([recipe.servings, recipe.minutes, recipe.ingredients]).toEqual([
+      servings,
+      minutes,
+      'sól',
+    ]);
   });
 
   it('nothing is nothing', () => {

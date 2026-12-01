@@ -1,7 +1,7 @@
+import { plainNumbers } from './measure';
 import { THOUSAND, type Ingredient } from './recipe';
 
 const BULLET = /^\s*(?:[-–—•*·]|\d{1,2}[.)](?=\s))\s*/;
-const FRACTIONS: Readonly<Record<string, string>> = { '½': '0.5', '¼': '0.25', '¾': '0.75' };
 const NUMBER = String.raw`\d+\s*/\s*\d+|\d+(?:[.,]\d+)?`;
 // The server takes 20 letters of a unit, and no real one has more.
 const UNIT = String.raw`kg|dag|ml|g|l|łyż\p{L}{0,14}|szkl\p{L}{0,14}|szt\p{L}{0,14}\.?|ząb\p{L}{0,14}|opak\p{L}{0,14}\.?|szczyp\p{L}{0,14}|plast\p{L}{0,14}|garś\p{L}{0,14}|pusz\p{L}{0,14}|kost\p{L}{0,14}`;
@@ -14,13 +14,7 @@ const LONGEST_TITLE = 100;
 const MOST = 100;
 const MOST_THOUSANDTHS = 1_000_000_000;
 
-const clean = (line: string): string =>
-  line
-    .replace(BULLET, '')
-    .replace(/(\d)?\s*([½¼¾])/g, (_, whole: string | undefined, sign: string) =>
-      String(Number(whole ?? 0) + Number(FRACTIONS[sign])),
-    )
-    .trim();
+const clean = (line: string): string => line.replace(BULLET, '').trim();
 
 function thousandths(text: string): number {
   const [over = '', under] = text.split('/');
@@ -30,7 +24,7 @@ function thousandths(text: string): number {
 
 /** "400 g kurczaka", "Kurczak 400 g", or just "Sól". */
 export function parseIngredient(line: string): Ingredient {
-  const text = clean(line);
+  const text = plainNumbers(clean(line));
   const first = FIRST.exec(text);
   if (first) {
     const [, qty = '', unit = '', name = ''] = first;
@@ -41,7 +35,7 @@ export function parseIngredient(line: string): Ingredient {
     const [, name = '', qty = '', unit = ''] = last;
     return { name: name.trim().slice(0, LONGEST_NAME), qty: thousandths(qty), unit };
   }
-  return { name: text.slice(0, LONGEST_NAME), qty: 0, unit: '' };
+  return { name: clean(line).slice(0, LONGEST_NAME), qty: 0, unit: '' };
 }
 
 const linesOf = (text: string): readonly string[] =>
@@ -94,6 +88,15 @@ const numberBefore = (text: string, word: string): number | null => {
   return match ? Number(match[1]) : null;
 };
 
+const MINUTES = 60;
+
+/** "1 godz. 30 min" is ninety; null when nothing is said. */
+function minutesIn(text: string): number | null {
+  const hours = numberBefore(text, '(?:godz|h\\b)') ?? 0;
+  const minutes = numberBefore(text, 'min') ?? 0;
+  return hours * MINUTES + minutes || null;
+}
+
 /** A recipe out of any text: the first line is its name, the rest by headers or by looks. */
 export function parseRecipe(text: string): PastedRecipe {
   const [title = '', ...rest] = linesOf(text);
@@ -109,8 +112,8 @@ export function parseRecipe(text: string): PastedRecipe {
   const top = about.join('\n');
   return {
     title: clean(title).slice(0, LONGEST_TITLE),
-    minutes: numberBefore(top, 'min'),
-    servings: numberBefore(top, 'porcj') ?? numberBefore(top, 'os'),
+    minutes: minutesIn(top),
+    servings: numberBefore(top, '(?:porcj|os[oó]b|osoby)'),
     ingredients: found.ingredients.join('\n'),
     steps: found.steps.join('\n'),
   };
@@ -118,4 +121,6 @@ export function parseRecipe(text: string): PastedRecipe {
 
 /** "25 min, 2 porcje" is about the whole recipe. */
 const isAbout = (line: string): boolean =>
-  line.length <= LONGEST_INGREDIENT && !/[.!]$/.test(line) && /\d\s*(min|porcj)/i.test(line);
+  line.length <= LONGEST_INGREDIENT &&
+  !/[.!]$/.test(line) &&
+  /\d\s*(min|godz|porcj|os[oó]b)/i.test(line);

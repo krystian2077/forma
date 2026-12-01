@@ -1333,7 +1333,7 @@
     "lastWeek": "Ostatnie 7 dni",
     "ends": "{{name}}: skończy się około {{date}}",
     "endsAbout": "skończy się około {{date}}",
-    "safety": "Apka nic nie zaleca: zapisuje to, co wpiszesz. Przy chorobach i lekach zapytaj lekarza.",
+    "safety": "Forma zapisuje, nie zaleca. Jeśli bierzesz leki, jesteś w ciąży albo chorujesz, zapytaj lekarza lub farmaceutę.",
     "inARow": {
       "one": "{{count}} dzień z rzędu",
       "few": "{{count}} dni z rzędu",
@@ -1388,7 +1388,8 @@
       "magnesium": "Magnez",
       "omega3": "Omega-3",
       "protein": "Białko"
-    }
+    },
+    "doseHint": "Tyle, ile na etykiecie"
   },
   "recipes": {
     "add": "Dodaj",

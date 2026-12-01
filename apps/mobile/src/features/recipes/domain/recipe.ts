@@ -32,8 +32,20 @@ const FIVE = 5;
 const EXACT_UNITS = /^(g|ml)$/i;
 const METRIC_UNITS = /^(kg|dag|l)$/i;
 
-const rounded = (value: number, step: number): number =>
-  Math.max(step, Math.round(value / step) * step);
+/** Fine where it is little: half a spoon of salt for four is an eighth for one, not a half. */
+function spoonStep(exact: number): number {
+  if (exact < THOUSAND) return THOUSAND / 8;
+  return exact < 4 * THOUSAND ? THOUSAND / 4 : THOUSAND / 2;
+}
+
+/** Never up by more than a quarter: too much salt cannot be taken out again. */
+const MOST_MORE = 1.25;
+
+function rounded(value: number, step: number): number {
+  const nearest = Math.round(value / step) * step;
+  const careful = nearest > value * MOST_MORE ? Math.floor(value / step) * step : nearest;
+  return Math.max(step, careful);
+}
 
 /** A quantity for another number of servings, rounded to what can be measured in a kitchen. */
 export function scaled({ qty, unit }: Ingredient, from: number, to: number): number {
@@ -42,7 +54,7 @@ export function scaled({ qty, unit }: Ingredient, from: number, to: number): num
   if (EXACT_UNITS.test(unit)) {
     return rounded(exact, (exact < SMALL * THOUSAND ? 1 : FIVE) * THOUSAND);
   }
-  return rounded(exact, METRIC_UNITS.test(unit) ? THOUSAND / 20 : THOUSAND / 2);
+  return rounded(exact, METRIC_UNITS.test(unit) ? THOUSAND / 20 : spoonStep(exact));
 }
 
 const plain = (text: string): string =>

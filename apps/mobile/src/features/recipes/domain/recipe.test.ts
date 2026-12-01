@@ -35,9 +35,12 @@ describe('another number of servings', () => {
     [12_000, 'ml', 2, 1, 6000],
     [1000, 'g', 4, 1, 1000],
     [1000, 'sztuka', 2, 3, 1500],
-    [1000, 'sztuka', 4, 1, 500],
+    [1000, 'sztuka', 4, 1, 250],
+    [500, 'łyżeczki', 4, 1, 125],
+    [1000, 'łyżka', 1, 4, 4000],
+    [2000, 'łyżki', 4, 3, 1500],
     [2000, 'łyżki', 2, 3, 3000],
-    [1000, '', 3, 2, 500],
+    [1000, '', 3, 2, 625],
     [500, 'kg', 2, 3, 750],
     [333, 'g', 2, 2, 333],
     [0, '', 2, 4, 0],
@@ -45,6 +48,17 @@ describe('another number of servings', () => {
     const [qty, unit, from, to, expected] = row;
     expect(scaled({ name: 'x', qty, unit }, from, to)).toBe(expected);
   });
+});
+
+it('what is little never grows by more than a quarter', () => {
+  for (const qty of [250, 500, 1000, 1500, 2000])
+    for (let to = 1; to <= 8; to += 1) {
+      const exact = (qty * to) / 4;
+      if (exact >= 125) {
+        const got = scaled({ name: 'sól', qty, unit: 'łyżeczki' }, 4, to);
+        expect(got / exact).toBeLessThanOrEqual(1.25);
+      }
+    }
 });
 
 it.each([
