@@ -126,7 +126,7 @@ describe('one recipe', () => {
     expect(line(/^Pierś z kurczaka, 400.g$/)).toBeTruthy();
     await tap('Porcje: więcej');
     expect(line(/^Pierś z kurczaka, 600.g$/)).toBeTruthy();
-    expect(line(/^Brokuł, 1,5.sztuka$/)).toBeTruthy();
+    expect(line(/^Brokuł, 1½.sztuki$/)).toBeTruthy();
     expect(line('Sól')).toBeTruthy();
     await tap('Porcje: mniej');
     await tap('Porcje: mniej');

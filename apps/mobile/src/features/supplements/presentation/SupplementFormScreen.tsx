@@ -36,13 +36,13 @@ const LONGEST_NAME = 60;
 const LONGEST_NOTE = 300;
 const WEEK: readonly IsoWeekday[] = [1, 2, 3, 4, 5, 6, 7];
 
-/** What most people take, with the usual dose, so that one touch fills the form. */
+/** Names only. A dose is what the label says: the app suggests none. */
 const KNOWN = [
-  { key: 'creatine', abbr: 'Cr', color: 'blue', dose: 5000, unit: 'g', when: 'morning' },
-  { key: 'vitaminD', abbr: 'D', color: 'orange', dose: 2_000_000, unit: 'IU', when: 'lunch' },
-  { key: 'magnesium', abbr: 'Mg', color: 'purple', dose: 200_000, unit: 'mg', when: 'evening' },
-  { key: 'omega3', abbr: 'Ω3', color: 'mint', dose: 2000, unit: 'caps', when: 'lunch' },
-  { key: 'protein', abbr: 'B', color: 'pink', dose: 30_000, unit: 'g', when: 'post' },
+  { key: 'creatine', abbr: 'Cr', color: 'blue' },
+  { key: 'vitaminD', abbr: 'D', color: 'orange' },
+  { key: 'magnesium', abbr: 'Mg', color: 'purple' },
+  { key: 'omega3', abbr: 'Ω3', color: 'mint' },
+  { key: 'protein', abbr: 'B', color: 'pink' },
 ] as const;
 
 const EMPTY: SupplementForm = {
@@ -70,7 +70,7 @@ export function doseOf(text: string): number {
 const doseText = (dose: number): string =>
   dose === 0 ? '' : String(dose / THOUSAND).replace('.', ',');
 
-function Name({ form: { name }, onChange, onKnown }: PartProps & { onKnown: () => void }) {
+function Name({ form: { name }, onChange }: PartProps) {
   const { t } = useTranslation();
   const styles = useStyles();
   return (
@@ -90,8 +90,7 @@ function Name({ form: { name }, onChange, onKnown }: PartProps & { onKnown: () =
               label={title}
               isSelected={title === name}
               onPress={() => {
-                onChange({ ...known, name: title, time: usualTime(known.when) });
-                onKnown();
+                onChange({ ...known, name: title });
               }}
             />
           );
@@ -109,6 +108,7 @@ function Dose({ form, onChange }: PartProps) {
     <FormPart title={t('supplements.dose')}>
       <FormField
         label={t('supplements.dose')}
+        placeholder={t('supplements.doseHint')}
         value={text}
         isNumber
         onChange={(next) => {
@@ -211,8 +211,6 @@ export function SupplementFormScreen() {
   const ask = useAskForReminders();
   const known = useCabinet().supplements.find((one) => one.id === id);
   const [form, setForm] = useState<SupplementForm>(known ?? EMPTY);
-  // A field that keeps its own text begins anew when a chip fills the form.
-  const [filled, setFilled] = useState(0);
   const change = (next: Partial<SupplementForm>) => setForm((now) => ({ ...now, ...next }));
   const save = () => {
     store.save(known?.id ?? null, form);
@@ -242,8 +240,8 @@ export function SupplementFormScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[styles.content, { paddingBottom: bottom + spacing.x34 }]}
       >
-        <Name form={form} onChange={change} onKnown={() => setFilled((count) => count + 1)} />
-        <Dose key={filled} form={form} onChange={change} />
+        <Name form={form} onChange={change} />
+        <Dose form={form} onChange={change} />
         <When form={form} onChange={change} />
         <Optional form={form} onChange={change} />
         <Colors form={form} onChange={change} />

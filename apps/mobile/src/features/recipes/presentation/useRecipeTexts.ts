@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/platform/format/format';
 import { pluralForm } from '@/platform/format/plural';
 
+import { fractionText, unitFor } from '../domain/measure';
 import { scaled, THOUSAND, type Ingredient, type Recipe } from '../domain/recipe';
 
 const NBSP = '\u00a0';
@@ -19,8 +20,10 @@ export function useRecipeTexts() {
         .join(' · '),
     quantity(ingredient: Ingredient, from: number, to: number): string {
       const qty = scaled(ingredient, from, to);
-      const { unit } = ingredient;
-      return qty === 0 ? '' : `${formatNumber(qty / THOUSAND)}${unit ? `${NBSP}${unit}` : ''}`;
+      if (qty === 0) return '';
+      const unit = unitFor(ingredient.unit, qty);
+      const number = fractionText(qty) ?? formatNumber(qty / THOUSAND);
+      return unit ? `${number}${NBSP}${unit}` : number;
     },
     count: (count: number) => t(`recipes.count.${pluralForm(count, i18n.language)}`, { count }),
   };

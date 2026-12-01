@@ -57,6 +57,12 @@ _(wpisuj tutaj, z datą)_
 
 ## Wpisy
 
+### 1.12.2026 — Etap A (docs/22), część 1: naprawy
+**Zrobione:** R-130…R-137. Wszystkie wyszły z badań i symulacji; dwie serie z dwóch urządzeń, odczyt miar i sól odtworzone przed poprawką.
+**Zostało z etapu A:** stałe miejsce przycisku „Zapisz serię” i ochrona przed podwójnym dotknięciem, powiadomienie o końcu przerwy, stan zapasu suplementu przy zerze, dziennik dawek.
+**Sprawdź na iPhonie:** przerwa jako pigułka nie zasłania pól; „…” → Zamień po pierwszej serii; przepis z „pół szklanki” i przeliczanie porcji; kreatyna bez wpisanej dawki.
+**Do zrozumienia:** testy i mutacje nie złapały zastoju, bo pilnowały reguły, a nie tego, czy reguła ma sens. Sens sprawdza dopiero świat, w którym znamy prawdę: wirtualna osoba, o której wiemy, że robi postęp.
+
 ### 30.11.2026 — Przegląd kodu z nocy i test na żywym serwerze
 **Zrobione:** niezależny przegląd nowego kodu (sesje 9–11) i poprawki: przesunięcie tygodnia przeciekało na następny tydzień i na nowy plan; nowy plan pytał o „opuszczone” dni sprzed swojego powstania; propozycja zamiany zmieniała nie ten dzień, gdy ćwiczenie jest w dwóch; przepis po zmianie porcji pokazywał złe ilości; licznik rund stał, gdy jedno ćwiczenie superserii pominięto; minutnik czytał „1,5 godziny” jako 5 godzin; doba nie zmieniała się o północy przy otwartej apce; propozycje nie pojawiały się z samym upływem czasu. Nowy E2E: suplementy i przepisy na dwóch telefonach i żywym serwerze.
 **Znane, zostawione:** odhaczenie i cofnięcie suplementu przy zerowym zapasie daje jedną porcję; generator przy 45 minutach potrafi ułożyć trening na ok. 65–72 min (reguły objętości wygrywają z czasem, do decyzji); lżejsze ciężary po przerwie trwają jeden trening, a docs/09 §6.5 mówi o jednym na każdy dzień (R-114).

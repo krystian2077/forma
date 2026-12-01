@@ -1333,7 +1333,7 @@
     "lastWeek": "The last 7 days",
     "ends": "{{name}}: ends about {{date}}",
     "endsAbout": "ends about {{date}}",
-    "safety": "The app recommends nothing: it keeps what you write. With illnesses and medicines ask a doctor.",
+    "safety": "Forma keeps notes and recommends nothing. With medicines, a pregnancy or an illness ask a doctor or a pharmacist.",
     "inARow": {
       "one": "{{count}} day in a row",
       "few": "{{count}} days in a row",
@@ -1388,7 +1388,8 @@
       "magnesium": "Magnesium",
       "omega3": "Omega-3",
       "protein": "Protein"
-    }
+    },
+    "doseHint": "As much as the label says"
   },
   "recipes": {
     "add": "Add",
