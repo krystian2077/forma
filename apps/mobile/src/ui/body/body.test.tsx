@@ -1,33 +1,49 @@
 import { render, screen } from '@testing-library/react-native';
 
 import { bodyPaths, cropFor, isVisibleOn, mirror, sideFor } from './bodyGeometry';
-import { BODY_HEIGHT, BODY_WIDTH, BACK, FRONT, HEAD, OUTLINE } from './bodyShapes';
+import { BODY_HEIGHT, BODY_WIDTH, FIGURES, SHAPES } from './bodyShapes';
 import { BodyMap } from './BodyMap';
 import { ExerciseThumb } from './ExerciseThumb';
 
 const pointsOf = (path: string) =>
   [...path.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map(([, x, y]) => [Number(x), Number(y)] as const);
-const MUSCLES = [...new Set([...Object.keys(FRONT), ...Object.keys(BACK)])];
-const shapes = [...Object.values(FRONT), ...Object.values(BACK)].flat();
+const { front: FRONT, back: BACK } = SHAPES.neutral;
+const MUSCLES = [...new Set([...Object.keys(FRONT), ...Object.keys(BACK)])].filter(
+  (muscle) => muscle !== 'other',
+);
+const ALL = FIGURES.map((figure) => [figure, SHAPES[figure]] as const);
+const shapesOf = (figure: (typeof FIGURES)[number]) =>
+  [SHAPES[figure].front, SHAPES[figure].back].flatMap((side) => Object.values(side).flat());
 
 describe('the drawing of the body', () => {
-  it.each([...shapes, OUTLINE, HEAD])('%# stays in its box and is closed', (path) => {
-    expect(path).toMatch(/^M [-\d. MLCZ]+Z$|^M[-\d. MLCZ]+Z$/);
-    for (const [x, y] of pointsOf(path)) {
-      expect(x).toBeGreaterThanOrEqual(0);
-      expect(x).toBeLessThanOrEqual(BODY_WIDTH);
-      expect(y).toBeGreaterThanOrEqual(0);
-      expect(y).toBeLessThanOrEqual(BODY_HEIGHT);
+  it.each(ALL)('%s stays in its box, closed, on its own half', (figure, { outline }) => {
+    const shapes = shapesOf(figure);
+    expect(shapes.length).toBeGreaterThan(40);
+    for (const path of [...shapes, outline.front, outline.back]) {
+      expect(path).toMatch(/^M[-\d. MLCZ]+Z$/);
+      for (const [x, y] of pointsOf(path)) {
+        expect(x).toBeGreaterThanOrEqual(0);
+        expect(x).toBeLessThanOrEqual(BODY_WIDTH / 2);
+        expect(y).toBeGreaterThanOrEqual(0);
+        expect(y).toBeLessThanOrEqual(BODY_HEIGHT);
+      }
     }
   });
 
-  it.each(shapes)('%# lies on the left half, so its mirror does not overlap it', (path) => {
-    expect(Math.max(...pointsOf(path).map(([x]) => x))).toBeLessThan(BODY_WIDTH / 2);
+  it('all figures have the same muscles: only the proportions differ', () => {
+    const told = FIGURES.map((figure) => [
+      Object.keys(SHAPES[figure].front),
+      Object.keys(SHAPES[figure].back),
+    ]);
+    expect(told[1]).toEqual(told[0]);
+    expect(told[2]).toEqual(told[0]);
+    expect(SHAPES.feminine.outline.front).not.toBe(SHAPES.masculine.outline.front);
   });
 
   it('mirrors x and keeps y', () => {
     expect(mirror('M10 20 C1.5 2 3 4 50 6 Z')).toBe('M90 20 C98.5 2 97 4 50 6 Z');
-    expect(mirror(mirror(OUTLINE))).toBe(OUTLINE);
+    const { front } = SHAPES.neutral.outline;
+    expect(pointsOf(mirror(mirror(front)))).toEqual(pointsOf(front));
   });
 });
 
