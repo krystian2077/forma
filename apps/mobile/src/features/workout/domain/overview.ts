@@ -44,6 +44,8 @@ export interface Choice {
 export interface Today {
   readonly day: PlannedDay;
   readonly isDone: boolean;
+  /** A plan without days of the week: the training done least recently is next. */
+  readonly isNext?: boolean;
   readonly daysAgo: number | null;
 }
 
@@ -109,7 +111,15 @@ function stateOf(tile: Tile, done: ReadonlySet<Tile>, today: LocalDate): WeekTil
   return tile.weekday === today.isoWeekday ? 'today' : 'open';
 }
 
+/** Never done comes first, then the longest ago, then the order of the plan. */
+function nextOf(days: readonly PlannedDay[], input: OverviewInput): Today | null {
+  const age = (day: PlannedDay) => daysAgoOf(day, input) ?? Number.POSITIVE_INFINITY;
+  const [day] = [...days].sort((a, b) => age(b) - age(a) || a.position - b.position);
+  return day ? { day, isDone: false, isNext: true, daysAgo: daysAgoOf(day, input) } : null;
+}
+
 function todayOf(week: readonly WeekTile[], input: OverviewInput): Today | null {
+  if (week.length === 0) return nextOf(input.days, input);
   const planned = week.filter(({ weekday }) => weekday === input.today.isoWeekday);
   const tile = planned.find(({ state }) => state !== 'done') ?? planned[0];
   if (!tile) return null;

@@ -322,6 +322,10 @@ Robocze:
 - **R-146. Ciężar w dół:** dwa treningi z rzędu tym samym ciężarem, wszystkie serie, żadna nie doszła do dolnej granicy zakresu → propozycja o 10% mniej (co najmniej jeden krok). Ten sam rodzaj propozycji co „w górę” (`progression`, pole `why`), więc serwer i starsze wersje nic nie muszą wiedzieć.
 - **R-147. Krok większy niż 10% jest proponowany, gdy jest zapracowany:** z najsłabszej serii ostatniego razu (wzór Epleya) wychodzi, że nowym ciężarem dojdzie się do dolnej granicy zakresu (zmienia R-131: dotąd takiego kroku nie było wcale). Pierwsza wersja, „+2 powtórzenia ponad zakres”, w symulacji dawała 5,1% za ciężkich propozycji; ta daje 2,5% (140 osób, 26 tygodni, 0 naruszeń).
 - **R-148. Sędzia: jedna propozycja na ćwiczenie**, w kolejności ciężar → zamiana → przegląd.
+- **R-149. Karta „Dziś” ma przycisk w tym samym miejscu w każdym stanie:** dzień treningu (Rozpocznij), zrobione (Zobacz w Historii), dzień wolny („Następny: …”, Wybierz trening), dzień bez ćwiczeń (Dodaj ćwiczenia). Wiersz pod tytułem jest zawsze, nawet pusty; nazwy ćwiczeń są pod przyciskiem. Plan bez dni tygodnia proponuje trening zrobiony najdawniej (dotąd mówił „Dziś wolne”).
+- **R-150. Linijka dnia** pod kartą „Dziś”, jedna i zawsze jakaś: powrót po przerwie (w dzień treningu) → wieczorem jutrzejszy trening → pierwsze trzy treningi → ostatni trening. Godzina czytana raz, przy wejściu i po 30 min poza apką, więc linijka nie zmienia się pod oczami. Propozycje nigdy tu nie trafiają. Na razie bez wagi, suplementów, rekordu i „dlaczego to widzę”.
+- **R-151. Pigułka „Offline” jest pod kartą „Dziś”**, więc pojawiając się nie przesuwa przycisku.
+- **R-152. Limit 4 kart liczy też karty wyłączonych modułów:** włączenie modułu nie wypycha już ostatniej karty.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 

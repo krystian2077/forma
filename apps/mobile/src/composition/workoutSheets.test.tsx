@@ -1,6 +1,6 @@
 import { ScrollView } from 'react-native';
 import type * as KeepAwakeModule from 'expo-keep-awake';
-import { planItems } from '@/platform/db/schema/plan';
+import { planDays, planItems } from '@/platform/db/schema/plan';
 import { contentItems } from '@/platform/db/schema/content';
 import { act, fireEvent, screen, within } from '@testing-library/react-native';
 
@@ -151,8 +151,20 @@ describe('the main screen', () => {
     world.store.finish();
     await show(world, <MainScreen />);
     expect(screen.getByText('1 z 2')).toBeTruthy();
-    expect(screen.getByText('Zrobione dziś')).toBeTruthy();
+    expect(screen.getByText('Zrobione')).toBeTruthy();
     expect(screen.queryByText('Rozpocznij trening')).toBeNull();
+    // The place of the button is kept: it leads to what was done.
+    expect(screen.getByRole('button', { name: 'Zobacz w Historii' })).toBeTruthy();
+  });
+
+  it('a plan without days of the week offers what was done longest ago', async () => {
+    const world = started();
+    world.local.db.update(planDays).set({ weekdays: [] }).run();
+    world.store.finish();
+    await show(world, <MainScreen />);
+    expect(screen.getByText('Następny')).toBeTruthy();
+    expect(screen.queryByText('Dziś wolne')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Rozpocznij trening' })).toBeTruthy();
   });
 });
 

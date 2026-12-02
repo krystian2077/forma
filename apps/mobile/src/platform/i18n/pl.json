@@ -295,7 +295,15 @@
     "superset": {
       "round": "Superseria {{mark}} · runda {{round}} z {{rounds}}",
       "member": "{{label}}, {{name}}, zrobione serie: {{done}}"
-    }
+    },
+    "nextEyebrow": "Następny",
+    "nextIs": "Następny: {{name}}",
+    "tomorrow": "jutro",
+    "chooseTraining": "Wybierz trening",
+    "seeHistory": "Zobacz w Historii",
+    "doneEyebrow": "Zrobione",
+    "emptyDay": "Ten dzień nie ma ćwiczeń",
+    "addExercises": "Dodaj ćwiczenia"
   },
   "done": "Gotowe",
   "back": "Wstecz",
@@ -1468,5 +1476,16 @@
       "few": "{{count}} przepisy",
       "many": "{{count}} przepisów"
     }
+  },
+  "line": {
+    "tomorrow": "Jutro: {{name}} · {{size}}",
+    "first": {
+      "0": "Pola serii są puste. Wpisujesz to, co robisz.",
+      "1": "Masz już pierwszy trening w Historii",
+      "2": "Masz już 2 treningi w Historii"
+    },
+    "last": "Ostatnio: {{name}}, {{when}}",
+    "lastFree": "Ostatni trening: {{when}}",
+    "calm": "Wszystko zapisuje się na telefonie"
   }
 }
