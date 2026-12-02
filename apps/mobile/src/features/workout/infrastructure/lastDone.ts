@@ -27,10 +27,12 @@ export function lastDone(
     .orderBy(desc(sessions.started_at))
     .all();
   for (const { id, startedAt } of last) {
-    const first = setsOf(id)
+    const working = setsOf(id)
       .filter(({ isWarmup }) => !isWarmup)
-      .sort((a, b) => a.position - b.position)[0];
-    if (first) return { values: first.values, day: LocalDate.fromInstant(new Date(startedAt)) };
+      .sort((a, b) => a.position - b.position);
+    const [first] = working;
+    const day = LocalDate.fromInstant(new Date(startedAt));
+    if (first) return { values: first.values, day, all: working.map(({ values }) => values) };
   }
   return null;
 }

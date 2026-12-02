@@ -1,5 +1,6 @@
 import type { Clock } from '@/core/application/Clock';
 
+import { nudge } from '../domain/nudge';
 import { digitsOf, emptyDraft, type DraftShape, type Load } from '../domain/setDraft';
 import type { PrimaryResult } from './workoutContract';
 import { changeDraft, patch, shapeIn, type ExerciseState } from './exerciseState';
@@ -48,6 +49,10 @@ export class SetKinds {
     this.access.update((state) => fillTime(patch(state, { timing: null }), passed));
     return this.access.primary();
   }
+
+  /** ± on the field being typed. */
+  readonly nudge = (by: 1 | -1): void =>
+    this.access.update((state) => changeDraft(state, (draft) => nudge(draft, by)));
 
   readonly forgetTiming = (): void => this.access.update((state) => patch(state, { timing: null }));
 }

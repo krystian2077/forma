@@ -309,7 +309,12 @@
       "short": "reserve {{value}}",
       "label": "Reserve: {{value}}"
     },
-    "short": "I have {{minutes}} minutes: {{name}}, shorter"
+    "short": "I have {{minutes}} minutes: {{name}}, shorter",
+    "nudge": {
+      "kg": "2.5 kg",
+      "reps": "1 rep"
+    },
+    "lastResult": "Last: {{sets}}"
   },
   "done": "Done",
   "back": "Back",
@@ -780,6 +785,14 @@
       "dayLine": {
         "title": "Line of the day",
         "synonyms": "line, hint, main screen"
+      },
+      "nudge": {
+        "title": "± buttons by the keys",
+        "synonyms": "plus, minus, quick"
+      },
+      "lastResult": {
+        "title": "Last result at the exercise",
+        "synonyms": "last, previous, history"
       }
     },
     "hint": {
@@ -797,7 +810,9 @@
       "exerciseChart": "A small chart next to the sets",
       "restNotification": "When the phone is locked or you are in another app",
       "reserve": "After a saved set: how many repetitions were left, 0–4+",
-      "dayLine": "One line below “Today”; hold it to see why"
+      "dayLine": "One line below “Today”; hold it to see why",
+      "nudge": "±2.5 kg or ±1 repetition in a field that has a value",
+      "lastResult": "Every set of the last time below the name; the fields stay empty"
     },
     "choice": {
       "plates": "Weight of the bar",

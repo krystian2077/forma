@@ -60,6 +60,7 @@ export const SETTINGS = {
   'training.restNotification': flag(false),
   'training.reserve': flag(false),
   'training.lastResultAtSet': flag(false),
+  'training.nudge': flag(false),
   'training.newExerciseType': choice(SET_TYPES, 'auto'),
   'plates.bar': choice(['20', '15', '10'], '20'),
   'estimatedMax.formula': choice(['epley', 'brzycki'], 'epley'),

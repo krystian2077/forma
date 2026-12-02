@@ -172,6 +172,10 @@ class SqliteWorkoutRepository implements WorkoutRepository {
     return lastDone(this.db, exerciseId, (id) => this.setsOf(id))?.values ?? null;
   }
 
+  lastSets(exerciseId: string) {
+    return lastDone(this.db, exerciseId, (id) => this.setsOf(id))?.all ?? [];
+  }
+
   lastDay(exerciseId: string) {
     return lastDone(this.db, exerciseId, (id) => this.setsOf(id))?.day ?? null;
   }
