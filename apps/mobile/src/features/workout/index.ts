@@ -9,6 +9,7 @@ export { ThisWeek } from './presentation/WeekTiles';
 export { Upcoming } from './presentation/Upcoming';
 export { gramsTyped } from './presentation/gramsTyped';
 export { useWorkoutTexts } from './presentation/useWorkoutTexts';
+export { LineSheet } from './presentation/DayLine';
 export { RecoverySheet } from './presentation/RecoverySheet';
 export { lighterFor, recoveryOf } from './domain/recovery';
 export { ChooseScreen } from './presentation/ChooseScreen';

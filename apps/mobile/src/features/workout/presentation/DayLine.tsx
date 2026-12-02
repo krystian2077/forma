@@ -1,13 +1,14 @@
 import { layout, spacing } from '@forma/design';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, View } from 'react-native';
+import { AppState } from 'react-native';
 
 import { useContainer } from '@/composition/ContainerProvider';
 import { useModule } from '@/composition/modules';
 import { useToday } from '@/composition/useToday';
-import { makeStyles, Symbol, Text, Touchable } from '@/ui';
+import { useSetting } from '@/features/settings';
+import { makeStyles, SecondaryButton, Sheet, Symbol, Text, Touchable } from '@/ui';
 
 import { dayLineOf, type DayLine as Line } from '../domain/dayLine';
 import { useWorkoutTexts } from './useWorkoutTexts';
@@ -78,13 +79,27 @@ function useText(line: Line): string {
 
 /** Linijka dnia: one line of a fixed place, never empty, with at most one thing to do. */
 export function DayLine() {
+  const [isOn] = useSetting('home.line');
+  return isOn ? <LineRow /> : null;
+}
+
+function LineRow() {
   const { t } = useTranslation();
   const router = useRouter();
   const styles = useStyles();
   const line = useLine();
   const text = useText(line);
+  const why = () => router.push({ pathname: '/workout/line', params: { kind: line.kind } });
   return (
-    <View style={styles.line}>
+    <Touchable
+      accessibilityLabel={text}
+      accessibilityHint={t('line.whyHint')}
+      accessibilityActions={[{ name: 'longpress', label: t('line.why') }]}
+      onAccessibilityAction={why}
+      onLongPress={why}
+      feedback="none"
+      style={styles.line}
+    >
       <Symbol
         name={SYMBOLS[line.kind] ?? 'circle.fill'}
         size={line.kind === 'recovery' ? 14 : 6}
@@ -104,7 +119,32 @@ export function DayLine() {
           </Text>
         </Touchable>
       ) : null}
-    </View>
+    </Touchable>
+  );
+}
+
+/** Why this line, and how to have none: the app explains itself and can be quiet (docs/22 §5). */
+export function LineSheet() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { kind = 'calm' } = useLocalSearchParams<{ kind: Line['kind'] }>();
+  const [, setOn] = useSetting('home.line');
+  return (
+    <Sheet title={t('line.why')} closeLabel={t('close')} onClose={() => router.back()}>
+      <Text variant="body" color="textSecondary">
+        {t(`line.because.${kind}`)}
+      </Text>
+      <Text variant="footnote" color="textTertiary">
+        {t('line.order')}
+      </Text>
+      <SecondaryButton
+        label={t('line.off')}
+        onPress={() => {
+          setOn(false);
+          router.back();
+        }}
+      />
+    </Sheet>
   );
 }
 

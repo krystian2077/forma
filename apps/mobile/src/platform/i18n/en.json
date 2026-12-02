@@ -776,6 +776,10 @@
       "reserve": {
         "title": "Repetitions in reserve (RIR)",
         "synonyms": "rir, rpe, reserve"
+      },
+      "dayLine": {
+        "title": "Line of the day",
+        "synonyms": "line, hint, main screen"
       }
     },
     "hint": {
@@ -792,7 +796,8 @@
       "missedDay": "One line under the week",
       "exerciseChart": "A small chart next to the sets",
       "restNotification": "When the phone is locked or you are in another app",
-      "reserve": "After a saved set: how many repetitions were left, 0–4+"
+      "reserve": "After a saved set: how many repetitions were left, 0–4+",
+      "dayLine": "One line below “Today”; hold it to see why"
     },
     "choice": {
       "plates": "Weight of the bar",
@@ -1510,6 +1515,18 @@
     "last": "Last: {{name}}, {{when}}",
     "lastFree": "Last workout: {{when}}",
     "calm": "Everything is saved on the phone",
-    "message": "From you, {{when}}: “{{text}}”"
+    "message": "From you, {{when}}: “{{text}}”",
+    "why": "Why do I see this",
+    "whyHint": "Hold to see where this line comes from",
+    "order": "The line shows one thing at a time, in this order: coming back after a break, a message from you, tomorrow’s workout (in the evening), the first workouts, the last workout. Never proposals or ads.",
+    "off": "Do not show the line",
+    "because": {
+      "recovery": "Because today is a training day and at least 14 days have passed since the last one.",
+      "message": "Because a note was written after the last time this day was done.",
+      "tomorrow": "Because it is after 19:00, nothing waits today, and tomorrow is a training day.",
+      "first": "Because these are the first workouts in Forma.",
+      "last": "Because nothing more important is there today: it is the last workout.",
+      "calm": "Because there are no workouts yet."
+    }
   }
 }

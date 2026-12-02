@@ -18,6 +18,7 @@ type FlagId =
   | 'returnAfterBreak'
   | 'missedDay'
   | 'exerciseChart'
+  | 'dayLine'
   | 'setSaved'
   | 'record'
   | 'restEnd'

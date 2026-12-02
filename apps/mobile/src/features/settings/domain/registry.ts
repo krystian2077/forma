@@ -64,6 +64,7 @@ export const SETTINGS = {
   'plates.bar': choice(['20', '15', '10'], '20'),
   'estimatedMax.formula': choice(['epley', 'brzycki'], 'epley'),
   'plan.view': choice(['list', 'week'], 'list'),
+  'home.line': flag(true),
   'hints.returnAfterBreak': flag(true),
   'hints.missedDay': flag(true),
   'hints.exerciseChart': flag(true),
