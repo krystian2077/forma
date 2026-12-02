@@ -415,6 +415,18 @@ export interface components {
             weight_g?: number | null;
             /** Waist Mm */
             waist_mm?: number | null;
+            /** Chest Mm */
+            chest_mm?: number | null;
+            /** Belly Mm */
+            belly_mm?: number | null;
+            /** Hips Mm */
+            hips_mm?: number | null;
+            /** Arm Mm */
+            arm_mm?: number | null;
+            /** Thigh Mm */
+            thigh_mm?: number | null;
+            /** Calf Mm */
+            calf_mm?: number | null;
             /**
              * Source
              * @constant

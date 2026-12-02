@@ -11,3 +11,4 @@ export { GoalSheet, HeightSheet, NameSheet, WeightSheet } from './presentation/P
 export { createSqliteBodyWeight, createSqliteProfile } from './infrastructure/sqliteProfile';
 export { WeighInAlarm, type Alarms } from './application/WeighInAlarm';
 export { WEIGH_IN } from './domain/weighIn';
+export { CircumferenceSheet } from './presentation/CircumferenceSheet';
