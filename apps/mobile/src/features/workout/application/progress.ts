@@ -1,3 +1,5 @@
+import type { LocalDate } from '@/core/domain/LocalDate';
+
 import type { ExerciseId } from '../domain/Session';
 import { lighterValues } from '../domain/recovery';
 import type { SetValues } from '../domain/setDraft';
@@ -44,16 +46,16 @@ export class LastValues {
   private readonly known = new Map<ExerciseId, SetValues | null>();
 
   constructor(
-    private readonly repository: Pick<WorkoutRepository, 'lastValues'>,
+    private readonly repository: Pick<WorkoutRepository, 'lastValues' | 'lastDay'>,
     /** How much lighter after a break. */
-    private readonly percent: () => number,
+    private readonly percent: (lastDay: LocalDate | null) => number,
   ) {}
 
   readonly of = (id: ExerciseId): SetValues | null => {
     const known = this.known.get(id);
     if (known !== undefined) return known;
     const last = this.repository.lastValues(id);
-    const values = last && lighterValues(last, this.percent());
+    const values = last && lighterValues(last, this.percent(this.repository.lastDay(id)));
     this.known.set(id, values);
     return values;
   };

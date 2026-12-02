@@ -13,10 +13,17 @@ const BREAKS = [
   [SHORTEST, 15],
 ] as const;
 
+/** How long after the first workout the weights stay lighter. */
+const RETURN_DAYS = 7;
+
 export interface Recovery {
   readonly days: number;
   /** Zero: the person would rather have the weights as they were. */
   readonly percent: number;
+  /** The last workout before the break. */
+  readonly last: LocalDate;
+  /** The first one after it; null until then. */
+  readonly back: LocalDate | null;
 }
 
 interface RecoveryInput {
@@ -26,32 +33,47 @@ interface RecoveryInput {
   readonly chosen: string;
 }
 
-const lastOf = (sessions: RecoveryInput['sessions']): LocalDate | null =>
-  sessions.reduce<LocalDate | null>(
-    (last, { date }) => (last && last.daysUntil(date) <= 0 ? last : date),
-    null,
-  );
+interface Break {
+  readonly last: LocalDate;
+  readonly back: LocalDate | null;
+  readonly days: number;
+}
+
+/** The break the person is in, or has just come back from. */
+function breakOf({ today, sessions }: Omit<RecoveryInput, 'chosen'>): Break | null {
+  const past = sessions
+    .map(({ date }) => date)
+    .filter((date) => date.daysUntil(today) >= 0)
+    .sort((a, b) => b.daysUntil(a));
+  const breaks = past.flatMap((last, index): Break[] => {
+    const back = past[index + 1] ?? null;
+    const days = last.daysUntil(back ?? today);
+    const isOver = back !== null && back.daysUntil(today) >= RETURN_DAYS;
+    return days < SHORTEST || isOver ? [] : [{ last, back, days }];
+  });
+  return breaks.at(-1) ?? null;
+}
 
 /** The choice belongs to one break: to the last workout before it. */
-function percentFor(days: number, last: LocalDate, chosen: string): number {
+function percentFor({ days, last }: Break, chosen: string): number {
   const [date, percent] = chosen.split(':');
   if (date === last.toString()) return Number(percent);
   return BREAKS.find(([from]) => days >= from)?.[1] ?? 0;
 }
 
-/** Null when there was no break. */
-export function recoveryOf({ today, sessions, chosen }: RecoveryInput): Recovery | null {
-  const last = lastOf(sessions);
-  const days = last ? last.daysUntil(today) : 0;
-  if (!last || days < SHORTEST) return null;
-  return { days, percent: percentFor(days, last, chosen) };
+/** Null when there was no break, or it is long over. */
+export function recoveryOf(input: RecoveryInput): Recovery | null {
+  const found = breakOf(input);
+  return found && { ...found, percent: percentFor(found, input.chosen) };
 }
 
-/** What the choice for the present break looks like when stored. */
-export function choiceFor({ sessions }: Pick<RecoveryInput, 'sessions'>, percent: number): string {
-  const last = lastOf(sessions);
-  return last ? `${last.toString()}:${percent}` : '';
-}
+/** An exercise done since has its lighter weight already; it must not become lighter twice. */
+export const lighterFor = ({ last, percent }: Recovery, done: LocalDate | null): number =>
+  done !== null && last.daysUntil(done) > 0 ? 0 : percent;
+
+/** What the choice for a break looks like when stored. */
+export const choiceFor = ({ last }: Pick<Recovery, 'last'>, percent: number): string =>
+  `${last.toString()}:${percent}`;
 
 const STEP = 2_500;
 const SMALL_STEP = 500;

@@ -1306,7 +1306,10 @@
     "module": "Moduł Inteligentny plan · do wyłączenia w Modułach",
     "progression": {
       "title": "{{name}}: czas na {{kg}} kg",
-      "detail": "{{sets}} × {{reps}} we wszystkich seriach ostatnim razem. Następnym razem {{kg}} kg, zakres od nowa."
+      "detail": "{{sets}} × {{reps}} we wszystkich seriach ostatnim razem. Następnym razem {{kg}} kg, zakres od nowa.",
+      "lower": "{{name}}: spokojniej, {{kg}} kg",
+      "below": "Dwa razy z rzędu mniej niż {{reps}} powtórzeń w każdej serii. Następnym razem {{kg}} kg i znowu w górę.",
+      "earned": "Krok jest duży, ale masz zapas: {{sets}} × {{reps}} i po dwa powtórzenia więcej. Następnym razem {{kg}} kg."
     },
     "plateau": {
       "title": "{{name}} stoi od 3 tygodni",

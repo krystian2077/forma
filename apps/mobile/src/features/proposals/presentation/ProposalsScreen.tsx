@@ -40,11 +40,16 @@ function useProposalText() {
     const { name } = one;
     switch (one.kind) {
       case 'progression': {
-        const { sets, reps } = one;
+        const { sets, reps, why } = one;
+        const isDown = why === 'below';
         const kg = formatNumber(one.grams / GRAMS);
         return {
-          title: t('proposals.progression.title', { name, kg }),
-          detail: t('proposals.progression.detail', { sets, reps, kg }),
+          title: t(`proposals.progression.${isDown ? 'lower' : 'title'}`, { name, kg }),
+          detail: t(`proposals.progression.${why === 'earned' || isDown ? why : 'detail'}`, {
+            sets,
+            reps,
+            kg,
+          }),
           accept: t('proposals.accept'),
           refuse: t('proposals.later'),
         };

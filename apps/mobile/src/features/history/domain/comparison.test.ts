@@ -1,5 +1,5 @@
 import { history, liftedSet as set } from './testing/liftedSets';
-import { compare, isReadyForMore, weeksSinceStronger } from './comparison';
+import { compare, isReadyForMore, isTwiceBelow, weeksSinceStronger } from './comparison';
 import { performances } from './lifts';
 
 const lifts = (...sets: ReturnType<typeof set>[]) => performances(history(sets));
@@ -66,6 +66,22 @@ describe('compared with the previous time', () => {
   it('without a working set on either day there is nothing to compare', () => {
     expect(compare(lifts(), lifts(set(45, 8)))).toBeNull();
     expect(compare(lifts(set(45, 8)), lifts())).toBeNull();
+  });
+});
+
+describe('too heavy', () => {
+  const plan = { sets: 3, leastReps: 8 };
+  const three = (kg: number, ...reps: number[]) => lifts(...reps.map((count) => set(kg, count)));
+
+  it.each([
+    ['twice below the range', [three(50, 7, 6, 6), three(50, 7, 7, 5)], true],
+    ['once only', [three(50, 8, 8, 8), three(50, 7, 6, 6)], false],
+    ['one set reached it', [three(50, 7, 6, 6), three(50, 8, 6, 6)], false],
+    ['with two weights', [three(52.5, 7, 6, 6), three(50, 7, 6, 6)], false],
+    ['with fewer sets than planned', [three(50, 7, 6), three(50, 7, 6)], false],
+    ['before the second time', [three(50, 7, 6, 6)], false],
+  ])('%s', (...[, sessions, expected]) => {
+    expect(isTwiceBelow(sessions, plan)).toBe(expected);
   });
 });
 

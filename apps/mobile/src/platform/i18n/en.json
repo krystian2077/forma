@@ -1306,7 +1306,10 @@
     "module": "The module Smart plan · can be turned off in Modules",
     "progression": {
       "title": "{{name}}: time for {{kg}} kg",
-      "detail": "{{sets}} × {{reps}} in every set the last time. Next time {{kg}} kg, the range from the start."
+      "detail": "{{sets}} × {{reps}} in every set the last time. Next time {{kg}} kg, the range from the start.",
+      "lower": "{{name}}: easier, {{kg}} kg",
+      "below": "Fewer than {{reps}} repetitions in every set twice in a row. Next time {{kg}} kg, and up again.",
+      "earned": "The step is big, but there is room: {{sets}} × {{reps}} with two more each. Next time {{kg}} kg."
     },
     "plateau": {
       "title": "{{name}} has stood still for 3 weeks",

@@ -21,9 +21,15 @@ export interface Planned {
   readonly sessions: readonly Session[];
   /** "3 × 12 in every set" the last time; null when it was not. */
   readonly ready: { readonly sets: number; readonly reps: number } | null;
+  /** The same with a few repetitions more than the range asks for. */
+  readonly isEarned: boolean;
+  /** Twice in a row, with one weight and all the sets, not one set reached this; null otherwise. */
+  readonly below: number | null;
 }
 
 export interface Facts {
+  /** Just back after a break: the plan waits, and the weights are light on purpose. */
+  readonly isReturning: boolean;
   readonly items: readonly Planned[];
   readonly planId: string;
   readonly planDays: number;
@@ -53,6 +59,8 @@ export type Proposal =
       readonly grams: number;
       readonly sets: number;
       readonly reps: number;
+      /** Missing in answers of older versions, which knew only the way up. */
+      readonly why?: 'top' | 'earned' | 'below';
     })
   | (Base & {
       /** A plateau is no longer proposed: it could not tell progress from standing still. Answers given before stay. */
@@ -81,23 +89,34 @@ export function nextGrams(grams: number, isDumbbell: boolean): number {
 /** A bigger step than that has to be earned with repetitions first (docs/22 §3). */
 const LARGEST_STEP = 1.1;
 
-function progression({ ready, sessions, ...item }: Planned): Proposal[] {
-  const last = sessions.at(-1);
-  if (!ready || !last || last.grams === 0) return [];
-  const grams = nextGrams(last.grams, item.isDumbbell);
-  if (grams > last.grams * LARGEST_STEP) return [];
+/** What goes down goes down by a tenth, but by one step at least. */
+const LOWER = 0.9;
+
+function lowerGrams(grams: number, isDumbbell: boolean): number {
+  const step = nextGrams(grams, isDumbbell) - grams;
+  return Math.min(grams - step, Math.ceil((grams * LOWER) / step) * step);
+}
+
+/** One decision for one exercise (docs/22 §3): up, down, or nothing to say. */
+function next({ ready, isEarned, below, sets, isDumbbell }: Planned, grams: number) {
+  if (ready) {
+    const up = nextGrams(grams, isDumbbell);
+    const isSmall = up <= grams * LARGEST_STEP;
+    if (!isSmall && !isEarned) return null;
+    return { ...ready, grams: up, why: isSmall ? ('top' as const) : ('earned' as const) };
+  }
+  const down = lowerGrams(grams, isDumbbell);
+  if (below === null || down <= 0) return null;
+  return { sets, reps: below, grams: down, why: 'below' as const };
+}
+
+function progression(item: Planned): Proposal[] {
+  const last = item.sessions.at(-1);
+  const decision = last && last.grams > 0 ? next(item, last.grams) : null;
+  if (!last || !decision) return [];
   const { itemId, exerciseId, name } = item;
-  return [
-    {
-      kind: 'progression',
-      key: `progression:${exerciseId}:${last.date}`,
-      itemId,
-      exerciseId,
-      name,
-      grams,
-      ...ready,
-    },
-  ];
+  const key = `progression:${exerciseId}:${last.date}`;
+  return [{ kind: 'progression', key, itemId, exerciseId, name, ...decision }];
 }
 
 const TIMES = 3;
@@ -142,12 +161,20 @@ const firstOfEach = (items: readonly Planned[]): readonly Planned[] =>
     (item, index) => items.findIndex(({ exerciseId }) => exerciseId === item.exerciseId) === index,
   );
 
-/** Everything worth proposing today, the good news first. */
+/** One exercise, one proposal: two about the same thing would contradict each other. */
+const arbitrate = (candidates: readonly Proposal[]): readonly Proposal[] =>
+  candidates.filter(
+    ({ exerciseId }, index) =>
+      candidates.findIndex((one) => one.exerciseId === exerciseId) === index,
+  );
+
+/** Everything worth proposing today, in the order of importance. */
 export function proposalsFrom(facts: Facts): readonly Proposal[] {
+  if (facts.isReturning) return [];
   const items = firstOfEach(facts.items);
-  return [
+  return arbitrate([
     ...items.flatMap(progression),
     ...facts.swaps.flatMap((one) => swap(one, facts.items)),
     ...review(facts),
-  ];
+  ]);
 }

@@ -65,7 +65,9 @@ export function useRecovery(): Recovery | null {
 }
 
 export function useChooseRecovery(): (percent: number) => void {
-  const { agenda } = useServices();
+  const recovery = useRecovery();
   const [, choose] = useSetting('hints.recovery');
-  return (percent) => choose(choiceFor(agenda.get(), percent));
+  return (percent) => {
+    if (recovery) choose(choiceFor(recovery, percent));
+  };
 }

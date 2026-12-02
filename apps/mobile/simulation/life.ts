@@ -465,6 +465,13 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
 
   function answerProposals() {
     const list = timed('proposals', () => app.proposals.open());
+    const back = recoveryOf({
+      today: LocalDate.fromInstant(new Date(now)),
+      sessions: app.workouts.finishedSessions(),
+      chosen: app.settings.get('hints.recovery'),
+    });
+    if (back && app.settings.get('hints.returnAfterBreak') && list.length > 0)
+      fault('a proposal while coming back after a break', list.map(({ kind }) => kind).join());
     const keys = list.map(({ key }) => key);
     if (new Set(keys).size !== keys.length) fault('the same proposal twice');
     const byExercise = new Map<string, string[]>();
@@ -489,10 +496,17 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
           .setsOf(proposal.exerciseId)
           .filter(({ isWarmup }) => !isWarmup)
           .at(-1);
-        if (last?.grams != null && proposal.grams <= last.grams)
-          fault('progression that is not more', `${last.grams} -> ${proposal.grams}`);
-        if (last?.grams != null && last.grams > 0 && proposal.grams / last.grams > 1.1)
+        const isDown = proposal.why === 'below';
+        count(`proposed weight ${proposal.why ?? 'top'}`);
+        if (
+          last?.grams != null &&
+          (isDown ? proposal.grams >= last.grams : proposal.grams <= last.grams)
+        )
+          fault('progression the wrong way', `${proposal.why} ${last.grams} -> ${proposal.grams}`);
+        if (last?.grams != null && last.grams > 0 && proposal.grams / last.grams > 1.1) {
           count('jump over 10%');
+          if (proposal.why !== 'earned') fault('a big step that was not earned', proposal.name);
+        }
         const reps = 30 * ((oneMax(proposal.exerciseId) * 1000) / proposal.grams - 1);
         const item = app.plan.store.item(proposal.itemId);
         if (item?.reps && reps < item.reps[0] - 1) count('proposed weight too heavy for the range');
