@@ -255,7 +255,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
       </SettingsProvider>
     </ContainerProvider>,
   );
-  const turn = (id: 'quickRepeat' | 'records' | 'restTimer', isOn: boolean) =>
+  const turn = (id: 'quickRepeat' | 'records' | 'restTimer' | 'workoutNote', isOn: boolean) =>
     act(async () => modules.setOn(id, isOn));
   const setting = (key: SettingKey) => settings.get(key);
   return {

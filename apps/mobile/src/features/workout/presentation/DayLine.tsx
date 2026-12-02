@@ -5,12 +5,18 @@ import { useTranslation } from 'react-i18next';
 import { AppState, View } from 'react-native';
 
 import { useContainer } from '@/composition/ContainerProvider';
+import { useModule } from '@/composition/modules';
 import { useToday } from '@/composition/useToday';
 import { makeStyles, Symbol, Text, Touchable } from '@/ui';
 
 import { dayLineOf, type DayLine as Line } from '../domain/dayLine';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { useAgenda, useOverview, useRecovery } from './WorkoutContext';
+
+const SYMBOLS: Partial<Record<Line['kind'], 'sparkles' | 'text.quote'>> = {
+  recovery: 'sparkles',
+  message: 'text.quote',
+};
 
 const LONG_AWAY_MS = 30 * 60_000;
 
@@ -37,9 +43,10 @@ function useLine(): Line {
   const today = useToday();
   const hour = useHour();
   const recovery = useRecovery()?.percent ?? null;
+  const { isEnabled: hasNotes } = useModule('workoutNote');
   return useMemo(
-    () => dayLineOf({ overview, sessions, days, today, hour, recovery }),
-    [overview, sessions, days, today, hour, recovery],
+    () => dayLineOf({ overview, sessions, days, today, hour, recovery, hasNotes }),
+    [overview, sessions, days, today, hour, recovery, hasNotes],
   );
 }
 
@@ -51,6 +58,8 @@ function useText(line: Line): string {
       return line.percent > 0
         ? t('hints.lighter', { percent: line.percent })
         : t('hints.sameWeights');
+    case 'message':
+      return t('line.message', { when: ago(line.daysAgo), text: line.text });
     case 'tomorrow':
       return t('line.tomorrow', {
         name: line.day.name,
@@ -77,7 +86,7 @@ export function DayLine() {
   return (
     <View style={styles.line}>
       <Symbol
-        name={line.kind === 'recovery' ? 'sparkles' : 'circle.fill'}
+        name={SYMBOLS[line.kind] ?? 'circle.fill'}
         size={line.kind === 'recovery' ? 14 : 6}
         color={line.kind === 'recovery' ? 'accent' : 'textTertiary'}
       />

@@ -216,14 +216,18 @@ class SqliteWorkoutRepository implements WorkoutRepository {
   }
 
   finishedSessions() {
-    const rows: Pick<SessionRow, 'plan_day_id' | 'local_date'>[] = this.db
-      .select({ plan_day_id: sessions.plan_day_id, local_date: sessions.local_date })
+    const rows: Pick<SessionRow, 'plan_day_id' | 'local_date' | 'note'>[] = this.db
+      .select({
+        plan_day_id: sessions.plan_day_id,
+        local_date: sessions.local_date,
+        note: sessions.note,
+      })
       .from(sessions)
       .where(and(eq(sessions.status, 'finished'), isNull(sessions.deleted_at)))
       .all();
-    return rows.flatMap(({ plan_day_id: planDayId, local_date: text }) => {
+    return rows.flatMap(({ plan_day_id: planDayId, local_date: text, note }) => {
       const date = LocalDate.parse(text);
-      return date.ok ? [{ planDayId, date: date.value }] : [];
+      return date.ok ? [{ planDayId, date: date.value, note }] : [];
     });
   }
 
