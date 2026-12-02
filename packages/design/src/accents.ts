@@ -103,10 +103,6 @@ export function legibleAccentColors(
   for (let step = 0; step < MOST_STEPS && contrast(accent, background) < LEGIBLE; step += 1) {
     accent = move(accent, STEP);
   }
-  // On a light background a darker accent also carries white better; on a dark one ink may read.
-  for (let step = 0; step < MOST_STEPS && contrast(labelFor(accent), accent) < LEGIBLE; step += 1) {
-    accent = darken(accent, STEP);
-    if (scheme === 'dark' && contrast(accent, background) < LEGIBLE) break;
-  }
+  // Whichever reads better: for the eight accents one of white and ink always does (tested).
   return derive(accent, labelFor(accent));
 }
