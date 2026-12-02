@@ -39,7 +39,6 @@ type Item = PlanDay['items'][number];
 
 const DAY_MS = 86_400_000;
 const SWAPS_DAYS = 28;
-const EARNED_REPS = 2;
 
 function mostFrequent<Value>(values: readonly (Value | null)[]): Value | null {
   const count = (one: Value | null) => values.filter((other) => other === one).length;
@@ -81,9 +80,11 @@ export function createProposals(deps: Dependencies): ProposalStore {
     return isReadyForMore(lastOf(exerciseId), target) ? { sets, reps: reps[1] } : null;
   }
 
-  /** A step that is big for this weight is asked for only with two repetitions to spare. */
-  const isEarned = ({ exerciseId, sets, reps }: Item): boolean =>
-    reps !== null && isReadyForMore(lastOf(exerciseId), { sets, mostReps: reps[1] + EARNED_REPS });
+  function leastOf(exerciseId: string): number | null {
+    const lifts = wholeLifts(lastOf(exerciseId));
+    const isOne = lifts.every(({ grams }) => grams === lifts[0]?.grams);
+    return isOne && lifts.length > 0 ? Math.min(...lifts.map(({ reps }) => reps)) : null;
+  }
 
   const belowOf = ({ exerciseId, sets, reps }: Item): Planned['below'] =>
     reps &&
@@ -106,7 +107,8 @@ export function createProposals(deps: Dependencies): ProposalStore {
         isDumbbell: exercise.equipment === 'dumbbell',
         sessions: sessionsOf(item.exerciseId),
         ready: readyOf(item),
-        isEarned: isEarned(item),
+        leastReps: leastOf(item.exerciseId),
+        fromReps: item.reps?.[0] ?? null,
         below: belowOf(item),
       },
     ];

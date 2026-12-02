@@ -17,7 +17,8 @@ const item = (changes: Partial<Planned> = {}): Planned => ({
   isDumbbell: false,
   sessions: [],
   ready: null,
-  isEarned: false,
+  leastReps: null,
+  fromReps: 8,
   below: null,
   ...changes,
 });
@@ -84,9 +85,17 @@ describe('progression', () => {
     expect(told({ items })).toHaveLength(isProposed ? 1 : 0);
   });
 
-  it('a big step is for those who have repetitions to spare', () => {
-    const items = [item({ ready, isEarned: true, sessions: [session(2, 10)] })];
-    expect(proposalsFrom(facts({ items }))).toMatchObject([{ grams: 12_500, why: 'earned' }]);
+  it.each([
+    [12, 0],
+    [17, 0],
+    [18, 1],
+    [20, 1],
+  ])('a big step from 10 kg after %i repetitions is proposed %i times', (leastReps, times) => {
+    // 12,5 kg is 25% more: 8 repetitions with it equal about 18 with 10 kg.
+    const items = [item({ ready, leastReps, sessions: [session(2, 10)] })];
+    const found = proposalsFrom(facts({ items }));
+    expect(found).toHaveLength(times);
+    if (times) expect(found).toMatchObject([{ grams: 12_500, why: 'earned' }]);
   });
 
   it.each([

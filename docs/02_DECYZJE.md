@@ -320,7 +320,7 @@ Robocze:
 - **R-144. Lżej po przerwie przez cały tydzień powrotu, ale każde ćwiczenie tylko raz:** ćwiczenie zrobione już po powrocie ma swój lżejszy ciężar i nie chudnie drugi raz (dotąd lżej było tylko na pierwszym treningu, R-114).
 - **R-145. W tygodniu powrotu propozycje milczą.** Ciężary są wtedy lekkie celowo, więc „czas na więcej” byłby fałszywy.
 - **R-146. Ciężar w dół:** dwa treningi z rzędu tym samym ciężarem, wszystkie serie, żadna nie doszła do dolnej granicy zakresu → propozycja o 10% mniej (co najmniej jeden krok). Ten sam rodzaj propozycji co „w górę” (`progression`, pole `why`), więc serwer i starsze wersje nic nie muszą wiedzieć.
-- **R-147. Krok większy niż 10% jest proponowany, gdy jest zapracowany:** wszystkie serie po dwa powtórzenia ponad zakres (zmienia R-131: dotąd nie było go wcale).
+- **R-147. Krok większy niż 10% jest proponowany, gdy jest zapracowany:** z najsłabszej serii ostatniego razu (wzór Epleya) wychodzi, że nowym ciężarem dojdzie się do dolnej granicy zakresu (zmienia R-131: dotąd takiego kroku nie było wcale). Pierwsza wersja, „+2 powtórzenia ponad zakres”, w symulacji dawała 5,1% za ciężkich propozycji; ta daje 2,5% (140 osób, 26 tygodni, 0 naruszeń).
 - **R-148. Sędzia: jedna propozycja na ćwiczenie**, w kolejności ciężar → zamiana → przegląd.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)

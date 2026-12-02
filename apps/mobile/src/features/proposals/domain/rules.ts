@@ -21,8 +21,10 @@ export interface Planned {
   readonly sessions: readonly Session[];
   /** "3 × 12 in every set" the last time; null when it was not. */
   readonly ready: { readonly sets: number; readonly reps: number } | null;
-  /** The same with a few repetitions more than the range asks for. */
-  readonly isEarned: boolean;
+  /** The fewest repetitions of a set the last time; null when not every set had one weight. */
+  readonly leastReps: number | null;
+  /** The lower end of the range. */
+  readonly fromReps: number | null;
   /** Twice in a row, with one weight and all the sets, not one set reached this; null otherwise. */
   readonly below: number | null;
 }
@@ -91,6 +93,7 @@ const LARGEST_STEP = 1.1;
 
 /** What goes down goes down by a tenth, but by one step at least. */
 const LOWER = 0.9;
+const REPS_SCALE = 30;
 
 function lowerGrams(grams: number, isDumbbell: boolean): number {
   const step = nextGrams(grams, isDumbbell) - grams;
@@ -98,11 +101,20 @@ function lowerGrams(grams: number, isDumbbell: boolean): number {
 }
 
 /** One decision for one exercise (docs/22 §3): up, down, or nothing to say. */
-function next({ ready, isEarned, below, sets, isDumbbell }: Planned, grams: number) {
+/** Epley: as many repetitions as that strength gives with another weight. */
+const repsAt = (grams: number, reps: number, other: number): number =>
+  REPS_SCALE * ((grams * (1 + reps / REPS_SCALE)) / other - 1);
+
+/** A big step is earned when the repetitions of the last time would still reach the range. */
+const isEarned = ({ leastReps, fromReps }: Planned, grams: number, up: number): boolean =>
+  leastReps !== null && fromReps !== null && repsAt(grams, leastReps, up) >= fromReps;
+
+function next(item: Planned, grams: number) {
+  const { ready, below, sets, isDumbbell } = item;
   if (ready) {
     const up = nextGrams(grams, isDumbbell);
     const isSmall = up <= grams * LARGEST_STEP;
-    if (!isSmall && !isEarned) return null;
+    if (!isSmall && !isEarned(item, grams, up)) return null;
     return { ...ready, grams: up, why: isSmall ? ('top' as const) : ('earned' as const) };
   }
   const down = lowerGrams(grams, isDumbbell);
