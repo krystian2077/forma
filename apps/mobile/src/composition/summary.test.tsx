@@ -67,7 +67,7 @@ describe('after a workout', () => {
     expect(screen.getByLabelText('Czas, 0:47')).toBeTruthy();
     expect(screen.getByLabelText('Objętość, 760 kg')).toBeTruthy();
     expect(screen.getByLabelText('Serie, 2')).toBeTruthy();
-    expect(screen.getByText('vs 30 listopada')).toBeTruthy();
+    expect(screen.getByText('wobec 30 listopada')).toBeTruthy();
     expect(screen.getByLabelText('Lat pulldown, +2,5 kg')).toBeTruthy();
     expect(screen.getByText('1 nowy rekord')).toBeTruthy();
     expect(screen.getByLabelText('Lat pulldown, 47,5 kg')).toBeTruthy();

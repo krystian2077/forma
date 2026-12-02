@@ -9,7 +9,7 @@ import { useAccountScope } from './AccountScopeContext';
 import { useContainer } from './ContainerProvider';
 
 type State =
-  | { readonly kind: 'idle' | 'failed' | 'notABackup' }
+  | { readonly kind: 'idle' | 'failed' | 'notABackup' | 'notSynced' }
   | { readonly kind: 'restored'; readonly restored: Restored };
 
 /** A whole copy in a file, and back: nothing needs an account or a server (docs/22 §8). */
@@ -37,6 +37,8 @@ export function useBackup() {
     attempt(async () => {
       const text = await pickText();
       if (text === null || !scope) return { kind: 'idle' };
+      // Before the first synchronization the phone does not know what changed elsewhere.
+      if (scope.sync.current().last !== 'Done') return { kind: 'notSynced' };
       const backup = parseBackup(text);
       if (!backup) return { kind: 'notABackup' };
       return { kind: 'restored', restored: restore(scope.local, backup) };

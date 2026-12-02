@@ -45,6 +45,7 @@ Standard wykonania: **ma wyglądać i działać jak aplikacja zrobiona przez App
 | `docs/architecture/` | Diagramy C4 w Mermaid |
 | `docs/21_ANALIZA_I_KIERUNEK.md` | Analiza konkurencji, opinii i badań; propozycje dalszych etapów |
 | `docs/22_KONCEPCJA.md` | **Koncepcja: co wyróżnia Formę, jeden silnik, wyniki symulacji, kolejność** |
+| `docs/23_AUDYT.md` | Pełny audyt 2.12.2026: co sprawdzono, wnioski, otwarte problemy |
 | `docs/20_ZALACZNIK_TEKSTY_EKRANOW.md` | Wszystkie teksty i linki z makiety, ekran po ekranie |
 | `makieta/ekrany/**.png` | **Obraz referencyjny każdego ekranu (110 ekranów)** |
 | `makieta/ekrany/**.html` | Ten sam ekran jako statyczny HTML (dokładne style CSS) |

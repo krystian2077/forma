@@ -138,8 +138,8 @@ describe('the shape of a plan', () => {
       'glutesA',
       'upperA',
       'legs',
-      'glutesB',
       'upperB',
+      'glutesB',
     ]);
   });
 
@@ -179,17 +179,29 @@ describe('what one cares about', () => {
   });
 });
 
+describe('without any equipment', () => {
+  it.each(DAY_COUNTS)('%i days need no bar, rings or parallel bars', (days) => {
+    for (const goal of GOALS) {
+      const names = keys({ days, goal, equipment: [] });
+      expect(names.filter((key) => /pull_up|chin_up|^dip$|hanging|inverted_row/.test(key))).toEqual(
+        [],
+      );
+    }
+  });
+});
+
 describe('limits', () => {
   it.each([
-    ['knees', /squat|lunge|step_up|jump|burpee/],
-    ['back', /deadlift|good_morning|rack_pull|barbell_row|back_squat/],
-    ['shoulders', /overhead_press|upright_row|pike/],
+    ['knees', /squat|lunge|step_up|step_down|jump|burpee|reverse_nordic/],
+    // Hinges with any equipment (audit 2.12): a dumbbell RDL is the same movement.
+    ['back', /deadlift|rdl|good_morning|rack_pull|barbell_row|back_squat|swing/],
+    ['shoulders', /overhead_press|shoulder_press|arnold|upright_row|pike|dip/],
   ] as const)('with %s nothing of that kind', (limit, forbidden) => {
     for (const days of DAY_COUNTS) {
       for (const goal of GOALS) {
         const found = plan({ days, goal, minutes: 90, limits: [limit] });
         const names = found.days.flatMap(({ items }) => items.map(({ exercise }) => exercise));
-        expect(names.filter((key) => forbidden.test(key) && key !== 'dumbbell_rdl')).toEqual([]);
+        expect(names.filter((key) => forbidden.test(key))).toEqual([]);
         expect(found.broken).toEqual([]);
       }
     }

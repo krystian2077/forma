@@ -351,8 +351,8 @@
     },
     "same": "bez zmian",
     "inTotal": "{{text}} łącznie",
-    "comparedWith": "vs {{date}}",
-    "comparedWithLast": "vs ostatni raz",
+    "comparedWith": "wobec {{date}}",
+    "comparedWithLast": "wobec ostatniego razu",
     "strongest": {
       "one": "Najmocniejszy trening „{{name}}” od {{count}} tygodnia.",
       "few": "Najmocniejszy trening „{{name}}” od {{count}} tygodni.",
@@ -842,7 +842,8 @@
       "masculine": "Męska"
     },
     "restByExercise": "2–3 min",
-    "restRefused": "Powiadomienia Formy są wyłączone w Ustawieniach iPhone’a"
+    "restRefused": "Powiadomienia Formy są wyłączone w Ustawieniach iPhone’a",
+    "restNoteCore": "Gdy ćwiczenie w planie nie ma własnej przerwy. „2–3 min”: 3:00 po ćwiczeniach wielostawowych, 2:00 po pozostałych. Liczy się też do czasu treningu."
   },
   "me": {
     "open": "Ja: profil i ustawienia",
@@ -908,9 +909,9 @@
     "copyState": {
       "running": "synchronizuję…",
       "done": "aktualna",
-      "waiting": "czeka na połączenie. Dane są bezpieczne na telefonie.",
-      "signedOut": "sesja wygasła. Dane są bezpieczne na telefonie.",
-      "failed": "nie udało się. Dane są bezpieczne na telefonie."
+      "waiting": "Czeka na połączenie. Dane są bezpieczne na telefonie.",
+      "signedOut": "Sesja wygasła. Dane są bezpieczne na telefonie.",
+      "failed": "Nie udało się. Dane są bezpieczne na telefonie."
     },
     "tryAgain": "Spróbuj",
     "signInAgain": "Zaloguj",
@@ -932,8 +933,8 @@
     },
     "willStay": "Nie dotykamy",
     "health": "Danych w Apple Zdrowie. Są Twoje i zostają.",
-    "firstExport": "Najpierw pobierz kopię",
-    "firstExportDetail": "wszystkie treningi w pliku CSV",
+    "firstExport": "Najpierw zapisz pełną kopię",
+    "firstExportDetail": "treningi, plany i ćwiczenia w jednym pliku, do przywrócenia bez konta",
     "removeForever": "Usuń konto na zawsze",
     "removing": "Usuwam…",
     "removeError": {
@@ -948,7 +949,8 @@
     "restoreDetail": "Dokłada tylko to, czego tu brakuje. Nic nie nadpisuje.",
     "restored": "Przywrócono. Treningów z kopii: {{count}}",
     "notABackup": "To nie jest kopia Formy albo jest z nowszej wersji.",
-    "backupFailed": "Nie udało się. Dane na telefonie są bez zmian."
+    "backupFailed": "Nie udało się. Dane na telefonie są bez zmian.",
+    "notSynced": "Najpierw musi się zakończyć synchronizacja z kontem. Spróbuj za chwilę, z internetem."
   },
   "help": {
     "frequent": "Najczęstsze pytania",
@@ -998,7 +1000,7 @@
     "step": "Krok {{step}} z {{all}}",
     "loading": "Pobieram Twoje dane…",
     "next": "Dalej",
-    "nameTitle": "Cześć!\nJak masz na imię?",
+    "nameTitle": "Cześć.\nJak masz na imię?",
     "nameLead": "Imię bierzemy z konta Apple. Możesz je zmienić.",
     "nameLeadUnknown": "Możesz też zostawić puste.",
     "colorTitle": "Wybierz kolor",

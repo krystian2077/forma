@@ -65,6 +65,7 @@ function useBackupText(state: ReturnType<typeof useBackup>['state']): string | n
   const { t } = useTranslation();
   if (state.kind === 'restored') return t('account.restored', { count: state.restored.sessions });
   if (state.kind === 'notABackup') return t('account.notABackup');
+  if (state.kind === 'notSynced') return t('account.notSynced');
   return state.kind === 'failed' ? t('account.backupFailed') : null;
 }
 

@@ -93,7 +93,9 @@ export function SearchResults({ query }: { readonly query: string }) {
   const { t } = useTranslation();
   const styles = useStyles();
   const modules = useModules();
-  const found = CATALOG.filter(({ id }) =>
+  const found = CATALOG.filter(
+    (entry) => !('module' in entry) || modules.isActive(entry.module),
+  ).filter(({ id }) =>
     matches(
       { title: t(`settings.item.${id}.title`), synonyms: t(`settings.item.${id}.synonyms`) },
       query,

@@ -34,7 +34,7 @@
   },
   "substitutes": [
     "bodyweight_bulgarian_split_squat",
-    "burpee",
+    "split_squat",
     "pistol_squat_box"
   ],
   "image": null,
@@ -42,5 +42,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

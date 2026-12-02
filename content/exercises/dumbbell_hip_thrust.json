@@ -32,14 +32,14 @@
     ]
   },
   "substitutes": [
-    "reverse_lunge",
-    "sumo_squat",
-    "step_up"
+    "glute_bridge",
+    "single_leg_hip_thrust",
+    "barbell_hip_thrust"
   ],
   "image": null,
   "source": "opis własny (wersja robocza)",
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

@@ -1,3 +1,5 @@
+import type { ModuleId } from '@/core/domain/ModuleId';
+
 export type FlagKey =
   | 'training.keepAwake'
   | 'training.warmupSets'
@@ -25,6 +27,8 @@ interface Entry {
   readonly section: Section;
   /** Texts are `settings.item.<id>.*`. */
   readonly id: string;
+  /** Of a module that is off there is no trace, not even in the search (product rule 2). */
+  readonly module?: ModuleId;
 }
 
 export interface FlagEntry extends Entry {
@@ -40,6 +44,8 @@ export type CatalogEntry = FlagEntry | LinkEntry;
 
 const flag = <const Id extends string>(section: Section, id: Id, key: FlagKey) =>
   ({ kind: 'flag', section, id, key }) as const;
+const of = <Entry extends object>(entry: Entry, module: ModuleId) =>
+  ({ ...entry, module }) as const;
 const link = <const Id extends string>(section: Section, id: Id) =>
   ({ kind: 'link', section, id }) as const;
 
@@ -47,7 +53,7 @@ const link = <const Id extends string>(section: Section, id: Id) =>
 export const CATALOG = [
   flag('training', 'keepAwake', 'training.keepAwake'),
   flag('training', 'warmupSets', 'training.warmupSets'),
-  flag('training', 'firstSetFromLast', 'training.firstSetFromLast'),
+  of(flag('training', 'firstSetFromLast', 'training.firstSetFromLast'), 'quickRepeat'),
   flag('training', 'reserve', 'training.reserve'),
   flag('training', 'nudge', 'training.nudge'),
   flag('training', 'liveActivity', 'training.liveActivity'),
@@ -63,11 +69,11 @@ export const CATALOG = [
   link('appearance', 'mode'),
   link('appearance', 'background'),
   flag('motion', 'setSaved', 'haptics.setSaved'),
-  flag('motion', 'record', 'haptics.record'),
-  flag('motion', 'restEnd', 'haptics.restEnd'),
+  of(flag('motion', 'record', 'haptics.record'), 'records'),
+  of(flag('motion', 'restEnd', 'haptics.restEnd'), 'restTimer'),
   flag('motion', 'workoutEnd', 'haptics.workoutEnd'),
   link('motion', 'animations'),
-  flag('motion', 'recordEffect', 'motion.recordEffect'),
+  of(flag('motion', 'recordEffect', 'motion.recordEffect'), 'records'),
   link('account', 'copy'),
   link('account', 'export'),
   flag('account', 'crashReports', 'privacy.crashReports'),

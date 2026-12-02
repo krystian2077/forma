@@ -14,9 +14,13 @@ export const setsOf = ({ isCompound }: PoolExercise, { goal, minutes }: PlanRequ
   return goal === 'fitness' && minutes === 45 ? 2 : 3;
 };
 
-export function repsOf({ isCompound }: PoolExercise, goal: Goal): readonly [number, number] {
+export function repsOf(
+  { isCompound, setType }: PoolExercise,
+  goal: Goal,
+): readonly [number, number] {
   if (goal === 'fitness') return [10, 15];
-  if (goal === 'strength' && isCompound) return [4, 6];
+  // Four to six only with a weight that can be made heavy; push-ups cannot.
+  if (goal === 'strength' && isCompound && setType === 'weight_reps') return [4, 6];
   return isCompound || goal === 'strength' ? [8, 12] : [10, 15];
 }
 

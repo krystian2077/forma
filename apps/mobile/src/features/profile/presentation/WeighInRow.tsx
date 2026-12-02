@@ -1,4 +1,5 @@
 import { spacing } from '@forma/design';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -25,16 +26,19 @@ export function WeighInRow() {
   const reminders = useReminderStore();
   const [time, setTime] = useSetting('body.weighIn');
   const title = t('me.weighIn');
+  const [isRefused, setRefused] = useState(false);
   const turn = async (isOn: boolean) => {
     if (!isOn) return setTime('');
-    if (await reminders.request()) setTime(MORNING);
+    const isAllowed = await reminders.request();
+    setRefused(!isAllowed);
+    if (isAllowed) setTime(MORNING);
   };
   return (
     <View style={styles.box}>
       <ListGroup>
         <ListRow
           title={title}
-          subtitle={t('me.weighInNote')}
+          subtitle={t(isRefused ? 'settings.restRefused' : 'me.weighInNote')}
           control={
             <Toggle
               accessibilityLabel={title}

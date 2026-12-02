@@ -1,8 +1,8 @@
+import { LocalDate } from '@/core/domain/LocalDate';
 import { and, asc, eq, isNull } from 'drizzle-orm';
 
 import type { IdGenerator } from '@/core/application/IdGenerator';
 import { createId } from '@/core/domain/Id';
-import { LocalDate } from '@/core/domain/LocalDate';
 import type { LocalDatabase } from '@/platform/db/LocalDatabase';
 import { sessionExercises, sessions, sets } from '@/platform/db/schema/training';
 
@@ -158,7 +158,11 @@ class SqliteCorrection implements CorrectionRepository {
       started_at,
       ended_at: started_at + seconds * MILLISECONDS,
       duration_s: seconds,
-      local_date: LocalDate.fromInstant(startedAt).toString(),
+      // The day as the person saw it then; only a new start, not another time zone today, moves it.
+      local_date:
+        started_at === payload.started_at
+          ? payload.local_date
+          : LocalDate.fromInstant(startedAt).toString(),
     });
   }
 

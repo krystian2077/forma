@@ -37,7 +37,8 @@ export const SPLITS: Readonly<Record<DayCount, readonly DayKind[]>> = {
   5: ['upper', 'lower', 'push', 'pull', 'legs'],
   6: ['push', 'pull', 'legs', 'push', 'pull', 'legs'],
 };
-export const FIVE_FOR_GLUTES: readonly DayKind[] = ['glutes', 'upper', 'legs', 'glutes', 'upper'];
+// Lower body never on two days in a row: legs on Wednesday, glutes again on Friday (audit 2.12).
+export const FIVE_FOR_GLUTES: readonly DayKind[] = ['glutes', 'upper', 'legs', 'upper', 'glutes'];
 
 export const WEEKDAYS: Readonly<Record<DayCount, readonly GeneratedDay['weekday'][]>> = {
   2: [1, 4],

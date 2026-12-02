@@ -34,14 +34,14 @@
     ]
   },
   "substitutes": [
-    "sumo_deadlift",
     "machine_hip_thrust",
-    "reverse_lunge"
+    "smith_hip_thrust",
+    "barbell_glute_bridge"
   ],
   "image": null,
   "source": "opis własny (wersja robocza)",
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

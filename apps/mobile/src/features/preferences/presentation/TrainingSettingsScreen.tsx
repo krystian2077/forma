@@ -2,6 +2,7 @@ import { spacing } from '@forma/design';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { useModule } from '@/composition/modules';
 import { makeStyles, ScreenPush, SettingsGroup, Text } from '@/ui';
 
 import { FlagRow, RestStepper } from './SettingRows';
@@ -10,6 +11,8 @@ import { FlagRow, RestStepper } from './SettingRows';
 export function TrainingSettingsScreen() {
   const { t } = useTranslation();
   const styles = useStyles();
+  const { isEnabled: hasQuickRepeat } = useModule('quickRepeat');
+  const { isEnabled: hasTimer } = useModule('restTimer');
   return (
     <ScreenPush title={t('settings.training')} backLabel={t('back')}>
       <SettingsGroup title={t('settings.start')}>
@@ -18,7 +21,9 @@ export function TrainingSettingsScreen() {
       </SettingsGroup>
       <SettingsGroup title={t('settings.sets')}>
         <FlagRow id="warmupSets" settingKey="training.warmupSets" />
-        <FlagRow id="firstSetFromLast" settingKey="training.firstSetFromLast" />
+        {hasQuickRepeat ? (
+          <FlagRow id="firstSetFromLast" settingKey="training.firstSetFromLast" />
+        ) : null}
         <FlagRow id="reserve" settingKey="training.reserve" />
         <FlagRow id="nudge" settingKey="training.nudge" />
         <FlagRow id="lastResult" settingKey="training.lastResultAtSet" />
@@ -32,7 +37,7 @@ export function TrainingSettingsScreen() {
       <View style={styles.rest}>
         <RestStepper />
         <Text variant="footnote" color="textTertiary">
-          {t('settings.restNote')}
+          {t(hasTimer ? 'settings.restNote' : 'settings.restNoteCore')}
         </Text>
       </View>
     </ScreenPush>

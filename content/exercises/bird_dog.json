@@ -35,12 +35,12 @@
   "substitutes": [
     "back_extension",
     "superman",
-    "rack_pull"
+    "plank"
   ],
   "image": null,
   "source": "opis własny (wersja robocza)",
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

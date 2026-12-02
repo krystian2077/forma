@@ -122,9 +122,13 @@ function next(item: Planned, grams: number) {
   return { sets, reps: below, grams: down, why: 'below' as const };
 }
 
+/** An exercise not done for four weeks says nothing about today's strength. */
+const FRESH_DAYS = 28;
+
 function progression(item: Planned): Proposal[] {
   const last = item.sessions.at(-1);
-  const decision = last && last.grams > 0 ? next(item, last.grams) : null;
+  const isFresh = last !== undefined && last.daysAgo <= FRESH_DAYS;
+  const decision = last && isFresh && last.grams > 0 ? next(item, last.grams) : null;
   if (!last || !decision) return [];
   const { itemId, exerciseId, name } = item;
   const key = `progression:${exerciseId}:${last.date}`;
@@ -150,9 +154,15 @@ const ADDED = 2;
 const MOST_SETS = 5;
 
 /** Every six weeks: the part that gets the least, and where to give it more. */
+const ACTIVE_DAYS = 21;
+
 function review({ items, planId, planDays, load }: Facts): Proposal[] {
   const block = Math.floor(planDays / BLOCK_DAYS);
-  if (block === 0) return [];
+  // A plan nobody trains with lately needs a workout, not more sets.
+  const isTrained = items.some(({ sessions }) =>
+    sessions.some(({ daysAgo }) => daysAgo <= ACTIVE_DAYS),
+  );
+  if (block === 0 || !isTrained) return [];
   const weak = load
     .filter(({ sets }) => sets > 0 && sets < ENOUGH_SETS)
     .sort((a, b) => a.sets - b.sets);

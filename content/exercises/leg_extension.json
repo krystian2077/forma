@@ -34,14 +34,14 @@
     ]
   },
   "substitutes": [
-    "step_up",
     "sissy_squat",
-    "leg_press"
+    "leg_press",
+    "spanish_squat"
   ],
   "image": null,
   "source": "opis własny (wersja robocza)",
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

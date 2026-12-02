@@ -842,7 +842,8 @@
       "masculine": "Masculine"
     },
     "restByExercise": "2–3 min",
-    "restRefused": "Notifications of Forma are off in the Settings of the iPhone"
+    "restRefused": "Notifications of Forma are off in the Settings of the iPhone",
+    "restNoteCore": "When the plan gives an exercise no rest of its own. “2–3 min”: 3:00 after compound exercises, 2:00 after the others. It also counts towards the length of a workout."
   },
   "me": {
     "open": "Me: profile and settings",
@@ -932,8 +933,8 @@
     },
     "willStay": "We do not touch",
     "health": "Data in Apple Health. It is yours and stays.",
-    "firstExport": "Download a copy first",
-    "firstExportDetail": "all workouts in a CSV file",
+    "firstExport": "Save a full copy first",
+    "firstExportDetail": "workouts, plans and exercises in one file, restorable without an account",
     "removeForever": "Delete account for ever",
     "removing": "Deleting…",
     "removeError": {
@@ -948,7 +949,8 @@
     "restoreDetail": "Adds only what is missing here. Overwrites nothing.",
     "restored": "Restored. Workouts from the copy: {{count}}",
     "notABackup": "This is no copy of Forma, or one of a newer version.",
-    "backupFailed": "That failed. The data on the phone is unchanged."
+    "backupFailed": "That failed. The data on the phone is unchanged.",
+    "notSynced": "The synchronization with the account has to finish first. Try again in a moment, online."
   },
   "help": {
     "frequent": "Frequent questions",
@@ -998,7 +1000,7 @@
     "step": "Step {{step}} of {{all}}",
     "loading": "Getting your data…",
     "next": "Next",
-    "nameTitle": "Hello!\nWhat is your name?",
+    "nameTitle": "Hello.\nWhat is your name?",
     "nameLead": "The name comes from your Apple account. Change it if you like.",
     "nameLeadUnknown": "You can leave it empty.",
     "colorTitle": "Choose a color",
