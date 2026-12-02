@@ -94,6 +94,12 @@ export function ProgressCard({ name, detail, records, onOpen }: ProgressCardProp
         values={progress.values}
         labels={spread(progress.dates, LABELS).map(formatShortDate)}
         isRecord={isWeight && heaviest?.date === progress.dates.at(-1)}
+        describe={(index) => {
+          const one = progress.values[index] ?? 0;
+          const date = progress.dates[index];
+          const amount = isWeight ? kilograms(one) : String(one);
+          return `${amount} ${unit} · ${date ? formatShortDate(date) : ''}`;
+        }}
         accessibilityLabel={`${name}, ${value} ${unit}, ${change}`}
       />
     </Card>

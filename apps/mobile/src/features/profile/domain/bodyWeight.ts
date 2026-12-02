@@ -23,7 +23,9 @@ const MS_PER_DAY = 86_400_000;
  * The weighted average of the measurements, the oldest first: water and salt of one day move it
  * little. Two days apart count as two days of the same weight. Null without measurements.
  */
-export function trendOf(measurements: readonly Measurement[]): number | null {
+/** The average after every measurement, as many as there are measurements. */
+export function trendSeries(measurements: readonly Measurement[]): readonly number[] {
+  const series: number[] = [];
   let trend: number | null = null;
   let last = 0;
   for (const { date, grams } of measurements) {
@@ -32,8 +34,14 @@ export function trendOf(measurements: readonly Measurement[]): number | null {
     const weight: number = 1 - (1 - DAILY) ** days;
     trend = trend === null ? grams : trend + weight * (grams - trend);
     last = day;
+    series.push(trend);
   }
-  return trend === null ? null : Math.round(trend / STEP_G) * STEP_G;
+  return series;
+}
+
+export function trendOf(measurements: readonly Measurement[]): number | null {
+  const trend = trendSeries(measurements).at(-1);
+  return trend === undefined ? null : Math.round(trend / STEP_G) * STEP_G;
 }
 
 const SHORTEST_MM = 1_000;

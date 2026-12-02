@@ -19,7 +19,13 @@ import {
   useTheme,
 } from '@/ui';
 
-import { changeHeight, changeWeight, startingWeight, trendOf } from '../domain/bodyWeight';
+import {
+  changeHeight,
+  changeWeight,
+  startingWeight,
+  trendOf,
+  trendSeries,
+} from '../domain/bodyWeight';
 import { Dial } from './Dial';
 import { TrendLine, WeighInRow } from './WeighInRow';
 import { useBodyWeight, useBodyWeightStore, useProfile, useProfileStore } from './ProfileContext';
@@ -157,6 +163,13 @@ export function WeightSheet() {
       {first && last && recent.length > 1 ? (
         <LineChart
           values={recent.map((one) => one.grams)}
+          trend={trendSeries(all).slice(-recent.length)}
+          describe={(index) => {
+            const one = recent[index];
+            return one
+              ? `${formatNumber(one.grams / GRAMS)} kg · ${formatShortDate(one.date)}`
+              : '';
+          }}
           labels={[formatShortDate(first.date), formatShortDate(last.date)]}
           accessibilityLabel={t('me.weightChart')}
         />
