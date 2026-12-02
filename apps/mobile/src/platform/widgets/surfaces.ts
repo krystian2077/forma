@@ -1,7 +1,8 @@
 import { Platform } from 'react-native';
 
-import { todayWidget, type TodayProps } from './TodayWidget';
-import { workoutActivity, type WorkoutActivityProps } from './WorkoutActivity';
+import type * as NativeWidgets from './native';
+import type { TodayProps } from './TodayWidget';
+import type { WorkoutActivityProps } from './WorkoutActivity';
 
 type Workout = Omit<WorkoutActivityProps, 'restEndsAt'>;
 
@@ -21,13 +22,22 @@ const quietly = (work: () => unknown) => {
   }
 };
 
+type Native = typeof NativeWidgets;
+type Activity = ReturnType<Native['workoutActivity']['start']>;
+
+/**
+ * Loaded lazily: the library asks for its native part as soon as it is imported, and Expo Go has none.
+ * There, and in the preview, every call does nothing.
+ */
 function createSurfaces(): Surfaces {
-  if (Platform.OS !== 'ios')
-    return { today: () => undefined, workout: () => undefined, rest: () => undefined };
-  let current: ReturnType<typeof workoutActivity.start> | null = null;
+  let native: Native | null = null;
+  let current: Activity | null = null;
+  let today: TodayProps | null = null;
   let workout: Workout | null = null;
   let restEndsAt: number | null = null;
   const show = () => {
+    if (!native) return;
+    const { workoutActivity } = native;
     if (!workout) {
       const ending = current;
       current = null;
@@ -35,13 +45,29 @@ function createSurfaces(): Surfaces {
       return;
     }
     const props = { ...workout, restEndsAt };
-    if (current) {
-      const running = current;
-      quietly(() => running.update(props));
-    } else quietly(() => (current = workoutActivity.start(props, 'forma://workout/session')));
+    const running = current;
+    if (running) quietly(() => running.update(props));
+    else quietly(() => (current = workoutActivity.start(props, 'forma://workout/session')));
   };
+  const showToday = () => {
+    const loaded = native;
+    const props = today;
+    if (loaded && props) quietly(() => loaded.todayWidget.updateSnapshot(props));
+  };
+  if (Platform.OS === 'ios') {
+    import('./native')
+      .then((loaded) => {
+        native = loaded;
+        showToday();
+        show();
+      })
+      .catch(() => undefined);
+  }
   return {
-    today: (props) => quietly(() => todayWidget.updateSnapshot(props)),
+    today(props) {
+      today = props;
+      showToday();
+    },
     workout(props) {
       workout = props;
       if (!props) restEndsAt = null;
