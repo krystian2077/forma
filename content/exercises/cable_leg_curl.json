@@ -1,0 +1,46 @@
+{
+  "base_key": "cable_leg_curl",
+  "name_pl": "Uginanie nogi na wyciągu",
+  "short_pl": "Leg curl wyciąg",
+  "name_en": "Cable leg curl",
+  "aliases": [
+    "leg curl wyciąg",
+    "cable leg curl"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny z mankietem",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "calves"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Załóż mankiet na kostkę, stań przodem do wyciągu i przytrzymaj się konstrukcji.",
+    "steps": [
+      "Ugnij nogę w kolanie, przyciągając piętę do pośladka.",
+      "Utrzymaj udo nieruchomo i biodra prosto.",
+      "Wróć powoli do wyprostu."
+    ],
+    "mistakes": [
+      "Wysuwanie uda do przodu",
+      "Wyginanie lędźwi"
+    ]
+  },
+  "substitutes": [
+    "leg_curl",
+    "lying_leg_curl",
+    "dumbbell_leg_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

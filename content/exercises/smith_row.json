@@ -1,0 +1,48 @@
+{
+  "base_key": "smith_row",
+  "name_pl": "Wiosłowanie na maszynie Smitha",
+  "short_pl": "Wiosło Smith",
+  "name_en": "Smith machine row",
+  "aliases": [
+    "wiosło smith",
+    "wiosłowanie na smithie",
+    "smith row"
+  ],
+  "equipment": "smith",
+  "equipment_detail_pl": "maszyna Smitha",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Stań przy gryfie, chwyć go nachwytem i pochyl tułów z prostymi plecami.",
+    "steps": [
+      "Przyciągnij gryf do brzucha, ściągając łopatki.",
+      "Utrzymaj stałe pochylenie tułowia.",
+      "Opuść gryf powoli do wyprostu ramion."
+    ],
+    "mistakes": [
+      "Zaokrąglanie pleców",
+      "Prostowanie tułowia przy każdym powtórzeniu"
+    ]
+  },
+  "substitutes": [
+    "barbell_row",
+    "t_bar_row",
+    "chest_supported_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

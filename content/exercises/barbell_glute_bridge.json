@@ -1,0 +1,47 @@
+{
+  "base_key": "barbell_glute_bridge",
+  "name_pl": "Unoszenie bioder leżąc ze sztangą",
+  "short_pl": "Glute bridge sztanga",
+  "name_en": "Barbell glute bridge",
+  "aliases": [
+    "glute bridge sztanga",
+    "mostek biodrowy ze sztangą",
+    "barbell glute bridge"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga z podkładką",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings"
+  ],
+  "mechanic": "isolation",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 45,
+  "technique_pl": {
+    "start": "Połóż się na plecach, ugnij kolana i ułóż sztangę z podkładką na biodrach.",
+    "steps": [
+      "Unieś biodra, odpychając się piętami.",
+      "Zatrzymaj ruch, gdy tułów i uda są w jednej linii.",
+      "Opuść biodra powoli na podłogę."
+    ],
+    "mistakes": [
+      "Przeprost w lędźwiach",
+      "Odpychanie się palcami"
+    ]
+  },
+  "substitutes": [
+    "barbell_hip_thrust",
+    "glute_bridge",
+    "smith_hip_thrust"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

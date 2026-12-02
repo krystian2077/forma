@@ -1,0 +1,47 @@
+{
+  "base_key": "cable_squat",
+  "name_pl": "Przysiad z wyciągiem",
+  "short_pl": "Siad z wyciągiem",
+  "name_en": "Cable squat",
+  "aliases": [
+    "siad wyciąg",
+    "cable squat"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Stań przodem do wyciągu dolnego, chwyć uchwyt oburącz przy klatce i odejdź krok do tyłu.",
+    "steps": [
+      "Zejdź w dół, prowadząc kolana nad palce.",
+      "Utrzymaj tułów wyprostowany, opierając się lekko o napięcie linki.",
+      "Wstań, odpychając się całą stopą."
+    ],
+    "mistakes": [
+      "Zaokrąglanie pleców",
+      "Odrywanie pięt"
+    ]
+  },
+  "substitutes": [
+    "goblet_squat",
+    "leg_press",
+    "hack_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

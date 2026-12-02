@@ -1,0 +1,47 @@
+{
+  "base_key": "barbell_bulgarian_split_squat",
+  "name_pl": "Przysiad bułgarski ze sztangą",
+  "short_pl": "Bułgary ze sztangą",
+  "name_en": "Barbell Bulgarian split squat",
+  "aliases": [
+    "bułgary sztanga",
+    "barbell bulgarian split squat"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga i ławka",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Ułóż sztangę na górnych plecach, a stopę tylnej nogi oprzyj na ławce.",
+    "steps": [
+      "Zejdź w dół, aż przednie udo będzie mniej więcej równoległe do podłogi.",
+      "Utrzymaj przednie kolano nad stopą i tułów stabilnie.",
+      "Wstań, odpychając się przednią stopą."
+    ],
+    "mistakes": [
+      "Zbyt bliskie ustawienie przedniej stopy",
+      "Zbyt szybkie tempo"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_bulgarian_split_squat",
+    "smith_bulgarian_split_squat",
+    "split_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

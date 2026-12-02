@@ -1,0 +1,48 @@
+{
+  "base_key": "seated_dip_machine",
+  "name_pl": "Pompki siedząc na maszynie",
+  "short_pl": "Dip machine",
+  "name_en": "Seated dip machine",
+  "aliases": [
+    "dip machine",
+    "pompki na maszynie",
+    "seated dip"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna do dipów siedząc",
+  "primary_muscles": [
+    "triceps"
+  ],
+  "secondary_muscles": [
+    "chest",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Usiądź, oprzyj uda pod wałkiem i chwyć uchwyty po bokach tułowia.",
+    "steps": [
+      "Wypchnij uchwyty w dół do wyprostu ramion.",
+      "Trzymaj łokcie blisko tułowia.",
+      "Wróć powoli, nie unosząc barków."
+    ],
+    "mistakes": [
+      "Unoszenie barków do uszu",
+      "Rozchodzenie łokci na boki"
+    ]
+  },
+  "substitutes": [
+    "assisted_dip",
+    "triceps_pushdown",
+    "machine_triceps_extension"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

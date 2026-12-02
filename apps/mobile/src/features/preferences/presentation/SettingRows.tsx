@@ -16,6 +16,7 @@ type FlagId =
   | 'firstSetFromLast'
   | 'reserve'
   | 'nudge'
+  | 'liveActivity'
   | 'lastResult'
   | 'returnAfterBreak'
   | 'missedDay'

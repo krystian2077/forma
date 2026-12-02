@@ -1,0 +1,47 @@
+{
+  "base_key": "horizontal_leg_press",
+  "name_pl": "Wypychanie nóg na suwnicy poziomej",
+  "short_pl": "Leg press poziomy",
+  "name_en": "Horizontal leg press",
+  "aliases": [
+    "leg press poziomy",
+    "suwnica pozioma",
+    "seated leg press"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "suwnica pozioma",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 45,
+  "technique_pl": {
+    "start": "Usiądź, oprzyj plecy i postaw stopy na płycie na szerokość bioder.",
+    "steps": [
+      "Ugnij nogi, pozwalając płycie zbliżyć się do ciebie.",
+      "Zejdź tak nisko, jak utrzymasz biodra na siedzisku.",
+      "Wypchnij płytę całymi stopami, nie blokując kolan."
+    ],
+    "mistakes": [
+      "Blokowanie kolan w wyproście",
+      "Odrywanie bioder od siedziska"
+    ]
+  },
+  "substitutes": [
+    "leg_press",
+    "hack_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

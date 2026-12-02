@@ -1,0 +1,48 @@
+{
+  "base_key": "incline_chest_press_machine",
+  "name_pl": "Wyciskanie skośne na maszynie",
+  "short_pl": "Skos na maszynie",
+  "name_en": "Incline chest press machine",
+  "aliases": [
+    "skos maszyna",
+    "wyciskanie skośne maszyna",
+    "incline chest press"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna do wyciskania skośnego",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front",
+    "triceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 50,
+  "technique_pl": {
+    "start": "Ustaw siedzisko tak, by uchwyty były na wysokości górnej części klatki.",
+    "steps": [
+      "Ściągnij łopatki i oprzyj plecy o oparcie.",
+      "Wypchnij uchwyty do wyprostu ramion.",
+      "Wróć powoli, aż poczujesz rozciągnięcie klatki."
+    ],
+    "mistakes": [
+      "Odrywanie pleców od oparcia",
+      "Unoszenie barków"
+    ]
+  },
+  "substitutes": [
+    "machine_chest_press",
+    "incline_dumbbell_press",
+    "incline_bench_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,46 @@
+{
+  "base_key": "standing_hip_abduction_machine",
+  "name_pl": "Odwodzenie nogi stojąc na maszynie",
+  "short_pl": "Multi-hip bok",
+  "name_en": "Standing hip abduction machine",
+  "aliases": [
+    "multi-hip bok",
+    "odwodzenie nogi stojąc",
+    "multi hip abduction"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna multi-hip",
+  "primary_muscles": [
+    "abductors"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Stań bokiem do maszyny, oprzyj wałek o zewnętrzną stronę uda i chwyć uchwyt.",
+    "steps": [
+      "Odprowadź nogę w bok, utrzymując tułów prosto.",
+      "Zatrzymaj ruch na chwilę w najdalszym punkcie.",
+      "Wróć powoli, nie odkładając ciężaru."
+    ],
+    "mistakes": [
+      "Przechylanie tułowia",
+      "Zbyt szybki powrót"
+    ]
+  },
+  "substitutes": [
+    "hip_abduction",
+    "cable_hip_abduction"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

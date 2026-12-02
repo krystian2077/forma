@@ -1,0 +1,48 @@
+{
+  "base_key": "smith_incline_press",
+  "name_pl": "Wyciskanie skośne na maszynie Smitha",
+  "short_pl": "Skos Smith",
+  "name_en": "Smith machine incline press",
+  "aliases": [
+    "skos smith",
+    "wyciskanie skośne smith",
+    "smith incline press"
+  ],
+  "equipment": "smith",
+  "equipment_detail_pl": "maszyna Smitha i ławka skośna",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front",
+    "triceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 45,
+  "technique_pl": {
+    "start": "Ustaw ławkę skośną pod gryfem tak, by schodził na górną część klatki.",
+    "steps": [
+      "Ściągnij łopatki i odblokuj gryf.",
+      "Opuść gryf powoli do górnej części klatki.",
+      "Wypchnij gryf do wyprostu ramion."
+    ],
+    "mistakes": [
+      "Odbijanie gryfu od klatki",
+      "Unoszenie barków"
+    ]
+  },
+  "substitutes": [
+    "incline_bench_press",
+    "smith_bench_press",
+    "incline_dumbbell_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -66,3 +66,8 @@ jest.mock('expo-router', () => ({
     dismissTo: () => undefined,
   }),
 }));
+
+// Widgets live outside the app; in tests there is nothing to show them on.
+jest.mock('@/platform/widgets/surfaces', () => ({
+  surfaces: { today: () => undefined, workout: () => undefined, rest: () => undefined },
+}));

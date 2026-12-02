@@ -14,6 +14,7 @@ export function TrainingSettingsScreen() {
     <ScreenPush title={t('settings.training')} backLabel={t('back')}>
       <SettingsGroup title={t('settings.start')}>
         <FlagRow id="keepAwake" settingKey="training.keepAwake" />
+        <FlagRow id="liveActivity" settingKey="training.liveActivity" />
       </SettingsGroup>
       <SettingsGroup title={t('settings.sets')}>
         <FlagRow id="warmupSets" settingKey="training.warmupSets" />

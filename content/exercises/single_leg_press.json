@@ -1,0 +1,48 @@
+{
+  "base_key": "single_leg_press",
+  "name_pl": "Wypychanie jednonóż na suwnicy",
+  "short_pl": "Suwnica jednonóż",
+  "name_en": "Single-leg press",
+  "aliases": [
+    "leg press jednonóż",
+    "suwnica jednonóż",
+    "single leg press"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "suwnica",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Usiądź na suwnicy i postaw jedną stopę na środku platformy.",
+    "steps": [
+      "Zwolnij blokadę i opuść platformę, prowadząc kolano nad stopą.",
+      "Zejdź tak nisko, jak utrzymasz biodra przy oparciu.",
+      "Wypchnij platformę całą stopą, nie blokując kolana."
+    ],
+    "mistakes": [
+      "Odrywanie bioder od oparcia",
+      "Uciekanie kolana do środka"
+    ]
+  },
+  "substitutes": [
+    "leg_press",
+    "split_squat",
+    "hack_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

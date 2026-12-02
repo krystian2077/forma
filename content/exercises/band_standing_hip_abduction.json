@@ -1,0 +1,46 @@
+{
+  "base_key": "band_standing_hip_abduction",
+  "name_pl": "Odwodzenie nogi bokiem z gumą",
+  "short_pl": "Odwodzenie z gumą",
+  "name_en": "Band standing hip abduction",
+  "aliases": [
+    "odwodzenie guma",
+    "band hip abduction"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "mini guma",
+  "primary_muscles": [
+    "abductors"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "reps_only",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Załóż mini gumę na kostki, stań prosto i przytrzymaj się stabilnego punktu.",
+    "steps": [
+      "Odprowadź jedną nogę w bok, utrzymując tułów prosto.",
+      "Zatrzymaj ruch na chwilę w najdalszym punkcie.",
+      "Wróć powoli, utrzymując napięcie gumy."
+    ],
+    "mistakes": [
+      "Przechylanie tułowia",
+      "Rotowanie stopy na zewnątrz"
+    ]
+  },
+  "substitutes": [
+    "band_lateral_walk",
+    "cable_hip_abduction",
+    "side_lying_abduction"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

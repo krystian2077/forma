@@ -1,0 +1,47 @@
+{
+  "base_key": "bayesian_curl",
+  "name_pl": "Uginanie ramienia na wyciągu za tułowiem",
+  "short_pl": "Bayesian curl",
+  "name_en": "Bayesian cable curl",
+  "aliases": [
+    "bayesian curl",
+    "uginanie na wyciągu za tułowiem",
+    "bayesian"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "biceps"
+  ],
+  "secondary_muscles": [
+    "forearms"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Stań tyłem do wyciągu dolnego z uchwytem w jednej ręce, ramię lekko za tułowiem.",
+    "steps": [
+      "Ugnij ramię, nie przesuwając łokcia do przodu.",
+      "Zatrzymaj ruch na chwilę na górze.",
+      "Opuść powoli do pełnego wyprostu."
+    ],
+    "mistakes": [
+      "Wysuwanie łokcia do przodu",
+      "Bujanie tułowiem"
+    ]
+  },
+  "substitutes": [
+    "cable_curl",
+    "incline_dumbbell_curl",
+    "dumbbell_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

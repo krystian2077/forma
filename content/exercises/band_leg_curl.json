@@ -1,0 +1,46 @@
+{
+  "base_key": "band_leg_curl",
+  "name_pl": "Uginanie nogi z gumą",
+  "short_pl": "Leg curl z gumą",
+  "name_en": "Band leg curl",
+  "aliases": [
+    "leg curl guma",
+    "band leg curl"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "guma oporowa",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "calves"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "reps_only",
+  "popularity": 20,
+  "technique_pl": {
+    "start": "Zaczep gumę nisko o stabilny punkt, połóż się na brzuchu i załóż ją na kostkę.",
+    "steps": [
+      "Ugnij nogę w kolanie, przyciągając piętę do pośladka.",
+      "Utrzymaj biodra przy podłodze.",
+      "Wróć powoli do wyprostu."
+    ],
+    "mistakes": [
+      "Unoszenie bioder",
+      "Zbyt szybki powrót"
+    ]
+  },
+  "substitutes": [
+    "sliding_leg_curl",
+    "swiss_ball_leg_curl",
+    "dumbbell_leg_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

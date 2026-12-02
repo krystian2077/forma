@@ -1,0 +1,48 @@
+{
+  "base_key": "reverse_hyperextension",
+  "name_pl": "Odwrotne wyprosty bioder na maszynie",
+  "short_pl": "Reverse hyper",
+  "name_en": "Reverse hyperextension",
+  "aliases": [
+    "reverse hyper",
+    "odwrotne wyprosty",
+    "reverse hyperextension"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna reverse hyper",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings",
+    "lower_back"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Połóż się brzuchem na podkładce, biodra ustaw na jej krawędzi i chwyć uchwyty.",
+    "steps": [
+      "Unieś proste nogi do linii tułowia, napinając pośladki.",
+      "Zatrzymaj ruch bez wyginania lędźwi.",
+      "Opuść nogi powoli, bez rozbujania."
+    ],
+    "mistakes": [
+      "Bujanie nogami",
+      "Przeprost w lędźwiach"
+    ]
+  },
+  "substitutes": [
+    "back_extension",
+    "machine_hip_thrust",
+    "quadruped_kickback"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,44 @@
+{
+  "base_key": "cross_cable_triceps",
+  "name_pl": "Prostowanie ramion na krzyż na wyciągu",
+  "short_pl": "Cross triceps",
+  "name_en": "Cross-body cable triceps extension",
+  "aliases": [
+    "cross triceps",
+    "prostowanie ramion na krzyż",
+    "cross cable triceps"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "brama z wyciągami górnymi",
+  "primary_muscles": [
+    "triceps"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 20,
+  "technique_pl": {
+    "start": "Stań między wyciągami górnymi i chwyć przeciwne linki skrzyżowane przed sobą.",
+    "steps": [
+      "Wyprostuj ramiona w dół i na boki.",
+      "Trzymaj łokcie w stałym miejscu.",
+      "Wróć powoli do skrzyżowania."
+    ],
+    "mistakes": [
+      "Przesuwanie łokci",
+      "Bujanie tułowiem"
+    ]
+  },
+  "substitutes": [
+    "triceps_pushdown",
+    "rope_pushdown"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

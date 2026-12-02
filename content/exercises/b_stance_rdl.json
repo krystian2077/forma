@@ -1,0 +1,48 @@
+{
+  "base_key": "b_stance_rdl",
+  "name_pl": "Martwy ciąg rumuński w pozycji B",
+  "short_pl": "B-stance RDL",
+  "name_en": "B-stance Romanian deadlift",
+  "aliases": [
+    "b-stance rdl",
+    "rdl w pozycji b",
+    "kickstand rdl"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "lower_back"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Stań z hantlami, jedną stopę cofnij na palce, a ciężar ciała trzymaj na przedniej nodze.",
+    "steps": [
+      "Cofnij biodra, prowadząc hantle blisko przedniego uda.",
+      "Zejdź z prostymi plecami, aż poczujesz rozciągnięcie tyłu uda.",
+      "Wróć do wyprostu, wypychając biodra do przodu."
+    ],
+    "mistakes": [
+      "Zaokrąglanie pleców",
+      "Przenoszenie ciężaru na tylną nogę"
+    ]
+  },
+  "substitutes": [
+    "single_leg_rdl",
+    "dumbbell_rdl",
+    "romanian_deadlift"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,48 @@
+{
+  "base_key": "belt_squat",
+  "name_pl": "Przysiad z pasem obciążeniowym",
+  "short_pl": "Belt squat",
+  "name_en": "Belt squat",
+  "aliases": [
+    "belt squat",
+    "przysiad z pasem",
+    "siad z pasem"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna z pasem biodrowym",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Załóż pas na biodra i stań na platformie, stopy na szerokość bioder.",
+    "steps": [
+      "Zwolnij blokadę i zejdź, prowadząc kolana nad palce.",
+      "Utrzymaj tułów wyprostowany przez cały ruch.",
+      "Wstań, odpychając platformę całą stopą."
+    ],
+    "mistakes": [
+      "Schodzenie kolan do środka",
+      "Pochylanie tułowia do przodu"
+    ]
+  },
+  "substitutes": [
+    "hack_squat",
+    "leg_press",
+    "goblet_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

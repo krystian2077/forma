@@ -1,0 +1,47 @@
+{
+  "base_key": "v_squat",
+  "name_pl": "Przysiad na maszynie V",
+  "short_pl": "V-squat",
+  "name_en": "V-squat",
+  "aliases": [
+    "v-squat",
+    "v squat"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna V-squat",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Stań na platformie, barki ustaw pod wałkami, a plecy oprzyj o oparcie.",
+    "steps": [
+      "Zwolnij blokadę i zejdź, prowadząc kolana nad palce.",
+      "Zejdź tak głęboko, jak utrzymasz plecy przy oparciu.",
+      "Wstań, odpychając platformę całą stopą."
+    ],
+    "mistakes": [
+      "Odrywanie pięt",
+      "Schodzenie kolan do środka"
+    ]
+  },
+  "substitutes": [
+    "hack_squat",
+    "leg_press",
+    "smith_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

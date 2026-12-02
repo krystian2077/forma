@@ -1,0 +1,48 @@
+{
+  "base_key": "smith_reverse_lunge",
+  "name_pl": "Zakroki na maszynie Smitha",
+  "short_pl": "Zakroki Smith",
+  "name_en": "Smith machine reverse lunge",
+  "aliases": [
+    "zakroki smith",
+    "wykroki w tył smith",
+    "smith reverse lunge"
+  ],
+  "equipment": "smith",
+  "equipment_detail_pl": "maszyna Smitha",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "quads",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Oprzyj gryf maszyny Smitha na górnych plecach, stopy ustaw na szerokość bioder.",
+    "steps": [
+      "Zrób krok w tył jedną nogą i zejdź, aż tylne kolano będzie blisko podłogi.",
+      "Utrzymaj ciężar na przedniej stopie i tułów prosto.",
+      "Wróć do pozycji wyjściowej, odpychając się przednią nogą."
+    ],
+    "mistakes": [
+      "Zbyt krótki krok",
+      "Uciekanie przedniego kolana do środka"
+    ]
+  },
+  "substitutes": [
+    "reverse_lunge",
+    "smith_bulgarian_split_squat",
+    "walking_lunge"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

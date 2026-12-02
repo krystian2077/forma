@@ -1,0 +1,49 @@
+{
+  "base_key": "single_arm_dumbbell_press",
+  "name_pl": "Wyciskanie hantla jednorącz leżąc",
+  "short_pl": "Wyciskanie jednorącz",
+  "name_en": "Single-arm dumbbell bench press",
+  "aliases": [
+    "jednorącz leżąc",
+    "wyciskanie hantla jednorącz",
+    "single arm dumbbell press"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantel i ławka",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front",
+    "obliques"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Połóż się na ławce z jednym hantlem nad klatką, drugą rękę oprzyj na brzuchu lub ławce.",
+    "steps": [
+      "Opuść hantel do boku klatki.",
+      "Utrzymaj tułów stabilnie, bez przechylania się na bok.",
+      "Wypchnij hantel do wyprostu ramienia."
+    ],
+    "mistakes": [
+      "Przechylanie tułowia",
+      "Odrywanie bioder od ławki"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_bench_press",
+    "dumbbell_floor_press",
+    "machine_chest_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

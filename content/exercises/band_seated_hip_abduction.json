@@ -1,0 +1,47 @@
+{
+  "base_key": "band_seated_hip_abduction",
+  "name_pl": "Rozwodzenie kolan siedząc z gumą",
+  "short_pl": "Rozwodzenie z gumą",
+  "name_en": "Band seated hip abduction",
+  "aliases": [
+    "rozwodzenie guma",
+    "rozwodzenie kolan z gumą",
+    "seated band abduction"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "mini guma",
+  "primary_muscles": [
+    "abductors"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Usiądź na krawędzi ławki i załóż mini gumę tuż nad kolanami.",
+    "steps": [
+      "Rozsuń kolana na boki przeciw oporowi gumy.",
+      "Zatrzymaj ruch na chwilę przy pełnym rozwarciu.",
+      "Wróć powoli, nie zwalniając napięcia."
+    ],
+    "mistakes": [
+      "Zbyt szybki powrót",
+      "Odrywanie stóp od podłogi"
+    ]
+  },
+  "substitutes": [
+    "hip_abduction",
+    "clamshell",
+    "band_lateral_walk"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

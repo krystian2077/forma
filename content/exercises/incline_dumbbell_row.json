@@ -1,0 +1,48 @@
+{
+  "base_key": "incline_dumbbell_row",
+  "name_pl": "Wiosłowanie hantlami na ławce skośnej",
+  "short_pl": "Hantle z podparciem",
+  "name_en": "Chest-supported dumbbell row",
+  "aliases": [
+    "hantle z podparciem",
+    "chest supported dumbbell row"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle i ławka skośna",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps",
+    "shoulders_rear"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Połóż się brzuchem na ławce skośnej, hantle trzymaj w dłoniach zwisających w dół.",
+    "steps": [
+      "Przyciągnij hantle do bioder, ściągając łopatki.",
+      "Zatrzymaj ruch na chwilę z napiętymi plecami.",
+      "Opuść powoli do wyprostu ramion."
+    ],
+    "mistakes": [
+      "Odrywanie klatki od ławki",
+      "Szarpanie ciężarem"
+    ]
+  },
+  "substitutes": [
+    "chest_supported_row",
+    "dumbbell_row",
+    "one_arm_dumbbell_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

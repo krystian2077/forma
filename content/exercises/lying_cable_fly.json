@@ -1,0 +1,46 @@
+{
+  "base_key": "lying_cable_fly",
+  "name_pl": "Rozpiętki na wyciągu leżąc",
+  "short_pl": "Brama leżąc",
+  "name_en": "Lying cable fly",
+  "aliases": [
+    "brama leżąc",
+    "lying cable fly"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciągi dolne i ławka",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Ustaw ławkę płaską między wyciągami dolnymi, połóż się i chwyć uchwyty.",
+    "steps": [
+      "Rozłóż ramiona łukiem na boki z lekko ugiętymi łokciami.",
+      "Zejdź do wygodnego rozciągnięcia klatki.",
+      "Sprowadź uchwyty łukiem nad klatkę."
+    ],
+    "mistakes": [
+      "Zbyt głębokie opuszczanie ramion",
+      "Uginanie łokci jak przy wyciskaniu"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_fly",
+    "cable_fly",
+    "pec_deck"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

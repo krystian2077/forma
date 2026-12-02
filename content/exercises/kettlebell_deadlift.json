@@ -1,0 +1,48 @@
+{
+  "base_key": "kettlebell_deadlift",
+  "name_pl": "Martwy ciąg z kettlem",
+  "short_pl": "Martwy ciąg z kettlem",
+  "name_en": "Kettlebell deadlift",
+  "aliases": [
+    "kb deadlift",
+    "martwy ciąg kettlebell",
+    "kettlebell deadlift"
+  ],
+  "equipment": "kettlebell",
+  "equipment_detail_pl": "kettlebell",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings",
+    "quads"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Stań nad kettlem, stopy na szerokość bioder, kettel między stopami.",
+    "steps": [
+      "Cofnij biodra i chwyć kettel z prostymi plecami.",
+      "Wstań, wypychając biodra do przodu i napinając pośladki.",
+      "Odłóż kettel tym samym ruchem w biodrach."
+    ],
+    "mistakes": [
+      "Zaokrąglanie pleców",
+      "Przysiadanie zamiast cofania bioder"
+    ]
+  },
+  "substitutes": [
+    "kettlebell_swing",
+    "dumbbell_rdl",
+    "glute_bridge"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

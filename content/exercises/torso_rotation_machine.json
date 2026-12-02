@@ -1,0 +1,47 @@
+{
+  "base_key": "torso_rotation_machine",
+  "name_pl": "Skręty tułowia na maszynie",
+  "short_pl": "Rotary torso",
+  "name_en": "Torso rotation machine",
+  "aliases": [
+    "rotary torso",
+    "skręty tułowia maszyna",
+    "torso rotation"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna do skrętów tułowia",
+  "primary_muscles": [
+    "obliques"
+  ],
+  "secondary_muscles": [
+    "abs"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Usiądź na maszynie, zablokuj nogi i oprzyj ręce o podkładki.",
+    "steps": [
+      "Obróć tułów w bok w spokojnym tempie.",
+      "Zatrzymaj ruch w wygodnym zakresie.",
+      "Wróć powoli do środka."
+    ],
+    "mistakes": [
+      "Szarpanie ciężarem",
+      "Zbyt duży zakres skrętu"
+    ]
+  },
+  "substitutes": [
+    "woodchopper",
+    "pallof_press",
+    "russian_twist"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

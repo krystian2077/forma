@@ -1,0 +1,48 @@
+{
+  "base_key": "smith_shoulder_press",
+  "name_pl": "Wyciskanie nad głowę na maszynie Smitha",
+  "short_pl": "Barki Smith",
+  "name_en": "Smith machine shoulder press",
+  "aliases": [
+    "barki smith",
+    "wyciskanie nad głowę smith",
+    "smith shoulder press"
+  ],
+  "equipment": "smith",
+  "equipment_detail_pl": "maszyna Smitha i ławka z oparciem",
+  "primary_muscles": [
+    "shoulders_front"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_side"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 45,
+  "technique_pl": {
+    "start": "Usiądź na ławce z oparciem pod gryfem i chwyć go nieco szerzej niż barki.",
+    "steps": [
+      "Odblokuj gryf, trzymając go na wysokości brody.",
+      "Wypchnij gryf nad głowę do wyprostu ramion.",
+      "Opuść powoli do wysokości brody."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Opuszczanie gryfu za głowę"
+    ]
+  },
+  "substitutes": [
+    "machine_shoulder_press",
+    "overhead_press",
+    "dumbbell_shoulder_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

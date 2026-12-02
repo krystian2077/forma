@@ -1,0 +1,47 @@
+{
+  "base_key": "captains_chair_knee_raise",
+  "name_pl": "Unoszenie kolan w podporze na poręczach",
+  "short_pl": "Krzesło kapitańskie",
+  "name_en": "Captain's chair knee raise",
+  "aliases": [
+    "krzesło kapitańskie",
+    "unoszenie kolan na poręczach",
+    "captain's chair"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "stacja z poręczami",
+  "primary_muscles": [
+    "abs"
+  ],
+  "secondary_muscles": [
+    "obliques"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 45,
+  "technique_pl": {
+    "start": "Oprzyj przedramiona na poręczach i plecy o oparcie, nogi zwieś swobodnie.",
+    "steps": [
+      "Unieś kolana w stronę klatki, napinając brzuch.",
+      "Zatrzymaj ruch na chwilę na górze.",
+      "Opuść nogi powoli, bez bujania."
+    ],
+    "mistakes": [
+      "Bujanie nogami",
+      "Odrywanie pleców od oparcia"
+    ]
+  },
+  "substitutes": [
+    "hanging_knee_raise",
+    "reverse_crunch",
+    "lying_leg_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

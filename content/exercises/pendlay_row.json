@@ -1,0 +1,49 @@
+{
+  "base_key": "pendlay_row",
+  "name_pl": "Wiosłowanie Pendlaya",
+  "short_pl": null,
+  "name_en": "Pendlay row",
+  "aliases": [
+    "pendlay",
+    "pendlay row",
+    "wiosło pendlay"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps",
+    "lower_back"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Stań nad sztangą i pochyl tułów prawie równolegle do podłogi, z prostymi plecami.",
+    "steps": [
+      "Przyciągnij sztangę z podłogi do dolnej części klatki.",
+      "Utrzymaj tułów nieruchomo przez cały ruch.",
+      "Odłóż sztangę na podłogę i ustaw się do kolejnego powtórzenia."
+    ],
+    "mistakes": [
+      "Zaokrąglanie pleców",
+      "Unoszenie tułowia przy przyciąganiu"
+    ]
+  },
+  "substitutes": [
+    "barbell_row",
+    "t_bar_row",
+    "dumbbell_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,48 @@
+{
+  "base_key": "viking_press",
+  "name_pl": "Wyciskanie stojąc na maszynie dźwigniowej",
+  "short_pl": "Viking press",
+  "name_en": "Viking press",
+  "aliases": [
+    "viking press",
+    "wyciskanie na maszynie dźwigniowej",
+    "landmine viking press"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna dźwigniowa",
+  "primary_muscles": [
+    "shoulders_front"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_side"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Stań pod uchwytami, stopy na szerokość bioder, uchwyty na wysokości barków.",
+    "steps": [
+      "Napnij brzuch i pośladki.",
+      "Wypchnij uchwyty nad głowę do wyprostu ramion.",
+      "Opuść powoli do wysokości barków."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Odchylanie tułowia do tyłu"
+    ]
+  },
+  "substitutes": [
+    "machine_shoulder_press",
+    "landmine_press",
+    "overhead_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

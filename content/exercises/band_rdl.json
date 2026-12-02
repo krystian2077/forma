@@ -1,0 +1,46 @@
+{
+  "base_key": "band_rdl",
+  "name_pl": "Martwy ciąg rumuński z gumą",
+  "short_pl": "RDL z gumą",
+  "name_en": "Band Romanian deadlift",
+  "aliases": [
+    "rdl guma",
+    "band rdl"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "guma oporowa",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Stań na środku gumy, stopy na szerokość bioder, a jej końce trzymaj w dłoniach.",
+    "steps": [
+      "Cofnij biodra, kolana lekko ugięte, plecy proste.",
+      "Zejdź, aż poczujesz rozciągnięcie tyłu uda.",
+      "Wróć do wyprostu, napinając pośladki."
+    ],
+    "mistakes": [
+      "Zaokrąglanie pleców",
+      "Uginanie kolan jak w przysiadzie"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_rdl",
+    "romanian_deadlift",
+    "good_morning"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

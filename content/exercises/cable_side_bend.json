@@ -1,0 +1,45 @@
+{
+  "base_key": "cable_side_bend",
+  "name_pl": "Skłony boczne na wyciągu",
+  "short_pl": "Skłony boczne wyciąg",
+  "name_en": "Cable side bend",
+  "aliases": [
+    "skłony boczne wyciąg",
+    "skłony w bok na wyciągu",
+    "cable side bend"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "obliques"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Stań bokiem do wyciągu dolnego, uchwyt trzymaj w bliższej ręce przy boku.",
+    "steps": [
+      "Pochyl się powoli w stronę wyciągu.",
+      "Wróć do pionu, napinając boczne mięśnie brzucha po drugiej stronie.",
+      "Utrzymaj biodra nieruchomo przez cały ruch."
+    ],
+    "mistakes": [
+      "Pochylanie tułowia do przodu",
+      "Szarpanie ciężarem"
+    ]
+  },
+  "substitutes": [
+    "woodchopper",
+    "side_plank",
+    "pallof_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

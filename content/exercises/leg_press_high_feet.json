@@ -1,0 +1,49 @@
+{
+  "base_key": "leg_press_high_feet",
+  "name_pl": "Suwnica ze stopami wysoko",
+  "short_pl": "Suwnica na pośladki",
+  "name_en": "High-foot leg press",
+  "aliases": [
+    "suwnica na pośladki",
+    "suwnica stopy wysoko",
+    "high foot leg press"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "suwnica",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "quads",
+    "hamstrings",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 45,
+  "technique_pl": {
+    "start": "Usiądź na suwnicy i postaw stopy w górnej części platformy, nieco szerzej niż biodra.",
+    "steps": [
+      "Zwolnij blokadę i opuść platformę w stronę klatki.",
+      "Zejdź tak nisko, jak utrzymasz biodra przy oparciu.",
+      "Wypchnij platformę piętami, nie blokując kolan."
+    ],
+    "mistakes": [
+      "Odrywanie bioder od oparcia",
+      "Blokowanie kolan w wyproście"
+    ]
+  },
+  "substitutes": [
+    "machine_hip_thrust",
+    "leg_press",
+    "machine_kickback"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

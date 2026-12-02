@@ -1,0 +1,47 @@
+{
+  "base_key": "single_arm_cable_row",
+  "name_pl": "Wiosłowanie jednorącz na wyciągu",
+  "short_pl": "Row jednorącz",
+  "name_en": "Single-arm cable row",
+  "aliases": [
+    "row jednorącz",
+    "single arm cable row"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "lats"
+  ],
+  "secondary_muscles": [
+    "upper_back",
+    "biceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Usiądź przy wyciągu dolnym i chwyć uchwyt jedną ręką.",
+    "steps": [
+      "Przyciągnij uchwyt do biodra, prowadząc łokieć blisko tułowia.",
+      "Utrzymaj tułów stabilnie, bez skręcania.",
+      "Wróć powoli do wyprostu ramienia."
+    ],
+    "mistakes": [
+      "Skręcanie tułowia",
+      "Unoszenie barku"
+    ]
+  },
+  "substitutes": [
+    "single_arm_lat_pulldown",
+    "seated_cable_row_v",
+    "one_arm_dumbbell_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

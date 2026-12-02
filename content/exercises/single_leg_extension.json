@@ -1,0 +1,44 @@
+{
+  "base_key": "single_leg_extension",
+  "name_pl": "Prostowanie jednej nogi na maszynie",
+  "short_pl": "Leg extension jednonóż",
+  "name_en": "Single-leg extension",
+  "aliases": [
+    "leg extension jednonóż",
+    "prostowanie nogi jednonóż",
+    "single leg extension"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna do prostowania nóg",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Usiądź na maszynie, oprzyj plecy i ustaw wałek nad kostką jednej nogi.",
+    "steps": [
+      "Wyprostuj nogę w kolanie, nie odrywając bioder od siedziska.",
+      "Zatrzymaj ruch na chwilę w pełnym wyproście.",
+      "Opuść ciężar powoli do pozycji wyjściowej."
+    ],
+    "mistakes": [
+      "Odrywanie bioder od siedziska",
+      "Rzucanie ciężarem w dół"
+    ]
+  },
+  "substitutes": [
+    "leg_extension",
+    "sissy_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

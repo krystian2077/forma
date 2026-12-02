@@ -1,0 +1,46 @@
+{
+  "base_key": "band_squat",
+  "name_pl": "Przysiad z gumą",
+  "short_pl": null,
+  "name_en": "Band squat",
+  "aliases": [
+    "siad guma",
+    "band squat"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "guma oporowa",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Stań na gumie, stopy na szerokość barków, a jej końce trzymaj na wysokości barków.",
+    "steps": [
+      "Zejdź w dół, prowadząc kolana nad palce.",
+      "Utrzymaj tułów wyprostowany i brzuch napięty.",
+      "Wstań, odpychając się całą stopą."
+    ],
+    "mistakes": [
+      "Schodzenie kolan do środka",
+      "Odrywanie pięt"
+    ]
+  },
+  "substitutes": [
+    "bodyweight_squat",
+    "goblet_squat",
+    "wall_sit"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

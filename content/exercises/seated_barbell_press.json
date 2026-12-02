@@ -1,0 +1,47 @@
+{
+  "base_key": "seated_barbell_press",
+  "name_pl": "Wyciskanie sztangi siedząc",
+  "short_pl": "Żołnierskie siedząc",
+  "name_en": "Seated barbell overhead press",
+  "aliases": [
+    "żołnierskie siedząc",
+    "seated barbell press"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga i ławka z oparciem",
+  "primary_muscles": [
+    "shoulders_front"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_side"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Usiądź na ławce z oparciem pod stojakami i chwyć sztangę nieco szerzej niż barki.",
+    "steps": [
+      "Zdejmij sztangę i trzymaj ją na wysokości górnej części klatki.",
+      "Wypchnij sztangę nad głowę, cofając lekko głowę.",
+      "Opuść powoli do górnej części klatki."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Opuszczanie sztangi za głowę"
+    ]
+  },
+  "substitutes": [
+    "overhead_press",
+    "dumbbell_shoulder_press",
+    "machine_shoulder_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

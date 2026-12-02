@@ -1,0 +1,48 @@
+{
+  "base_key": "single_leg_rdl_supported",
+  "name_pl": "Martwy ciąg rumuński jednonóż z podparciem",
+  "short_pl": "RDL jednonóż podparty",
+  "name_en": "Supported single-leg Romanian deadlift",
+  "aliases": [
+    "rdl jednonóż z podparciem",
+    "supported single leg rdl",
+    "martwy rumuński jednonóż z podparciem"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantel i podpórka",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "lower_back"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Stań przy podpórce, przytrzymaj się jej jedną ręką, a w drugiej trzymaj hantel.",
+    "steps": [
+      "Cofnij wolną nogę i pochyl tułów, prowadząc hantel wzdłuż nogi podporowej.",
+      "Zejdź z prostymi plecami, aż poczujesz rozciągnięcie tyłu uda.",
+      "Wróć do wyprostu, napinając pośladek."
+    ],
+    "mistakes": [
+      "Rotacja bioder na bok",
+      "Zaokrąglanie pleców"
+    ]
+  },
+  "substitutes": [
+    "single_leg_rdl",
+    "dumbbell_rdl",
+    "romanian_deadlift"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

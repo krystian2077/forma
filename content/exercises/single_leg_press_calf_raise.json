@@ -1,0 +1,43 @@
+{
+  "base_key": "single_leg_press_calf_raise",
+  "name_pl": "Wspięcie jednonóż na suwnicy",
+  "short_pl": "Łydka jednonóż suwnica",
+  "name_en": "Single-leg press calf raise",
+  "aliases": [
+    "łydka jednonóż suwnica",
+    "single leg press calf raise"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "suwnica",
+  "primary_muscles": [
+    "calves"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Usiądź na suwnicy z założonymi zabezpieczeniami i postaw palce jednej stopy na dolnej krawędzi platformy.",
+    "steps": [
+      "Wypchnij platformę palcami, prostując stopę.",
+      "Opuść platformę powoli, rozciągając łydkę.",
+      "Trzymaj kolano lekko ugięte przez cały ruch."
+    ],
+    "mistakes": [
+      "Zsuwanie stopy z platformy",
+      "Skracanie ruchu"
+    ]
+  },
+  "substitutes": [
+    "leg_press_calf_raise",
+    "standing_calf_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

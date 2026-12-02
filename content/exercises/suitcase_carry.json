@@ -1,0 +1,47 @@
+{
+  "base_key": "suitcase_carry",
+  "name_pl": "Spacer z ciężarem w jednej ręce",
+  "short_pl": "Suitcase carry",
+  "name_en": "Suitcase carry",
+  "aliases": [
+    "suitcase carry",
+    "spacer walizkowy"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantel",
+  "primary_muscles": [
+    "obliques"
+  ],
+  "secondary_muscles": [
+    "forearms",
+    "traps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "time",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Stań prosto z ciężkim hantlem w jednej ręce przy boku.",
+    "steps": [
+      "Idź spokojnym krokiem, trzymając tułów pionowo.",
+      "Nie przechylaj się w stronę ciężaru.",
+      "Odłóż hantel, uginając nogi, i zmień rękę."
+    ],
+    "mistakes": [
+      "Przechylanie tułowia na bok",
+      "Unoszenie barku"
+    ]
+  },
+  "substitutes": [
+    "farmers_walk",
+    "side_plank",
+    "pallof_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

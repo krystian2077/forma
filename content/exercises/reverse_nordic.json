@@ -1,0 +1,47 @@
+{
+  "base_key": "reverse_nordic",
+  "name_pl": "Odchylenia tułowia w klęku",
+  "short_pl": "Reverse nordic",
+  "name_en": "Reverse Nordic curl",
+  "aliases": [
+    "reverse nordic",
+    "odchylenia w klęku",
+    "reverse nordic curl"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "mata",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "abs"
+  ],
+  "mechanic": "isolation",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "bodyweight",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Uklęknij na macie, kolana na szerokość bioder, tułów i uda w jednej linii.",
+    "steps": [
+      "Odchylaj się powoli do tyłu, utrzymując biodra wyprostowane.",
+      "Zejdź tylko tak daleko, jak kontrolujesz ruch.",
+      "Wróć do pionu, napinając przód ud."
+    ],
+    "mistakes": [
+      "Zginanie w biodrach",
+      "Opadanie bez kontroli"
+    ]
+  },
+  "substitutes": [
+    "sissy_squat",
+    "leg_extension",
+    "bodyweight_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,47 @@
+{
+  "base_key": "cable_step_up",
+  "name_pl": "Wejścia na podwyższenie z wyciągiem",
+  "short_pl": "Step up z wyciągiem",
+  "name_en": "Cable step-up",
+  "aliases": [
+    "step up wyciąg",
+    "wejścia z wyciągiem",
+    "cable step up"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny i skrzynia",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "quads"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 20,
+  "technique_pl": {
+    "start": "Ustaw skrzynię przed wyciągiem dolnym, chwyć uchwyt i postaw jedną stopę na skrzyni.",
+    "steps": [
+      "Wejdź na skrzynię, odpychając się nogą stojącą na niej.",
+      "Wyprostuj się na górze bez odpychania się drugą nogą.",
+      "Zejdź powoli tą samą drogą."
+    ],
+    "mistakes": [
+      "Odpychanie się nogą z podłogi",
+      "Pochylanie się w stronę wyciągu"
+    ]
+  },
+  "substitutes": [
+    "step_up",
+    "cable_kickback",
+    "reverse_lunge"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

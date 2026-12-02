@@ -1,0 +1,47 @@
+{
+  "base_key": "incline_cable_fly",
+  "name_pl": "Rozpiętki na wyciągu na ławce skośnej",
+  "short_pl": "Brama na skosie",
+  "name_en": "Incline cable fly",
+  "aliases": [
+    "brama skos",
+    "rozpiętki na wyciągu na skosie",
+    "incline cable fly"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciągi dolne i ławka skośna",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Ustaw ławkę skośną między wyciągami dolnymi, usiądź i chwyć uchwyty.",
+    "steps": [
+      "Rozłóż ramiona łukiem na boki z lekko ugiętymi łokciami.",
+      "Zejdź do wygodnego rozciągnięcia klatki.",
+      "Sprowadź uchwyty łukiem nad górną część klatki."
+    ],
+    "mistakes": [
+      "Zbyt głębokie opuszczanie ramion",
+      "Uginanie łokci jak przy wyciskaniu"
+    ]
+  },
+  "substitutes": [
+    "low_cable_fly",
+    "cable_fly",
+    "dumbbell_fly"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

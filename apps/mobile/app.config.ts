@@ -32,6 +32,20 @@ const config: ExpoConfig = {
     'expo-secure-store',
     'expo-apple-authentication',
     [
+      // Widget and Live Activity, written in React (ADR 0048).
+      'expo-widgets',
+      {
+        widgets: [
+          {
+            name: 'Today',
+            displayName: 'Forma: dziś',
+            description: 'Następny trening i ten tydzień',
+            ios: { supportedFamilies: ['systemSmall', 'systemMedium'] },
+          },
+        ],
+      },
+    ],
+    [
       'expo-splash-screen',
       { backgroundColor: '#000000', image: './assets/splash.png', imageWidth: 84 },
     ],

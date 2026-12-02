@@ -1,0 +1,47 @@
+{
+  "base_key": "single_leg_hip_thrust",
+  "name_pl": "Hip thrust na jednej nodze",
+  "short_pl": "Hip thrust jednonóż",
+  "name_en": "Single-leg hip thrust",
+  "aliases": [
+    "hip thrust jednonóż",
+    "single leg hip thrust",
+    "unoszenie bioder jednonóż"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "ławka",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "bodyweight",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Oprzyj łopatki o ławkę, jedną stopę postaw na podłodze, a drugą nogę unieś.",
+    "steps": [
+      "Unieś biodra, odpychając się piętą podpartej nogi.",
+      "Zatrzymaj ruch, gdy tułów i udo są w jednej linii.",
+      "Opuść biodra powoli i powtórz."
+    ],
+    "mistakes": [
+      "Przeprost w lędźwiach",
+      "Opadanie miednicy na bok"
+    ]
+  },
+  "substitutes": [
+    "single_leg_glute_bridge",
+    "glute_bridge",
+    "frog_pump"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

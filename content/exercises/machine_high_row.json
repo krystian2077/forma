@@ -1,0 +1,48 @@
+{
+  "base_key": "machine_high_row",
+  "name_pl": "Wiosłowanie z góry na maszynie",
+  "short_pl": "High row",
+  "name_en": "Machine high row",
+  "aliases": [
+    "high row",
+    "wiosłowanie z góry",
+    "hammer high row"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna dźwigniowa",
+  "primary_muscles": [
+    "lats"
+  ],
+  "secondary_muscles": [
+    "upper_back",
+    "biceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 45,
+  "technique_pl": {
+    "start": "Usiądź, zablokuj uda pod wałkiem i chwyć uchwyty nad sobą.",
+    "steps": [
+      "Ściągnij łopatki w dół.",
+      "Przyciągnij uchwyty w dół i do tyłu, prowadząc łokcie przy bokach.",
+      "Wróć powoli do wyprostu ramion."
+    ],
+    "mistakes": [
+      "Bujanie tułowiem",
+      "Unoszenie barków"
+    ]
+  },
+  "substitutes": [
+    "lat_pulldown",
+    "machine_row",
+    "close_grip_pulldown"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

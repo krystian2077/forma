@@ -1,0 +1,44 @@
+{
+  "base_key": "cable_front_raise",
+  "name_pl": "Wznosy w przód na wyciągu",
+  "short_pl": "Przód barku wyciąg",
+  "name_en": "Cable front raise",
+  "aliases": [
+    "przód barku wyciąg",
+    "cable front raise"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "shoulders_front"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Stań tyłem do wyciągu dolnego, poprowadź linkę między nogami i chwyć uchwyt przed udami.",
+    "steps": [
+      "Unieś proste ramiona przed siebie do wysokości barków.",
+      "Zatrzymaj ruch na chwilę na górze.",
+      "Opuść powoli do ud."
+    ],
+    "mistakes": [
+      "Bujanie tułowiem",
+      "Unoszenie barków do uszu"
+    ]
+  },
+  "substitutes": [
+    "front_raise",
+    "landmine_press",
+    "dumbbell_shoulder_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

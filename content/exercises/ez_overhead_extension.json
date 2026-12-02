@@ -1,0 +1,44 @@
+{
+  "base_key": "ez_overhead_extension",
+  "name_pl": "Wyciskanie francuskie siedząc",
+  "short_pl": "Francuz siedząc",
+  "name_en": "Seated EZ-bar overhead extension",
+  "aliases": [
+    "francuz siedząc",
+    "ez bar overhead extension"
+  ],
+  "equipment": "ez_bar",
+  "equipment_detail_pl": "gryf łamany i ławka z oparciem",
+  "primary_muscles": [
+    "triceps"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Usiądź na ławce z oparciem i trzymaj gryf łamany nad głową na wyprostowanych ramionach.",
+    "steps": [
+      "Ugnij łokcie, opuszczając gryf za głowę.",
+      "Trzymaj łokcie skierowane w górę i blisko głowy.",
+      "Wyprostuj ramiona do pozycji wyjściowej."
+    ],
+    "mistakes": [
+      "Rozchodzenie łokci na boki",
+      "Wyginanie lędźwi"
+    ]
+  },
+  "substitutes": [
+    "overhead_triceps_extension",
+    "skull_crusher",
+    "dumbbell_overhead_extension"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

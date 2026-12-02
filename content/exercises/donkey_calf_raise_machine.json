@@ -1,0 +1,45 @@
+{
+  "base_key": "donkey_calf_raise_machine",
+  "name_pl": "Wspięcia na palce w pochyleniu na maszynie",
+  "short_pl": "Ośle wspięcia",
+  "name_en": "Donkey calf raise machine",
+  "aliases": [
+    "ośle wspięcia",
+    "donkey calf raise",
+    "łydki w pochyleniu"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna do wspięć w pochyleniu",
+  "primary_muscles": [
+    "calves"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Pochyl tułów, oprzyj biodra pod podkładką i postaw palce stóp na krawędzi stopnia.",
+    "steps": [
+      "Opuść pięty jak najniżej w kontrolowany sposób.",
+      "Wespnij się wysoko na palce.",
+      "Zatrzymaj ruch na chwilę na górze."
+    ],
+    "mistakes": [
+      "Odbijanie z dołu",
+      "Uginanie kolan"
+    ]
+  },
+  "substitutes": [
+    "standing_calf_raise",
+    "leg_press_calf_raise",
+    "seated_calf_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

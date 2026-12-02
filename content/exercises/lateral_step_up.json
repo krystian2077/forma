@@ -1,0 +1,48 @@
+{
+  "base_key": "lateral_step_up",
+  "name_pl": "Wejścia bokiem na podwyższenie",
+  "short_pl": "Step up bokiem",
+  "name_en": "Lateral step-up",
+  "aliases": [
+    "step up bokiem",
+    "wejścia bokiem",
+    "lateral step up"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle i skrzynia",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "abductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Stań bokiem do skrzyni z hantlami w dłoniach i postaw bliższą stopę na skrzyni.",
+    "steps": [
+      "Wejdź na skrzynię, odpychając się nogą stojącą na niej.",
+      "Wyprostuj się na górze bez odpychania się drugą nogą od podłogi.",
+      "Zejdź powoli tą samą drogą."
+    ],
+    "mistakes": [
+      "Odpychanie się nogą z podłogi",
+      "Uciekanie kolana do środka"
+    ]
+  },
+  "substitutes": [
+    "step_up",
+    "goblet_squat",
+    "split_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

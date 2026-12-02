@@ -1,0 +1,45 @@
+{
+  "base_key": "single_arm_overhead_cable_extension",
+  "name_pl": "Prostowanie ramienia nad głową na wyciągu",
+  "short_pl": "Overhead jednorącz",
+  "name_en": "Single-arm overhead cable extension",
+  "aliases": [
+    "overhead jednorącz",
+    "prostowanie ramienia nad głową wyciąg",
+    "single arm overhead cable extension"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg",
+  "primary_muscles": [
+    "triceps"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Stań tyłem do wyciągu ustawionego nisko, uchwyt trzymaj za głową, łokieć skieruj w górę.",
+    "steps": [
+      "Wyprostuj ramię nad głową.",
+      "Trzymaj łokieć blisko głowy przez cały ruch.",
+      "Opuść powoli za głowę."
+    ],
+    "mistakes": [
+      "Odchylanie łokcia na bok",
+      "Wyginanie lędźwi"
+    ]
+  },
+  "substitutes": [
+    "overhead_triceps_extension",
+    "dumbbell_overhead_extension",
+    "rope_pushdown"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

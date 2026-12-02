@@ -1,0 +1,47 @@
+{
+  "base_key": "cable_chest_press",
+  "name_pl": "Wyciskanie na wyciągach",
+  "short_pl": "Cable press",
+  "name_en": "Cable chest press",
+  "aliases": [
+    "cable press",
+    "cable chest press"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "brama z wyciągami",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Ustaw wyciągi na wysokości klatki, chwyć uchwyty i stań w lekkim wykroku.",
+    "steps": [
+      "Wypchnij uchwyty przed siebie do wyprostu ramion.",
+      "Utrzymaj tułów stabilnie i brzuch napięty.",
+      "Wróć powoli, aż poczujesz rozciągnięcie klatki."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Unoszenie barków"
+    ]
+  },
+  "substitutes": [
+    "cable_fly",
+    "machine_chest_press",
+    "push_up"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

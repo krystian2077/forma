@@ -1,0 +1,45 @@
+{
+  "base_key": "smith_calf_raise",
+  "name_pl": "Wspięcia na palce na maszynie Smitha",
+  "short_pl": "Łydki Smith",
+  "name_en": "Smith machine calf raise",
+  "aliases": [
+    "łydki smith",
+    "wspięcia smith",
+    "smith calf raise"
+  ],
+  "equipment": "smith",
+  "equipment_detail_pl": "maszyna Smitha i stopień",
+  "primary_muscles": [
+    "calves"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Oprzyj gryf na górnych plecach i postaw palce stóp na stopniu.",
+    "steps": [
+      "Opuść pięty jak najniżej w kontrolowany sposób.",
+      "Wespnij się wysoko na palce.",
+      "Zatrzymaj ruch na chwilę na górze."
+    ],
+    "mistakes": [
+      "Odbijanie z dołu",
+      "Uginanie kolan"
+    ]
+  },
+  "substitutes": [
+    "standing_calf_raise",
+    "leg_press_calf_raise",
+    "dumbbell_calf_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

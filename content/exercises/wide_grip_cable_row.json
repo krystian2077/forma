@@ -1,0 +1,49 @@
+{
+  "base_key": "wide_grip_cable_row",
+  "name_pl": "Wiosłowanie szerokim chwytem na wyciągu",
+  "short_pl": "Row szerokim chwytem",
+  "name_en": "Wide-grip seated cable row",
+  "aliases": [
+    "row szeroko",
+    "wiosłowanie szerokim chwytem",
+    "wide grip cable row"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny z szerokim drążkiem",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "shoulders_rear",
+    "lats",
+    "biceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Usiądź przy wyciągu dolnym, oprzyj stopy i chwyć szeroki drążek nachwytem.",
+    "steps": [
+      "Przyciągnij drążek do dolnej części klatki, prowadząc łokcie na boki.",
+      "Ściągnij łopatki na chwilę w końcowej pozycji.",
+      "Wróć powoli do wyprostu ramion."
+    ],
+    "mistakes": [
+      "Bujanie tułowiem",
+      "Unoszenie barków"
+    ]
+  },
+  "substitutes": [
+    "seated_cable_row_v",
+    "machine_row",
+    "face_pull"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

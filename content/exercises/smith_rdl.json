@@ -1,0 +1,48 @@
+{
+  "base_key": "smith_rdl",
+  "name_pl": "Martwy ciąg rumuński na maszynie Smitha",
+  "short_pl": "RDL Smith",
+  "name_en": "Smith machine Romanian deadlift",
+  "aliases": [
+    "rdl smith",
+    "martwy ciąg rumuński smith",
+    "smith rdl"
+  ],
+  "equipment": "smith",
+  "equipment_detail_pl": "maszyna Smitha",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "lower_back"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Stań przy gryfie maszyny Smitha i chwyć go nachwytem na szerokość barków.",
+    "steps": [
+      "Cofnij biodra, prowadząc gryf blisko ud, kolana lekko ugięte.",
+      "Zejdź, aż poczujesz rozciągnięcie tyłu uda, z prostymi plecami.",
+      "Wróć do wyprostu, wypychając biodra do przodu."
+    ],
+    "mistakes": [
+      "Zaokrąglanie pleców",
+      "Uginanie kolan jak w przysiadzie"
+    ]
+  },
+  "substitutes": [
+    "romanian_deadlift",
+    "dumbbell_rdl",
+    "good_morning"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}
