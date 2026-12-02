@@ -24,6 +24,8 @@ import {
 } from '@/ui';
 
 import { RestTimer } from './RestTimer';
+import { surfaces } from '@/platform/widgets/surfaces';
+
 import { alarmFor } from './restAlarm';
 
 const DIAMETER = 264;
@@ -59,7 +61,11 @@ function timerOf(
   store.subscribe(() => {
     if (!store.view()) timer.skip();
   });
-  timer.subscribe(() => alarmFor(timer.view()?.endsAt ?? null, store, settings));
+  timer.subscribe(() => {
+    const endsAt = timer.view()?.endsAt ?? null;
+    alarmFor(endsAt, store, settings);
+    surfaces.rest(endsAt);
+  });
   return timer;
 }
 

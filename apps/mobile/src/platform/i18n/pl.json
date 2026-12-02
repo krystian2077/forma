@@ -797,6 +797,10 @@
       "lastResult": {
         "title": "Ostatni wynik przy ćwiczeniu",
         "synonyms": "ostatnio, poprzednio, historia"
+      },
+      "liveActivity": {
+        "title": "Trening na ekranie blokady",
+        "synonyms": "live activity, dynamic island, ekran blokady"
       }
     },
     "hint": {
@@ -816,7 +820,8 @@
       "reserve": "Po zapisanej serii: ile powtórzeń zostało w zapasie, 0–4+",
       "dayLine": "Jedna linijka pod „Dziś”; przytrzymaj ją, żeby zobaczyć dlaczego",
       "nudge": "±2,5 kg albo ±1 powtórzenie w polu, które ma już wartość",
-      "lastResult": "Wszystkie serie z ostatniego razu pod nazwą ćwiczenia; pola zostają puste"
+      "lastResult": "Wszystkie serie z ostatniego razu pod nazwą ćwiczenia; pola zostają puste",
+      "liveActivity": "Ćwiczenie, seria i przerwa na ekranie blokady i w Dynamic Island, dopóki trwa trening"
     },
     "choice": {
       "plates": "Ciężar gryfu",
@@ -1579,5 +1584,10 @@
     },
     "open": "Otwórz",
     "record": "Nowy rekord: {{name}} {{record}}"
+  },
+  "widget": {
+    "week": "Ten tydzień: {{done}} z {{all}}",
+    "set": "Seria {{number}}",
+    "done": "Ćwiczenie zrobione"
   }
 }

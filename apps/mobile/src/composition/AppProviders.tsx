@@ -36,6 +36,7 @@ import { CARDS } from './cards/catalog';
 import { ContainerProvider } from './ContainerProvider';
 import { createApp } from './createApp';
 import { ModulesProvider } from './modules';
+import { NativeSurfaces } from './NativeSurfaces';
 
 const noProfile = () => () => undefined;
 
@@ -98,6 +99,7 @@ export function AppProviders({ children }: AppProvidersProps) {
                                     <RecipeProvider account={scope}>
                                       <PersonProvider person={scope}>
                                         <CardsProvider account={scope} catalog={CARDS}>
+                                          {scope ? <NativeSurfaces /> : null}
                                           <Appearance>{children(stage)}</Appearance>
                                         </CardsProvider>
                                       </PersonProvider>

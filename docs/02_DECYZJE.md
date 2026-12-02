@@ -344,6 +344,8 @@ Robocze:
 - **R-168. Wykresy dają się czytać:** palec na wykresie pokazuje wartość i datę najbliższego punktu (puszczenie wraca do ostatniego), VoiceOver przechodzi po punktach gestem w górę i w dół. Waga ma pod swoją linią spokojniejszą linię średniej (R-156), obwody mają własny wykres na miejsce. Te same skale dla obu linii. Wykresy słupkowe bez zmian.
 - **R-169. Suplementy bez serii dni:** zamiast „dni z rzędu” liczba „x z y dawek w ostatnich 4 tygodniach” (nie ma czego stracić jednego dnia, docs/22 §7). Kropki ostatnich 4 tygodni są dotykalne przez 7 dni wstecz: dopisują albo cofają wziętą dawkę (z zapasem w opakowaniu jak przy odhaczeniu).
 - **R-170. Opis ciężaru przy ćwiczeniu:** „kg na jeden hantel” dla ćwiczeń z hantlami oburącz i „kg razem ze sztangą” dla sztangi, gryfu łamanego i Smitha; przy jednostronnych zostaje oznaczenie L/P. Liczone z danych ćwiczenia, bez nowego pola w treściach.
+- **R-171. Widżet „Forma: dziś” i trening na ekranie blokady** (ADR 0048): widżet mały i średni pokazuje to samo co karta „Dziś” i ten tydzień, w kolorach motywu osoby. Live Activity (ekran blokady, Dynamic Island) pokazuje ćwiczenie, serię i odliczanie przerwy, tylko przy włączonym „Trening na ekranie blokady” (Ustawienia → Trening, domyślnie wyłączone). Niesprawdzone na iPhonie; wymaga nowego buildu EAS.
+- **R-172. 120 nowych ćwiczeń** (283 razem) z listy w docs/research/brakujace_cwiczenia.md, priorytet 1, tylko te, które mieszczą się w dzisiejszym schemacie: maszyny nóg i góry, Smith, wyciągi, gumy. Opisy to wersje robocze jak pozostałe (`reviewed_by: null`), do przeglądu przez trenera.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 

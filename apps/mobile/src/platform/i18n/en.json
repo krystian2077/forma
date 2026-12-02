@@ -797,6 +797,10 @@
       "lastResult": {
         "title": "Last result at the exercise",
         "synonyms": "last, previous, history"
+      },
+      "liveActivity": {
+        "title": "Workout on the lock screen",
+        "synonyms": "live activity, dynamic island, lock screen"
       }
     },
     "hint": {
@@ -816,7 +820,8 @@
       "reserve": "After a saved set: how many repetitions were left, 0–4+",
       "dayLine": "One line below “Today”; hold it to see why",
       "nudge": "±2.5 kg or ±1 repetition in a field that has a value",
-      "lastResult": "Every set of the last time below the name; the fields stay empty"
+      "lastResult": "Every set of the last time below the name; the fields stay empty",
+      "liveActivity": "Exercise, set and rest on the lock screen and in the Dynamic Island while the workout lasts"
     },
     "choice": {
       "plates": "Weight of the bar",
@@ -1579,5 +1584,10 @@
     },
     "open": "Open",
     "record": "New record: {{name}} {{record}}"
+  },
+  "widget": {
+    "week": "This week: {{done}} of {{all}}",
+    "set": "Set {{number}}",
+    "done": "Exercise done"
   }
 }

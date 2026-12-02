@@ -4,6 +4,7 @@ export type FlagKey =
   | 'training.firstSetFromLast'
   | 'training.reserve'
   | 'training.nudge'
+  | 'training.liveActivity'
   | 'training.lastResultAtSet'
   | 'hints.returnAfterBreak'
   | 'home.line'
@@ -49,6 +50,7 @@ export const CATALOG = [
   flag('training', 'firstSetFromLast', 'training.firstSetFromLast'),
   flag('training', 'reserve', 'training.reserve'),
   flag('training', 'nudge', 'training.nudge'),
+  flag('training', 'liveActivity', 'training.liveActivity'),
   flag('training', 'lastResult', 'training.lastResultAtSet'),
   link('training', 'restDefault'),
   flag('training', 'returnAfterBreak', 'hints.returnAfterBreak'),
