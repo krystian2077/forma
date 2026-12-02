@@ -104,7 +104,8 @@ def test_a_substitute_that_is_only_a_draft_stops_the_check(copy: Path) -> None:
     path = copy / "exercises/hack_squat.json"
     path.write_text(json.dumps(json.loads(path.read_text("utf-8")) | {"draft": True}), "utf-8")
 
-    with pytest.raises(CommandError, match="leg_press: unknown substitutes"):
+    # Several exercises name it; whichever comes first stops the check.
+    with pytest.raises(CommandError, match=r"unknown substitutes \['hack_squat'\]"):
         call_command("check_content", copy)
 
 
