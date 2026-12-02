@@ -11,6 +11,8 @@ const mockShare = jest.fn<Promise<void>, [string, string]>();
 jest.mock('@/platform/files/shareText', () => ({
   shareText: (name: string, text: string) => mockShare(name, text),
 }));
+const mockPick = jest.fn<Promise<string | null>, []>();
+jest.mock('@/platform/files/pickText', () => ({ pickText: () => mockPick() }));
 jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
 jest.mock('expo-crypto', () => ({}));
 // Its drawing is animated by properties of a native view, which is not here.
@@ -178,6 +180,26 @@ describe('the account', () => {
     const [name, text] = mockShare.mock.calls[0] ?? [];
     expect(name).toBe('forma.csv');
     expect(text).toContain('2026-11-30;Góra;Lat pulldown;1;;;45;12');
+  });
+
+  it('saves a whole copy and brings back only what is missing', async () => {
+    mockShare.mockResolvedValue();
+    await show(trained(), <AccountScreen />);
+    await tap(
+      'Zapisz pełną kopię, Wszystkie treningi, plany i ćwiczenia w jednym pliku. Zachowaj go, gdzie chcesz.',
+    );
+    await act(async () => undefined);
+    const [name = '', text = ''] = mockShare.mock.calls[0] ?? [];
+    expect(name).toMatch(/^forma-kopia-\d{4}-\d{2}-\d{2}\.json$/);
+    expect(text).toContain('"forma-backup"');
+    mockPick.mockResolvedValue(text);
+    await fireEvent.press(screen.getByRole('button', { name: /^Przywróć z kopii/ }));
+    await act(async () => undefined);
+    expect(screen.getByText('Przywrócono. Treningów z kopii: 0')).toBeTruthy();
+    mockPick.mockResolvedValue('{"format":"else"}');
+    await fireEvent.press(screen.getByRole('button', { name: /^Przywróć z kopii/ }));
+    await act(async () => undefined);
+    expect(screen.getByText(/To nie jest kopia Formy/)).toBeTruthy();
   });
 
   it('says when the file could not be made', async () => {

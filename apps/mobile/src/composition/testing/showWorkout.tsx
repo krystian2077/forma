@@ -108,7 +108,7 @@ function libraryOf({ local }: World) {
 }
 
 /** What the screens of the account touch: who is signed in, and how the copy is doing. */
-export function createFakeAccount() {
+export function createFakeAccount(local?: unknown) {
   let status: { isRunning: boolean; last: string | null } = { isRunning: false, last: 'Done' };
   const listeners = new Set<() => void>();
   const setStatus = (next: typeof status) => {
@@ -125,7 +125,7 @@ export function createFakeAccount() {
   };
   const remover = { remove: jest.fn() };
   return {
-    scope: { sync, remover, ownExercises: { add: jest.fn(() => 'own'), remove: jest.fn() } },
+    scope: { local, sync, remover, ownExercises: { add: jest.fn(() => 'own'), remove: jest.fn() } },
     active: {
       signOut: jest.fn(async () => undefined),
       eraseAndSignOut: jest.fn(async () => undefined),
@@ -191,7 +191,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
   const layouts = new LayoutStore(
     createSqliteLayouts({ local: world.local, userId: USER, now: () => START }),
   );
-  const account = createFakeAccount();
+  const account = createFakeAccount(world.local);
   const notifier = createFakeNotifier();
   const recipes = createSqliteRecipes({
     local: world.local,
