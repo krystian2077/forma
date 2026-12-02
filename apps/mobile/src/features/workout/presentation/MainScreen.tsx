@@ -7,13 +7,22 @@ import { useToday } from '@/composition/useToday';
 import { CardGrid, CustomizePill } from '@/features/cards';
 import { formatLongDate } from '@/platform/format/format';
 import { useIsOffline } from '@/platform/network/useIsOffline';
-import { Appear, makeStyles, OfflinePill, PrimaryButton, ScreenTab, Text, Touchable } from '@/ui';
+import {
+  Appear,
+  makeStyles,
+  OfflinePill,
+  PrimaryButton,
+  ScreenTab,
+  SecondaryButton,
+  Text,
+  Touchable,
+} from '@/ui';
 
 import type { Overview, PlannedDay } from '../domain/overview';
 import { HeroCard } from './HeroCard';
 import { MeButton } from './MeButton';
 import { NoPlanScreen } from './NoPlanScreen';
-import { RecoveryLine } from './RecoveryLine';
+import { DayLine } from './DayLine';
 import { RunningCard } from './RunningCard';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { useOverview, useWorkout, useWorkoutStore } from './WorkoutContext';
@@ -50,42 +59,91 @@ function ExerciseChips({ day }: { readonly day: PlannedDay }) {
   );
 }
 
-function TodayCard({ today }: Pick<Overview, 'today'>) {
+interface Look {
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly meta: string;
+  readonly button: { readonly label: string; readonly isMain: boolean; readonly go: () => void };
+}
+
+/** One state of Today, first match wins (docs/22 §5). The button keeps its place in all of them. */
+function useLook(today: Overview['today'], upcoming: Overview['upcoming']): Look {
   const { t } = useTranslation();
   const router = useRouter();
-  const styles = useStyles();
   const store = useWorkoutStore();
-  const { size, ago } = useWorkoutTexts();
+  const { size, ago, weekdayOn } = useWorkoutTexts();
+  const tomorrow = useToday().plusDays(1).isoWeekday;
+  const choose = () => router.push('/workout/choose');
+  if (!today) {
+    const next = upcoming[0];
+    return {
+      eyebrow: t('workout.freeDay'),
+      title: next ? t('workout.nextIs', { name: next.day.name }) : t('workout.freeDay'),
+      meta: next
+        ? next.weekday === tomorrow
+          ? t('workout.tomorrow')
+          : weekdayOn(next.weekday)
+        : '',
+      button: { label: t('workout.chooseTraining'), isMain: false, go: choose },
+    };
+  }
+  const { day } = today;
+  if (today.isDone)
+    return {
+      eyebrow: t('workout.doneEyebrow'),
+      title: day.name,
+      meta: size(day.exercises.length, day.sets),
+      button: { label: t('workout.seeHistory'), isMain: false, go: () => router.push('/history') },
+    };
+  if (day.exercises.length === 0)
+    return {
+      eyebrow: t('workout.todayLabel'),
+      title: day.name,
+      meta: t('workout.emptyDay'),
+      button: {
+        label: t('workout.addExercises'),
+        isMain: false,
+        go: () => router.push({ pathname: '/plan/day/[id]', params: { id: day.id } }),
+      },
+    };
+  const when = today.daysAgo === null ? [] : [t('workout.last', { when: ago(today.daysAgo) })];
   const start = () => {
-    if (today && store.start(today.day.id) !== 'NothingToDo') router.push('/workout/session');
+    if (store.start(day.id) !== 'NothingToDo') router.push('/workout/session');
   };
-  const meta = today && [
-    size(today.day.exercises.length, today.day.sets),
-    ...(today.daysAgo === null ? [] : [t('workout.last', { when: ago(today.daysAgo) })]),
-  ];
+  return {
+    eyebrow: today.isNext ? t('workout.nextEyebrow') : t('workout.todayLabel'),
+    title: day.name,
+    meta: [size(day.exercises.length, day.sets), ...when].join(' · '),
+    button: { label: t('workout.start'), isMain: true, go: start },
+  };
+}
+
+function TodayCard({ today, upcoming }: Pick<Overview, 'today' | 'upcoming'>) {
+  const styles = useStyles();
+  const { eyebrow, title, meta, button } = useLook(today, upcoming);
   return (
     <HeroCard>
       <View style={styles.heroTexts}>
         <View style={styles.spread}>
           <Text variant="eyebrowCaps" color="accent" isUppercase>
-            {t('workout.todayLabel')}
+            {eyebrow}
           </Text>
           <OtherTraining />
         </View>
-        <Text variant="title1" accessibilityRole="header">
-          {today ? today.day.name : t('workout.freeDay')}
+        <Text variant="title1" accessibilityRole="header" numberOfLines={1}>
+          {title}
         </Text>
-        {meta ? (
-          <Text variant="subhead" color="textSecondary">
-            {today.isDone ? t('workout.doneToday') : meta.join(' · ')}
-          </Text>
-        ) : null}
+        {/* Always there, even empty: the button below must not move between states. */}
+        <Text variant="subhead" color="textSecondary" numberOfLines={1}>
+          {meta || ' '}
+        </Text>
       </View>
-      <RecoveryLine />
-      {today ? <ExerciseChips day={today.day} /> : null}
-      {today && !today.isDone && today.day.exercises.length > 0 ? (
-        <PrimaryButton label={t('workout.start')} symbol="play.fill" onPress={start} />
-      ) : null}
+      {button.isMain ? (
+        <PrimaryButton label={button.label} symbol="play.fill" onPress={button.go} />
+      ) : (
+        <SecondaryButton label={button.label} onPress={button.go} />
+      )}
+      {today && !today.isDone ? <ExerciseChips day={today.day} /> : null}
     </HeroCard>
   );
 }
@@ -107,10 +165,16 @@ export function MainScreen() {
       hasGlow={false}
       action={<MeButton />}
     >
-      <OfflinePill isVisible={isOffline && !isRunning} label={t('offline')} />
       <Appear style={styles.first}>
-        {isRunning ? <RunningCard /> : <TodayCard today={overview.today} />}
+        {isRunning ? (
+          <RunningCard />
+        ) : (
+          <TodayCard today={overview.today} upcoming={overview.upcoming} />
+        )}
       </Appear>
+      {isRunning ? null : <DayLine />}
+      {/* Below Today: appearing, it moves nothing that a finger aims at. */}
+      <OfflinePill isVisible={isOffline && !isRunning} label={t('offline')} />
       <CardGrid screen="home" />
       <View style={styles.customize}>
         <CustomizePill

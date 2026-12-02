@@ -110,7 +110,8 @@ export function AddCardSheet() {
   const catalog = useCatalog(screen);
   const cards = useCards(screen);
   const [category, setCategory] = useState<Category>(null);
-  const isFull = cards.length >= MOST_CARDS;
+  // Cards of modules that are off keep their places: switched on, they must not push one out.
+  const isFull = useLayouts().cards(screen).length >= MOST_CARDS;
   const isAdded = ({ type }: CardDefinition) => cards.some(({ placed }) => placed.type === type);
   const categories = [...new Set(catalog.map((one) => one.category))];
   const shown = catalog.filter((one) => category === null || one.category === category);

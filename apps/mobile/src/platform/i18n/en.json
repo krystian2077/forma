@@ -295,7 +295,15 @@
     "superset": {
       "round": "Superset {{mark}} · round {{round}} of {{rounds}}",
       "member": "{{label}}, {{name}}, sets done: {{done}}"
-    }
+    },
+    "nextEyebrow": "Next",
+    "nextIs": "Next: {{name}}",
+    "tomorrow": "tomorrow",
+    "chooseTraining": "Choose a workout",
+    "seeHistory": "See in History",
+    "doneEyebrow": "Done",
+    "emptyDay": "This day has no exercises",
+    "addExercises": "Add exercises"
   },
   "done": "Done",
   "back": "Back",
@@ -1468,5 +1476,16 @@
       "few": "{{count}} recipes",
       "many": "{{count}} recipes"
     }
+  },
+  "line": {
+    "tomorrow": "Tomorrow: {{name}} · {{size}}",
+    "first": {
+      "0": "The fields of a set are empty. You type what you do.",
+      "1": "Your first workout is in History",
+      "2": "Two workouts are in History"
+    },
+    "last": "Last: {{name}}, {{when}}",
+    "lastFree": "Last workout: {{when}}",
+    "calm": "Everything is saved on the phone"
   }
 }

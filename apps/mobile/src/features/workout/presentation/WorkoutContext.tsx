@@ -43,6 +43,8 @@ export function useWorkout<Part>(select: (view: WorkoutView | null) => Part): Pa
   return useSyncExternalStore(store.subscribe, () => select(store.view()));
 }
 
+export const useAgenda = (): Agenda => useServices().agenda;
+
 export function useOverview(): Overview {
   const { agenda } = useServices();
   const { days, sessions } = useSyncExternalStore(agenda.subscribe, agenda.get);
