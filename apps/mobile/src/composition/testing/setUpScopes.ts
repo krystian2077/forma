@@ -53,6 +53,10 @@ export function setUpScopes() {
     notifier: {
       isAllowed: () => Promise.resolve(true),
       ask: () => Promise.resolve(false),
+      clear: () => {
+        rung.push('');
+        return Promise.resolve();
+      },
       replace: (triggers) => {
         rung.push(triggers.map(({ title }) => title).join());
         return Promise.resolve();

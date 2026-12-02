@@ -24,7 +24,7 @@ import {
 } from '@/ui';
 
 import { SearchResults } from './SearchResults';
-import { FlagRow, minutesText } from './SettingRows';
+import { FlagRow, useRestText } from './SettingRows';
 
 interface TileProps {
   readonly title: string;
@@ -92,6 +92,7 @@ function Everything() {
   const { t } = useTranslation();
   const router = useRouter();
   const [rest] = useSetting('training.restDefault');
+  const restText = useRestText();
   const on = useReminders().filter(({ isEnabled }) => isEnabled).length;
   return (
     <>
@@ -105,7 +106,7 @@ function Everything() {
         <ListRow
           title={t('settings.item.restDefault.title')}
           icon={<IconSquare symbol="timer" color={settingsIconColors.rest} />}
-          value={minutesText(rest)}
+          value={restText(rest)}
           onPress={() => router.push('/settings/training')}
         />
       </SettingsGroup>

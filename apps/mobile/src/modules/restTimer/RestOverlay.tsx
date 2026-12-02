@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Duration } from '@/core/domain/Duration';
 import { useSettings } from '@/features/settings';
 import { useWorkout, useWorkoutStore, type WorkoutStore } from '@/features/workout';
+import { restOf } from '@/core/domain/Rest';
 import { formatDuration } from '@/platform/format/format';
 import { phoneTimers } from '@/platform/timers/phoneTimers';
 import {
@@ -23,6 +24,7 @@ import {
 } from '@/ui';
 
 import { RestTimer } from './RestTimer';
+import { useRestAlarm } from './useRestAlarm';
 
 const DIAMETER = 264;
 const THICKNESS = 12;
@@ -44,7 +46,7 @@ function timerOf(store: WorkoutStore, haptics: ReturnType<typeof useHaptics>): R
     now: () => Date.now(),
     after: (milliseconds, work) => phoneTimers.after(milliseconds, work),
     onEnd: () => {
-      // In the background the vibration would be lost anyway (notifications: Session 12).
+      // In the background the vibration would be lost; a notification rings there, if asked for.
       if (AppState.currentState === 'active' && store.view()) haptics.restEnd();
     },
   });
@@ -60,10 +62,11 @@ function useRestTimer(): RestTimer {
   const [timer] = useState(() => timerOf(store, haptics));
   useEffect(
     () =>
-      store.onSaved(({ isWarmup, isExerciseDone, rest, isRoundOpen }) => {
+      store.onSaved(({ isWarmup, isExerciseDone, rest, isCompound, isRoundOpen }) => {
         const isOver = isExerciseDone && store.next() === null;
         const isRest = !isWarmup && !isOver && !isRoundOpen;
-        if (isRest) timer.start(rest ?? settings.get('training.restDefault'));
+        const setting = settings.get('training.restDefault');
+        if (isRest) timer.start(restOf({ planned: rest, setting, isCompound }));
       }),
     [store, settings, timer],
   );
@@ -191,6 +194,7 @@ function FoldedRest({ timer }: Pick<RestProps, 'timer'>) {
 
 export function RestOverlay() {
   const timer = useRestTimer();
+  useRestAlarm(timer, useNextText());
   const view = useSyncExternalStore(timer.subscribe, timer.view);
   if (!view) return null;
   return view.isOpen ? <OpenRest timer={timer} total={view.total} /> : <FoldedRest timer={timer} />;

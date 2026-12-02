@@ -17,13 +17,19 @@ import {
   Toggle,
 } from '@/ui';
 
-import { changeReps, changeRest, changeSets, changeWidth, type PlanItem } from '../domain/planDay';
+import {
+  DEFAULT_REST_S,
+  changeReps,
+  changeRest,
+  changeSets,
+  changeWidth,
+  type PlanItem,
+} from '../domain/planDay';
 import { canJoin, labelIn } from '../domain/superset';
 import { useDayEditor, useEditedDay, usePlanExercises } from './PlanContext';
 import { usePlanTexts } from './usePlanTexts';
 
 const DURATION_STEP = 5;
-const DEFAULT_REST_S = 360;
 
 interface ItemProps {
   readonly item: PlanItem;

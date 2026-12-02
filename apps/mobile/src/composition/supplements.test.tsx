@@ -79,6 +79,9 @@ describe('today', () => {
     await add(shown, { left: 0 });
     await fireEvent.press(box());
     expect(only(shown)?.left).toBe(0);
+    // Taken out of an empty package by mistake: there is nothing to put back.
+    await fireEvent.press(box());
+    expect(only(shown)?.left).toBe(0);
     await add(shown, { name: 'Magnez', left: null });
     await fireEvent.press(box('Magnez'));
     expect(shown.supplements.view().supplements[1]?.left).toBeNull();

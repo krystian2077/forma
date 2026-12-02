@@ -1,4 +1,8 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { changeRestSetting, REST_BY_EXERCISE } from '@/core/domain/Rest';
+import { useReminderStore } from '@/features/reminders';
 import { useSetting } from '@/features/settings';
 
 import { IconSquare, ListRow, Stepper, Toggle, type SymbolName } from '@/ui';
@@ -42,22 +46,57 @@ export function FlagRow({ id, settingKey, symbol, color }: FlagRowProps) {
   );
 }
 
-const REST_STEP_S = 30;
 const LONGEST_REST_S = 900;
 
 export const minutesText = (seconds: number): string =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
+export function useRestText() {
+  const { t } = useTranslation();
+  return (rest: number) =>
+    rest === REST_BY_EXERCISE ? t('settings.restByExercise') : minutesText(rest);
+}
+
+/** Asks the system for its permission first; a switch that could not ring stays off. */
+export function RestNotificationRow() {
+  const { t } = useTranslation();
+  const reminders = useReminderStore();
+  const [isOn, setOn] = useSetting('training.restNotification');
+  const [isRefused, setRefused] = useState(false);
+  const title = t('settings.item.restNotification.title');
+  const change = async (next: boolean) => {
+    const isAllowed = !next || (await reminders.request());
+    setRefused(!isAllowed);
+    setOn(next && isAllowed);
+  };
+  return (
+    <ListRow
+      title={title}
+      subtitle={t(isRefused ? 'settings.restRefused' : 'settings.hint.restNotification')}
+      control={
+        <Toggle
+          accessibilityLabel={title}
+          isOn={isOn}
+          onChange={(next) => {
+            change(next).catch(() => setRefused(true));
+          }}
+        />
+      }
+    />
+  );
+}
+
 /** Used where the plan gives an exercise no rest of its own. */
 export function RestStepper() {
   const { t } = useTranslation();
   const [rest, setRest] = useSetting('training.restDefault');
+  const text = useRestText();
   return (
     <Stepper
       label={t('settings.item.restDefault.title')}
-      value={minutesText(rest)}
+      value={text(rest)}
       labels={{ less: t('plan.less'), more: t('plan.more') }}
-      onChange={(by) => setRest(Math.min(LONGEST_REST_S, Math.max(0, rest + by * REST_STEP_S)))}
+      onChange={(by) => setRest(changeRestSetting(rest, by, LONGEST_REST_S))}
     />
   );
 }

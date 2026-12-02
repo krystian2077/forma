@@ -20,6 +20,10 @@ function setUp({ isAllowed = true } = {}) {
       asked();
       return Promise.resolve(allowed);
     },
+    clear: () => {
+      scheduled.push([]);
+      return Promise.resolve();
+    },
     replace: (triggers) => {
       scheduled.push(triggers);
       return Promise.resolve();

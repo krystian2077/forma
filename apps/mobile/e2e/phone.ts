@@ -57,6 +57,7 @@ export async function createPhone(person: string) {
         isAllowed: () => Promise.resolve(false),
         ask: () => Promise.resolve(false),
         replace: () => Promise.resolve(),
+        clear: () => Promise.resolve(),
       },
       timers: {
         ...phoneTimers,

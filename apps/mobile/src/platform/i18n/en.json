@@ -259,7 +259,8 @@
       "fold": "Fold the rest",
       "then": "Next",
       "next": "{{name}} · set {{number}}",
-      "vibration": "vibrates at the end"
+      "vibration": "vibrates at the end",
+      "over": "Rest is over"
     },
     "unfinished": "Unfinished workout",
     "finishAndSave": "Finish and save",
@@ -610,7 +611,7 @@
     "version": "Forma {{version}}",
     "start": "Start",
     "sets": "Sets",
-    "restNote": "When an exercise of the plan has no rest of its own. Works with the Rest timer module.",
+    "restNote": "When the plan gives an exercise no rest of its own. “2–3 min”: 3:00 after compound exercises, 2:00 after the others. Works with the Rest timer module.",
     "preview": "Preview",
     "previewName": "Upper",
     "color": "Color of the app",
@@ -753,6 +754,10 @@
       "exerciseChart": {
         "title": "Chart of an exercise",
         "synonyms": "progress, hint"
+      },
+      "restNotification": {
+        "title": "Notification when the rest ends",
+        "synonyms": "pause, sound, alarm, timer"
       }
     },
     "hint": {
@@ -767,7 +772,8 @@
       "crashReports": "Without names, weights and results",
       "returnAfterBreak": "A lighter “Like last time” after 2 weeks",
       "missedDay": "One line under the week",
-      "exerciseChart": "A small chart next to the sets"
+      "exerciseChart": "A small chart next to the sets",
+      "restNotification": "When the phone is locked or you are in another app"
     },
     "choice": {
       "plates": "Weight of the bar",
@@ -786,7 +792,9 @@
       "neutral": "Neutral",
       "feminine": "Feminine",
       "masculine": "Masculine"
-    }
+    },
+    "restByExercise": "2–3 min",
+    "restRefused": "Notifications of Forma are off in the Settings of the iPhone"
   },
   "me": {
     "open": "Me: profile and settings",

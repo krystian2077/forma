@@ -32,6 +32,7 @@ export interface SavedEvent {
   readonly isWarmup: boolean;
   readonly isExerciseDone: boolean;
   readonly rest: number | null;
+  readonly isCompound: boolean;
   /** In the middle of a round nobody rests. */
   readonly isRoundOpen: boolean;
 }

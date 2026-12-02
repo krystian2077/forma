@@ -49,6 +49,7 @@ import { CARDS } from '../cards/catalog';
 import { ContainerProvider } from '../ContainerProvider';
 import { ModulesProvider } from '../modules';
 import { container } from './testContainer';
+import { createFakeNotifier } from './fakeNotifier';
 
 export { container };
 const silent = () => undefined;
@@ -190,11 +191,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     createSqliteLayouts({ local: world.local, userId: USER, now: () => START }),
   );
   const account = createFakeAccount();
-  const notifier = {
-    isAllowed: jest.fn(async () => true),
-    ask: jest.fn(async () => true),
-    replace: jest.fn(async () => undefined),
-  };
+  const notifier = createFakeNotifier();
   const recipes = createSqliteRecipes({
     local: world.local,
     ids: { next: () => `recipe-${(added += 1)}` },

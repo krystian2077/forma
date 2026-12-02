@@ -21,7 +21,7 @@ import {
   type SymbolName,
 } from '@/ui';
 
-import { FlagRow, RestStepper } from './SettingRows';
+import { FlagRow, RestNotificationRow, RestStepper } from './SettingRows';
 
 const CHOICES = {
   plates: { key: 'plates.bar', values: ['20', '15', '10'] },
@@ -54,6 +54,10 @@ function Own({ id }: { readonly id: ModuleId }) {
     return (
       <View style={styles.own}>
         <RestStepper />
+        <SettingsGroup title={t('settings.moduleSettings')}>
+          <RestNotificationRow />
+          <FlagRow id="restEnd" settingKey="haptics.restEnd" />
+        </SettingsGroup>
       </View>
     );
   }

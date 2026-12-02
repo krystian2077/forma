@@ -18,7 +18,13 @@ export function outcomeOf(
   const isExerciseDone = isDone(state);
   const { turn, isRoundOpen } = roundAfter(running, isWarmup);
   return {
-    event: { isWarmup, isExerciseDone, rest: state.exercise.rest, isRoundOpen },
+    event: {
+      isWarmup,
+      isExerciseDone,
+      rest: state.exercise.rest,
+      isCompound: state.exercise.isCompound,
+      isRoundOpen,
+    },
     result: { kind: 'saved', isExerciseDone, turn },
   };
 }

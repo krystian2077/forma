@@ -76,8 +76,9 @@ export function Keypad({ onPrimary }: KeypadProps) {
   return (
     <Card style={[styles.sheet, { paddingBottom: Math.max(bottom, spacing.x20) }]}>
       <Slot name="workout.keypadShortcut" />
-      <MainButton onPrimary={onPrimary} />
       {hasKeys ? <Digits /> : null}
+      {/* Last, so that it stays in its place when the keys come and go. */}
+      <MainButton onPrimary={onPrimary} />
     </Card>
   );
 }

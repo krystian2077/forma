@@ -20,12 +20,13 @@ const choice = <const Options extends readonly string[]>(
     options.some((option) => option === candidate),
 });
 
-const seconds = (value: number, max: number): Setting<number> => ({
-  default: value,
+/** Minus one: whatever the exercise needs. */
+const rest = (max: number): Setting<number> => ({
+  default: -1,
   accepts: (candidate): candidate is number =>
     typeof candidate === 'number' &&
     Number.isInteger(candidate) &&
-    candidate >= 0 &&
+    candidate >= -1 &&
     candidate <= max,
 });
 
@@ -55,7 +56,8 @@ export const SETTINGS = {
   'training.keepAwake': flag(true),
   'training.warmupSets': flag(true),
   'training.firstSetFromLast': flag(true),
-  'training.restDefault': seconds(360, LONGEST_REST_S),
+  'training.restDefault': rest(LONGEST_REST_S),
+  'training.restNotification': flag(false),
   'training.lastResultAtSet': flag(false),
   'training.newExerciseType': choice(SET_TYPES, 'auto'),
   'plates.bar': choice(['20', '15', '10'], '20'),

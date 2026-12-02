@@ -312,6 +312,10 @@ Robocze:
 - **R-136. Przepisy czytają „pół”, „1 1/2”, „2-3” (większą liczbę), „2 x 150 g” i „łyżka masła”;** łyżki dzielą się do ósmych, a zaokrąglenie w górę nie przekracza 25%. Wyjątek: poniżej najmniejszej miary zostaje ta miara.
 - **R-137. Suplementy nie podpowiadają dawek** (zmienia R-124).
 - **R-138. Mapa mięśni policzona z modelu 3D BodyParts3D** (ADR 0047), zamiast rysunku; sylwetkę (neutralna, kobieca, męska) wybiera się w Wyglądzie, apka o nią nie pyta. Mięśnie pomocnicze mają połowę akcentu zamiast `accentSoft`, bo tamten był ciemniejszy niż mięsień niećwiczony.
+- **R-139. Przycisk „Zapisz serię” jest na samym dole, pod klawiszami**, więc nie zmienia miejsca, gdy klawisze znikają. Drugie dotknięcie w ciągu 400 ms po zapisaniu ostatniej serii (i po starcie serii na czas) nic nie robi: wcześniej przechodziło dalej albo kończyło trening.
+- **R-140. Domyślna przerwa zależy od ćwiczenia:** 3:00 po wielostawowych, 2:00 po pozostałych (zastępuje 6:00; zaakceptowane 1.12). Zapisane jako `training.restDefault = -1`; plan i własna wartość mają pierwszeństwo. Własne ćwiczenia liczą się jako 2:00, bo apka nie wie, ile stawów pracuje. Szacowany czas dnia w Planie liczy 2:00.
+- **R-141. Powiadomienie o końcu przerwy tylko na życzenie** (Moduły → Timer przerwy), o zgodę pyta dopiero przełącznik. Osobny rodzaj powiadomień: nowy harmonogram przypomnień go nie kasuje, wylogowanie tak (uzupełnia ADR 0046).
+- **R-142. Cofnięcie suplementu wziętego z pustego opakowania nic do niego nie dokłada**, dopóki apka działa; po jej zabiciu nadal dokłada jeden, bo log nie pamięta stanu.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
