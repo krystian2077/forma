@@ -57,6 +57,24 @@ _(wpisuj tutaj, z datą)_
 
 ## Wpisy
 
+### 2.12.2026 (dzień) — Reszta etapów C, D, F, G oraz I i J
+**Zrobione (PR 49–55):**
+- C (R-165): moduły mówią w linijce dnia przez własne linie: suplementy na tę porę, rekord z dzisiaj.
+- D (R-166): przyciski ±2,5 kg / ±1 powtórzenie przy klawiaturze i ostatni wynik przy ćwiczeniu, oba do włączenia w Ustawienia → Trening.
+- F (R-167): obwody ciała (klatka, ramię, talia, pas, pośladki, udo, łydka) w Ja → Obwody; migracja na serwerze (0003) i w telefonie (0004).
+- G (R-168): wykresy czytane palcem i przez VoiceOver, linia średniej przy wadze, wykres dla każdego obwodu.
+- I (R-169, R-170, R-172): suplementy bez serii dni („x z y dawek w 4 tygodnie”), dopisywanie do 7 dni wstecz; opis „kg na jeden hantel / razem ze sztangą”; 120 nowych ćwiczeń (283 razem), wersje robocze.
+- J (R-171, ADR 0048): widżet „Forma: dziś” i trening na ekranie blokady (Live Activity, do włączenia) przez `expo-widgets` 58.0.30.
+
+**Jak scalone:** GitHub Actions miał przez cały dzień poważną awarię i nie uruchamiał CI. Na prośbę Krystiana („jak coś to sam scalaj PR”) PR 49–54 scaliłem bez CI. Każdy przeszedł przedtem lokalnie `pnpm check`, paczkę produkcyjną, testy E2E i kontrolę prywatnych słów, a obwody także `check:api` na prawdziwym PostgreSQL. Po scaleniu cały `main` przeszedł tę samą bramkę; jeden test serwera trzeba było poprawić (PR 55).
+
+**Sprawdzone:** symulacja 140 osób × 26 tygodni na końcowym `main`: 0 naruszeń, za ciężkie propozycje 2,6%; testy serwera 460 i scenariusz E2E.
+**Nie sprawdzone:** nic z tego na iPhonie. Widżet, Live Activity, ± i wybór kropek suplementów działają tylko na telefonie; widżet i Live Activity wymagają nowego development buildu EAS (nowy moduł natywny). App Group `group.pl.krystianpotaczek.forma` musi powstać na koncie Apple Developer (EAS robi to przy credentials).
+
+**Zostało:** J: zegarek (potrzebny Mac), App Intents i skróty, HealthKit, OCR. I: przepisy z linku i lista zakupów (natywne), karty „Co wiadomo” o suplementach (dietetyk), przegląd 283 opisów ćwiczeń (trener). Starsza wersja apki, poprawiając wagę tego samego dnia, wyzeruje obwody z tego dnia (R-167).
+
+**Do zrozumienia:** `expo install` sam dopisał wyjątki od minimalnego wieku paczek, bo najnowsza wersja wyszła tego samego dnia. To zasada przeciw atakom na łańcuch dostaw: świeża paczka może być podmieniona, zanim ktoś to zauważy. Zamiast wyjątku przypiąłem wersję sprzed tygodnia.
+
 ### 2.12.2026 (noc) — Etapy A–H z docs/22, pierwsze części
 **Zrobione (PR 35–47, każdy scalony po czterech zielonych sprawdzeniach):**
 - Mapa mięśni policzona z modelu anatomicznego BodyParts3D (ADR 0047, R-138), trzy sylwetki do wyboru w Wyglądzie, podpis licencji w Pomocy.
