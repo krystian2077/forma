@@ -1518,7 +1518,7 @@
     "message": "From you, {{when}}: “{{text}}”",
     "why": "Why do I see this",
     "whyHint": "Hold to see where this line comes from",
-    "order": "The line shows one thing at a time, in this order: coming back after a break, the morning weight (with the reminder on), a message from you, tomorrow’s workout (in the evening), the first workouts, the last workout. Never proposals or ads.",
+    "order": "The line shows one thing at a time, in this order: coming back after a break, the morning weight (with the reminder on), a message from you, supplements of this part of the day, today’s record, tomorrow’s workout (in the evening), the first workouts, the last workout. Never proposals or ads.",
     "off": "Do not show the line",
     "because": {
       "recovery": "Because today is a training day and at least 14 days have passed since the last one.",
@@ -1527,9 +1527,18 @@
       "first": "Because these are the first workouts in Forma.",
       "last": "Because nothing more important is there today: it is the last workout.",
       "calm": "Because there are no workouts yet.",
-      "weight": "Because the weight reminder is on, it is before 11:00 and there is no weight today."
+      "weight": "Because the weight reminder is on, it is before 11:00 and there is no weight today.",
+      "supplements": "Because the Supplements module is on and something of this part of the day is still waiting.",
+      "record": "Because a record was set today."
     },
     "weight": "Weight today",
-    "weigh": "Enter"
+    "weigh": "Enter",
+    "supplements": {
+      "morning": "Supplements in the morning: {{taken}} of {{all}}",
+      "lunch": "Supplements during the day: {{taken}} of {{all}}",
+      "evening": "Supplements in the evening: {{taken}} of {{all}}"
+    },
+    "open": "Open",
+    "record": "New record: {{name}} {{record}}"
   }
 }

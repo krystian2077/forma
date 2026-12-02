@@ -1,21 +1,20 @@
-import { layout, spacing } from '@forma/design';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 
 import { useContainer } from '@/composition/ContainerProvider';
-import { useModule } from '@/composition/modules';
+import { useModule, useModules } from '@/composition/modules';
 import { useToday } from '@/composition/useToday';
 import { useBodyWeight } from '@/features/profile';
-import { useSetting } from '@/features/settings';
-import { makeStyles, SecondaryButton, Sheet, Symbol, Text, Touchable } from '@/ui';
+import { useSetting, useSettings } from '@/features/settings';
+import { LineView, SecondaryButton, Sheet, Text, type SymbolName } from '@/ui';
 
 import { dayLineOf, type DayLine as Line } from '../domain/dayLine';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { useAgenda, useOverview, useRecovery } from './WorkoutContext';
 
-const SYMBOLS: Partial<Record<Line['kind'], 'sparkles' | 'text.quote'>> = {
+const SYMBOLS: Partial<Record<Line['kind'], SymbolName>> = {
   recovery: 'sparkles',
   message: 'text.quote',
 };
@@ -45,7 +44,7 @@ function useIsUnweighed(today: string): boolean {
   return at !== '' && !weights.some(({ date }) => date === today);
 }
 
-function useLine(): Line {
+function useLine(): { line: Line; today: string; hour: number } {
   const agenda = useAgenda();
   const { days, sessions } = useSyncExternalStore(agenda.subscribe, agenda.get);
   const overview = useOverview();
@@ -54,10 +53,11 @@ function useLine(): Line {
   const recovery = useRecovery()?.percent ?? null;
   const { isEnabled: hasNotes } = useModule('workoutNote');
   const isUnweighed = useIsUnweighed(today.toString());
-  return useMemo(
+  const line = useMemo(
     () => dayLineOf({ overview, sessions, days, today, hour, recovery, hasNotes, isUnweighed }),
     [overview, sessions, days, today, hour, recovery, hasNotes, isUnweighed],
   );
+  return { line, today: today.toString(), hour };
 }
 
 function useText(line: Line): string {
@@ -94,67 +94,81 @@ export function DayLine() {
   return isOn ? <LineRow /> : null;
 }
 
-function LineRow() {
+/** What the core says first; modules speak only where none of these has anything to say. */
+const FIRST: ReadonlySet<Line['kind']> = new Set(['recovery', 'weight', 'message']);
+
+function CoreLine({ line }: { readonly line: Line }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const styles = useStyles();
-  const line = useLine();
   const text = useText(line);
   const why = () => router.push({ pathname: '/workout/line', params: { kind: line.kind } });
+  const actions: Partial<
+    Record<Line['kind'], { label: string; spoken: string; onPress: () => void }>
+  > = {
+    weight: {
+      label: t('line.weigh'),
+      spoken: t('line.weigh'),
+      onPress: () => router.push('/me/weight'),
+    },
+    recovery: {
+      label: t('hints.change'),
+      spoken: `${t('hints.change')}: ${text}`,
+      onPress: () => router.push('/workout/recovery'),
+    },
+  };
+  const action = actions[line.kind];
   return (
-    <Touchable
-      accessibilityLabel={text}
-      accessibilityHint={t('line.whyHint')}
-      accessibilityActions={[{ name: 'longpress', label: t('line.why') }]}
-      onAccessibilityAction={why}
-      onLongPress={why}
-      feedback="none"
-      style={styles.line}
-    >
-      <Symbol
-        name={SYMBOLS[line.kind] ?? 'circle.fill'}
-        size={line.kind === 'recovery' ? 14 : 6}
-        color={line.kind === 'recovery' ? 'accent' : 'textTertiary'}
-      />
-      <Text variant="footnote" color="textSecondary" style={styles.text}>
-        {text}
-      </Text>
-      {line.kind === 'weight' ? (
-        <Touchable
-          accessibilityLabel={t('line.weigh')}
-          hitSlop={12}
-          onPress={() => router.push('/me/weight')}
-        >
-          <Text variant="footnoteStrong" color="accent">
-            {t('line.weigh')}
-          </Text>
-        </Touchable>
-      ) : null}
-      {line.kind === 'recovery' ? (
-        <Touchable
-          accessibilityLabel={`${t('hints.change')}: ${text}`}
-          hitSlop={12}
-          onPress={() => router.push('/workout/recovery')}
-        >
-          <Text variant="footnoteStrong" color="accent">
-            {t('hints.change')}
-          </Text>
-        </Touchable>
-      ) : null}
-    </Touchable>
+    <LineView
+      text={text}
+      {...(SYMBOLS[line.kind] ? { symbol: SYMBOLS[line.kind] } : {})}
+      {...(action ? { action } : {})}
+      onWhy={why}
+    />
   );
+}
+
+/** Each module gets its turn, in its order; the last one falls back to the core. */
+function ModuleLines({
+  fallback,
+  today,
+  hour,
+}: {
+  readonly fallback: ReactNode;
+  readonly today: string;
+  readonly hour: number;
+}) {
+  const modules = useModules();
+  useSyncExternalStore(useSettings().subscribe, () =>
+    modules
+      .lines()
+      .map(({ id }) => id)
+      .join(),
+  );
+  return modules
+    .lines()
+    .reduceRight<ReactNode>(
+      (rest, { id, Line: Own }) => <Own key={id} fallback={rest} today={today} hour={hour} />,
+      fallback,
+    );
+}
+
+function LineRow() {
+  const { line, today, hour } = useLine();
+  const core = <CoreLine line={line} />;
+  if (FIRST.has(line.kind)) return core;
+  return <ModuleLines fallback={core} today={today} hour={hour} />;
 }
 
 /** Why this line, and how to have none: the app explains itself and can be quiet (docs/22 §5). */
 export function LineSheet() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { kind = 'calm' } = useLocalSearchParams<{ kind: Line['kind'] }>();
+  const { kind = 'calm' } = useLocalSearchParams<{ kind: string }>();
   const [, setOn] = useSetting('home.line');
   return (
     <Sheet title={t('line.why')} closeLabel={t('close')} onClose={() => router.back()}>
       <Text variant="body" color="textSecondary">
-        {t(`line.because.${kind}`)}
+        {t(`line.because.${kind as Line['kind']}`)}
       </Text>
       <Text variant="footnote" color="textTertiary">
         {t('line.order')}
@@ -169,15 +183,3 @@ export function LineSheet() {
     </Sheet>
   );
 }
-
-const useStyles = makeStyles(() => ({
-  line: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.x8,
-    minHeight: layout.minTouchTarget,
-    marginTop: spacing.x10,
-    paddingHorizontal: layout.titleInset,
-  },
-  text: { flex: 1 },
-}));
