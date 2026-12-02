@@ -6,5 +6,10 @@ export async function shareText(name: string, text: string): Promise<void> {
   const file = new File(Paths.cache, name);
   file.create({ overwrite: true });
   await file.write(text);
-  await Share.share({ url: file.uri });
+  try {
+    await Share.share({ url: file.uri });
+  } finally {
+    // The whole history must not lie in the cache after the sheet closes.
+    file.delete();
+  }
 }

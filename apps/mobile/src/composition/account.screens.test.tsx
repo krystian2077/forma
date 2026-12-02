@@ -148,10 +148,10 @@ describe('the account', () => {
     [{ isRunning: true, last: 'Done' }, 'synchronizuję…'],
     [{ isRunning: false, last: null }, 'synchronizuję…'],
     [{ isRunning: false, last: 'Done' }, 'aktualna'],
-    [{ isRunning: false, last: 'Offline' }, /^czeka na połączenie/],
-    [{ isRunning: false, last: 'ServerFailed' }, /^nie udało się/],
-    [{ isRunning: false, last: 'Crashed' }, /^nie udało się/],
-    [{ isRunning: false, last: 'SignedOut' }, /^sesja wygasła/],
+    [{ isRunning: false, last: 'Offline' }, /^Czeka na połączenie/],
+    [{ isRunning: false, last: 'ServerFailed' }, /^Nie udało się/],
+    [{ isRunning: false, last: 'Crashed' }, /^Nie udało się/],
+    [{ isRunning: false, last: 'SignedOut' }, /^Sesja wygasła/],
   ])('%j says %s', async (status, text) => {
     const { account } = await show(setUp(), <AccountScreen />);
     await act(async () => account.setStatus(status));
@@ -258,8 +258,12 @@ describe('removing the account', () => {
   it('offers a copy first, and the way back', async () => {
     mockShare.mockResolvedValue();
     await show(trained(), <RemoveAccountScreen />);
-    await tap('Najpierw pobierz kopię, wszystkie treningi w pliku CSV');
-    expect(mockShare).toHaveBeenCalledTimes(1);
+    // The full copy, the one that can be restored, not the CSV export.
+    await tap(
+      'Najpierw zapisz pełną kopię, treningi, plany i ćwiczenia w jednym pliku, do przywrócenia bez konta',
+    );
+    await act(async () => undefined);
+    expect(mockShare.mock.calls[0]?.[0]).toMatch(/^forma-kopia-/);
     await tap('Zostaję');
     expect(router.back).toHaveBeenCalledTimes(1);
   });

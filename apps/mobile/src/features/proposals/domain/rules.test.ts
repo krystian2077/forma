@@ -113,6 +113,11 @@ describe('progression', () => {
     );
   });
 
+  it('says nothing about an exercise not done for four weeks', () => {
+    expect(told({ items: [item({ ready, sessions: [session(29, 45)] })] })).toEqual([]);
+    expect(told({ items: [item({ ready, sessions: [session(28, 45)] })] })).toHaveLength(1);
+  });
+
   it('waits while somebody is coming back after a break', () => {
     const items = [item({ ready, sessions: [session(2, 45)] })];
     expect(told({ items, isReturning: true })).toEqual([]);
@@ -181,6 +186,8 @@ describe('a review', () => {
     exerciseId: 'press',
     part: 'shoulders',
     dayName: 'Góra B',
+    // Trained lately: a review is for a plan in use.
+    sessions: [session(3, 20)],
   });
 
   it('comes every six weeks, about what gets the least', () => {
@@ -198,6 +205,11 @@ describe('a review', () => {
       { kind: 'review', part: 'chest', itemId: 'fly' },
     ]);
     expect(told({ items: [full], load, planDays: 50 })).toEqual([]);
+  });
+
+  it('waits while nobody trains with the plan', () => {
+    const idle = { ...press, sessions: [session(30, 20)] };
+    expect(told({ items: [idle], load, planDays: 50 })).toEqual([]);
   });
 
   it('what nobody trains is not a weakness but a choice', () => {

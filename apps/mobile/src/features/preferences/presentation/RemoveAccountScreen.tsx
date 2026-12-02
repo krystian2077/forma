@@ -6,7 +6,7 @@ import { View } from 'react-native';
 
 import { useAccountScope } from '@/composition/AccountScopeContext';
 import type { GatewayError } from '@/features/account';
-import { useExport } from '@/composition/useExport';
+import { useBackup } from '@/composition/useBackup';
 import {
   Card,
   IconSquare,
@@ -69,7 +69,7 @@ export function RemoveAccountScreen() {
   const router = useRouter();
   const styles = useStyles();
   const { state, remove } = useRemoval();
-  const { share } = useExport();
+  const { save: share } = useBackup();
   const isRemoving = state === 'removing';
   return (
     <ScreenPush

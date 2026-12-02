@@ -1,3 +1,4 @@
+import { useModule } from '@/composition/modules';
 import { radius, spacing } from '@forma/design';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -55,6 +56,7 @@ export function ProgressCard({ name, detail, records, onOpen }: ProgressCardProp
   const [chosen, setChosen] = useState<Measure>('weight');
   const measure = hasWeight ? chosen : 'reps';
   const progress = progressOf(points, measure);
+  const { isEnabled: hasRecords } = useModule('records');
   if (!progress) return null;
 
   const isWeight = measure === 'weight';
@@ -93,7 +95,7 @@ export function ProgressCard({ name, detail, records, onOpen }: ProgressCardProp
       <LineChart
         values={progress.values}
         labels={spread(progress.dates, LABELS).map(formatShortDate)}
-        isRecord={isWeight && heaviest?.date === progress.dates.at(-1)}
+        isRecord={hasRecords && isWeight && heaviest?.date === progress.dates.at(-1)}
         describe={(index) => {
           const one = progress.values[index] ?? 0;
           const date = progress.dates[index];

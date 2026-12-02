@@ -189,6 +189,10 @@ describe('a review', () => {
       unilateral: null,
       warmup_sets: 0,
     });
+    // A review is for a plan in use: one workout lately.
+    world.store.start('day');
+    world.save('45', '12');
+    world.store.finish();
     const shown = await show(world, <ProposalsScreen />, ON);
     expect(
       screen.getByText(/^Nogi: serii tygodniowo 8, .*Dodać 2 w „Przysiad” \(Góra\)\?$/),

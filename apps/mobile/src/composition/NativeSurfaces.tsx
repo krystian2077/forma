@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import { useSetting } from '@/features/settings';
 import { useOverview, useWorkout, useWorkoutTexts } from '@/features/workout';
+import { useModule } from '@/composition/modules';
+import { expoNotifier } from '@/platform/notifications/expoNotifier';
 import { surfaces } from '@/platform/widgets/surfaces';
 import { useTheme } from '@/ui';
 
@@ -44,9 +46,24 @@ function useWorkoutActivity(): void {
   }, [isOn, shown, accent, dim]);
 }
 
+/**
+ * The timer of a rest lives with its screen; a workout ended elsewhere, after the app was killed, or
+ * a module turned off mid-rest must still take the end of the rest along (audit 2.12).
+ */
+function useQuietRest(): void {
+  const hasWorkout = useWorkout((view) => view !== null);
+  const { isEnabled } = useModule('restTimer');
+  useEffect(() => {
+    if (hasWorkout && isEnabled) return;
+    void expoNotifier.silence('rest').catch(() => undefined);
+    surfaces.rest(null);
+  }, [hasWorkout, isEnabled]);
+}
+
 /** What the app shows outside itself. Renders nothing. */
 export function NativeSurfaces() {
   useTodayWidget();
   useWorkoutActivity();
+  useQuietRest();
   return null;
 }

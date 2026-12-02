@@ -13,8 +13,15 @@ const VERSION = 1;
  * in; records and badges are worked out again from the sets.
  */
 const RESTORED = (Object.keys(syncedTables) as TableName[]).filter(
-  (name) => !['profile', 'settings', 'screen_layouts', 'records', 'badges'].includes(name),
+  (name) =>
+    !['profile', 'settings', 'screen_layouts', 'records', 'badges', 'user_exercise_prefs'].includes(
+      name,
+    ),
 );
+
+/** Twenty years of training fit in far less; a bigger file is no copy of Forma. */
+export const LARGEST_BACKUP = 50_000_000;
+const ID = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;
 
 type Row = AnyPayload & { readonly id: string };
 
@@ -28,7 +35,12 @@ export function backupOf(local: LocalDatabase, now: number): string {
   const all = (name: TableName): Row[] => {
     const table = tableOf(name);
     const rows = local.db.select().from(table).where(isNull(table.deleted_at)).all();
-    return rows.map((row) => ({ id: row.id, ...payloadOf(name, row) }));
+    // Apple Health stays on the phone, also out of a file that may land in iCloud (rule 7).
+    const own =
+      name === 'body_measurements'
+        ? rows.filter((row) => Reflect.get(row, 'source') === 'manual')
+        : rows;
+    return own.map((row) => ({ id: row.id, ...payloadOf(name, row) }));
   };
   const tables: Partial<Record<TableName, Row[]>> = Object.fromEntries(
     (Object.keys(syncedTables) as TableName[]).map((name) => [name, all(name)]),
@@ -49,10 +61,14 @@ export function backupOf(local: LocalDatabase, now: number): string {
 }
 
 const isRow = (value: unknown): value is Row =>
-  typeof value === 'object' && value !== null && typeof (value as Row).id === 'string';
+  typeof value === 'object' &&
+  value !== null &&
+  typeof (value as Row).id === 'string' &&
+  ID.test((value as Row).id);
 
 /** Null for a file that is no copy of Forma, or one of a newer version. */
 export function parseBackup(text: string): Backup | null {
+  if (text.length > LARGEST_BACKUP) return null;
   try {
     const data = JSON.parse(text) as Record<string, unknown>;
     const { format, version, createdAt, tables } = data;
@@ -89,14 +105,19 @@ function planOf(local: LocalDatabase, payload: AnyPayload): AnyPayload {
  * Adds what the phone does not have; what it has stays as it is, so restoring twice changes
  * nothing. Every added row goes to the server like any other change.
  */
+/** A running workout belongs to its phone; Apple Health never travels; what cannot be stored, waits. */
+const isWelcome = (name: TableName, given: AnyPayload): boolean =>
+  isStorable(name, given) &&
+  !(name === 'sessions' && given['status'] === 'active') &&
+  !(name === 'body_measurements' && given['source'] !== 'manual');
+
 export function restore(local: LocalDatabase, { tables }: Backup): Restored {
   let rows = 0;
   let sessions = 0;
   local.transaction(() => {
     for (const name of RESTORED) {
       for (const { id, ...given } of tables[name] ?? []) {
-        if (findRow(local.db, { table: name, id }) || !isStorable(name, given)) continue;
-        if (name === 'sessions' && given['status'] === 'active') continue;
+        if (findRow(local.db, { table: name, id }) || !isWelcome(name, given)) continue;
         const payload = name === 'plans' ? planOf(local, given) : given;
         local.save(name, id, payload as Payload<typeof name>);
         rows += 1;

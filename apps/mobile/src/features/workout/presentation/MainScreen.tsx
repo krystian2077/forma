@@ -16,6 +16,7 @@ import {
   SecondaryButton,
   Text,
   Touchable,
+  useLargeText,
 } from '@/ui';
 
 import type { Overview, PlannedDay } from '../domain/overview';
@@ -121,6 +122,8 @@ function useLook(today: Overview['today'], upcoming: Overview['upcoming']): Look
 function TodayCard({ today, upcoming }: Pick<Overview, 'today' | 'upcoming'>) {
   const styles = useStyles();
   const { eyebrow, title, meta, button } = useLook(today, upcoming);
+  // Large text gets a second line instead of losing its end; the button still keeps its place per size.
+  const lines = useLargeText() ? 2 : 1;
   return (
     <HeroCard>
       <View style={styles.heroTexts}>
@@ -130,11 +133,11 @@ function TodayCard({ today, upcoming }: Pick<Overview, 'today' | 'upcoming'>) {
           </Text>
           <OtherTraining />
         </View>
-        <Text variant="title1" accessibilityRole="header" numberOfLines={1}>
+        <Text variant="title1" accessibilityRole="header" numberOfLines={lines}>
           {title}
         </Text>
         {/* Always there, even empty: the button below must not move between states. */}
-        <Text variant="subhead" color="textSecondary" numberOfLines={1}>
+        <Text variant="subhead" color="textSecondary" numberOfLines={lines}>
           {meta || ' '}
         </Text>
       </View>

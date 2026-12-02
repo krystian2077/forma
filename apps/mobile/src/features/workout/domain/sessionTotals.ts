@@ -16,8 +16,9 @@ function volumeOf({ weight, addedWeight, reps }: SetEntry): Weight {
 /** Left and right share a position, so together they are one set with the volume of both. */
 export function sessionTotals(entries: readonly SetEntry[]): SessionTotals {
   const working = entries.filter((entry) => !entry.isWarmup);
-  const places = working.map(
-    ({ sessionExerciseId, position }) => `${sessionExerciseId}:${position}`,
+  // Sides of one set share a place; two phones that saved the same place made two sets (R-132).
+  const places = working.map(({ sessionExerciseId, position, side, id }) =>
+    side === 'both' ? `${sessionExerciseId}:${position}:${id}` : `${sessionExerciseId}:${position}`,
   );
   return {
     volume: working.reduce((sum, entry) => sum.plus(volumeOf(entry)), Weight.zero),

@@ -16,17 +16,27 @@ const ALLOWED_TYPES = ['weight_reps', 'reps_only', 'bodyweight'];
 
 /** docs/09 §6.1: what a person with a limit should not be given. */
 const AVOIDED: Readonly<Record<Limit, (one: PoolExercise) => boolean>> = {
-  knees: ({ key }) => /squat|lunge|step_up|jump|burpee|stair/.test(key),
+  // Deep knee bending under load, landings and the reverse Nordic.
+  knees: ({ key }) => /squat|lunge|step_up|step_down|jump|burpee|stair|reverse_nordic/.test(key),
+  // Hinges and an unsupported bent-over back, whatever the equipment (audit 2.12).
   back: ({ key, equipment }) =>
-    (equipment === 'barbell' && /deadlift|row|squat/.test(key)) ||
-    /good_morning|rack_pull/.test(key),
-  shoulders: ({ key }) => /overhead_press|upright_row|pike_push_up|^dip$|bench_dip/.test(key),
+    (equipment === 'barbell' && /row|squat/.test(key)) ||
+    /deadlift|rdl|good_morning|rack_pull|swing|pendlay|t_bar_row|bent_over|smith_squat/.test(key),
+  // Pressing overhead and dips, on any machine.
+  shoulders: ({ key }) =>
+    /overhead_press|shoulder_press|arnold|viking|seated_barbell_press|standing_dumbbell_press|landmine_press|upright_row|pike_push_up|dip/.test(
+      key,
+    ),
 };
 
 const COUNTS: Readonly<Record<Minutes, number>> = { 45: 4, 60: 5, 90: 6 };
 
+/** Body weight, but on a bar or parallel bars, which a home without equipment may not have. */
+const NEEDS_BARS = /pull_up|chin_up|^dip$|hanging|inverted_row|toes_to_bar/;
+
 const isAllowed = (one: PoolExercise, { equipment, limits }: PlanRequest): boolean =>
   one.level !== 'advanced' &&
+  (equipment.length > 0 || !NEEDS_BARS.test(one.key)) &&
   ALLOWED_TYPES.includes(one.setType) &&
   one.primaryMuscles.length > 0 &&
   (one.equipment === BODY || equipment.includes(one.equipment)) &&

@@ -2,7 +2,8 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import { WorkoutScreen } from '@/features/workout';
 import { expoNotifier } from '@/platform/notifications/expoNotifier';
-import { started } from '@/features/workout/testing/setUpWorkout';
+import { setUp, started } from '@/features/workout/testing/setUpWorkout';
+import { NativeSurfaces } from './NativeSurfaces';
 import { resting, saveSet, show, tap } from './testing/showWorkout';
 
 jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
@@ -54,6 +55,12 @@ describe('the end of a rest', () => {
     await first.unmount();
     silence.mockClear();
     await act(async () => void world.store.finish());
+    expect(silence).toHaveBeenCalledWith('rest');
+  });
+
+  it('without a workout, also after the app was killed mid-rest, nothing can ring', async () => {
+    const silence = jest.spyOn(expoNotifier, 'silence').mockResolvedValue();
+    await show(setUp(), <NativeSurfaces />);
     expect(silence).toHaveBeenCalledWith('rest');
   });
 });

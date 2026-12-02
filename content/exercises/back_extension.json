@@ -37,12 +37,12 @@
   "substitutes": [
     "bird_dog",
     "superman",
-    "rack_pull"
+    "back_extension_machine"
   ],
   "image": null,
   "source": "opis własny (wersja robocza)",
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }
