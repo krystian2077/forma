@@ -23,7 +23,7 @@ import {
 import { LastValues, loadRunning, ProgressKeeper } from './progress';
 import { changeLoad, SetKinds } from './setKinds';
 import { outcomeOf } from './outcome';
-import { append, begin, type StartResult } from './begin';
+import { append, begin, fitted, type StartResult } from './begin';
 import type { PrimaryResult, SavedEvent, Undo, WorkoutDependencies } from './workoutContract';
 import { createView, nextIndex, progressOf, withState, type WorkoutView } from './workoutView';
 import type { Running } from './running';
@@ -57,8 +57,8 @@ export class WorkoutStore {
 
   readonly onSaved = this.saved.add;
 
-  start = (planDayId: string): StartResult =>
-    this.begin((repository) => repository.blueprint(planDayId));
+  start = (planDayId: string, minutes: number | null = null): StartResult =>
+    this.begin((repository) => fitted(repository.blueprint(planDayId), minutes));
 
   /** A workout that is in no plan. */
   startWith = (name: string, exerciseIds: readonly string[]): StartResult =>

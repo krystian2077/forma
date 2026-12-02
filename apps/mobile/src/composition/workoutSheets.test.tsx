@@ -157,6 +157,19 @@ describe('the main screen', () => {
     expect(screen.getByRole('button', { name: 'Zobacz w Historii' })).toBeTruthy();
   });
 
+  it('"I have 30 minutes" starts today shorter, the main lifts first', async () => {
+    const world = setUp([
+      { key: 'squat', sets: 5, rest: 180 },
+      { key: 'pulldown', sets: 5, rest: 180 },
+      { key: 'row', sets: 5, rest: 180 },
+    ]);
+    await show(world, <ChooseScreen />);
+    await tap('Mam 30 minut: Góra, krócej');
+    const rows = world.store.view()?.rows ?? [];
+    expect(rows.length).toBeGreaterThan(1);
+    expect(rows.length).toBeLessThan(5);
+  });
+
   it('a plan without days of the week offers what was done longest ago', async () => {
     const world = started();
     world.local.db.update(planDays).set({ weekdays: [] }).run();

@@ -9,6 +9,9 @@ import type { Choice } from '../domain/overview';
 import { useWorkoutTexts } from './useWorkoutTexts';
 import { useOverview, useWorkoutStore } from './WorkoutContext';
 
+/** "Mam 30 minut": the day of the plan, as much of it as fits. */
+const SHORT = 30;
+
 interface ChoiceRowProps {
   readonly choice: Choice;
   readonly onPress: () => void;
@@ -57,9 +60,9 @@ export function ChooseScreen() {
   const router = useRouter();
   const styles = useStyles();
   const store = useWorkoutStore();
-  const { choices } = useOverview();
-  const choose = (choice: Choice) => {
-    if (store.start(choice.day.id) === 'NothingToDo') return;
+  const { choices, today } = useOverview();
+  const choose = (choice: Pick<Choice, 'day'>, minutes: number | null = null) => {
+    if (store.start(choice.day.id, minutes) === 'NothingToDo') return;
     router.back();
     router.push('/workout/session');
   };
@@ -74,6 +77,12 @@ export function ChooseScreen() {
             onPress={() => choose(choice)}
           />
         ))}
+      {today && !today.isDone && today.day.exercises.length > 0 ? (
+        <TextButton
+          label={t('workout.short', { minutes: SHORT, name: today.day.name })}
+          onPress={() => choose(today, SHORT)}
+        />
+      ) : null}
       <Text variant="footnote" color="textTertiary" align="center" style={styles.note}>
         {t('workout.emptyFields')}
       </Text>

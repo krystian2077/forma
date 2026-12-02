@@ -327,6 +327,8 @@ Robocze:
 - **R-151. Pigułka „Offline” jest pod kartą „Dziś”**, więc pojawiając się nie przesuwa przycisku.
 - **R-152. Limit 4 kart liczy też karty wyłączonych modułów:** włączenie modułu nie wypycha już ostatniej karty.
 - **R-153. Zapas powtórzeń (RIR) po zapisanej serii**, skala 0–4+ (zaakceptowane 1.12), włączany w Ustawienia → Trening. Rząd „Zapas po serii N” pod siatką, nigdy w miejscu „Jak ostatnio”; to samo dotknięcie drugi raz cofa odpowiedź. Zapisany w kolumnie `rpe` (dziesiąte części RPE, RPE = 10 − RIR, 4+ = RPE 6), która jest w bazie i na serwerze od początku, więc bez migracji. Widać go w szczegółach treningu w Historii. Silnik jeszcze go nie używa (docs/22 §3: w symulacji pogarszał propozycje).
+- **R-154. Czas treningu, który ktoś wybrał w „Plan dla mnie”, jest twardy:** minuta ponad limit kosztuje generator więcej niż brakująca seria, a generator umie też usunąć ćwiczenie i przenieść serię między ćwiczeniami dnia. Gdzie czas i reguły objętości się wykluczają (2 dni × 45 min sylwetki, 2 × 60 przy samych maszynach), wygrywa czas, a plan uczciwie mówi, czego brakuje (lista `broken`). Priorytet partii waży dwa razy więcej niż dotąd, żeby przy limicie czasu nadal coś zmieniał.
+- **R-155. „Mam 30 minut”** (Inny trening): dzisiejszy dzień planu, przycięty do 30 minut. Najpierw serie z najdłuższych i lżejszych ćwiczeń, potem całe ćwiczenia od końca, najmniej dwa ćwiczenia po dwie serie. Plan się nie zmienia; krótszy dzień to mniej wierszy w siatce na ten jeden trening.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 

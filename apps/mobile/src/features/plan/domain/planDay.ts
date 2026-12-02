@@ -129,11 +129,15 @@ export function replaced(item: PlanItem, exerciseId: string, setType: SetType): 
   return { ...fresh, reps, durationS, sets, restS, superset, warmups };
 }
 
-/** docs/09 §7, rounded to five minutes. */
-export function minutesOf(items: readonly Pick<PlanItem, 'sets' | 'restS'>[]): number {
+/** docs/09 §7: sets, rests and a warm-up, in minutes. */
+export function exactMinutesOf(items: readonly Pick<PlanItem, 'sets' | 'restS'>[]): number {
   const seconds = items.reduce(
     (sum, { sets, restS }) => sum + sets * (SET_S + (restS ?? DEFAULT_REST_S)),
     0,
   );
-  return Math.round((seconds / 60 + WARMUP_MINUTES) / ROUND_TO) * ROUND_TO;
+  return seconds / 60 + WARMUP_MINUTES;
 }
+
+/** Rounded to five minutes. */
+export const minutesOf = (items: readonly Pick<PlanItem, 'sets' | 'restS'>[]): number =>
+  Math.round(exactMinutesOf(items) / ROUND_TO) * ROUND_TO;

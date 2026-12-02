@@ -13,7 +13,8 @@ const isOneOf = (value: unknown, options: readonly unknown[]): boolean => option
 
 const isExercise = (value: unknown): boolean =>
   isObject(value) &&
-  isCount(value['extra']) &&
+  // Below zero: a day made shorter has fewer sets than its plan.
+  Number.isInteger(value['extra']) &&
   isCount(value['openWarmups']) &&
   isDraft(value['draft']) &&
   isDraft(value['editDraft']) &&

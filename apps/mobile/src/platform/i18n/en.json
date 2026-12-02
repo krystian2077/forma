@@ -308,7 +308,8 @@
       "after": "Reserve after set {{number}}",
       "short": "reserve {{value}}",
       "label": "Reserve: {{value}}"
-    }
+    },
+    "short": "I have {{minutes}} minutes: {{name}}, shorter"
   },
   "done": "Done",
   "back": "Back",

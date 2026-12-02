@@ -308,7 +308,8 @@
       "after": "Zapas po serii {{number}}",
       "short": "zapas {{value}}",
       "label": "Zapas: {{value}}"
-    }
+    },
+    "short": "Mam {{minutes}} minut: {{name}}, krócej"
   },
   "done": "Gotowe",
   "back": "Wstecz",
