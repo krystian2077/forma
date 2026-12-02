@@ -3,7 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import type * as React from 'react';
 
 import { LocalDate } from '@/core/domain/LocalDate';
-import { SupplementsScreen, type Supplement } from '@/features/supplements';
+import { SupplementScreen, SupplementsScreen, type Supplement } from '@/features/supplements';
 import { setUp, START } from '@/features/workout/testing/setUpWorkout';
 import { supplementLogs } from '@/platform/db/schema/wellbeing';
 import { supplementsCard } from '@/modules/supplements/supplementsCard';
@@ -160,5 +160,20 @@ describe('today', () => {
     const today = new Date(START).toISOString().slice(0, 10);
     await act(async () => void shown.supplements.toggle(only(shown)?.id ?? '', today));
     expect(screen.getByText('1 z 1')).toBeTruthy();
+  });
+});
+
+describe('one supplement', () => {
+  it('counts the last four weeks and lets a recent day be ticked from its dots', async () => {
+    const world = setUp();
+    const shown = await show(world, <SupplementsScreen />);
+    await add(shown);
+    const id = only(shown)?.id ?? '';
+    jest.mocked(useLocalSearchParams).mockReturnValue({ id });
+    await show(world, <SupplementScreen />);
+    expect(screen.getByText('4 tygodnie')).toBeTruthy();
+    const dot = screen.getByRole('button', { name: /, niewzięte$/ });
+    await fireEvent.press(dot);
+    expect(screen.getByRole('button', { name: /, wzięte$/ })).toBeTruthy();
   });
 });

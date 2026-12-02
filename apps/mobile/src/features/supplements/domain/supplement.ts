@@ -163,3 +163,23 @@ export function abbrOf(name: string): string {
     ? letters(second, 3)
     : `${letters(first, 1)}${letters(second, 1)}`;
 }
+
+/** "24 z 28 dni": of the days it was due lately, on how many it was taken. Nothing to lose in a day. */
+export function takenOf(
+  supplement: Supplement,
+  day: Day,
+  count = 28,
+): { taken: number; due: number } {
+  const days = lastDays([supplement], day, count);
+  return {
+    taken: days.filter((one) => one.taken > 0).length,
+    due: days.filter((one) => one.due > 0).length,
+  };
+}
+
+/** A day not long ago may be ticked afterwards; older ones stay as they were. */
+export const BACKFILL_DAYS = 7;
+export const canBackfill = (date: LocalDate, today: LocalDate): boolean => {
+  const ago = date.daysUntil(today);
+  return ago >= 0 && ago < BACKFILL_DAYS;
+};

@@ -15,11 +15,12 @@ import {
   SettingsGroup,
   SettingsSectionLabel,
   Text,
+  Touchable,
 } from '@/ui';
 
-import { endOf, lastDays, streakOf, type Supplement } from '../domain/supplement';
+import { canBackfill, endOf, lastDays, takenOf, type Supplement } from '../domain/supplement';
 import { AbbrTile } from './AbbrTile';
-import { useCabinet } from './SupplementContext';
+import { useCabinet, useSupplementStore } from './SupplementContext';
 import { useSupplementTexts } from './useSupplementTexts';
 
 const SHOWN = 28;
@@ -27,7 +28,9 @@ const WEEK = 7;
 const DOT = 26;
 
 function Dots({ supplement }: { readonly supplement: Supplement }) {
+  const { t } = useTranslation();
   const styles = useStyles();
+  const store = useSupplementStore();
   const { day } = useCabinet();
   const days = lastDays([supplement], day, SHOWN);
   const weeks = Array.from({ length: SHOWN / WEEK }, (_, index) =>
@@ -36,13 +39,24 @@ function Dots({ supplement }: { readonly supplement: Supplement }) {
   return (
     <Card style={styles.dots}>
       {weeks.map((week, index) => (
-        <View key={index} style={styles.week} accessibilityElementsHidden>
-          {week.map(({ date, due, taken }) => (
-            <View
-              key={date.toString()}
-              style={[styles.dot, due > 0 && styles.due, taken > 0 && styles.taken]}
-            />
-          ))}
+        <View key={index} style={styles.week}>
+          {week.map(({ date, due, taken }) => {
+            const style = [styles.dot, due > 0 && styles.due, taken > 0 && styles.taken];
+            if (due === 0 || !canBackfill(date, day.date))
+              return <View key={date.toString()} style={style} />;
+            const state = t(taken > 0 ? 'supplements.dayTaken' : 'supplements.dayNot');
+            return (
+              <Touchable
+                key={date.toString()}
+                accessibilityLabel={`${formatDayMonth(date)}, ${state}`}
+                accessibilityHint={t('supplements.backfillHint')}
+                feedback="selection"
+                hitSlop={6}
+                onPress={() => store.toggle(supplement.id, date.toString())}
+                style={style}
+              />
+            );
+          })}
         </View>
       ))}
     </Card>
@@ -60,6 +74,7 @@ function Content({ supplement }: { readonly supplement: Supplement }) {
   const taken = month.filter((one) => one.taken > 0).length;
   const due = month.filter((one) => one.due > 0).length;
   const end = endOf(supplement, day);
+  const lately = takenOf(supplement, day);
   const detail = [dose(supplement), t(`supplements.days.${days}`).toLowerCase(), time]
     .filter(Boolean)
     .join(' · ');
@@ -81,7 +96,11 @@ function Content({ supplement }: { readonly supplement: Supplement }) {
       <View style={styles.tiles}>
         <TilesOf
           tiles={[
-            { label: t('supplements.row'), value: String(streakOf(supplement, day)) },
+            {
+              label: t('supplements.fourWeeksShort'),
+              value: String(lately.taken),
+              unit: t('supplements.of', { count: lately.due }),
+            },
             {
               label: t('supplements.month'),
               value: String(taken),

@@ -314,7 +314,11 @@
       "kg": "2,5 kg",
       "reps": "1 powt."
     },
-    "lastResult": "Ostatnio: {{sets}}"
+    "lastResult": "Ostatnio: {{sets}}",
+    "loadBasis": {
+      "perHand": "kg na jeden hantel",
+      "withBar": "kg razem ze sztangą"
+    }
   },
   "done": "Gotowe",
   "back": "Wstecz",
@@ -1474,7 +1478,12 @@
       "omega3": "Omega-3",
       "protein": "Białko"
     },
-    "doseHint": "Tyle, ile na etykiecie"
+    "doseHint": "Tyle, ile na etykiecie",
+    "fourWeeksShort": "4 tygodnie",
+    "lately": "Ostatnie 4 tygodnie: {{taken}} z {{due}} dawek",
+    "dayTaken": "wzięte",
+    "dayNot": "niewzięte",
+    "backfillHint": "Dotknij, żeby dopisać albo cofnąć. Do 7 dni wstecz."
   },
   "recipes": {
     "add": "Dodaj",
