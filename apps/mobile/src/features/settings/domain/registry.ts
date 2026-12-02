@@ -69,6 +69,7 @@ export const SETTINGS = {
   'hints.exerciseChart': flag(true),
   'hints.recovery': note(/^\d{4}-\d{2}-\d{2}:\d{1,2}$/),
   'hints.shift': note(/^\d{4}-\d{2}-\d{2}:[1-7]:[0-6]$/),
+  'body.weighIn': note(/^([01]\d|2[0-3]):[0-5]\d$/),
   'summary.repsInfo': flag(true),
   'summary.sections': list(),
   'appearance.accent': choice(ACCENTS, 'blue'),

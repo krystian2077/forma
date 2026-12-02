@@ -849,7 +849,12 @@
     "byTenCm": "By 10 cm",
     "byHundredG": "By 0.1 kg",
     "byKg": "By 1 kg",
-    "weightChart": "Weight of the last 30 days"
+    "weightChart": "Weight of the last 30 days",
+    "weighIn": "Weight reminder",
+    "weighInNote": "In the morning, on days without one. Only on this phone.",
+    "weighInAt": "Time",
+    "weighInTitle": "Weight today",
+    "trend": "Average: {{kg}} kg"
   },
   "account": {
     "apple": "Signed in with Apple",

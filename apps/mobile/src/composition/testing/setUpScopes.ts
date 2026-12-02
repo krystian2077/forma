@@ -53,6 +53,8 @@ export function setUpScopes() {
     notifier: {
       isAllowed: () => Promise.resolve(true),
       ask: () => Promise.resolve(false),
+      ringOnce: () => Promise.resolve(),
+      silence: () => Promise.resolve(),
       clear: () => {
         rung.push('');
         return Promise.resolve();

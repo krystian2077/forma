@@ -92,6 +92,8 @@ export function createApp(): App {
         isAllowed: () => Promise.resolve(true),
         ask: () => Promise.resolve(true),
         clear: async () => console.info('reminders', 0),
+        ringOnce: async ({ name }) => console.info('alarm', name),
+        silence: async () => undefined,
         replace: async (triggers) => console.info('reminders', triggers.length),
       },
       watch: () => () => undefined,
