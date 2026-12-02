@@ -12,15 +12,17 @@ interface ChipProps {
   readonly label: string;
   readonly isSelected: boolean;
   readonly onPress: () => void;
+  /** When the label alone says too little to a screen reader. */
+  readonly accessibilityLabel?: string;
 }
 
 const HIT_SLOP = { top: 5, bottom: 5 };
 
-export function Chip({ label, isSelected, onPress }: ChipProps) {
+export function Chip({ label, isSelected, onPress, accessibilityLabel }: ChipProps) {
   const styles = useStyles();
   return (
     <Touchable
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ selected: isSelected }}
       onPress={onPress}
       feedback="selection"

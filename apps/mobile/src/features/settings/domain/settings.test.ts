@@ -21,6 +21,7 @@ describe('the registry of settings', () => {
     const off = keys.filter((key) => SETTINGS[key].default === false);
     expect(off).toEqual([
       'training.restNotification',
+      'training.reserve',
       'training.lastResultAtSet',
       'haptics.workoutEnd',
       'sounds.enabled',

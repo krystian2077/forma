@@ -303,7 +303,12 @@
     "seeHistory": "See in History",
     "doneEyebrow": "Done",
     "emptyDay": "This day has no exercises",
-    "addExercises": "Add exercises"
+    "addExercises": "Add exercises",
+    "reserve": {
+      "after": "Reserve after set {{number}}",
+      "short": "reserve {{value}}",
+      "label": "Reserve: {{value}}"
+    }
   },
   "done": "Done",
   "back": "Back",
@@ -766,6 +771,10 @@
       "restNotification": {
         "title": "Notification when the rest ends",
         "synonyms": "pause, sound, alarm, timer"
+      },
+      "reserve": {
+        "title": "Repetitions in reserve (RIR)",
+        "synonyms": "rir, rpe, reserve"
       }
     },
     "hint": {
@@ -781,7 +790,8 @@
       "returnAfterBreak": "A lighter “Like last time” after 2 weeks",
       "missedDay": "One line under the week",
       "exerciseChart": "A small chart next to the sets",
-      "restNotification": "When the phone is locked or you are in another app"
+      "restNotification": "When the phone is locked or you are in another app",
+      "reserve": "After a saved set: how many repetitions were left, 0–4+"
     },
     "choice": {
       "plates": "Weight of the bar",

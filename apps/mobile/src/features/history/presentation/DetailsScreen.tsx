@@ -1,7 +1,10 @@
 import { spacing } from '@forma/design';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useMemo } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
+
+import { reserveOf } from '@/core/domain/Reserve';
 import { View } from 'react-native';
 
 import { Slot, useModule } from '@/composition/modules';
@@ -41,6 +44,12 @@ function setText(set: PastExercise['sets'][number], unit: string): string {
   return `${sign}${kilograms(grams)}${NBSP}kg${NBSP}×${NBSP}${reps}`;
 }
 
+function reserveText(sides: PastExercise['sets'], t: TFunction): string[] {
+  const reserve = reserveOf(sides[0]?.rpe);
+  if (reserve === null) return [];
+  return [t('workout.reserve.short', { value: reserve === 4 ? '4+' : String(reserve) })];
+}
+
 /** Two sides of a set are one line. */
 function useRows(sets: PastExercise['sets']): readonly Row[] {
   const { t } = useTranslation();
@@ -53,7 +62,10 @@ function useRows(sets: PastExercise['sets']): readonly Row[] {
     return {
       key: place,
       label: isWarmup ? t('workout.warmup') : t('workout.setNumber', { number }),
-      text: sides.map((side) => setText(side, t('workout.grid.reps'))).join(' / '),
+      text: [
+        sides.map((side) => setText(side, t('workout.grid.reps'))).join(' / '),
+        ...reserveText(sides, t),
+      ].join(' · '),
     };
   });
 }

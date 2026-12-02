@@ -1,4 +1,6 @@
-import { createId, type Id } from '@/core/domain/Id';
+import { Listeners } from '@/core/application/Listeners';
+import { createId } from '@/core/domain/Id';
+import type { Reserve } from '@/core/domain/Reserve';
 
 import { loadOf, nextStep, press, type CellKey, type Key } from '../domain/setDraft';
 import { isSameSlot, type Slot } from '../domain/setGrid';
@@ -14,6 +16,7 @@ import {
   startEditing,
   stopEditing,
   withDraft,
+  withReserve,
   withSaved,
   type ExerciseState,
 } from './exerciseState';
@@ -24,6 +27,7 @@ import { append, begin, type StartResult } from './begin';
 import type { PrimaryResult, SavedEvent, Undo, WorkoutDependencies } from './workoutContract';
 import { createView, nextIndex, progressOf, withState, type WorkoutView } from './workoutView';
 import type { Running } from './running';
+import type { StoredSet } from './workout';
 
 /** The running workout. Every saved set is in the database before the screen shows it as done. */
 export class WorkoutStore {
@@ -33,8 +37,8 @@ export class WorkoutStore {
   readonly kinds: SetKinds;
   private readonly keeper: ProgressKeeper;
   private readonly last: LastValues;
-  private readonly listeners = new Set<() => void>();
-  private readonly savedListeners = new Set<(event: SavedEvent) => void>();
+  private readonly listeners = new Listeners();
+  private readonly saved = new Listeners<SavedEvent>();
 
   constructor(private readonly deps: WorkoutDependencies) {
     this.last = new LastValues(deps.repository, (day) => deps.lighterBy?.(day) ?? 0);
@@ -47,19 +51,11 @@ export class WorkoutStore {
     this.load();
   }
 
-  readonly now = (): number => this.deps.clock.now().getTime();
-
   readonly view = (): WorkoutView | null => this.cached;
 
-  readonly subscribe = (listener: () => void): (() => void) => {
-    this.listeners.add(listener);
-    return () => void this.listeners.delete(listener);
-  };
+  readonly subscribe = this.listeners.add;
 
-  readonly onSaved = (listener: (event: SavedEvent) => void): (() => void) => {
-    this.savedListeners.add(listener);
-    return () => void this.savedListeners.delete(listener);
-  };
+  readonly onSaved = this.saved.add;
 
   start = (planDayId: string): StartResult =>
     this.begin((repository) => repository.blueprint(planDayId));
@@ -148,9 +144,14 @@ export class WorkoutStore {
     this.undoable = null;
     const set = placeFor(state, undo.set);
     const restored = withSaved(state, [...state.exercise.saved, set]);
-    this.commit(patch(restored, { extra: undo.extra }), () =>
-      this.deps.repository.saveSet(state.exercise.id, set),
-    );
+    this.saveIn(state, { state: patch(restored, { extra: undo.extra }), set });
+  }
+
+  /** The reserve of the set saved last; the same once more takes it back. */
+  rate(reserve: Reserve): void {
+    const state = this.state();
+    const rated = state && withReserve(state, reserve);
+    if (state && rated) this.saveIn(state, rated);
   }
 
   forgetUndo(): void {
@@ -166,7 +167,6 @@ export class WorkoutStore {
     this.announce();
   }
 
-  /** The nearest exercise ahead that still waits. */
   readonly next = (): number | null => this.running && nextIndex(this.running);
 
   skip(): void {
@@ -215,15 +215,17 @@ export class WorkoutStore {
   }
 
   private save(state: ExerciseState): PrimaryResult {
-    const { clock, repository } = this.deps;
-    const set = setToSave(state, { at: clock.now(), newId: () => this.newId() });
+    const set = setToSave(state, {
+      at: this.deps.clock.now(),
+      newId: () => createId(this.deps.ids.next()),
+    });
     if (!set) return { kind: 'none' };
     const isUpdate = state.progress.editing !== null;
     const after = afterSaving(state, set);
-    this.commit(after, () => repository.saveSet(state.exercise.id, set));
+    this.saveIn(state, { state: after, set });
     if (isUpdate) return { kind: 'updated' };
     const { event, result } = outcomeOf(this.running, after, set);
-    this.savedListeners.forEach((listener) => listener(event));
+    this.saved.tell(event);
     return result;
   }
 
@@ -269,6 +271,10 @@ export class WorkoutStore {
     this.announce();
   }
 
+  private saveIn({ exercise }: ExerciseState, next: { state: ExerciseState; set: StoredSet }) {
+    this.commit(next.state, () => this.deps.repository.saveSet(exercise.id, next.set));
+  }
+
   /** The stored set and the progress that belongs to it: both or neither. */
   private commit(state: ExerciseState, write: () => void): void {
     if (!this.running) return;
@@ -283,16 +289,12 @@ export class WorkoutStore {
 
   private announce(): void {
     this.cached = this.createView();
-    this.listeners.forEach((listener) => listener());
+    this.listeners.tell();
   }
 
   private createView(): WorkoutView | null {
     if (!this.running) return null;
     const canUndo = this.undoable?.index === this.running.index;
     return createView(this.running, { canUndo, last: this.last.of, before: this.cached });
-  }
-
-  private newId<Entity extends string>(): Id<Entity> {
-    return createId<Entity>(this.deps.ids.next());
   }
 }

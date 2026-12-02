@@ -1,3 +1,4 @@
+import type { Reserve } from '@/core/domain/Reserve';
 import type { SetId } from '../domain/Session';
 import {
   backspace,
@@ -156,6 +157,24 @@ export function setToSave(state: ExerciseState, { at, newId }: SaveContext): Sto
   if (before) return { ...before, values: keepUntouched(values, before.values) };
   const ids = Object.fromEntries(Object.keys(values).map((side) => [side, newId()]));
   return { ...slot, values, ids, completedAt: at };
+}
+
+/** The working set saved last, the one a reserve is asked about. */
+export const lastWorking = ({ exercise }: ExerciseState): StoredSet | null =>
+  exercise.saved
+    .filter(({ isWarmup }) => !isWarmup)
+    .reduce<StoredSet | null>(
+      (last, set) => (!last || set.completedAt >= last.completedAt ? set : last),
+      null,
+    );
+
+/** The same reserve once more takes it back. */
+export function withReserve(state: ExerciseState, reserve: Reserve) {
+  const set = lastWorking(state);
+  if (!set) return null;
+  const rated = { ...set, reserve: set.reserve === reserve ? null : reserve };
+  const saved = state.exercise.saved.map((one) => (one === set ? rated : one));
+  return { state: withSaved(state, saved), set: rated };
 }
 
 export function afterSaving(state: ExerciseState, set: StoredSet): ExerciseState {

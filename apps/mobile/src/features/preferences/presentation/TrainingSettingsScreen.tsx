@@ -18,6 +18,7 @@ export function TrainingSettingsScreen() {
       <SettingsGroup title={t('settings.sets')}>
         <FlagRow id="warmupSets" settingKey="training.warmupSets" />
         <FlagRow id="firstSetFromLast" settingKey="training.firstSetFromLast" />
+        <FlagRow id="reserve" settingKey="training.reserve" />
       </SettingsGroup>
       <SettingsGroup title={t('settings.hints')}>
         <FlagRow id="returnAfterBreak" settingKey="hints.returnAfterBreak" />

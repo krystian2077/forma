@@ -1,5 +1,6 @@
 import { createId } from '@/core/domain/Id';
 import { Reps } from '@/core/domain/Reps';
+import { reserveOf, rpeOf, type Reserve } from '@/core/domain/Reserve';
 import { Weight } from '@/core/domain/Weight';
 import type { sets } from '@/platform/db/schema/training';
 
@@ -15,6 +16,7 @@ interface Building {
   readonly completedAt: Date;
   readonly values: Partial<Record<Side, SideValues>>;
   readonly ids: Partial<Record<Side, SetId>>;
+  reserve: Reserve | null;
 }
 
 function valuesOf(row: SetRow): SideValues {
@@ -58,12 +60,17 @@ export function toStoredSets(rows: readonly SetRow[]): StoredSet[] {
       completedAt: new Date(row.completed_at),
       values: {},
       ids: {},
+      reserve: null,
     };
     set.values[row.side] = valuesOf(row);
     set.ids[row.side] = createId(row.id);
+    set.reserve ??= reserveOf(row.rpe);
     found.set(key, set);
   }
-  return [...found.values()];
+  // Without an answer there is no field at all, as before it could be given.
+  return [...found.values()].map(({ reserve, ...set }) =>
+    reserve === null ? set : { ...set, reserve },
+  );
 }
 
 function valueOf<T>(result: { ok: true; value: T } | { ok: false; error: string }): T {
@@ -86,12 +93,13 @@ function measuresOf({ grams, reps, load, seconds, meters }: SideValues): Measure
 }
 
 export function toEntries(exercise: SessionExerciseId, set: StoredSet): SetEntry[] {
-  const { values, ids, position, isWarmup, completedAt } = set;
+  const { values, ids, position, isWarmup, completedAt, reserve } = set;
+  const rpe = reserve == null ? null : rpeOf(reserve);
   return (Object.keys(values) as Side[]).flatMap((side) => {
     const one = values[side];
     const id = ids[side];
     if (!one || !id) return [];
-    const entry = { id, sessionExerciseId: exercise, position, side, isWarmup, completedAt };
+    const entry = { id, sessionExerciseId: exercise, position, side, isWarmup, completedAt, rpe };
     return [{ ...entry, ...measuresOf(one) }];
   });
 }
