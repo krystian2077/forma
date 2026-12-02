@@ -167,14 +167,15 @@ describe('the line of the day', () => {
   it('a held line says why it is there, and can be turned off', async () => {
     const world = trained(3);
     await show(world, <MainScreen />);
-    await fireEvent(screen.getByLabelText(/^Ostatnio: /), 'longPress');
+    // Three workouts today leave a record: the module of records speaks before the last workout.
+    await fireEvent(screen.getByLabelText(/^Nowy rekord: /), 'longPress');
     expect(router.push).toHaveBeenLastCalledWith({
       pathname: '/workout/line',
-      params: { kind: 'last' },
+      params: { kind: 'record' },
     });
-    jest.mocked(useLocalSearchParams).mockReturnValue({ kind: 'last' });
+    jest.mocked(useLocalSearchParams).mockReturnValue({ kind: 'record' });
     const { setting } = await showPage(world, <LineSheet />);
-    expect(screen.getByText(/to ostatni trening/)).toBeTruthy();
+    expect(screen.getByText('Bo dziś padł rekord.')).toBeTruthy();
     await tap('Nie pokazuj linijki');
     expect(setting('home.line')).toBe(false);
   });

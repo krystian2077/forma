@@ -168,3 +168,19 @@ describe('slots', () => {
     ]);
   });
 });
+
+describe('lines of the day', () => {
+  const Line = () => null;
+  const manifests = [
+    manifest('records', { line: { order: 5, Line } }),
+    manifest('supplements', { line: { order: 4, Line } }),
+    manifest('balance'),
+  ];
+
+  it('come in their own order, only of modules that are on', () => {
+    const { modules } = setUp(['mvp'], manifests);
+    expect(modules.lines().map(({ id }) => id)).toEqual(['supplements', 'records']);
+    modules.setOn('supplements', false);
+    expect(modules.lines().map(({ id }) => id)).toEqual(['records']);
+  });
+});

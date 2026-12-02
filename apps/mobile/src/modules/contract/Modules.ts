@@ -1,8 +1,7 @@
+import type { ModuleLine, ModuleManifest, Preset, SlotName, Stage } from './ModuleManifest';
 import type { ComponentType } from 'react';
 
 import type { ModuleId } from '@/core/domain/ModuleId';
-
-import type { ModuleManifest, Preset, SlotName, Stage } from './ModuleManifest';
 
 export interface ModuleFlags {
   getFlag(key: string): boolean | undefined;
@@ -92,6 +91,13 @@ export class Modules {
       const Component = slots?.[slot];
       return Component && this.isActive(id) ? [{ id, Component }] : [];
     });
+  }
+
+  /** Lines of the day of the modules that are on, the first to speak first. */
+  lines(): readonly (ModuleLine & { readonly id: ModuleId })[] {
+    return this.available()
+      .flatMap(({ id, line }) => (line && this.isActive(id) ? [{ id, ...line }] : []))
+      .sort((a, b) => a.order - b.order);
   }
 
   private isOn({ id, isOnByDefault }: ModuleManifest): boolean {
