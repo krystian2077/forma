@@ -6,6 +6,7 @@ import type { FinishedSession, Overview, PlannedDay } from './overview';
 export type DayLine =
   | { readonly kind: 'recovery'; readonly percent: number }
   | { readonly kind: 'message'; readonly text: string; readonly daysAgo: number }
+  | { readonly kind: 'weight' }
   | { readonly kind: 'tomorrow'; readonly day: PlannedDay }
   | { readonly kind: 'first'; readonly count: 0 | 1 | 2 }
   | { readonly kind: 'last'; readonly name: string | null; readonly daysAgo: number }
@@ -22,9 +23,12 @@ export interface LineFacts {
   readonly recovery: number | null;
   /** Notes are a module: without it what was written stays where it was. */
   readonly hasNotes?: boolean;
+  /** Asked for a morning weight and has none today. */
+  readonly isUnweighed?: boolean;
 }
 
 const EVENING = 19;
+const MORNING = [4, 11] as const;
 const FIRST = 3;
 
 function tomorrowOf({ overview, today, hour }: LineFacts): PlannedDay | null {
@@ -59,6 +63,8 @@ export function dayLineOf(facts: LineFacts): DayLine {
   const { overview, sessions, recovery } = facts;
   const isTrainingDay = overview.today !== null && !overview.today.isDone;
   if (recovery !== null && isTrainingDay) return { kind: 'recovery', percent: recovery };
+  const [from, to] = MORNING;
+  if (facts.isUnweighed && facts.hour >= from && facts.hour < to) return { kind: 'weight' };
   const message = messageOf(facts);
   if (message) return message;
   const tomorrow = tomorrowOf(facts);

@@ -1518,7 +1518,7 @@
     "message": "Od Ciebie, {{when}}: „{{text}}”",
     "why": "Dlaczego to widzę",
     "whyHint": "Przytrzymaj, żeby zobaczyć, skąd ta linijka",
-    "order": "Linijka pokazuje jedną rzecz naraz, w tej kolejności: powrót po przerwie, wiadomość od Ciebie, jutrzejszy trening (wieczorem), pierwsze treningi, ostatni trening. Nigdy propozycji ani reklam.",
+    "order": "Linijka pokazuje jedną rzecz naraz, w tej kolejności: powrót po przerwie, waga rano (gdy włączone przypomnienie), wiadomość od Ciebie, jutrzejszy trening (wieczorem), pierwsze treningi, ostatni trening. Nigdy propozycji ani reklam.",
     "off": "Nie pokazuj linijki",
     "because": {
       "recovery": "Bo dziś jest dzień treningu, a od ostatniego minęło co najmniej 14 dni.",
@@ -1526,7 +1526,10 @@
       "tomorrow": "Bo jest po 19:00, dziś nic już nie czeka, a jutro jest trening.",
       "first": "Bo to pierwsze treningi w Formie.",
       "last": "Bo nic ważniejszego dziś nie ma: to ostatni trening.",
-      "calm": "Bo nie ma jeszcze treningów."
-    }
+      "calm": "Bo nie ma jeszcze treningów.",
+      "weight": "Bo przypomnienie o wadze jest włączone, jest przed 11:00 i nie ma dziś wpisu."
+    },
+    "weight": "Waga dziś",
+    "weigh": "Wpisz"
   }
 }
