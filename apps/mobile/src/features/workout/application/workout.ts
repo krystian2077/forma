@@ -1,3 +1,4 @@
+import type { Reserve } from '@/core/domain/Reserve';
 import type { LocalDate } from '@/core/domain/LocalDate';
 
 import type { FinishedSession, PlannedDay } from '../domain/overview';
@@ -8,6 +9,8 @@ import type { SavedSet, Slot } from '../domain/setGrid';
 export interface StoredSet extends SavedSet {
   readonly ids: Readonly<Partial<Record<Side, SetId>>>;
   readonly completedAt: Date;
+  /** Repetitions left after it; asked only of those who want it. */
+  readonly reserve?: Reserve | null;
 }
 
 /** An exercise as the plan and the library describe it. */

@@ -28,6 +28,7 @@ import { ExerciseHeader } from './ExerciseHeader';
 import { GridFooter } from './GridFooter';
 import { Keypad } from './Keypad';
 import { LoadSwitch } from './LoadSwitch';
+import { ReserveRow } from './ReserveRow';
 import { RowScroll } from './RowScroll';
 import { SetGrid } from './SetGrid';
 import { TimedSet } from './TimedSet';
@@ -155,6 +156,7 @@ function Exercise() {
         {isSkipped ? null : <TimedSet />}
         {isSkipped ? null : <SetGrid />}
         {isSkipped ? null : <GridFooter />}
+        {isSkipped ? null : <ReserveRow />}
         <WithoutGrid />
       </RowScroll>
     </Animated.View>

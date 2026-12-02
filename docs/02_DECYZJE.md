@@ -312,7 +312,7 @@ Robocze:
 - **R-136. Przepisy czytają „pół”, „1 1/2”, „2-3” (większą liczbę), „2 x 150 g” i „łyżka masła”;** łyżki dzielą się do ósmych, a zaokrąglenie w górę nie przekracza 25%. Wyjątek: poniżej najmniejszej miary zostaje ta miara.
 - **R-137. Suplementy nie podpowiadają dawek** (zmienia R-124).
 - **R-138. Mapa mięśni policzona z modelu 3D BodyParts3D** (ADR 0047), zamiast rysunku; sylwetkę (neutralna, kobieca, męska) wybiera się w Wyglądzie, apka o nią nie pyta. Mięśnie pomocnicze mają połowę akcentu zamiast `accentSoft`, bo tamten był ciemniejszy niż mięsień niećwiczony.
-- **R-139. Przycisk „Zapisz serię” jest na samym dole, pod klawiszami**, więc nie zmienia miejsca, gdy klawisze znikają. Drugie dotknięcie w ciągu 400 ms po zapisaniu ostatniej serii (i po starcie serii na czas) nic nie robi: wcześniej przechodziło dalej albo kończyło trening.
+- **R-139. Przycisk „Zapisz serię” jest na samym dole, pod klawiszami**, więc nie zmienia miejsca, gdy klawisze znikają. Drugie dotknięcie w ciągu 400 ms po zapisaniu ostatniej serii nic nie robi: wcześniej przechodziło dalej albo kończyło trening.
 - **R-140. Domyślna przerwa zależy od ćwiczenia:** 3:00 po wielostawowych, 2:00 po pozostałych (zastępuje 6:00; zaakceptowane 1.12). Zapisane jako `training.restDefault = -1`; plan i własna wartość mają pierwszeństwo. Własne ćwiczenia liczą się jako 2:00, bo apka nie wie, ile stawów pracuje. Szacowany czas dnia w Planie liczy 2:00.
 - **R-141. Powiadomienie o końcu przerwy tylko na życzenie** (Moduły → Timer przerwy), o zgodę pyta dopiero przełącznik. Osobny rodzaj powiadomień: nowy harmonogram przypomnień go nie kasuje, wylogowanie tak (uzupełnia ADR 0046).
 - **R-142. Cofnięcie suplementu wziętego z pustego opakowania nic do niego nie dokłada**, dopóki apka działa; po jej zabiciu nadal dokłada jeden, bo log nie pamięta stanu.
@@ -326,6 +326,7 @@ Robocze:
 - **R-150. Linijka dnia** pod kartą „Dziś”, jedna i zawsze jakaś: powrót po przerwie (w dzień treningu) → wieczorem jutrzejszy trening → pierwsze trzy treningi → ostatni trening. Godzina czytana raz, przy wejściu i po 30 min poza apką, więc linijka nie zmienia się pod oczami. Propozycje nigdy tu nie trafiają. Na razie bez wagi, suplementów, rekordu i „dlaczego to widzę”.
 - **R-151. Pigułka „Offline” jest pod kartą „Dziś”**, więc pojawiając się nie przesuwa przycisku.
 - **R-152. Limit 4 kart liczy też karty wyłączonych modułów:** włączenie modułu nie wypycha już ostatniej karty.
+- **R-153. Zapas powtórzeń (RIR) po zapisanej serii**, skala 0–4+ (zaakceptowane 1.12), włączany w Ustawienia → Trening. Rząd „Zapas po serii N” pod siatką, nigdy w miejscu „Jak ostatnio”; to samo dotknięcie drugi raz cofa odpowiedź. Zapisany w kolumnie `rpe` (dziesiąte części RPE, RPE = 10 − RIR, 4+ = RPE 6), która jest w bazie i na serwerze od początku, więc bez migracji. Widać go w szczegółach treningu w Historii. Silnik jeszcze go nie używa (docs/22 §3: w symulacji pogarszał propozycje).
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 

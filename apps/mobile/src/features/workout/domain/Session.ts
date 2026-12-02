@@ -35,6 +35,8 @@ export interface SetEntry {
   readonly reps: Reps | null;
   readonly seconds?: number | null;
   readonly meters?: number | null;
+  /** Tenths. */
+  readonly rpe?: number | null;
   readonly completedAt: Date;
 }
 

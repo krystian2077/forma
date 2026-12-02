@@ -136,6 +136,23 @@ describe('the screen of a set', () => {
     clock.mockRestore();
   });
 
+  it('asks for the reserve after a set only of those who want it, and keeps it', async () => {
+    const world = started();
+    const first = await show(world, <WorkoutScreen />);
+    await saveSet('45', '12');
+    expect(screen.queryByText('Zapas po serii 1')).toBeNull();
+    await first.unmount();
+    await show(world, <WorkoutScreen />, { 'training.reserve': true });
+    await tap('Zapas: 2');
+    expect(world.storedSets()).toMatchObject([{ weight_g: 45_000, reps: 12, rpe: 80 }]);
+    await tap('Zapas: 2');
+    expect(world.storedSets()).toMatchObject([{ rpe: null }]);
+    await tap('Zapas: 4+');
+    await saveSet('45', '10');
+    expect(screen.getByText('Zapas po serii 2')).toBeTruthy();
+    expect(world.storedSets().map(({ rpe }) => rpe)).toEqual([60, null]);
+  });
+
   it('vibrates at the end of the rest', async () => {
     const restEnd = jest.spyOn(container.haptics, 'restEnd');
     AppState.currentState = 'active';

@@ -252,6 +252,7 @@ class SqliteHistory implements HistoryRepository {
         seconds: sets.duration_s,
         meters: sets.distance_m,
         reps: sets.reps,
+        rpe: sets.rpe,
         sessionId: sessions.id,
         startedAt: sessions.started_at,
         date: sessions.local_date,

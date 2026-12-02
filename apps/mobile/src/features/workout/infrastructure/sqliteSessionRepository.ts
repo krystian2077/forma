@@ -56,6 +56,7 @@ const toSetPayload = (entry: SetEntry) => ({
   reps: entry.reps?.count ?? null,
   duration_s: entry.seconds ?? null,
   distance_m: entry.meters ?? null,
+  rpe: entry.rpe ?? null,
 });
 
 export function createSqliteSessionRepository(local: LocalDatabase): SessionRepository {

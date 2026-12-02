@@ -58,6 +58,7 @@ export const SETTINGS = {
   'training.firstSetFromLast': flag(true),
   'training.restDefault': rest(LONGEST_REST_S),
   'training.restNotification': flag(false),
+  'training.reserve': flag(false),
   'training.lastResultAtSet': flag(false),
   'training.newExerciseType': choice(SET_TYPES, 'auto'),
   'plates.bar': choice(['20', '15', '10'], '20'),

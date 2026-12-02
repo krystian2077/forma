@@ -303,7 +303,12 @@
     "seeHistory": "Zobacz w Historii",
     "doneEyebrow": "Zrobione",
     "emptyDay": "Ten dzień nie ma ćwiczeń",
-    "addExercises": "Dodaj ćwiczenia"
+    "addExercises": "Dodaj ćwiczenia",
+    "reserve": {
+      "after": "Zapas po serii {{number}}",
+      "short": "zapas {{value}}",
+      "label": "Zapas: {{value}}"
+    }
   },
   "done": "Gotowe",
   "back": "Wstecz",
@@ -766,6 +771,10 @@
       "restNotification": {
         "title": "Powiadomienie o końcu przerwy",
         "synonyms": "odpoczynek, dźwięk, alarm, timer"
+      },
+      "reserve": {
+        "title": "Zapas powtórzeń (RIR)",
+        "synonyms": "rir, rpe, zapas, ile zostało"
       }
     },
     "hint": {
@@ -781,7 +790,8 @@
       "returnAfterBreak": "Lżejsze „Jak ostatnio” po 2 tygodniach",
       "missedDay": "Jedna linijka pod tygodniem",
       "exerciseChart": "Mały wykres przy serii",
-      "restNotification": "Gdy telefon jest zablokowany albo jesteś w innej aplikacji"
+      "restNotification": "Gdy telefon jest zablokowany albo jesteś w innej aplikacji",
+      "reserve": "Po zapisanej serii: ile powtórzeń zostało w zapasie, 0–4+"
     },
     "choice": {
       "plates": "Ciężar gryfu",

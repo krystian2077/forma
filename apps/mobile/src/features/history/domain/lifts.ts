@@ -17,6 +17,8 @@ export interface LiftedSet {
   readonly load?: 'added' | 'band';
   readonly seconds?: number | null;
   readonly meters?: number | null;
+  /** Tenths; null without an answer. */
+  readonly rpe?: number | null;
 }
 
 /** What was lifted in one working set. */

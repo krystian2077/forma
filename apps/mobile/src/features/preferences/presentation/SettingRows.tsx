@@ -14,6 +14,7 @@ type FlagId =
   | 'keepAwake'
   | 'warmupSets'
   | 'firstSetFromLast'
+  | 'reserve'
   | 'returnAfterBreak'
   | 'missedDay'
   | 'exerciseChart'

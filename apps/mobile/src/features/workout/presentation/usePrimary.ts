@@ -12,7 +12,7 @@ import { useWorkoutStore } from './WorkoutContext';
 const NEXT_AFTER_MS = 600;
 /** Long enough to see the set land, short enough for a superset. */
 const TURN_AFTER_MS = 350;
-/** A second tap of the same finger: it would leave the exercise, or stop what has just begun. */
+/** A second tap of the same finger. */
 const SAME_TAP_MS = 400;
 
 const isUntouched = ({ draft, isEditing }: WorkoutView): boolean =>
@@ -61,12 +61,9 @@ function mainAction(store: WorkoutStore): PrimaryResult {
   return { kind: 'moved' };
 }
 
-/** What the second half of a double tap would spoil: a finished exercise, a set just begun. */
-function isSameTap(store: WorkoutStore, savedAt: number): boolean {
-  const view = store.view();
-  if (view?.timing != null) return Math.abs(store.now() - view.timing) < SAME_TAP_MS;
-  return view?.draft === null && performance.now() - savedAt < SAME_TAP_MS;
-}
+/** The second half of a double tap after the last set would leave the exercise. */
+const isSameTap = (store: WorkoutStore, savedAt: number): boolean =>
+  store.view()?.draft === null && performance.now() - savedAt < SAME_TAP_MS;
 
 /** What the main button does. */
 export function usePrimary(): () => void {
