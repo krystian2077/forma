@@ -2,7 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import type * as React from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
-import { MainScreen, RecoverySheet, WorkoutScreen } from '@/features/workout';
+import { LineSheet, MainScreen, RecoverySheet, WorkoutScreen } from '@/features/workout';
 import { setUp, START } from '@/features/workout/testing/setUpWorkout';
 
 import { container, show as showPage, tap } from './testing/showWorkout';
@@ -160,5 +160,22 @@ describe('the trend of an exercise', () => {
     world.store.start('day');
     await show(world, <WorkoutScreen />);
     expect(world.store.view()?.draft?.cells).toEqual({ 'both.kg': '', 'both.reps': '' });
+  });
+});
+
+describe('the line of the day', () => {
+  it('a held line says why it is there, and can be turned off', async () => {
+    const world = trained(3);
+    await show(world, <MainScreen />);
+    await fireEvent(screen.getByLabelText(/^Ostatnio: /), 'longPress');
+    expect(router.push).toHaveBeenLastCalledWith({
+      pathname: '/workout/line',
+      params: { kind: 'last' },
+    });
+    jest.mocked(useLocalSearchParams).mockReturnValue({ kind: 'last' });
+    const { setting } = await showPage(world, <LineSheet />);
+    expect(screen.getByText(/to ostatni trening/)).toBeTruthy();
+    await tap('Nie pokazuj linijki');
+    expect(setting('home.line')).toBe(false);
   });
 });

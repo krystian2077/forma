@@ -24,6 +24,7 @@ export function TrainingSettingsScreen() {
         <FlagRow id="returnAfterBreak" settingKey="hints.returnAfterBreak" />
         <FlagRow id="missedDay" settingKey="hints.missedDay" />
         <FlagRow id="exerciseChart" settingKey="hints.exerciseChart" />
+        <FlagRow id="dayLine" settingKey="home.line" />
       </SettingsGroup>
       <View style={styles.rest}>
         <RestStepper />
