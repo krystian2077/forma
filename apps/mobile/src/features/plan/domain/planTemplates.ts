@@ -22,10 +22,11 @@ export const SLOTS: Readonly<Record<DayKind, readonly Slot[]>> = {
     ['biceps'],
     ['triceps'],
   ],
-  lower: [['quads'], ['hamstrings'], ['glutes'], ['quads'], ['abductors'], ['calves']],
+  // Calves fourth: from the sixth place they never fitted into 45 or 60 minutes (docs/22 §4).
+  lower: [['quads'], ['hamstrings'], ['glutes'], ['calves'], ['quads'], ['abductors']],
   push: [['chest'], ['shoulders_front'], ['chest'], ['shoulders_side'], ['triceps'], ['triceps']],
   pull: [['lats'], ['upper_back'], ['shoulders_rear'], ['lats'], ['biceps'], ['biceps']],
-  legs: [['quads'], ['hamstrings'], ['glutes'], ['abductors'], ['quads'], ['calves']],
+  legs: [['quads'], ['hamstrings'], ['glutes'], ['calves'], ['abductors'], ['quads']],
   glutes: [['glutes'], ['hamstrings'], ['glutes'], ['abductors'], ['quads'], ['adductors']],
 };
 

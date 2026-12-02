@@ -58,7 +58,7 @@ _(wpisuj tutaj, z datą)_
 ## Wpisy
 
 ### 2.12.2026 (noc) — Etapy A–H z docs/22, pierwsze części
-**Zrobione (PR 35–44, każdy scalony po czterech zielonych sprawdzeniach):**
+**Zrobione (PR 35–47, każdy scalony po czterech zielonych sprawdzeniach):**
 - Mapa mięśni policzona z modelu anatomicznego BodyParts3D (ADR 0047, R-138), trzy sylwetki do wyboru w Wyglądzie, podpis licencji w Pomocy.
 - Etap A2 (R-139…R-142): „Zapisz serię” na stałym miejscu na dole, ochrona przed podwójnym dotknięciem po ostatniej serii, przerwa 2:00/3:00 zależnie od ćwiczenia, powiadomienie o końcu przerwy na życzenie, zapas suplementu przy zerze.
 - Etap B (R-143…R-148): jeden tryb „powrót po przerwie” (tydzień, każde ćwiczenie lżejsze raz), cisza propozycji w tym tygodniu, propozycja ciężaru w dół, duży krok tylko zapracowany, jedna propozycja na ćwiczenie.
@@ -68,12 +68,14 @@ _(wpisuj tutaj, z datą)_
 - Etap F (R-156, R-157): średnia wagi i poranne przypomnienie o wadze na życzenie.
 - Etap G (R-158): „Zwiększ kontrast” w iOS daje czytelny akcent we wszystkich kolorach.
 - Etap H (R-159): pełna kopia w pliku i przywracanie bez konta.
-- Wiadomość na następny raz (R-160): notatka z ostatniego razu wraca w linijce dnia.
+- Wiadomość na następny raz (R-160): notatka z ostatniego razu wraca w linijce dnia; „Dlaczego to widzę” i wyłącznik linijki (R-161).
+- Niezależny przegląd całego nocnego kodu (agent czytający bez założeń autora): 9 uwag, 8 poprawionych (R-162), m.in. alarm przerwy dzwoniący po zakończonym treningu i kopia wskrzeszająca trwający trening.
+- Łydki w planach (R-163): plany bez łydek 45% → 26%.
 
 **Sprawdzone:** ok. 4230 testów, E2E, paczka produkcyjna, słowa prywatne. Symulacja 140 osób × 26 tygodni po etapie B: 0 naruszeń, za ciężkie propozycje 2,5%. Wszystkie 737 280 odpowiedzi „Plan dla mnie”: dni dłuższe niż wybrany czas 218 349 → 0, priorytet bez skutku 39% → 31%, plany łamiące regułę objętości 0,1% → 4,2% (głównie mało sprzętu albo dwa krótkie dni; plan to mówi). Podgląd w przeglądarce: mapa, ekran serii, karta „Dziś” w trzech stanach, zapas, arkusz wagi.
 **Nie sprawdzone:** nic z tego na iPhonie. Powiadomienia (koniec przerwy, waga), wybór pliku przy przywracaniu i „Zwiększ kontrast” działają tylko na telefonie.
 
-**Zostało z etapów:** C: waga, suplementy i rekord w linijce, „dlaczego to widzę”. D: pasek przerwy, rząd ±, ostatni wynik zawsze widoczny, trwałe cofanie. E: nowe plany, poziom, wersja minimum. F: obwody (migracja na serwerze), wpis wagi w powiadomieniu. G: wykresy, przegląd dużego tekstu. I i J bez zmian.
+**Zostało z etapów:** C: waga, suplementy i rekord w linijce, przypinanie wybranej rzeczy. D: pasek przerwy, rząd ±, ostatni wynik zawsze widoczny, trwałe cofanie. E: nowe plany, poziom, wersja minimum. F: obwody (migracja na serwerze), wpis wagi w powiadomieniu. G: wykresy, przegląd dużego tekstu. I i J bez zmian.
 
 **Sprawdź na iPhonie:** Wygląd → Sylwetka (trzy figury); seria do końca ćwiczenia i szybkie podwójne dotknięcie „Dalej”; Moduły → Timer przerwy → Powiadomienie o końcu przerwy, zablokuj telefon w przerwie; Ustawienia → Trening → Zapas powtórzeń; Inny trening → „Mam 30 minut”; arkusz wagi → przypomnienie; Konto → Zapisz pełną kopię → Przywróć z kopii; Ustawienia iPhone'a → Dostępność → Zwiększ kontrast. Nowy build EAS niepotrzebny (bez nowych modułów natywnych).
 
