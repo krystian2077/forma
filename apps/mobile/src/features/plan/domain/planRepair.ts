@@ -12,7 +12,7 @@ const PRIORITY_SETS = 14;
 const FEWEST_DAYS = 2;
 const FEWEST_ITEMS = 3;
 // A minute too long costs more than a set too few: the time is what the person said (docs/22 §3).
-const WEIGHTS = { volume: 1, days: 6, balance: 0.6, size: 8, priority: 0.8, sets: 0.01, time: 3 };
+const WEIGHTS = { volume: 1, days: 6, balance: 0.6, size: 30, priority: 0.8, sets: 0.01, time: 3 };
 
 /** Minutes over the time asked for, on all days together. */
 export const overtime = (week: Week, { minutes, goal }: PlanRequest): number =>
