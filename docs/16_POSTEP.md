@@ -57,6 +57,28 @@ _(wpisuj tutaj, z datą)_
 
 ## Wpisy
 
+### 2.12.2026 (noc) — Etapy A–H z docs/22, pierwsze części
+**Zrobione (PR 35–44, każdy scalony po czterech zielonych sprawdzeniach):**
+- Mapa mięśni policzona z modelu anatomicznego BodyParts3D (ADR 0047, R-138), trzy sylwetki do wyboru w Wyglądzie, podpis licencji w Pomocy.
+- Etap A2 (R-139…R-142): „Zapisz serię” na stałym miejscu na dole, ochrona przed podwójnym dotknięciem po ostatniej serii, przerwa 2:00/3:00 zależnie od ćwiczenia, powiadomienie o końcu przerwy na życzenie, zapas suplementu przy zerze.
+- Etap B (R-143…R-148): jeden tryb „powrót po przerwie” (tydzień, każde ćwiczenie lżejsze raz), cisza propozycji w tym tygodniu, propozycja ciężaru w dół, duży krok tylko zapracowany, jedna propozycja na ćwiczenie.
+- Etap C (R-149…R-152): karta „Dziś” z przyciskiem w tym samym miejscu w każdym stanie, plan bez dni tygodnia proponuje najdawniej zrobiony trening, linijka dnia, pigułka offline pod kartą, poprawiony limit 4 kart.
+- Etap D (R-153): zapas powtórzeń (RIR 0–4+) po zapisanej serii, na życzenie; widać go w Historii.
+- Etap E (R-154, R-155): generator trzyma się wybranego czasu; „Mam 30 minut” w Innym treningu.
+- Etap F (R-156, R-157): średnia wagi i poranne przypomnienie o wadze na życzenie.
+- Etap G (R-158): „Zwiększ kontrast” w iOS daje czytelny akcent we wszystkich kolorach.
+- Etap H (R-159): pełna kopia w pliku i przywracanie bez konta.
+- Wiadomość na następny raz (R-160): notatka z ostatniego razu wraca w linijce dnia.
+
+**Sprawdzone:** ok. 4230 testów, E2E, paczka produkcyjna, słowa prywatne. Symulacja 140 osób × 26 tygodni po etapie B: 0 naruszeń, za ciężkie propozycje 2,5%. Wszystkie 737 280 odpowiedzi „Plan dla mnie”: dni dłuższe niż wybrany czas 218 349 → 0, priorytet bez skutku 39% → 31%, plany łamiące regułę objętości 0,1% → 4,2% (głównie mało sprzętu albo dwa krótkie dni; plan to mówi). Podgląd w przeglądarce: mapa, ekran serii, karta „Dziś” w trzech stanach, zapas, arkusz wagi.
+**Nie sprawdzone:** nic z tego na iPhonie. Powiadomienia (koniec przerwy, waga), wybór pliku przy przywracaniu i „Zwiększ kontrast” działają tylko na telefonie.
+
+**Zostało z etapów:** C: waga, suplementy i rekord w linijce, „dlaczego to widzę”. D: pasek przerwy, rząd ±, ostatni wynik zawsze widoczny, trwałe cofanie. E: nowe plany, poziom, wersja minimum. F: obwody (migracja na serwerze), wpis wagi w powiadomieniu. G: wykresy, przegląd dużego tekstu. I i J bez zmian.
+
+**Sprawdź na iPhonie:** Wygląd → Sylwetka (trzy figury); seria do końca ćwiczenia i szybkie podwójne dotknięcie „Dalej”; Moduły → Timer przerwy → Powiadomienie o końcu przerwy, zablokuj telefon w przerwie; Ustawienia → Trening → Zapas powtórzeń; Inny trening → „Mam 30 minut”; arkusz wagi → przypomnienie; Konto → Zapisz pełną kopię → Przywróć z kopii; Ustawienia iPhone'a → Dostępność → Zwiększ kontrast. Nowy build EAS niepotrzebny (bez nowych modułów natywnych).
+
+**Do zrozumienia:** reguła „+2 powtórzenia ponad zakres” wyglądała rozsądnie i przeszła testy, a w symulacji dawała dwa razy więcej za ciężkich propozycji. Zamieniona na rachunek: czy z najsłabszej serii (wzór Epleya) nowy ciężar mieści się w zakresie. Testy mówią, że kod robi, co napisano; tylko świat ze znaną prawdą (symulowana osoba) mówi, czy to, co napisano, jest dobre.
+
 ### 1.12.2026 — Etap A (docs/22), część 1: naprawy
 **Zrobione:** R-130…R-137. Wszystkie wyszły z badań i symulacji; dwie serie z dwóch urządzeń, odczyt miar i sól odtworzone przed poprawką.
 **Zostało z etapu A:** stałe miejsce przycisku „Zapisz serię” i ochrona przed podwójnym dotknięciem, powiadomienie o końcu przerwy, stan zapasu suplementu przy zerze, dziennik dawek.
@@ -65,7 +87,7 @@ _(wpisuj tutaj, z datą)_
 
 ### 30.11.2026 — Przegląd kodu z nocy i test na żywym serwerze
 **Zrobione:** niezależny przegląd nowego kodu (sesje 9–11) i poprawki: przesunięcie tygodnia przeciekało na następny tydzień i na nowy plan; nowy plan pytał o „opuszczone” dni sprzed swojego powstania; propozycja zamiany zmieniała nie ten dzień, gdy ćwiczenie jest w dwóch; przepis po zmianie porcji pokazywał złe ilości; licznik rund stał, gdy jedno ćwiczenie superserii pominięto; minutnik czytał „1,5 godziny” jako 5 godzin; doba nie zmieniała się o północy przy otwartej apce; propozycje nie pojawiały się z samym upływem czasu. Nowy E2E: suplementy i przepisy na dwóch telefonach i żywym serwerze.
-**Znane, zostawione:** odhaczenie i cofnięcie suplementu przy zerowym zapasie daje jedną porcję; generator przy 45 minutach potrafi ułożyć trening na ok. 65–72 min (reguły objętości wygrywają z czasem, do decyzji); lżejsze ciężary po przerwie trwają jeden trening, a docs/09 §6.5 mówi o jednym na każdy dzień (R-114).
+**Znane, zostawione:** odhaczenie i cofnięcie suplementu przy zerowym zapasie daje jedną porcję; generator przy 45 minutach potrafi ułożyć trening na ok. 65–72 min (reguły objętości wygrywają z czasem, do decyzji); lżejsze ciężary po przerwie trwają jeden trening, a docs/09 §6.5 mówi o jednym na każdy dzień (R-114; naprawione 2.12, R-144).
 **Sprawdź na iPhonie:** Plan → zmień plan w środku tygodnia: Główna nie pyta o opuszczony dzień.
 **Do zrozumienia:** te błędy nie wyszły w mutacjach, bo mutacje sprawdzają, czy testy pilnują napisanego kodu, a nie czy kod przewiduje sytuację, o której nikt nie pomyślał. Do tego potrzebny jest ktoś, kto czyta kod bez założeń autora.
 

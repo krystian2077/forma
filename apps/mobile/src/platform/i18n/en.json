@@ -1231,7 +1231,7 @@
   },
   "note": {
     "title": "Workout note",
-    "placeholder": "e.g. my knee hurt"
+    "placeholder": "e.g. pause at the bottom; shown before the next time"
   },
   "month": {
     "title": "The month in brief",
@@ -1509,6 +1509,7 @@
     },
     "last": "Last: {{name}}, {{when}}",
     "lastFree": "Last workout: {{when}}",
-    "calm": "Everything is saved on the phone"
+    "calm": "Everything is saved on the phone",
+    "message": "From you, {{when}}: “{{text}}”"
   }
 }

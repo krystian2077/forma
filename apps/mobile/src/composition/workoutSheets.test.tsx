@@ -1,6 +1,7 @@
 import { ScrollView } from 'react-native';
 import type * as KeepAwakeModule from 'expo-keep-awake';
 import { planDays, planItems } from '@/platform/db/schema/plan';
+import { sessions } from '@/platform/db/schema/training';
 import { contentItems } from '@/platform/db/schema/content';
 import { act, fireEvent, screen, within } from '@testing-library/react-native';
 
@@ -168,6 +169,17 @@ describe('the main screen', () => {
     const rows = world.store.view()?.rows ?? [];
     expect(rows.length).toBeGreaterThan(1);
     expect(rows.length).toBeLessThan(5);
+  });
+
+  it('brings the note of the last time, while notes are on', async () => {
+    const world = started();
+    world.save('45', '12');
+    world.store.finish();
+    world.local.db.update(sessions).set({ note: 'Pauza na dole', local_date: '2026-11-23' }).run();
+    const { turn } = await show(world, <MainScreen />);
+    expect(screen.queryByText(/Pauza na dole/)).toBeNull();
+    await turn('workoutNote', true);
+    expect(screen.getByText('Od Ciebie, 7 dni temu: „Pauza na dole”')).toBeTruthy();
   });
 
   it('a plan without days of the week offers what was done longest ago', async () => {

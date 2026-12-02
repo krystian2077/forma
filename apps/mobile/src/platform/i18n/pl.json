@@ -1231,7 +1231,7 @@
   },
   "note": {
     "title": "Notatka do treningu",
-    "placeholder": "np. bolało kolano"
+    "placeholder": "np. pauza na dole; przypomnę przed następnym razem"
   },
   "month": {
     "title": "Miesiąc w skrócie",
@@ -1509,6 +1509,7 @@
     },
     "last": "Ostatnio: {{name}}, {{when}}",
     "lastFree": "Ostatni trening: {{when}}",
-    "calm": "Wszystko zapisuje się na telefonie"
+    "calm": "Wszystko zapisuje się na telefonie",
+    "message": "Od Ciebie, {{when}}: „{{text}}”"
   }
 }

@@ -21,6 +21,8 @@ export interface PlannedDay {
 export interface FinishedSession {
   readonly planDayId: string | null;
   readonly date: LocalDate;
+  /** What the person wrote down after it, for the next time. */
+  readonly note?: string | null;
 }
 
 interface Tile {

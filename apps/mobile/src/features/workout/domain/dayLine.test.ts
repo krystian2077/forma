@@ -65,3 +65,20 @@ it('otherwise names the last workout, also one outside the plan', () => {
   const free = [done(9), done(3, null), done(20)];
   expect(dayLineOf(facts({ sessions: free }))).toEqual({ kind: 'last', name: null, daysAgo: 3 });
 });
+
+it('brings the note of the last time this day was done, for those who keep notes', () => {
+  const sessions = [
+    { ...done(14), note: 'za lekko' },
+    { ...done(7), note: ' Pauza na dole, łokcie przy ciele. ' },
+    { ...done(3, 'upper'), note: 'inny dzień' },
+  ];
+  expect(dayLineOf(facts({ sessions, hasNotes: true }))).toEqual({
+    kind: 'message',
+    text: 'Pauza na dole, łokcie przy ciele.',
+    daysAgo: 7,
+  });
+  expect(dayLineOf(facts({ sessions })).kind).toBe('last');
+  expect(dayLineOf(facts({ sessions, hasNotes: true, recovery: 15 })).kind).toBe('recovery');
+  const empty = [{ ...done(7), note: '  ' }, done(14), done(21)];
+  expect(dayLineOf(facts({ sessions: empty, hasNotes: true })).kind).toBe('last');
+});

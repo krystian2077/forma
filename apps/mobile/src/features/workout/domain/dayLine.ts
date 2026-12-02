@@ -5,6 +5,7 @@ import type { FinishedSession, Overview, PlannedDay } from './overview';
 /** The one line under Today: the only place of the main screen that changes by itself. */
 export type DayLine =
   | { readonly kind: 'recovery'; readonly percent: number }
+  | { readonly kind: 'message'; readonly text: string; readonly daysAgo: number }
   | { readonly kind: 'tomorrow'; readonly day: PlannedDay }
   | { readonly kind: 'first'; readonly count: 0 | 1 | 2 }
   | { readonly kind: 'last'; readonly name: string | null; readonly daysAgo: number }
@@ -19,6 +20,8 @@ export interface LineFacts {
   readonly hour: number;
   /** How much lighter after a break; null without one. */
   readonly recovery: number | null;
+  /** Notes are a module: without it what was written stays where it was. */
+  readonly hasNotes?: boolean;
 }
 
 const EVENING = 19;
@@ -28,6 +31,20 @@ function tomorrowOf({ overview, today, hour }: LineFacts): PlannedDay | null {
   if (hour < EVENING || (overview.today && !overview.today.isDone)) return null;
   const tomorrow = today.plusDays(1).isoWeekday;
   return overview.upcoming.find(({ weekday }) => weekday === tomorrow)?.day ?? null;
+}
+
+/** The note of the last time this day was done: a word from the person to themselves. */
+function messageOf({ overview, sessions, today, hasNotes }: LineFacts): DayLine | null {
+  const day = overview.today;
+  if (!hasNotes || !day || day.isDone) return null;
+  const last = sessions
+    .filter(({ planDayId }) => planDayId === day.day.id)
+    .sort((a, b) => a.date.daysUntil(b.date))
+    .at(0);
+  const text = last?.note?.trim();
+  return last && text
+    ? { kind: 'message', text, daysAgo: Math.max(0, last.date.daysUntil(today)) }
+    : null;
 }
 
 function lastOf({ sessions, days, today }: LineFacts): DayLine {
@@ -42,6 +59,8 @@ export function dayLineOf(facts: LineFacts): DayLine {
   const { overview, sessions, recovery } = facts;
   const isTrainingDay = overview.today !== null && !overview.today.isDone;
   if (recovery !== null && isTrainingDay) return { kind: 'recovery', percent: recovery };
+  const message = messageOf(facts);
+  if (message) return message;
   const tomorrow = tomorrowOf(facts);
   if (tomorrow) return { kind: 'tomorrow', day: tomorrow };
   if (sessions.length < FIRST) return { kind: 'first', count: sessions.length as 0 | 1 | 2 };
