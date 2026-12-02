@@ -1,4 +1,4 @@
-import { darken, withAlpha, type Hex } from './color';
+import { contrast, darken, lighten, withAlpha, type Hex } from './color';
 
 export const ACCENT_NAMES = [
   'blue',
@@ -78,4 +78,31 @@ export function accentColors(name: AccentName, scheme: 'dark' | 'light'): Accent
   const { base, onAccent, isBright } = DEFINITIONS[name];
   const accent = scheme === 'light' && isBright ? darken(base, LIGHT_THEME_DARKENING) : base;
   return derive(accent, onAccent);
+}
+
+/** WCAG 2 for text. */
+const LEGIBLE = 4.5;
+const STEP = 0.04;
+const MOST_STEPS = 25;
+
+/** The label that reads better on this accent: white or ink. */
+const labelFor = (accent: Hex): Hex =>
+  contrast(WHITE, accent) >= contrast(INK, accent) ? WHITE : INK;
+
+/**
+ * For "Increase Contrast" of iOS: the accent moved, in its own hue, until it reads as text on the
+ * background (4.5:1), with the label that reads on it. The palette as approved stays for everyone else.
+ */
+export function legibleAccentColors(
+  name: AccentName,
+  scheme: 'dark' | 'light',
+  background: Hex,
+): AccentColors {
+  let { accent } = accentColors(name, scheme);
+  const move = scheme === 'light' ? darken : lighten;
+  for (let step = 0; step < MOST_STEPS && contrast(accent, background) < LEGIBLE; step += 1) {
+    accent = move(accent, STEP);
+  }
+  // Whichever reads better: for the eight accents one of white and ink always does (tested).
+  return derive(accent, labelFor(accent));
 }

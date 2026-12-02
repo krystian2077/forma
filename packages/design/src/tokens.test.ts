@@ -63,6 +63,14 @@ describe('contrast', () => {
     expect(contrast(accent, palettes.graphite.bg)).toBeGreaterThanOrEqual(GRAPHIC_CONTRAST);
   });
 
+  it.each(ACCENT_NAMES)('%s reads at 4.5:1 everywhere with "Increase Contrast"', (name) => {
+    for (const background of ['black', 'graphite', 'light'] as const) {
+      const { colors } = createTheme({ accent: name, background }, true);
+      expect(contrast(colors.accent, colors.bg)).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+      expect(contrast(colors.onAccent, colors.accent)).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+    }
+  });
+
   // Known gaps in the approved palette. A new gap, or a fixed one, must update this list.
   it('lists accents that miss 4.5:1, so the palette cannot get worse unnoticed', () => {
     const misses = (check: (name: AccentName) => number) =>

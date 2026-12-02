@@ -20,7 +20,7 @@ interface ThemeProviderProps {
 }
 
 function resolveTheme(choice: ThemeChoice, isContrastIncreased: boolean): Theme {
-  const theme = createTheme(choice);
+  const theme = createTheme(choice, isContrastIncreased);
   if (!isContrastIncreased) return theme;
   const cardBorder = theme.colors.cardBorderHighContrast;
   return { ...theme, colors: { ...theme.colors, cardBorder } };
