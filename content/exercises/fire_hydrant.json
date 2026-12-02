@@ -1,0 +1,47 @@
+{
+  "base_key": "fire_hydrant",
+  "name_pl": "Odwodzenie nogi w klęku podpartym bokiem",
+  "short_pl": "Fire hydrant",
+  "name_en": "Fire hydrant",
+  "aliases": [
+    "fire hydrant",
+    "odwodzenie nogi w klęku",
+    "hydrant"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "abductors"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "reps_only",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Uklęknij w podporze, dłonie pod barkami, kolana pod biodrami.",
+    "steps": [
+      "Unieś ugiętą nogę w bok, nie przechylając tułowia.",
+      "Zatrzymaj ruch na chwilę na górze.",
+      "Opuść powoli do pozycji wyjściowej."
+    ],
+    "mistakes": [
+      "Przechylanie tułowia na bok",
+      "Wyginanie lędźwi"
+    ]
+  },
+  "substitutes": [
+    "clamshell",
+    "side_lying_abduction",
+    "band_lateral_walk"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

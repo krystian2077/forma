@@ -1,0 +1,48 @@
+{
+  "base_key": "pullover_machine",
+  "name_pl": "Przenoszenie za głowę na maszynie",
+  "short_pl": "Pullover maszyna",
+  "name_en": "Pullover machine",
+  "aliases": [
+    "pullover maszyna",
+    "przenoszenie na maszynie",
+    "machine pullover"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna do pullover",
+  "primary_muscles": [
+    "lats"
+  ],
+  "secondary_muscles": [
+    "chest",
+    "triceps"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Usiądź tak, by barki były na wysokości osi maszyny, a łokcie oprzyj na podkładkach.",
+    "steps": [
+      "Przenieś ramiona łukiem w dół, aż do tułowia.",
+      "Zatrzymaj ruch na chwilę z napiętymi plecami.",
+      "Wróć powoli do pozycji nad głową."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Szarpanie ciężarem"
+    ]
+  },
+  "substitutes": [
+    "straight_arm_pulldown",
+    "dumbbell_pullover",
+    "lat_pulldown"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

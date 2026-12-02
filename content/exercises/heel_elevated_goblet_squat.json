@@ -1,0 +1,47 @@
+{
+  "base_key": "heel_elevated_goblet_squat",
+  "name_pl": "Przysiad goblet z piętami wyżej",
+  "short_pl": "Cyclist squat",
+  "name_en": "Heel-elevated goblet squat",
+  "aliases": [
+    "cyclist squat",
+    "goblet z piętami wyżej",
+    "heel elevated goblet squat"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantel i podkładka pod pięty",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Postaw pięty na klinie lub talerzu, a hantel trzymaj pionowo przy klatce.",
+    "steps": [
+      "Zejdź prosto w dół, prowadząc kolana nad palce.",
+      "Utrzymaj tułów wyprostowany i brzuch napięty.",
+      "Wstań, odpychając się całą stopą."
+    ],
+    "mistakes": [
+      "Zaokrąglanie pleców",
+      "Schodzenie kolan do środka"
+    ]
+  },
+  "substitutes": [
+    "goblet_squat",
+    "front_squat",
+    "sissy_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

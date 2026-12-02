@@ -1,0 +1,48 @@
+{
+  "base_key": "pendulum_squat",
+  "name_pl": "Przysiad na maszynie wahadłowej",
+  "short_pl": "Pendulum squat",
+  "name_en": "Pendulum squat",
+  "aliases": [
+    "pendulum",
+    "pendulum squat",
+    "przysiad wahadłowy"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna wahadłowa",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 45,
+  "technique_pl": {
+    "start": "Oprzyj plecy o oparcie, barki ustaw pod wałkami, a stopy na środku platformy.",
+    "steps": [
+      "Zwolnij blokadę i zejdź, prowadząc kolana nad palce.",
+      "Zejdź tak głęboko, jak utrzymasz plecy przy oparciu.",
+      "Wstań, odpychając platformę całą stopą."
+    ],
+    "mistakes": [
+      "Odrywanie pięt",
+      "Odrywanie bioder od oparcia"
+    ]
+  },
+  "substitutes": [
+    "hack_squat",
+    "leg_press",
+    "smith_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

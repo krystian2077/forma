@@ -1,0 +1,46 @@
+{
+  "base_key": "standing_leg_curl",
+  "name_pl": "Uginanie nogi stojąc na maszynie",
+  "short_pl": "Leg curl stojąc",
+  "name_en": "Standing leg curl",
+  "aliases": [
+    "standing leg curl",
+    "uginanie nogi stojąc",
+    "leg curl stojąc"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna do uginania nogi stojąc",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "calves"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Stań przy maszynie, oprzyj biodra o podkładkę i ustaw wałek nad piętą jednej nogi.",
+    "steps": [
+      "Ugnij nogę w kolanie, przyciągając piętę do pośladka.",
+      "Utrzymaj biodra przy podkładce przez cały ruch.",
+      "Opuść nogę powoli do wyprostu."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Bujanie biodrami"
+    ]
+  },
+  "substitutes": [
+    "leg_curl",
+    "lying_leg_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

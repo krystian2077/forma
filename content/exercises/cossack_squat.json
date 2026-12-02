@@ -1,0 +1,47 @@
+{
+  "base_key": "cossack_squat",
+  "name_pl": "Przysiad kozacki",
+  "short_pl": null,
+  "name_en": "Cossack squat",
+  "aliases": [
+    "cossack",
+    "cossack squat"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": null,
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "adductors",
+    "glutes"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "bodyweight",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Stań w bardzo szerokim rozkroku, palce stóp lekko skieruj na zewnątrz.",
+    "steps": [
+      "Przenieś ciężar na jedną nogę i zejdź nisko, cofając biodra.",
+      "Drugą nogę trzymaj prostą, palcami w górę.",
+      "Wróć przez środek i zejdź na drugą stronę."
+    ],
+    "mistakes": [
+      "Odrywanie pięty ugiętej nogi",
+      "Zaokrąglanie pleców"
+    ]
+  },
+  "substitutes": [
+    "bodyweight_squat",
+    "bodyweight_reverse_lunge",
+    "pistol_squat_box"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

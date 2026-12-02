@@ -1,0 +1,47 @@
+{
+  "base_key": "deficit_reverse_lunge",
+  "name_pl": "Zakroki z podwyższenia",
+  "short_pl": "Zakroki z podwyższenia",
+  "name_en": "Deficit reverse lunge",
+  "aliases": [
+    "deficit lunge",
+    "deficit reverse lunge"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle i niski stopień",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "quads",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Stań na niskim stopniu z hantlami w dłoniach.",
+    "steps": [
+      "Zrób krok w tył jedną nogą i zejdź, aż tylne kolano będzie blisko podłogi.",
+      "Utrzymaj ciężar na przedniej stopie i tułów lekko pochylony.",
+      "Wróć na stopień, odpychając się przednią nogą."
+    ],
+    "mistakes": [
+      "Odrywanie przedniej pięty",
+      "Zbyt wysoki stopień"
+    ]
+  },
+  "substitutes": [
+    "reverse_lunge",
+    "dumbbell_bulgarian_split_squat",
+    "walking_lunge"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

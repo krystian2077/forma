@@ -1,0 +1,48 @@
+{
+  "base_key": "cable_y_raise",
+  "name_pl": "Unoszenie ramion w Y na wyciągu",
+  "short_pl": "Y-raise wyciąg",
+  "name_en": "Cable Y-raise",
+  "aliases": [
+    "y-raise",
+    "unoszenie ramion w y",
+    "cable y raise"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciągi dolne",
+  "primary_muscles": [
+    "traps"
+  ],
+  "secondary_muscles": [
+    "shoulders_rear",
+    "shoulders_side"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Stań między wyciągami dolnymi i chwyć przeciwne linki skrzyżowane przed sobą.",
+    "steps": [
+      "Unieś ramiona po skosie w górę, tworząc literę Y.",
+      "Zatrzymaj ruch nad głową bez unoszenia barków do uszu.",
+      "Opuść powoli do pozycji wyjściowej."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Bujanie tułowiem"
+    ]
+  },
+  "substitutes": [
+    "prone_y_raise",
+    "face_pull",
+    "band_pull_apart"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

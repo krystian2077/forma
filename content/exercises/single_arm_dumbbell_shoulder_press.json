@@ -1,0 +1,48 @@
+{
+  "base_key": "single_arm_dumbbell_shoulder_press",
+  "name_pl": "Wyciskanie hantla nad głowę jednorącz",
+  "short_pl": "OHP jednorącz",
+  "name_en": "Single-arm dumbbell shoulder press",
+  "aliases": [
+    "ohp jednorącz",
+    "single arm shoulder press"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantel",
+  "primary_muscles": [
+    "shoulders_front"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_side",
+    "obliques"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Stań prosto i trzymaj hantel w jednej ręce na wysokości barku.",
+    "steps": [
+      "Napnij brzuch, żeby tułów się nie przechylał.",
+      "Wypchnij hantel nad głowę do wyprostu ramienia.",
+      "Opuść powoli do wysokości barku."
+    ],
+    "mistakes": [
+      "Przechylanie tułowia na bok",
+      "Wyginanie lędźwi"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_shoulder_press",
+    "landmine_press",
+    "arnold_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

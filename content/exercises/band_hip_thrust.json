@@ -1,0 +1,46 @@
+{
+  "base_key": "band_hip_thrust",
+  "name_pl": "Hip thrust z gumą oporową",
+  "short_pl": "Hip thrust guma",
+  "name_en": "Band hip thrust",
+  "aliases": [
+    "hip thrust guma",
+    "band hip thrust"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "guma oporowa i ławka",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Oprzyj łopatki o ławkę i przełóż gumę przez biodra, zaczepiając jej końce nisko po bokach.",
+    "steps": [
+      "Unieś biodra, odpychając się piętami.",
+      "Zatrzymaj ruch, gdy tułów i uda są w jednej linii.",
+      "Opuść biodra powoli, utrzymując napięcie gumy."
+    ],
+    "mistakes": [
+      "Przeprost w lędźwiach",
+      "Odpychanie się palcami"
+    ]
+  },
+  "substitutes": [
+    "glute_bridge",
+    "frog_pump",
+    "dumbbell_hip_thrust"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

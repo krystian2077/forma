@@ -1,0 +1,47 @@
+{
+  "base_key": "high_to_low_cable_fly",
+  "name_pl": "Rozpiętki na wyciągu z góry",
+  "short_pl": "Brama z góry",
+  "name_en": "High-to-low cable fly",
+  "aliases": [
+    "brama z góry",
+    "rozpiętki z góry",
+    "high to low cable fly"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "brama z wyciągami",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Ustaw wyciągi wysoko, chwyć uchwyty i stań w lekkim wykroku.",
+    "steps": [
+      "Sprowadź uchwyty łukiem w dół i do środka przed biodra.",
+      "Utrzymaj lekko ugięte łokcie przez cały ruch.",
+      "Wróć powoli do rozciągnięcia klatki."
+    ],
+    "mistakes": [
+      "Uginanie łokci jak przy wyciskaniu",
+      "Mocne pochylanie się do przodu"
+    ]
+  },
+  "substitutes": [
+    "cable_fly",
+    "pec_deck",
+    "low_cable_fly"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,49 @@
+{
+  "base_key": "reverse_grip_barbell_row",
+  "name_pl": "Wiosłowanie sztangą podchwytem",
+  "short_pl": "Wiosłowanie podchwytem",
+  "name_en": "Reverse-grip barbell row",
+  "aliases": [
+    "row podchwyt",
+    "wiosłowanie podchwytem",
+    "reverse grip barbell row",
+    "yates row"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga",
+  "primary_muscles": [
+    "lats"
+  ],
+  "secondary_muscles": [
+    "upper_back",
+    "biceps"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Chwyć sztangę podchwytem na szerokość barków i pochyl tułów z prostymi plecami.",
+    "steps": [
+      "Przyciągnij sztangę do brzucha, prowadząc łokcie blisko tułowia.",
+      "Utrzymaj stałe pochylenie tułowia.",
+      "Opuść sztangę powoli do wyprostu ramion."
+    ],
+    "mistakes": [
+      "Zaokrąglanie pleców",
+      "Bujanie tułowiem"
+    ]
+  },
+  "substitutes": [
+    "barbell_row",
+    "lat_pulldown",
+    "dumbbell_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

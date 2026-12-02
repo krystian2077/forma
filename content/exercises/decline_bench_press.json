@@ -1,0 +1,48 @@
+{
+  "base_key": "decline_bench_press",
+  "name_pl": "Wyciskanie sztangi na skosie ujemnym",
+  "short_pl": "Ujemny skos",
+  "name_en": "Decline bench press",
+  "aliases": [
+    "ujemny skos",
+    "wyciskanie na skosie ujemnym",
+    "decline bench press"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga i ławka ze skosem ujemnym",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 45,
+  "technique_pl": {
+    "start": "Połóż się na ławce ze skosem ujemnym, zablokuj nogi i chwyć sztangę nieco szerzej niż barki.",
+    "steps": [
+      "Ściągnij łopatki i zdejmij sztangę ze stojaków.",
+      "Opuść sztangę powoli do dolnej części klatki.",
+      "Wypchnij sztangę do wyprostu ramion."
+    ],
+    "mistakes": [
+      "Odbijanie sztangi od klatki",
+      "Ćwiczenie bez asekuracji"
+    ]
+  },
+  "substitutes": [
+    "bench_press",
+    "dip",
+    "dumbbell_bench_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

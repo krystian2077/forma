@@ -1,0 +1,45 @@
+{
+  "base_key": "dumbbell_skull_crusher",
+  "name_pl": "Prostowanie ramion z hantlami leżąc",
+  "short_pl": "Francuz hantlami",
+  "name_en": "Dumbbell skull crusher",
+  "aliases": [
+    "francuz hantle",
+    "wyciskanie francuskie hantlami",
+    "dumbbell skull crusher"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle i ławka",
+  "primary_muscles": [
+    "triceps"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Połóż się na ławce z hantlami nad klatką, dłonie zwrócone do siebie.",
+    "steps": [
+      "Ugnij łokcie, opuszczając hantle obok głowy.",
+      "Trzymaj ramiona nieruchomo przez cały ruch.",
+      "Wyprostuj ramiona do pozycji wyjściowej."
+    ],
+    "mistakes": [
+      "Rozchodzenie łokci na boki",
+      "Opuszczanie hantli bez kontroli"
+    ]
+  },
+  "substitutes": [
+    "skull_crusher",
+    "dumbbell_overhead_extension",
+    "overhead_triceps_extension"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

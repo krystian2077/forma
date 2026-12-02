@@ -1,0 +1,45 @@
+{
+  "base_key": "dead_hang",
+  "name_pl": "Zwis na drążku",
+  "short_pl": null,
+  "name_en": "Dead hang",
+  "aliases": [
+    "dead hang",
+    "zwis"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "drążek",
+  "primary_muscles": [
+    "forearms"
+  ],
+  "secondary_muscles": [
+    "lats"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "time",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Chwyć drążek nachwytem nieco szerzej niż barki.",
+    "steps": [
+      "Zawiśnij na prostych ramionach, stopy nad podłogą.",
+      "Utrzymaj lekkie napięcie barków i brzucha.",
+      "Zejdź spokojnie na podłogę, gdy chwyt słabnie."
+    ],
+    "mistakes": [
+      "Bujanie ciałem",
+      "Zeskakiwanie bez kontroli"
+    ]
+  },
+  "substitutes": [
+    "farmers_walk",
+    "wrist_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

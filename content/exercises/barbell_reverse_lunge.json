@@ -1,0 +1,47 @@
+{
+  "base_key": "barbell_reverse_lunge",
+  "name_pl": "Zakroki ze sztangą",
+  "short_pl": "Zakroki ze sztangą",
+  "name_en": "Barbell reverse lunge",
+  "aliases": [
+    "zakroki sztanga",
+    "barbell reverse lunge"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "quads",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Ułóż sztangę na górnych plecach, stopy ustaw na szerokość bioder.",
+    "steps": [
+      "Zrób krok w tył jedną nogą i zejdź, aż tylne kolano będzie blisko podłogi.",
+      "Utrzymaj ciężar na przedniej stopie i tułów prosto.",
+      "Wróć do pozycji wyjściowej, odpychając się przednią nogą."
+    ],
+    "mistakes": [
+      "Zbyt krótki krok",
+      "Uciekanie przedniego kolana do środka"
+    ]
+  },
+  "substitutes": [
+    "reverse_lunge",
+    "walking_lunge",
+    "smith_bulgarian_split_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

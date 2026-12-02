@@ -1,0 +1,46 @@
+{
+  "base_key": "incline_dumbbell_fly",
+  "name_pl": "Rozpiętki hantlami na skosie",
+  "short_pl": "Rozpiętki na skosie",
+  "name_en": "Incline dumbbell fly",
+  "aliases": [
+    "rozpiętki skos",
+    "incline dumbbell fly"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle i ławka skośna",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Połóż się na ławce skośnej z hantlami nad klatką, dłonie zwrócone do siebie.",
+    "steps": [
+      "Rozłóż ramiona łukiem na boki z lekko ugiętymi łokciami.",
+      "Zejdź do wygodnego rozciągnięcia klatki.",
+      "Sprowadź hantle łukiem nad klatkę."
+    ],
+    "mistakes": [
+      "Zbyt głębokie opuszczanie ramion",
+      "Uginanie łokci jak przy wyciskaniu"
+    ]
+  },
+  "substitutes": [
+    "dumbbell_fly",
+    "incline_dumbbell_press",
+    "low_cable_fly"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

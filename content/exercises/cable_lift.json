@@ -1,0 +1,47 @@
+{
+  "base_key": "cable_lift",
+  "name_pl": "Unoszenie uchwytu po skosie na wyciągu",
+  "short_pl": "Drwal od dołu",
+  "name_en": "Cable low-to-high lift",
+  "aliases": [
+    "drwal od dołu",
+    "low to high woodchop",
+    "cable lift"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "obliques"
+  ],
+  "secondary_muscles": [
+    "abs"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Stań bokiem do wyciągu dolnego i chwyć uchwyt oburącz przy biodrze.",
+    "steps": [
+      "Przeprowadź uchwyt po skosie w górę nad przeciwny bark.",
+      "Obracaj tułów razem z biodrami, z napiętym brzuchem.",
+      "Wróć powoli tą samą drogą."
+    ],
+    "mistakes": [
+      "Ciągnięcie samymi rękami",
+      "Szarpanie ciężarem"
+    ]
+  },
+  "substitutes": [
+    "woodchopper",
+    "pallof_press",
+    "russian_twist"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

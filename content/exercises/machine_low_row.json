@@ -1,0 +1,47 @@
+{
+  "base_key": "machine_low_row",
+  "name_pl": "Wiosłowanie z dołu na maszynie",
+  "short_pl": "Low row",
+  "name_en": "Machine low row",
+  "aliases": [
+    "low row",
+    "hammer low row"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna dźwigniowa",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Usiądź, oprzyj klatkę o podkładkę i chwyć dolne uchwyty.",
+    "steps": [
+      "Przyciągnij uchwyty do brzucha, ściągając łopatki.",
+      "Zatrzymaj ruch na chwilę z napiętymi plecami.",
+      "Wróć powoli do wyprostu ramion."
+    ],
+    "mistakes": [
+      "Odrywanie klatki od podkładki",
+      "Szarpanie ciężarem"
+    ]
+  },
+  "substitutes": [
+    "machine_row",
+    "seated_cable_row_v",
+    "chest_supported_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

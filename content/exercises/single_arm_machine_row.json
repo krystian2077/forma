@@ -1,0 +1,47 @@
+{
+  "base_key": "single_arm_machine_row",
+  "name_pl": "Wiosłowanie jednorącz na maszynie",
+  "short_pl": "Iso row",
+  "name_en": "Single-arm machine row",
+  "aliases": [
+    "iso row",
+    "single arm machine row"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna z niezależnymi ramionami",
+  "primary_muscles": [
+    "upper_back"
+  ],
+  "secondary_muscles": [
+    "lats",
+    "biceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Usiądź, oprzyj klatkę o podkładkę i chwyć jeden uchwyt.",
+    "steps": [
+      "Przyciągnij uchwyt do boku, prowadząc łokieć blisko tułowia.",
+      "Utrzymaj tułów nieruchomo, bez skręcania.",
+      "Wróć powoli do wyprostu ramienia."
+    ],
+    "mistakes": [
+      "Skręcanie tułowia",
+      "Unoszenie barku"
+    ]
+  },
+  "substitutes": [
+    "machine_row",
+    "one_arm_dumbbell_row",
+    "chest_supported_row"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

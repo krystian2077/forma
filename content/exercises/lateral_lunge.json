@@ -1,0 +1,47 @@
+{
+  "base_key": "lateral_lunge",
+  "name_pl": "Wykroki w bok",
+  "short_pl": null,
+  "name_en": "Lateral lunge",
+  "aliases": [
+    "lateral lunge",
+    "wykroki boczne"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantel",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "adductors",
+    "glutes"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Stań prosto ze stopami razem, hantel trzymaj przy klatce.",
+    "steps": [
+      "Zrób szeroki krok w bok i zejdź, cofając biodra nad ugiętą nogą.",
+      "Drugą nogę trzymaj prostą, stopy płasko na podłodze.",
+      "Odepchnij się ugiętą nogą i wróć do pozycji wyjściowej."
+    ],
+    "mistakes": [
+      "Odrywanie pięty ugiętej nogi",
+      "Zaokrąglanie pleców"
+    ]
+  },
+  "substitutes": [
+    "goblet_squat",
+    "curtsy_lunge",
+    "sumo_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

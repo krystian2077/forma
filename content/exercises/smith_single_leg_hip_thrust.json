@@ -1,0 +1,47 @@
+{
+  "base_key": "smith_single_leg_hip_thrust",
+  "name_pl": "Hip thrust jednonóż na maszynie Smitha",
+  "short_pl": "Smith HT jednonóż",
+  "name_en": "Smith machine single-leg hip thrust",
+  "aliases": [
+    "hip thrust jednonóż smith",
+    "single leg hip thrust smith",
+    "unoszenie bioder jednonóż smith"
+  ],
+  "equipment": "smith",
+  "equipment_detail_pl": "maszyna Smitha i ławka",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Oprzyj łopatki o ławkę, gryf z podkładką ułóż na biodrach, a jedną stopę postaw na podłodze.",
+    "steps": [
+      "Unieś biodra, odpychając się piętą podpartej nogi.",
+      "Zatrzymaj ruch, gdy tułów i udo są w jednej linii.",
+      "Opuść biodra powoli, bez odkładania ciężaru."
+    ],
+    "mistakes": [
+      "Przeprost w lędźwiach",
+      "Opadanie miednicy na bok"
+    ]
+  },
+  "substitutes": [
+    "smith_hip_thrust",
+    "single_leg_glute_bridge",
+    "barbell_hip_thrust"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

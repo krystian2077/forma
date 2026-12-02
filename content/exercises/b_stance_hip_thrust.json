@@ -1,0 +1,46 @@
+{
+  "base_key": "b_stance_hip_thrust",
+  "name_pl": "Hip thrust w pozycji B",
+  "short_pl": "B-stance hip thrust",
+  "name_en": "B-stance hip thrust",
+  "aliases": [
+    "b-stance hip thrust",
+    "b stance hip thrust"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga z podkładką i ławka",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Oprzyj łopatki o ławkę, sztangę ułóż na biodrach, a jedną stopę cofnij na palce bliżej ławki.",
+    "steps": [
+      "Unieś biodra, odpychając się głównie piętą przedniej nogi.",
+      "Zatrzymaj ruch, gdy tułów i przednie udo są w jednej linii.",
+      "Opuść biodra powoli, a po serii zmień nogę."
+    ],
+    "mistakes": [
+      "Przenoszenie ciężaru na tylną nogę",
+      "Przeprost w lędźwiach"
+    ]
+  },
+  "substitutes": [
+    "barbell_hip_thrust",
+    "dumbbell_hip_thrust",
+    "smith_hip_thrust"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

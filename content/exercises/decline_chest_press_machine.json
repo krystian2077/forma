@@ -1,0 +1,48 @@
+{
+  "base_key": "decline_chest_press_machine",
+  "name_pl": "Wyciskanie w dół na maszynie",
+  "short_pl": "Decline press",
+  "name_en": "Decline chest press machine",
+  "aliases": [
+    "decline press",
+    "wyciskanie w dół maszyna",
+    "decline chest press"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna do wyciskania w dół",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Usiądź na maszynie i ustaw uchwyty na wysokości dolnej części klatki.",
+    "steps": [
+      "Ściągnij łopatki i oprzyj plecy o oparcie.",
+      "Wypchnij uchwyty w dół i do przodu do wyprostu ramion.",
+      "Wróć powoli do pozycji wyjściowej."
+    ],
+    "mistakes": [
+      "Odrywanie pleców od oparcia",
+      "Unoszenie barków"
+    ]
+  },
+  "substitutes": [
+    "machine_chest_press",
+    "dip",
+    "bench_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

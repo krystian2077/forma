@@ -1,0 +1,45 @@
+{
+  "base_key": "single_arm_pushdown",
+  "name_pl": "Prostowanie ramienia jednorącz na wyciągu",
+  "short_pl": "Triceps jednorącz",
+  "name_en": "Single-arm cable pushdown",
+  "aliases": [
+    "triceps jednorącz",
+    "prostowanie ramienia jednorącz wyciąg",
+    "single arm pushdown"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg górny z uchwytem",
+  "primary_muscles": [
+    "triceps"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Stań przodem do wyciągu górnego i chwyć uchwyt jedną ręką, łokieć przy boku.",
+    "steps": [
+      "Wyprostuj ramię w dół do pełnego wyprostu.",
+      "Trzymaj łokieć nieruchomo przy tułowiu.",
+      "Wróć powoli do kąta prostego w łokciu."
+    ],
+    "mistakes": [
+      "Odsuwanie łokcia od tułowia",
+      "Pochylanie się nad uchwytem"
+    ]
+  },
+  "substitutes": [
+    "triceps_pushdown",
+    "rope_pushdown",
+    "dumbbell_kickback_triceps"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

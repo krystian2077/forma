@@ -1,0 +1,46 @@
+{
+  "base_key": "cross_body_hammer_curl",
+  "name_pl": "Uginanie młotkowe po skosie",
+  "short_pl": "Młotki na krzyż",
+  "name_en": "Cross-body hammer curl",
+  "aliases": [
+    "młotki na krzyż",
+    "cross body hammer curl"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle",
+  "primary_muscles": [
+    "biceps"
+  ],
+  "secondary_muscles": [
+    "forearms"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Stań prosto z hantlami przy bokach, dłonie zwrócone do siebie.",
+    "steps": [
+      "Ugnij ramię, prowadząc hantel po skosie w stronę przeciwnego barku.",
+      "Trzymaj łokieć blisko tułowia.",
+      "Opuść powoli do wyprostu."
+    ],
+    "mistakes": [
+      "Bujanie tułowiem",
+      "Rzucanie ciężarem w dół"
+    ]
+  },
+  "substitutes": [
+    "hammer_curl",
+    "dumbbell_curl",
+    "reverse_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

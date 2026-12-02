@@ -1,0 +1,47 @@
+{
+  "base_key": "behind_back_cable_lateral_raise",
+  "name_pl": "Wznosy bokiem na wyciągu zza pleców",
+  "short_pl": "Boki zza pleców",
+  "name_en": "Behind-the-back cable lateral raise",
+  "aliases": [
+    "boki zza pleców",
+    "wznosy bokiem zza pleców",
+    "behind the back lateral raise"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "shoulders_side"
+  ],
+  "secondary_muscles": [
+    "traps"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Stań bokiem do wyciągu dolnego, poprowadź linkę za plecami i chwyć uchwyt dalszą ręką.",
+    "steps": [
+      "Unieś ramię bokiem do wysokości barku z lekko ugiętym łokciem.",
+      "Zatrzymaj ruch na chwilę na górze.",
+      "Opuść powoli, utrzymując napięcie."
+    ],
+    "mistakes": [
+      "Unoszenie barku do ucha",
+      "Bujanie tułowiem"
+    ]
+  },
+  "substitutes": [
+    "cable_lateral_raise",
+    "lateral_raise",
+    "machine_lateral_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

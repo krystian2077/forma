@@ -1,0 +1,46 @@
+{
+  "base_key": "single_arm_chest_press_machine",
+  "name_pl": "Wyciskanie jednorącz na maszynie",
+  "short_pl": "Chest press jednorącz",
+  "name_en": "Single-arm chest press machine",
+  "aliases": [
+    "iso chest press",
+    "single arm chest press"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna z niezależnymi ramionami",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "triceps",
+    "shoulders_front"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Usiądź, oprzyj plecy i chwyć jeden uchwyt na wysokości środka klatki.",
+    "steps": [
+      "Wypchnij uchwyt do wyprostu ramienia.",
+      "Utrzymaj tułów nieruchomo, bez skręcania.",
+      "Wróć powoli do pozycji wyjściowej."
+    ],
+    "mistakes": [
+      "Skręcanie tułowia",
+      "Odrywanie pleców od oparcia"
+    ]
+  },
+  "substitutes": [
+    "machine_chest_press",
+    "dumbbell_bench_press"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

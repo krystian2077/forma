@@ -1,0 +1,48 @@
+{
+  "base_key": "cable_upright_row",
+  "name_pl": "Podciąganie drążka wzdłuż tułowia na wyciągu",
+  "short_pl": "Upright row wyciąg",
+  "name_en": "Cable upright row",
+  "aliases": [
+    "upright row wyciąg",
+    "podciąganie wzdłuż tułowia wyciąg",
+    "cable upright row"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny z drążkiem",
+  "primary_muscles": [
+    "shoulders_side"
+  ],
+  "secondary_muscles": [
+    "traps",
+    "biceps"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Stań przodem do wyciągu dolnego i chwyć drążek nachwytem na szerokość barków.",
+    "steps": [
+      "Przyciągnij drążek wzdłuż tułowia, prowadząc łokcie na boki.",
+      "Zatrzymaj ruch, gdy łokcie są na wysokości barków.",
+      "Opuść powoli do wyprostu ramion."
+    ],
+    "mistakes": [
+      "Unoszenie łokci ponad barki",
+      "Bujanie tułowiem"
+    ]
+  },
+  "substitutes": [
+    "upright_row",
+    "cable_lateral_raise",
+    "lateral_raise"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

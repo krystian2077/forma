@@ -1,0 +1,48 @@
+{
+  "base_key": "reverse_grip_pulldown",
+  "name_pl": "Ściąganie drążka podchwytem",
+  "short_pl": "Pulldown podchwytem",
+  "name_en": "Reverse-grip lat pulldown",
+  "aliases": [
+    "pulldown podchwyt",
+    "ściąganie podchwytem",
+    "reverse grip pulldown"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg górny",
+  "primary_muscles": [
+    "lats"
+  ],
+  "secondary_muscles": [
+    "biceps",
+    "upper_back"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Usiądź, zablokuj uda pod wałkami i chwyć drążek podchwytem na szerokość barków.",
+    "steps": [
+      "Ściągnij łopatki w dół i lekko odchyl tułów.",
+      "Przyciągnij drążek do górnej części klatki, prowadząc łokcie w dół.",
+      "Wróć powoli do pełnego wyprostu ramion."
+    ],
+    "mistakes": [
+      "Bujanie tułowiem",
+      "Skracanie ruchu na górze"
+    ]
+  },
+  "substitutes": [
+    "lat_pulldown",
+    "chin_up",
+    "close_grip_pulldown"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

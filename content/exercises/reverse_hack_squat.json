@@ -1,0 +1,48 @@
+{
+  "base_key": "reverse_hack_squat",
+  "name_pl": "Przysiad hack przodem do maszyny",
+  "short_pl": "Reverse hack",
+  "name_en": "Reverse hack squat",
+  "aliases": [
+    "reverse hack",
+    "odwrotny hack",
+    "reverse hack squat"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "maszyna hack",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "quads",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 35,
+  "technique_pl": {
+    "start": "Stań przodem do oparcia maszyny, oprzyj o nie klatkę, a barki ustaw pod wałkami.",
+    "steps": [
+      "Zwolnij blokadę i zejdź, cofając biodra.",
+      "Zejdź tak nisko, jak utrzymasz neutralne plecy.",
+      "Wstań, odpychając platformę całą stopą."
+    ],
+    "mistakes": [
+      "Zaokrąglanie lędźwi",
+      "Odrywanie pięt"
+    ]
+  },
+  "substitutes": [
+    "machine_hip_thrust",
+    "hack_squat",
+    "machine_kickback"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

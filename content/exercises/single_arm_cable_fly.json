@@ -1,0 +1,47 @@
+{
+  "base_key": "single_arm_cable_fly",
+  "name_pl": "Rozpiętki jednorącz na wyciągu",
+  "short_pl": "Brama jednorącz",
+  "name_en": "Single-arm cable fly",
+  "aliases": [
+    "brama jednorącz",
+    "rozpiętki jednorącz",
+    "single arm cable fly"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg",
+  "primary_muscles": [
+    "chest"
+  ],
+  "secondary_muscles": [
+    "shoulders_front"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Stań bokiem do wyciągu ustawionego na wysokości barku i chwyć uchwyt ręką bliżej wyciągu.",
+    "steps": [
+      "Przenieś ramię łukiem przed siebie do środka klatki.",
+      "Utrzymaj lekko ugięty łokieć i tułów bez skrętu.",
+      "Wróć powoli do rozciągnięcia klatki."
+    ],
+    "mistakes": [
+      "Skręcanie tułowia",
+      "Uginanie łokcia"
+    ]
+  },
+  "substitutes": [
+    "cable_fly",
+    "pec_deck",
+    "dumbbell_fly"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

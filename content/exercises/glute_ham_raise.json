@@ -1,0 +1,48 @@
+{
+  "base_key": "glute_ham_raise",
+  "name_pl": "Wyprosty i uginanie kolan na ławce GHD",
+  "short_pl": "GHR",
+  "name_en": "Glute-ham raise",
+  "aliases": [
+    "ghr",
+    "glute ham raise",
+    "ławka ghd"
+  ],
+  "equipment": "machine",
+  "equipment_detail_pl": "ławka GHD",
+  "primary_muscles": [
+    "hamstrings"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "calves"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "bodyweight",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Ustaw stopy pod wałkami, kolana na podkładce, a tułów w linii z udami.",
+    "steps": [
+      "Opuszczaj tułów powoli do przodu, utrzymując biodra wyprostowane.",
+      "Zejdź tylko tak nisko, jak kontrolujesz ruch.",
+      "Wróć do góry, uginając kolana i napinając tył uda."
+    ],
+    "mistakes": [
+      "Zginanie w biodrach",
+      "Opadanie bez kontroli"
+    ]
+  },
+  "substitutes": [
+    "nordic_curl",
+    "leg_curl",
+    "lying_leg_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,47 @@
+{
+  "base_key": "box_squat",
+  "name_pl": "Przysiad do skrzyni",
+  "short_pl": null,
+  "name_en": "Box squat",
+  "aliases": [
+    "box squat",
+    "przysiad do ławki"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga i skrzynia",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 40,
+  "technique_pl": {
+    "start": "Ustaw skrzynię za sobą i połóż sztangę na górnych plecach.",
+    "steps": [
+      "Cofnij biodra i zejdź kontrolowanie, aż lekko usiądziesz na skrzyni.",
+      "Utrzymaj napięcie brzucha, nie rozluźniając się na skrzyni.",
+      "Wstań, odpychając podłogę całą stopą."
+    ],
+    "mistakes": [
+      "Opadanie na skrzynię",
+      "Kołysanie się do tyłu na skrzyni"
+    ]
+  },
+  "substitutes": [
+    "back_squat",
+    "front_squat",
+    "smith_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

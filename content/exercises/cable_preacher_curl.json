@@ -1,0 +1,46 @@
+{
+  "base_key": "cable_preacher_curl",
+  "name_pl": "Uginanie na modlitewniku z wyciągiem",
+  "short_pl": "Modlitewnik wyciąg",
+  "name_en": "Cable preacher curl",
+  "aliases": [
+    "modlitewnik wyciąg",
+    "cable preacher curl"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny i modlitewnik",
+  "primary_muscles": [
+    "biceps"
+  ],
+  "secondary_muscles": [
+    "forearms"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Ustaw modlitewnik przed wyciągiem dolnym, oprzyj ramiona i chwyć drążek podchwytem.",
+    "steps": [
+      "Ugnij ramiona, przyciągając drążek do barków.",
+      "Zatrzymaj ruch na chwilę na górze.",
+      "Opuść powoli prawie do wyprostu."
+    ],
+    "mistakes": [
+      "Odrywanie ramion od podkładki",
+      "Skracanie ruchu na dole"
+    ]
+  },
+  "substitutes": [
+    "preacher_curl",
+    "cable_curl",
+    "machine_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

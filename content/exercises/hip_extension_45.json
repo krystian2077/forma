@@ -1,0 +1,48 @@
+{
+  "base_key": "hip_extension_45",
+  "name_pl": "Wyprosty bioder na ławce 45 stopni",
+  "short_pl": "Wyprosty bioder 45°",
+  "name_en": "45-degree hip extension",
+  "aliases": [
+    "rzymska ławka na pośladki",
+    "wyprosty bioder 45",
+    "45 degree hip extension"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "ławka rzymska 45°",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings",
+    "lower_back"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "bodyweight",
+  "popularity": 45,
+  "technique_pl": {
+    "start": "Ustaw podkładkę tuż pod biodrami i zablokuj stopy pod wałkiem.",
+    "steps": [
+      "Opuść tułów, zginając się w biodrach.",
+      "Wróć do linii ciała, napinając pośladki.",
+      "Zatrzymaj ruch w linii prostej, bez przeprostu."
+    ],
+    "mistakes": [
+      "Przeprost w lędźwiach",
+      "Zbyt wysoko ustawiona podkładka"
+    ]
+  },
+  "substitutes": [
+    "back_extension",
+    "glute_bridge",
+    "barbell_hip_thrust"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

@@ -1,0 +1,47 @@
+{
+  "base_key": "cable_reverse_lunge",
+  "name_pl": "Zakroki z wyciągiem",
+  "short_pl": "Zakroki z wyciągiem",
+  "name_en": "Cable reverse lunge",
+  "aliases": [
+    "zakroki wyciąg",
+    "cable reverse lunge"
+  ],
+  "equipment": "cable",
+  "equipment_detail_pl": "wyciąg dolny",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "quads",
+    "adductors"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": true,
+  "default_set_type": "weight_reps",
+  "popularity": 20,
+  "technique_pl": {
+    "start": "Stań przodem do wyciągu dolnego z uchwytem w dłoniach, stopy na szerokość bioder.",
+    "steps": [
+      "Zrób krok w tył jedną nogą i zejdź, aż tylne kolano będzie blisko podłogi.",
+      "Utrzymaj ciężar na przedniej stopie.",
+      "Wróć, odpychając się przednią nogą."
+    ],
+    "mistakes": [
+      "Zbyt krótki krok",
+      "Uciekanie przedniego kolana do środka"
+    ]
+  },
+  "substitutes": [
+    "reverse_lunge",
+    "walking_lunge",
+    "cable_pull_through"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

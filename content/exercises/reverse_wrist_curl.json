@@ -1,0 +1,43 @@
+{
+  "base_key": "reverse_wrist_curl",
+  "name_pl": "Prostowanie nadgarstków",
+  "short_pl": "Wrist extension",
+  "name_en": "Reverse wrist curl",
+  "aliases": [
+    "wrist extension",
+    "reverse wrist curl"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle",
+  "primary_muscles": [
+    "forearms"
+  ],
+  "secondary_muscles": [],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Usiądź, oprzyj przedramiona na udach lub ławce i trzymaj hantle nachwytem.",
+    "steps": [
+      "Unieś dłonie, prostując nadgarstki.",
+      "Zatrzymaj ruch na chwilę na górze.",
+      "Opuść powoli do pozycji wyjściowej."
+    ],
+    "mistakes": [
+      "Unoszenie przedramion",
+      "Zbyt duży ciężar"
+    ]
+  },
+  "substitutes": [
+    "wrist_curl",
+    "reverse_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

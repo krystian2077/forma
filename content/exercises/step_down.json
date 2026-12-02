@@ -1,0 +1,47 @@
+{
+  "base_key": "step_down",
+  "name_pl": "Kontrolowane zejście z podwyższenia",
+  "short_pl": "Step down",
+  "name_en": "Step-down",
+  "aliases": [
+    "step down",
+    "zejście z podwyższenia",
+    "zejścia ze stopnia"
+  ],
+  "equipment": "bodyweight",
+  "equipment_detail_pl": "stopień",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "reps_only",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Stań jedną nogą na stopniu, a drugą wysuń poza jego krawędź.",
+    "steps": [
+      "Ugnij nogę na stopniu i powoli opuść drugą piętę w stronę podłogi.",
+      "Utrzymaj kolano nad stopą, a biodra poziomo.",
+      "Dotknij lekko podłogi piętą i wróć, prostując nogę."
+    ],
+    "mistakes": [
+      "Opadanie bez kontroli",
+      "Uciekanie kolana do środka"
+    ]
+  },
+  "substitutes": [
+    "step_up",
+    "pistol_squat_box",
+    "split_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

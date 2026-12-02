@@ -1,0 +1,46 @@
+{
+  "base_key": "band_glute_kickback",
+  "name_pl": "Odwodzenie nogi w tył z gumą",
+  "short_pl": "Kickback z gumą",
+  "name_en": "Band glute kickback",
+  "aliases": [
+    "kickback guma",
+    "band kickback"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "guma oporowa",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "hamstrings"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": true,
+  "default_set_type": "reps_only",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Uklęknij w podporze, zaczep gumę o stopę jednej nogi i przytrzymaj jej końce dłońmi.",
+    "steps": [
+      "Wypchnij nogę w tył i w górę, napinając pośladek.",
+      "Zatrzymaj ruch bez wyginania lędźwi.",
+      "Wróć powoli do pozycji wyjściowej."
+    ],
+    "mistakes": [
+      "Wyginanie lędźwi",
+      "Rotowanie bioder"
+    ]
+  },
+  "substitutes": [
+    "quadruped_kickback",
+    "cable_kickback",
+    "machine_kickback"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

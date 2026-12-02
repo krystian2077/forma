@@ -1,0 +1,48 @@
+{
+  "base_key": "banded_hip_thrust",
+  "name_pl": "Hip thrust ze sztangą i gumą nad kolanami",
+  "short_pl": "Hip thrust z gumą",
+  "name_en": "Banded barbell hip thrust",
+  "aliases": [
+    "hip thrust z gumą",
+    "banded hip thrust",
+    "hip thrust z mini gumą"
+  ],
+  "equipment": "barbell",
+  "equipment_detail_pl": "sztanga, podkładka i mini guma",
+  "primary_muscles": [
+    "glutes"
+  ],
+  "secondary_muscles": [
+    "abductors",
+    "hamstrings"
+  ],
+  "mechanic": "compound",
+  "level": "intermediate",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Załóż mini gumę nad kolanami, oprzyj łopatki o ławkę i ułóż sztangę z podkładką na biodrach.",
+    "steps": [
+      "Unieś biodra, rozpychając kolana na boki przeciw gumie.",
+      "Zatrzymaj ruch, gdy tułów i uda są w jednej linii.",
+      "Opuść biodra powoli, nie pozwalając kolanom zejść do środka."
+    ],
+    "mistakes": [
+      "Schodzenie kolan do środka",
+      "Przeprost w lędźwiach"
+    ]
+  },
+  "substitutes": [
+    "barbell_hip_thrust",
+    "smith_hip_thrust",
+    "machine_hip_thrust"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

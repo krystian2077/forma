@@ -1,0 +1,47 @@
+{
+  "base_key": "spanish_squat",
+  "name_pl": "Przysiad hiszpański z taśmą",
+  "short_pl": "Spanish squat",
+  "name_en": "Spanish squat",
+  "aliases": [
+    "spanish squat",
+    "przysiad hiszpański",
+    "przysiad z taśmą za kolanami"
+  ],
+  "equipment": "band",
+  "equipment_detail_pl": "gruba guma oporowa",
+  "primary_muscles": [
+    "quads"
+  ],
+  "secondary_muscles": [
+    "glutes"
+  ],
+  "mechanic": "compound",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "reps_only",
+  "popularity": 25,
+  "technique_pl": {
+    "start": "Zaczep grubą gumę o stabilny punkt, załóż ją za kolana i odsuń się, aż się napnie.",
+    "steps": [
+      "Zejdź w dół, trzymając goleń pionowo i tułów prosto.",
+      "Zejdź do wygodnej głębokości, utrzymując napięcie gumy.",
+      "Wstań, prostując kolana."
+    ],
+    "mistakes": [
+      "Przesuwanie kolan do przodu",
+      "Zbyt luźna guma"
+    ]
+  },
+  "substitutes": [
+    "wall_sit",
+    "bodyweight_squat",
+    "goblet_squat"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}

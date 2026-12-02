@@ -1,0 +1,47 @@
+{
+  "base_key": "spider_curl",
+  "name_pl": "Uginanie na ławce skośnej przodem",
+  "short_pl": "Spider curl",
+  "name_en": "Spider curl",
+  "aliases": [
+    "spider curl",
+    "uginanie na ławce przodem",
+    "spider curls"
+  ],
+  "equipment": "dumbbell",
+  "equipment_detail_pl": "hantle i ławka skośna",
+  "primary_muscles": [
+    "biceps"
+  ],
+  "secondary_muscles": [
+    "forearms"
+  ],
+  "mechanic": "isolation",
+  "level": "beginner",
+  "unilateral": false,
+  "default_set_type": "weight_reps",
+  "popularity": 30,
+  "technique_pl": {
+    "start": "Połóż się brzuchem na ławce skośnej, ramiona z hantlami zwisają pionowo.",
+    "steps": [
+      "Ugnij ramiona, nie przesuwając łokci.",
+      "Zatrzymaj ruch na chwilę na górze.",
+      "Opuść powoli do wyprostu."
+    ],
+    "mistakes": [
+      "Przesuwanie łokci do przodu",
+      "Skracanie ruchu na dole"
+    ]
+  },
+  "substitutes": [
+    "preacher_curl",
+    "concentration_curl",
+    "dumbbell_curl"
+  ],
+  "image": null,
+  "source": "opis własny (wersja robocza)",
+  "license": "own",
+  "reviewed_by": null,
+  "draft": false,
+  "version": 1
+}
