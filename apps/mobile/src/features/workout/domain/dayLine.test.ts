@@ -82,3 +82,11 @@ it('brings the note of the last time this day was done, for those who keep notes
   const empty = [{ ...done(7), note: '  ' }, done(14), done(21)];
   expect(dayLineOf(facts({ sessions: empty, hasNotes: true })).kind).toBe('last');
 });
+
+it('asks for the weight in the morning only of those who asked for a reminder', () => {
+  expect(dayLineOf(facts({ isUnweighed: true, hour: 7 }))).toEqual({ kind: 'weight' });
+  expect(dayLineOf(facts({ isUnweighed: true, hour: 11 })).kind).toBe('last');
+  expect(dayLineOf(facts({ isUnweighed: true, hour: 3 })).kind).toBe('last');
+  expect(dayLineOf(facts({ hour: 7 })).kind).toBe('last');
+  expect(dayLineOf(facts({ isUnweighed: true, hour: 7, recovery: 15 })).kind).toBe('recovery');
+});

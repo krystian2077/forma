@@ -7,6 +7,7 @@ import { AppState } from 'react-native';
 import { useContainer } from '@/composition/ContainerProvider';
 import { useModule } from '@/composition/modules';
 import { useToday } from '@/composition/useToday';
+import { useBodyWeight } from '@/features/profile';
 import { useSetting } from '@/features/settings';
 import { makeStyles, SecondaryButton, Sheet, Symbol, Text, Touchable } from '@/ui';
 
@@ -37,6 +38,13 @@ function useHour(): number {
   return hour;
 }
 
+/** Only those who asked for a morning reminder are asked here too. */
+function useIsUnweighed(today: string): boolean {
+  const [at] = useSetting('body.weighIn');
+  const weights = useBodyWeight();
+  return at !== '' && !weights.some(({ date }) => date === today);
+}
+
 function useLine(): Line {
   const agenda = useAgenda();
   const { days, sessions } = useSyncExternalStore(agenda.subscribe, agenda.get);
@@ -45,9 +53,10 @@ function useLine(): Line {
   const hour = useHour();
   const recovery = useRecovery()?.percent ?? null;
   const { isEnabled: hasNotes } = useModule('workoutNote');
+  const isUnweighed = useIsUnweighed(today.toString());
   return useMemo(
-    () => dayLineOf({ overview, sessions, days, today, hour, recovery, hasNotes }),
-    [overview, sessions, days, today, hour, recovery, hasNotes],
+    () => dayLineOf({ overview, sessions, days, today, hour, recovery, hasNotes, isUnweighed }),
+    [overview, sessions, days, today, hour, recovery, hasNotes, isUnweighed],
   );
 }
 
@@ -59,6 +68,8 @@ function useText(line: Line): string {
       return line.percent > 0
         ? t('hints.lighter', { percent: line.percent })
         : t('hints.sameWeights');
+    case 'weight':
+      return t('line.weight');
     case 'message':
       return t('line.message', { when: ago(line.daysAgo), text: line.text });
     case 'tomorrow':
@@ -108,6 +119,17 @@ function LineRow() {
       <Text variant="footnote" color="textSecondary" style={styles.text}>
         {text}
       </Text>
+      {line.kind === 'weight' ? (
+        <Touchable
+          accessibilityLabel={t('line.weigh')}
+          hitSlop={12}
+          onPress={() => router.push('/me/weight')}
+        >
+          <Text variant="footnoteStrong" color="accent">
+            {t('line.weigh')}
+          </Text>
+        </Touchable>
+      ) : null}
       {line.kind === 'recovery' ? (
         <Touchable
           accessibilityLabel={`${t('hints.change')}: ${text}`}
