@@ -93,7 +93,8 @@ export function rowsOf(input: GridInput): readonly Row[] {
 export function withoutSlot(input: GridInput, slot: Slot): GridInput {
   const saved = input.saved.filter((set) => !isSameSlot(slot, set));
   if (saved.length === input.saved.length) return input;
-  const extra = slot.isWarmup ? input.extra : Math.max(0, input.extra - 1);
+  // Below zero the day was made shorter; that stays as it is.
+  const extra = slot.isWarmup || input.extra <= 0 ? input.extra : input.extra - 1;
   const editing = isSameSlot(input.editing, slot) ? null : input.editing;
   return { ...input, saved, extra, editing };
 }

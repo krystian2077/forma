@@ -2,7 +2,9 @@ import { createId } from '@/core/domain/Id';
 import { LocalDate } from '@/core/domain/LocalDate';
 
 import type { SessionId } from '../domain/Session';
-import type { Blueprint, WorkoutRepository } from './workout';
+import { shorter } from '../domain/shorter';
+import { NO_PROGRESS } from './exerciseState';
+import type { Blueprint, ExercisePlan, WorkoutRepository } from './workout';
 import type { WorkoutDependencies } from './workoutContract';
 
 export type StartResult = 'Started' | 'AlreadyActive' | 'NothingToDo';
@@ -14,6 +16,28 @@ const withoutSupersets = (blueprint: Blueprint): Blueprint => ({
   exercises: blueprint.exercises.map((one) => ({ ...one, superset: null })),
 });
 
+/** The day of the plan made to fit into the time there is today. */
+export function fitted(blueprint: Blueprint | null, minutes: number | null): Blueprint | null {
+  if (!blueprint || minutes === null) return blueprint;
+  const kept = shorter(blueprint.exercises, minutes);
+  const before = (one: ExercisePlan) =>
+    blueprint.exercises.find(({ planItemId }) => planItemId === one.planItemId) ?? one;
+  return {
+    ...blueprint,
+    exercises: kept.map((one) => ({ ...one, fewer: before(one).plannedSets - one.plannedSets })),
+  };
+}
+
+/** The plan still says how many sets; a shorter day starts with fewer of them in its grid. */
+function fewerSets(exercises: readonly ExercisePlan[], ids: readonly string[]) {
+  return {
+    current: 0,
+    exercises: Object.fromEntries(
+      ids.map((id, index) => [id, { ...NO_PROGRESS, extra: -(exercises[index]?.fewer ?? 0) }]),
+    ),
+  };
+}
+
 /** A workout from whatever describes it. */
 export function begin(
   { repository, clock, ids, hasSupersets }: Dependencies,
@@ -22,13 +46,17 @@ export function begin(
   const blueprint = read(repository);
   if (!blueprint || blueprint.exercises.length === 0) return 'NothingToDo';
   const startedAt = clock.now();
+  const id = createId<'Session'>(ids.next());
+  const exerciseIds = blueprint.exercises.map(() => createId<'SessionExercise'>(ids.next()));
   repository.start({
-    id: createId(ids.next()),
+    id,
     date: LocalDate.fromInstant(startedAt),
     startedAt,
     blueprint: hasSupersets?.() ? blueprint : withoutSupersets(blueprint),
-    exerciseIds: blueprint.exercises.map(() => createId(ids.next())),
+    exerciseIds,
   });
+  if (blueprint.exercises.some(({ fewer = 0 }) => fewer > 0))
+    repository.keepProgress(id, fewerSets(blueprint.exercises, exerciseIds));
   return 'Started';
 }
 

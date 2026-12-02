@@ -4,6 +4,7 @@ import path from 'node:path';
 import type { Muscle } from '@/core/domain/Muscle';
 
 import { generatePlan } from './generator';
+import { exactMinutesOf } from './planDay';
 import { DAY_COUNTS, LIMITS, MINUTES, type PlanRequest, type PoolExercise } from './planRequest';
 import { loadOf } from './testing/partLoad';
 
@@ -52,9 +53,27 @@ const everything = DAY_COUNTS.flatMap((days) =>
   MINUTES.flatMap((minutes) => GOALS.map((goal) => ({ days, minutes, goal }))),
 );
 
+/** Two short days cannot hold ten sets of every part: there the time wins, and says so. */
+const isTooShort = ({ days, minutes, goal }: Partial<PlanRequest>) =>
+  goal === 'physique' && (days ?? 0) * (minutes ?? 0) <= 120;
+const onlyVolume = (broken: readonly string[]) =>
+  broken.filter((code) => !/^(volume|frequency)/.test(code));
+
 describe('every plan for a gym keeps the rules of ready-made plans', () => {
   it.each(everything)('%j', (one) => {
-    expect(plan(one).broken).toEqual([]);
+    const { broken } = plan(one);
+    expect(isTooShort(one) ? onlyVolume(broken) : broken).toEqual([]);
+  });
+});
+
+describe('the time one has', () => {
+  it.each(everything)('%j: no day is longer', (one) => {
+    for (const equipment of [GYM, ['dumbbell'], ['machine', 'cable']]) {
+      for (const { items } of plan({ ...one, equipment }).days) {
+        const day = items.map(({ sets, restS }) => ({ sets, restS }));
+        expect(exactMinutesOf(day)).toBeLessThanOrEqual(one.minutes);
+      }
+    }
   });
 });
 
@@ -77,7 +96,7 @@ describe.each(SETS)('with %s', (_name, equipment) => {
     // Where there is nothing to lift, the volume may be out of reach, but never the shape.
     const serious = broken.filter((code) => !/^(volume|frequency|push_pull)/.test(code));
     expect(serious).toEqual([]);
-    if (equipment.length > 0) expect(broken).toEqual([]);
+    if (equipment.length > 0) expect(isTooShort(one) ? onlyVolume(broken) : broken).toEqual([]);
   });
 });
 
