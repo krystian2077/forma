@@ -170,6 +170,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
       return now ? lighterFor(now, lastDay) : 0;
     },
     hasSupersets: () => settings.getFlag('modules.supersets') ?? false,
+    restSetting: () => settings.get('training.restDefault'),
   });
   const correction = new CorrectionStore({
     repository: createSqliteCorrection(local, deps.ids),
@@ -213,7 +214,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     clock,
     plan: plan.store,
     history: history.store.repository,
-    isReturning: () => recovery() !== null,
+    isReturning: () => (recovery()?.percent ?? 0) > 0,
     catalog: library.exercises,
   });
   history.store.changes.subscribe(proposals.refresh);
@@ -230,7 +231,6 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
   local.subscribe((tables) => {
     if (tables.has('sessions') && !workout.view()) workout.reload();
   });
-  // Names of exercises may arrive while the workout is running.
   library.exercises.subscribe(() => workout.reload());
   let stopWatching: (() => void) | null = null;
 

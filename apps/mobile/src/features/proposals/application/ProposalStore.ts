@@ -72,7 +72,7 @@ export class ProposalStore {
         ({ proposal, status, at }) =>
           proposal.key !== key || (status === 'snoozed' && now() - at >= SNOOZED_MS),
       );
-    this.cached = proposalsFrom(facts()).filter(isOpen);
+    this.cached = proposalsFrom(facts(), isOpen);
     return this.cached;
   };
 

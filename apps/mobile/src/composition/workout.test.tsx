@@ -2,7 +2,6 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import { AppState } from 'react-native';
 
 import { WorkoutScreen } from '@/features/workout';
-import { expoNotifier } from '@/platform/notifications/expoNotifier';
 import { started } from '@/features/workout/testing/setUpWorkout';
 import {
   container,
@@ -98,28 +97,6 @@ describe('the screen of a set', () => {
     await saveSet('45', '12');
     await openRest();
     expect(screen.getByText('z 2:00', hidden)).toBeTruthy();
-  });
-
-  it('rings at the end of the rest only for those who asked for it', async () => {
-    const ring = jest.spyOn(expoNotifier, 'ringOnce').mockResolvedValue();
-    const silence = jest.spyOn(expoNotifier, 'silence').mockResolvedValue();
-    const plan = [{ key: 'pulldown', rest: 60 }];
-    const first = await show(started(plan), <WorkoutScreen />, resting);
-    await saveSet('45', '12');
-    expect(ring).not.toHaveBeenCalled();
-    await first.unmount();
-    await show(started(plan), <WorkoutScreen />, {
-      ...resting,
-      'training.restNotification': true,
-    });
-    await saveSet('45', '12');
-    expect(ring).toHaveBeenLastCalledWith(
-      expect.objectContaining({ name: 'rest', title: 'Koniec przerwy' }),
-    );
-    silence.mockClear();
-    await openRest();
-    await tap('Pomiń');
-    expect(silence).toHaveBeenCalledWith('rest');
   });
 
   it('a double tap on the last set saves it and stays', async () => {

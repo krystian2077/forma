@@ -12,11 +12,11 @@ const WARMUP_MINUTES = 5;
 const FEWEST_SETS = 2;
 const FEWEST_EXERCISES = 2;
 
-/** docs/09 §7, the same estimate as the plan uses. */
-export function minutesOf(exercises: readonly Fitting[]): number {
+/** docs/09 §7, with the rests the timer will really give: the plan, the person, the exercise. */
+export function minutesOf(exercises: readonly Fitting[], setting = -1): number {
   const seconds = exercises.reduce(
     (sum, { plannedSets, rest, isCompound }) =>
-      sum + plannedSets * (SET_S + restOf({ planned: rest, setting: -1, isCompound })),
+      sum + plannedSets * (SET_S + restOf({ planned: rest, setting, isCompound })),
     0,
   );
   return seconds / 60 + WARMUP_MINUTES;
@@ -50,10 +50,10 @@ function lessOf<Exercise extends Fitting>(exercises: readonly Exercise[]): Exerc
  */
 export function shorter<Exercise extends Fitting>(
   exercises: readonly Exercise[],
-  minutes: number,
+  { minutes, setting = -1 }: { readonly minutes: number; readonly setting?: number },
 ): readonly Exercise[] {
   let current: readonly Exercise[] = exercises;
-  while (minutesOf(current) > minutes) {
+  while (minutesOf(current, setting) > minutes) {
     const next = lessOf(current);
     if (!next) break;
     current = next;
