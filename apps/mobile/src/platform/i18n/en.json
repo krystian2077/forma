@@ -897,7 +897,14 @@
       "Refused": "The session expired. Sign in again in Account and try once more. Nothing was deleted.",
       "ServerFailed": "The server did not answer. Nothing was deleted."
     },
-    "stay": "I am staying"
+    "stay": "I am staying",
+    "backup": "Save a full copy",
+    "backupDetail": "Every workout, plan and exercise in one file. Keep it where you like.",
+    "restore": "Restore from a copy",
+    "restoreDetail": "Adds only what is missing here. Overwrites nothing.",
+    "restored": "Restored. Workouts from the copy: {{count}}",
+    "notABackup": "This is no copy of Forma, or one of a newer version.",
+    "backupFailed": "That failed. The data on the phone is unchanged."
   },
   "help": {
     "frequent": "Frequent questions",

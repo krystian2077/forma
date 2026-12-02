@@ -897,7 +897,14 @@
       "Refused": "Sesja wygasła. Zaloguj się ponownie w Koncie i spróbuj jeszcze raz. Nic nie zostało usunięte.",
       "ServerFailed": "Serwer nie odpowiedział. Nic nie zostało usunięte."
     },
-    "stay": "Zostaję"
+    "stay": "Zostaję",
+    "backup": "Zapisz pełną kopię",
+    "backupDetail": "Wszystkie treningi, plany i ćwiczenia w jednym pliku. Zachowaj go, gdzie chcesz.",
+    "restore": "Przywróć z kopii",
+    "restoreDetail": "Dokłada tylko to, czego tu brakuje. Nic nie nadpisuje.",
+    "restored": "Przywrócono. Treningów z kopii: {{count}}",
+    "notABackup": "To nie jest kopia Formy albo jest z nowszej wersji.",
+    "backupFailed": "Nie udało się. Dane na telefonie są bez zmian."
   },
   "help": {
     "frequent": "Najczęstsze pytania",

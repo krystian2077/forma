@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { useAccountScope } from '@/composition/AccountScopeContext';
+import { useBackup } from '@/composition/useBackup';
 import { useExport } from '@/composition/useExport';
 import { useEnter } from '@/features/account';
 import type { Synchronizer } from '@/features/sync';
@@ -60,9 +61,18 @@ function CopyRow({ sync }: { readonly sync: Synchronizer }) {
   );
 }
 
+function useBackupText(state: ReturnType<typeof useBackup>['state']): string | null {
+  const { t } = useTranslation();
+  if (state.kind === 'restored') return t('account.restored', { count: state.restored.sessions });
+  if (state.kind === 'notABackup') return t('account.notABackup');
+  return state.kind === 'failed' ? t('account.backupFailed') : null;
+}
+
 function YourData() {
   const { t } = useTranslation();
   const { share, hasFailed } = useExport();
+  const backup = useBackup();
+  const result = useBackupText(backup.state);
   return (
     <SettingsGroup title={t('account.data')}>
       <ListRow
@@ -71,6 +81,18 @@ function YourData() {
         icon={<IconSquare symbol="arrow.down.to.line" color={settingsIconColors.account} />}
         value="CSV"
         onPress={share}
+      />
+      <ListRow
+        title={t('account.backup')}
+        subtitle={t('account.backupDetail')}
+        icon={<IconSquare symbol="doc.on.doc" color={settingsIconColors.account} />}
+        onPress={backup.save}
+      />
+      <ListRow
+        title={t('account.restore')}
+        subtitle={result ?? t('account.restoreDetail')}
+        icon={<IconSquare symbol="arrow.uturn.backward" color={settingsIconColors.account} />}
+        onPress={backup.bringBack}
       />
     </SettingsGroup>
   );

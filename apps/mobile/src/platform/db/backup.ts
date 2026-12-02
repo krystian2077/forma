@@ -1,0 +1,93 @@
+import type { Payload, TableName } from '@forma/api';
+import { isNull } from 'drizzle-orm';
+
+import type { LocalDatabase } from './LocalDatabase';
+import { findRow, isStorable, payloadOf, tableOf, type AnyPayload } from './rows';
+import { syncedTables } from './syncedTables';
+
+const FORMAT = 'forma-backup';
+const VERSION = 1;
+
+/**
+ * What a copy brings back. The profile, settings and layouts belong to the account they were made
+ * in; records and badges are worked out again from the sets.
+ */
+const RESTORED = (Object.keys(syncedTables) as TableName[]).filter(
+  (name) => !['profile', 'settings', 'screen_layouts', 'records', 'badges'].includes(name),
+);
+
+type Row = AnyPayload & { readonly id: string };
+
+export interface Backup {
+  readonly createdAt: number;
+  readonly tables: Readonly<Partial<Record<TableName, readonly Row[]>>>;
+}
+
+/** Everything of the person, without what was removed, as one file they keep where they like. */
+export function backupOf(local: LocalDatabase, now: number): string {
+  const tables = Object.fromEntries(
+    (Object.keys(syncedTables) as TableName[]).map((name) => {
+      const table = tableOf(name);
+      const rows = local.db.select().from(table).where(isNull(table.deleted_at)).all();
+      return [name, rows.map((row) => ({ id: row.id, ...payloadOf(name, row) }))];
+    }),
+  );
+  return JSON.stringify({ format: FORMAT, version: VERSION, createdAt: now, tables });
+}
+
+const isRow = (value: unknown): value is Row =>
+  typeof value === 'object' && value !== null && typeof (value as Row).id === 'string';
+
+/** Null for a file that is no copy of Forma, or one of a newer version. */
+export function parseBackup(text: string): Backup | null {
+  try {
+    const data = JSON.parse(text) as Record<string, unknown>;
+    const { format, version, createdAt, tables } = data;
+    if (format !== FORMAT || version !== VERSION || typeof createdAt !== 'number') return null;
+    if (typeof tables !== 'object' || tables === null) return null;
+    const known = Object.entries(tables).filter(
+      ([name, rows]) => Object.hasOwn(syncedTables, name) && Array.isArray(rows),
+    );
+    return {
+      createdAt,
+      tables: Object.fromEntries(
+        known.map(([name, rows]) => [name, (rows as unknown[]).filter(isRow)]),
+      ),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export interface Restored {
+  readonly sessions: number;
+  readonly rows: number;
+}
+
+/** A plan from the copy next to the one in use waits in the archive. */
+function planOf(local: LocalDatabase, payload: AnyPayload): AnyPayload {
+  const plans = tableOf('plans');
+  const hasOwn = local.db.select().from(plans).where(isNull(plans.deleted_at)).all().length > 0;
+  return hasOwn && payload['status'] === 'active' ? { ...payload, status: 'archived' } : payload;
+}
+
+/**
+ * Adds what the phone does not have; what it has stays as it is, so restoring twice changes
+ * nothing. Every added row goes to the server like any other change.
+ */
+export function restore(local: LocalDatabase, { tables }: Backup): Restored {
+  let rows = 0;
+  let sessions = 0;
+  local.transaction(() => {
+    for (const name of RESTORED) {
+      for (const { id, ...given } of tables[name] ?? []) {
+        if (findRow(local.db, { table: name, id }) || !isStorable(name, given)) continue;
+        const payload = name === 'plans' ? planOf(local, given) : given;
+        local.save(name, id, payload as Payload<typeof name>);
+        rows += 1;
+        if (name === 'sessions') sessions += 1;
+      }
+    }
+  });
+  return { sessions, rows };
+}
