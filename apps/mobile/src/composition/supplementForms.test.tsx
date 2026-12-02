@@ -113,11 +113,13 @@ describe('one supplement', () => {
     return { world, id };
   }
 
-  it('tells the row, the month, the package and the note', async () => {
+  it('tells the last weeks, the month, the package and the note', async () => {
     const { world } = await details({ note: 'Do wody' });
     await show(world, <SupplementScreen />);
-    expect(screen.getByText('Dni z rzędu')).toBeTruthy();
-    expect(screen.getByText('z 1')).toBeTruthy();
+    // No streak to lose: the days it was taken of the days it was due (R-169).
+    expect(screen.queryByText('Dni z rzędu')).toBeNull();
+    expect(screen.getByText('4 tygodnie')).toBeTruthy();
+    expect(screen.getAllByText('z 1')).toHaveLength(2);
     expect(screen.getByText('Zostały 24 porcje')).toBeTruthy();
     expect(screen.getByText(/^skończy się około /)).toBeTruthy();
     expect(screen.getByText('Do wody')).toBeTruthy();

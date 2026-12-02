@@ -9,6 +9,8 @@ import {
   lastDays,
   reminderDays,
   streakOf,
+  takenOf,
+  canBackfill,
   usualTime,
   type Day,
   type Supplement,
@@ -175,4 +177,23 @@ it.each([
   [' ', ''],
 ])('%s is %s', (name, abbr) => {
   expect(abbrOf(name)).toBe(abbr);
+});
+
+describe('the last four weeks', () => {
+  it('count the days it was taken of the days it was due, without a streak to lose', () => {
+    const one = supplement({ days: 'daily' });
+    const taken = [0, 1, 2, 5].map((ago) => ({
+      supplementId: one.id,
+      date: TODAY.plusDays(-ago).toString(),
+      at: 1,
+    }));
+    expect(takenOf(one, { date: TODAY, training: [], taken }, 7)).toEqual({ taken: 4, due: 7 });
+  });
+
+  it('may be filled in for the last seven days only', () => {
+    expect(canBackfill(TODAY, TODAY)).toBe(true);
+    expect(canBackfill(TODAY.plusDays(-6), TODAY)).toBe(true);
+    expect(canBackfill(TODAY.plusDays(-7), TODAY)).toBe(false);
+    expect(canBackfill(TODAY.plusDays(1), TODAY)).toBe(false);
+  });
 });

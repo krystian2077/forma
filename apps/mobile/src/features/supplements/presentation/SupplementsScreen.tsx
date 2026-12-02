@@ -20,7 +20,7 @@ import {
   useHaptics,
 } from '@/ui';
 
-import { groupsOf, streakOf, type Group } from '../domain/supplement';
+import { groupsOf, takenOf, type Group } from '../domain/supplement';
 import { AbbrTile } from './AbbrTile';
 import { useCabinet, useSupplementStore } from './SupplementContext';
 import { Ending, Week } from './SupplementWeek';
@@ -35,16 +35,14 @@ type Item = Group['items'][number];
 function Hero() {
   const { t } = useTranslation();
   const styles = useStyles();
-  const { inARow } = useSupplementTexts();
   const { supplements, day } = useCabinet();
   const groups = groupsOf(supplements, day);
   const items = groups.flatMap((group) => group.items.map((item) => ({ ...item, group })));
   const taken = items.filter(({ at }) => at !== null).length;
   const next = items.find(({ at }) => at === null);
-  const rows = supplements
-    .map((one) => ({ name: one.name, days: streakOf(one, day) }))
-    .sort((a, b) => b.days - a.days);
-  const [best] = rows;
+  const lately = supplements.map((one) => takenOf(one, day));
+  const taken28 = lately.reduce((sum, one) => sum + one.taken, 0);
+  const due28 = lately.reduce((sum, one) => sum + one.due, 0);
   const count = `${taken}/${items.length}`;
   const title = next
     ? t('supplements.left', { name: next.supplement.name })
@@ -75,9 +73,9 @@ function Hero() {
             {detail}
           </Text>
         ) : null}
-        {best && best.days > 1 ? (
+        {due28 > 0 ? (
           <Text variant="footnoteStrong" color="accent">
-            {best.name} {inARow(best.days)}
+            {t('supplements.lately', { taken: taken28, due: due28 })}
           </Text>
         ) : null}
       </View>

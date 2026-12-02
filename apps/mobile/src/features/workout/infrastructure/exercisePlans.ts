@@ -18,6 +18,7 @@ interface Description {
   readonly equipment: string;
   readonly isUnilateral: boolean;
   readonly isCompound: boolean;
+  readonly loadBasis: 'perHand' | 'withBar' | null;
 }
 
 /** The part of a content file used here; see `toExercise` of the library. */
@@ -31,11 +32,20 @@ interface ContentData {
   readonly default_set_type?: SetType;
 }
 
+const BARS = ['barbell', 'ez_bar', 'smith'];
+
+/** One dumbbell in each hand is weighed by one; a bar counts together with the plates. */
+function loadBasisOf({ equipment, unilateral }: ContentData): Description['loadBasis'] {
+  if (equipment === 'dumbbell' && !unilateral) return 'perHand';
+  return equipment && BARS.includes(equipment) ? 'withBar' : null;
+}
+
 const UNKNOWN: Description = {
   name: UNKNOWN_EXERCISE,
   equipment: '',
   isUnilateral: false,
   isCompound: false,
+  loadBasis: null,
 };
 
 /** From the library, or an exercise of the person's own. */
@@ -48,11 +58,18 @@ export function describeExercise(db: Database, id: string): Description {
       equipment: data.equipment_detail_pl ?? data.equipment ?? '',
       isUnilateral: data.unilateral ?? false,
       isCompound: data.mechanic === 'compound',
+      loadBasis: loadBasisOf(data),
     };
   }
   const own = db.select().from(exercises).where(eq(exercises.id, id)).get();
   return own
-    ? { name: own.name, equipment: own.equipment, isUnilateral: own.unilateral, isCompound: false }
+    ? {
+        name: own.name,
+        equipment: own.equipment,
+        isUnilateral: own.unilateral,
+        isCompound: false,
+        loadBasis: null,
+      }
     : UNKNOWN;
 }
 
@@ -97,7 +114,7 @@ const ofItem = (item: PlanItem | undefined) => ({
 
 export function exercisePlan(db: Database, source: PlanSource): ExercisePlan {
   const { exerciseId, setType, item } = source;
-  const { name, equipment, isUnilateral, isCompound } = describeExercise(db, exerciseId);
+  const { name, equipment, isUnilateral, isCompound, loadBasis } = describeExercise(db, exerciseId);
   // After a swap the item still describes the exercise it was made for.
   const planned = item?.exercise_id === exerciseId ? item.unilateral : null;
   return {
@@ -106,6 +123,7 @@ export function exercisePlan(db: Database, source: PlanSource): ExercisePlan {
     name,
     equipment,
     isCompound,
+    loadBasis,
     shape: shapeOf(setType, planned ?? isUnilateral),
     setType,
   };

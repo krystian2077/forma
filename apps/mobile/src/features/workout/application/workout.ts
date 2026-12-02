@@ -29,6 +29,8 @@ export interface ExercisePlan {
   readonly rest: number | null;
   /** Sets the plan has and a shorter day leaves out. */
   readonly fewer?: number;
+  /** What the kilograms are: of one dumbbell, or with the bar; null when obvious. */
+  readonly loadBasis?: 'perHand' | 'withBar' | null;
   /** Moves more than one joint, so it needs a longer rest. */
   readonly isCompound: boolean;
   /** Null for a kind of set this version does not know. */

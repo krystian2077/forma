@@ -66,6 +66,11 @@ export function ExerciseHeader() {
               {plan}
             </Text>
           ) : null}
+          {exercise.loadBasis ? (
+            <Text variant="footnote" color="textTertiary">
+              {t(`workout.loadBasis.${exercise.loadBasis}`)}
+            </Text>
+          ) : null}
           {shape?.isUnilateral ? (
             <View style={styles.badge}>
               <Text

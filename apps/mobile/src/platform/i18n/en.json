@@ -314,7 +314,11 @@
       "kg": "2.5 kg",
       "reps": "1 rep"
     },
-    "lastResult": "Last: {{sets}}"
+    "lastResult": "Last: {{sets}}",
+    "loadBasis": {
+      "perHand": "kg of one dumbbell",
+      "withBar": "kg with the bar"
+    }
   },
   "done": "Done",
   "back": "Back",
@@ -1474,7 +1478,12 @@
       "omega3": "Omega-3",
       "protein": "Protein"
     },
-    "doseHint": "As much as the label says"
+    "doseHint": "As much as the label says",
+    "fourWeeksShort": "4 weeks",
+    "lately": "Last 4 weeks: {{taken}} of {{due}} doses",
+    "dayTaken": "taken",
+    "dayNot": "not taken",
+    "backfillHint": "Tap to add or take back. Up to 7 days ago."
   },
   "recipes": {
     "add": "Add",
