@@ -36,7 +36,7 @@ export class WorkoutStore {
   private cached: WorkoutView | null = null;
   readonly kinds: SetKinds;
   private readonly keeper: ProgressKeeper;
-  private readonly last: LastValues;
+  readonly last: LastValues;
   private readonly listeners = new Listeners();
   private readonly saved = new Listeners<SavedEvent>();
 

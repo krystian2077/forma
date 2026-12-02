@@ -23,6 +23,7 @@ describe('the registry of settings', () => {
       'training.restNotification',
       'training.reserve',
       'training.lastResultAtSet',
+      'training.nudge',
       'haptics.workoutEnd',
       'sounds.enabled',
     ]);

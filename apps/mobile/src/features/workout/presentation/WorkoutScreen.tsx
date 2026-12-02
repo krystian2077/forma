@@ -27,6 +27,7 @@ import { Elapsed } from './Elapsed';
 import { ExerciseHeader } from './ExerciseHeader';
 import { GridFooter } from './GridFooter';
 import { Keypad } from './Keypad';
+import { LastResult } from './LastResult';
 import { LoadSwitch } from './LoadSwitch';
 import { ReserveRow } from './ReserveRow';
 import { RowScroll } from './RowScroll';
@@ -146,12 +147,14 @@ function Exercise() {
   const key = useWorkout((view) => view?.exercise.id ?? '');
   const isSkipped = useWorkout((view) => view?.exercise.isSkipped ?? false);
   const name = useWorkout((view) => view?.exercise.name ?? '');
+  const [showsLast] = useSetting('training.lastResultAtSet');
   const slide = useSlide(index);
   useAnnouncement(name || null);
   return (
     <Animated.View key={key} {...slide} style={styles.exercise}>
       <RowScroll>
         <ExerciseHeader />
+        {isSkipped ? null : <LastResult isOn={showsLast} />}
         {isSkipped ? null : <LoadSwitch />}
         {isSkipped ? null : <TimedSet />}
         {isSkipped ? null : <SetGrid />}

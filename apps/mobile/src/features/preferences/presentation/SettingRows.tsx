@@ -15,6 +15,8 @@ type FlagId =
   | 'warmupSets'
   | 'firstSetFromLast'
   | 'reserve'
+  | 'nudge'
+  | 'lastResult'
   | 'returnAfterBreak'
   | 'missedDay'
   | 'exerciseChart'

@@ -8,6 +8,7 @@ import { Card, makeStyles, PrimaryButton } from '@/ui';
 
 import type { Key } from '../domain/setDraft';
 import { canTime } from './canTime';
+import { NudgeRow } from './NudgeRow';
 import { NumberKeys } from './NumberKeys';
 import { useWorkout, useWorkoutStore } from './WorkoutContext';
 
@@ -76,6 +77,7 @@ export function Keypad({ onPrimary }: KeypadProps) {
   return (
     <Card style={[styles.sheet, { paddingBottom: Math.max(bottom, spacing.x20) }]}>
       <Slot name="workout.keypadShortcut" />
+      <NudgeRow />
       {hasKeys ? <Digits /> : null}
       {/* Last, so that it stays in its place when the keys come and go. */}
       <MainButton onPrimary={onPrimary} />

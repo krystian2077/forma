@@ -309,7 +309,12 @@
       "short": "zapas {{value}}",
       "label": "Zapas: {{value}}"
     },
-    "short": "Mam {{minutes}} minut: {{name}}, krócej"
+    "short": "Mam {{minutes}} minut: {{name}}, krócej",
+    "nudge": {
+      "kg": "2,5 kg",
+      "reps": "1 powt."
+    },
+    "lastResult": "Ostatnio: {{sets}}"
   },
   "done": "Gotowe",
   "back": "Wstecz",
@@ -780,6 +785,14 @@
       "dayLine": {
         "title": "Linijka dnia",
         "synonyms": "linijka, podpowiedź, ekran główny"
+      },
+      "nudge": {
+        "title": "Przyciski ± przy klawiaturze",
+        "synonyms": "plus, minus, szybko"
+      },
+      "lastResult": {
+        "title": "Ostatni wynik przy ćwiczeniu",
+        "synonyms": "ostatnio, poprzednio, historia"
       }
     },
     "hint": {
@@ -797,7 +810,9 @@
       "exerciseChart": "Mały wykres przy serii",
       "restNotification": "Gdy telefon jest zablokowany albo jesteś w innej aplikacji",
       "reserve": "Po zapisanej serii: ile powtórzeń zostało w zapasie, 0–4+",
-      "dayLine": "Jedna linijka pod „Dziś”; przytrzymaj ją, żeby zobaczyć dlaczego"
+      "dayLine": "Jedna linijka pod „Dziś”; przytrzymaj ją, żeby zobaczyć dlaczego",
+      "nudge": "±2,5 kg albo ±1 powtórzenie w polu, które ma już wartość",
+      "lastResult": "Wszystkie serie z ostatniego razu pod nazwą ćwiczenia; pola zostają puste"
     },
     "choice": {
       "plates": "Ciężar gryfu",

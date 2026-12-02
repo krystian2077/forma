@@ -44,9 +44,10 @@ export class ProgressKeeper {
 /** Cannot change during a workout, so it is read once per exercise and not at every key. */
 export class LastValues {
   private readonly known = new Map<ExerciseId, SetValues | null>();
+  private readonly everything = new Map<ExerciseId, readonly SetValues[]>();
 
   constructor(
-    private readonly repository: Pick<WorkoutRepository, 'lastValues' | 'lastDay'>,
+    private readonly repository: Pick<WorkoutRepository, 'lastValues' | 'lastDay' | 'lastSets'>,
     /** How much lighter after a break. */
     private readonly percent: (lastDay: LocalDate | null) => number,
   ) {}
@@ -60,8 +61,18 @@ export class LastValues {
     return values;
   };
 
+  /** Every working set of the latest finished workout of the exercise, in order. */
+  readonly all = (id: ExerciseId): readonly SetValues[] => {
+    const known = this.everything.get(id);
+    if (known) return known;
+    const sets = this.repository.lastSets(id);
+    this.everything.set(id, sets);
+    return sets;
+  };
+
   forget(): void {
     this.known.clear();
+    this.everything.clear();
   }
 }
 

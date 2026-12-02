@@ -113,6 +113,8 @@ export interface WorkoutRepository {
   lastValues(exercise: ExerciseId): SetValues | null;
   /** The day of that workout. */
   lastDay(exercise: ExerciseId): LocalDate | null;
+  /** Its working sets, in order. */
+  lastSets(exercise: ExerciseId): readonly SetValues[];
   progress(id: SessionId): Progress | null;
   keepProgress(id: SessionId, progress: Progress): void;
   plannedDays(): readonly PlannedDay[];
