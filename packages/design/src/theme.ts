@@ -1,4 +1,4 @@
-import { accentColors, type AccentColors, type AccentName } from './accents';
+import { accentColors, legibleAccentColors, type AccentColors, type AccentName } from './accents';
 import type { Hex } from './color';
 import { palettes, recordColor, semanticColors } from './palettes';
 import type { BackgroundName, Palette } from './palettes';
@@ -24,7 +24,8 @@ export interface Theme extends ThemeChoice {
   readonly colors: ThemeColors;
 }
 
-export function createTheme({ accent, background }: ThemeChoice): Theme {
+/** With `isLegible`, every text in the accent reads at 4.5:1 (iOS "Increase Contrast"). */
+export function createTheme({ accent, background }: ThemeChoice, isLegible = false): Theme {
   const scheme = background === 'light' ? 'light' : 'dark';
   return {
     accent,
@@ -32,7 +33,9 @@ export function createTheme({ accent, background }: ThemeChoice): Theme {
     scheme,
     colors: {
       ...palettes[background],
-      ...accentColors(accent, scheme),
+      ...(isLegible
+        ? legibleAccentColors(accent, scheme, palettes[background].bg)
+        : accentColors(accent, scheme)),
       ...semanticColors,
       record: recordColor(accent),
     },

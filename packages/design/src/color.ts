@@ -33,6 +33,17 @@ export function darken(hex: Hex, amount: number): Hex {
   return `#${scaled(r)}${scaled(g)}${scaled(b)}`;
 }
 
+/** Moves every channel towards white, which keeps the hue. */
+export function lighten(hex: Hex, amount: number): Hex {
+  const { r, g, b } = toRgb(hex);
+  const raised = (value: number): string =>
+    Math.round(value + (CHANNEL_MAX - value) * amount)
+      .toString(16)
+      .padStart(2, '0')
+      .toUpperCase();
+  return `#${raised(r)}${raised(g)}${raised(b)}`;
+}
+
 function relativeLuminance(hex: Hex): number {
   const linear = (value: number): number => {
     const share = value / CHANNEL_MAX;

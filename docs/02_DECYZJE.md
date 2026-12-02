@@ -331,6 +331,7 @@ Robocze:
 - **R-155. „Mam 30 minut”** (Inny trening): dzisiejszy dzień planu, przycięty do 30 minut. Najpierw serie z najdłuższych i lżejszych ćwiczeń, potem całe ćwiczenia od końca, najmniej dwa ćwiczenia po dwie serie. Plan się nie zmienia; krótszy dzień to mniej wierszy w siatce na ten jeden trening.
 - **R-156. Średnia wagi: wykładnicza, 10% na dzień** (docs/22 §3), pokazywana pod liczbą w arkuszu wagi od trzeciego pomiaru. Spokojna, więc idzie za prawdziwą zmianą z opóźnieniem około dziewięciu dni; bez celu i bez kolorów oceny.
 - **R-157. Przypomnienie o wadze tylko na życzenie** (arkusz wagi): codziennie o wybranej godzinie (domyślnie 7:00), nigdy w dniu, w którym waga jest już wpisana. Planowane na tydzień naprzód i odnawiane przy każdym otwarciu apki i wpisie, jako powiadomienia jednorazowe (`once:weight:…`), więc nie zajmują tygodniowego harmonogramu. Bez wpisywania wagi w samym powiadomieniu i bez „pilne” (wymaga uprawnienia Apple i iPhone'a do sprawdzenia).
+- **R-158. „Zwiększ kontrast” w iOS daje akcent czytelny jak tekst:** akcent przesunięty w swoim odcieniu do 4,5:1 na tle (jaśniejszy w ciemnym motywie, ciemniejszy w jasnym) i napis na nim biały albo ciemny, ten czytelniejszy. Dotyczy wszystkich 8 kolorów i trzech teł; zatwierdzona paleta zostaje dla pozostałych osób (D-21), więc znane braki z docs/16 znikają tylko w tym trybie.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
