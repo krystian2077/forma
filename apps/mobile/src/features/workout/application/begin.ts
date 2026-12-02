@@ -9,7 +9,10 @@ import type { WorkoutDependencies } from './workoutContract';
 
 export type StartResult = 'Started' | 'AlreadyActive' | 'NothingToDo';
 
-type Dependencies = Pick<WorkoutDependencies, 'repository' | 'clock' | 'ids' | 'hasSupersets'>;
+type Dependencies = Pick<
+  WorkoutDependencies,
+  'repository' | 'clock' | 'ids' | 'hasSupersets' | 'restSetting'
+>;
 
 const withoutSupersets = (blueprint: Blueprint): Blueprint => ({
   ...blueprint,
@@ -17,9 +20,12 @@ const withoutSupersets = (blueprint: Blueprint): Blueprint => ({
 });
 
 /** The day of the plan made to fit into the time there is today. */
-export function fitted(blueprint: Blueprint | null, minutes: number | null): Blueprint | null {
+export function fitted(
+  blueprint: Blueprint | null,
+  { minutes, setting }: { readonly minutes: number | null; readonly setting: number },
+): Blueprint | null {
   if (!blueprint || minutes === null) return blueprint;
-  const kept = shorter(blueprint.exercises, minutes);
+  const kept = shorter(blueprint.exercises, { minutes, setting });
   const before = (one: ExercisePlan) =>
     blueprint.exercises.find(({ planItemId }) => planItemId === one.planItemId) ?? one;
   return {
@@ -40,10 +46,11 @@ function fewerSets(exercises: readonly ExercisePlan[], ids: readonly string[]) {
 
 /** A workout from whatever describes it. */
 export function begin(
-  { repository, clock, ids, hasSupersets }: Dependencies,
+  { repository, clock, ids, hasSupersets, restSetting }: Dependencies,
   read: (repository: WorkoutRepository) => Blueprint | null,
+  minutes: number | null = null,
 ): StartResult {
-  const blueprint = read(repository);
+  const blueprint = fitted(read(repository), { minutes, setting: restSetting?.() ?? -1 });
   if (!blueprint || blueprint.exercises.length === 0) return 'NothingToDo';
   const startedAt = clock.now();
   const id = createId<'Session'>(ids.next());

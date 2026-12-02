@@ -14,10 +14,10 @@ const DAY = [
   exercise('calves', 3, false),
 ];
 const told = (minutes: number) =>
-  shorter(DAY, minutes).map(({ name, plannedSets }) => `${name} ${plannedSets}`);
+  shorter(DAY, { minutes }).map(({ name, plannedSets }) => `${name} ${plannedSets}`);
 
 it('a day that fits stays as it is', () => {
-  expect(shorter(DAY, 90)).toBe(DAY);
+  expect(shorter(DAY, { minutes: 90 })).toBe(DAY);
 });
 
 it('takes sets from the long and light ones first, then whole exercises from the end', () => {
@@ -29,7 +29,7 @@ it('takes sets from the long and light ones first, then whole exercises from the
 it.each([20, 25, 30, 40, 45, 60])(
   'fits into %i minutes, or as close as two exercises allow',
   (minutes) => {
-    const found = shorter(DAY, minutes);
+    const found = shorter(DAY, { minutes });
     expect(minutesOf(found) <= minutes || found.length === 2).toBe(true);
     expect(found.length).toBeGreaterThanOrEqual(2);
     expect(found.every(({ plannedSets }) => plannedSets >= 2)).toBe(true);
@@ -42,4 +42,9 @@ it('keeps the rest the plan gives', () => {
     rest: 60,
   }));
   expect(minutesOf(short)).toBe(5 + (6 * 100) / 60);
+});
+
+it('counts the rest the person set, where the plan gives none', () => {
+  expect(minutesOf(DAY, 60)).toBeLessThan(minutesOf(DAY));
+  expect(shorter(DAY, { minutes: 45, setting: 60 })).toBe(DAY);
 });

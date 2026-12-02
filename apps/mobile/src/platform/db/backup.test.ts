@@ -53,6 +53,25 @@ it('never overwrites what the phone has', () => {
   expect(backupOf(local, 6)).not.toContain('Góra');
 });
 
+it('leaves out a workout still running, with its exercises and sets', () => {
+  const local = phoneWithAWorkout();
+  local.save('sessions', 'now', { ...SESSION, status: 'active', ended_at: null });
+  local.save('session_exercises', 'se', {
+    created_at: 1,
+    session_id: 'now',
+    exercise_id: 'squat',
+    position: 0,
+    plan_item_id: null,
+    skipped: false,
+    swapped_from_id: null,
+    superset_group: null,
+    set_type: 'weight_reps',
+  });
+  const backup = parseBackup(backupOf(local, 5));
+  expect(backup?.tables.sessions?.map(({ id }) => id)).toEqual(['s1']);
+  expect(backup?.tables.session_exercises).toEqual([]);
+});
+
 it.each([
   ['not JSON', 'hello'],
   ['another file', '{"format":"other","version":1,"createdAt":1,"tables":{}}'],

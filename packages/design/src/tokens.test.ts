@@ -10,6 +10,7 @@ import {
   typography,
   withAlpha,
   type AccentName,
+  type Hex,
 } from './index';
 
 const BACKGROUNDS = ['black', 'graphite', 'light'] as const;
@@ -66,7 +67,8 @@ describe('contrast', () => {
   it.each(ACCENT_NAMES)('%s reads at 4.5:1 everywhere with "Increase Contrast"', (name) => {
     for (const background of ['black', 'graphite', 'light'] as const) {
       const { colors } = createTheme({ accent: name, background }, true);
-      expect(contrast(colors.accent, colors.bg)).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+      for (const surface of [colors.bg, ...colors.card] as Hex[])
+        expect(contrast(colors.accent, surface)).toBeGreaterThanOrEqual(TEXT_CONTRAST);
       expect(contrast(colors.onAccent, colors.accent)).toBeGreaterThanOrEqual(TEXT_CONTRAST);
     }
   });

@@ -154,6 +154,14 @@ describe('a swap done again and again', () => {
     expect(told({ items, swaps: swaps(3) })).toEqual(['progression:row:day-2']);
   });
 
+  it('comes once the new weight was answered', () => {
+    const items = [item({ ready: { sets: 3, reps: 12 }, sessions: [session(2, 45)] })];
+    const open = (one: { key: string }) => !one.key.startsWith('progression');
+    expect(proposalsFrom(facts({ items, swaps: swaps(3) }), open).map(({ key }) => key)).toEqual([
+      'swap:row:tbar',
+    ]);
+  });
+
   it('is not when the other one is in the plan, or the first one no longer is', () => {
     const both = [item(), item({ itemId: 'b', exerciseId: 'tbar' })];
     expect(told({ items: both, swaps: swaps(3) })).toEqual([]);

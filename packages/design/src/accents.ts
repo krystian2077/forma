@@ -96,11 +96,13 @@ const labelFor = (accent: Hex): Hex =>
 export function legibleAccentColors(
   name: AccentName,
   scheme: 'dark' | 'light',
-  background: Hex,
+  backgrounds: readonly Hex[],
 ): AccentColors {
   let { accent } = accentColors(name, scheme);
   const move = scheme === 'light' ? darken : lighten;
-  for (let step = 0; step < MOST_STEPS && contrast(accent, background) < LEGIBLE; step += 1) {
+  // Against the background and the cards on it, whichever is the hardest.
+  const least = (color: Hex) => Math.min(...backgrounds.map((one) => contrast(color, one)));
+  for (let step = 0; step < MOST_STEPS && least(accent) < LEGIBLE; step += 1) {
     accent = move(accent, STEP);
   }
   // Whichever reads better: for the eight accents one of white and ink always does (tested).

@@ -181,12 +181,17 @@ const arbitrate = (candidates: readonly Proposal[]): readonly Proposal[] =>
   );
 
 /** Everything worth proposing today, in the order of importance. */
-export function proposalsFrom(facts: Facts): readonly Proposal[] {
+/** `isOpen`: one already answered must not hide another about the same exercise. */
+export function proposalsFrom(
+  facts: Facts,
+  isOpen: (proposal: Proposal) => boolean = () => true,
+): readonly Proposal[] {
   if (facts.isReturning) return [];
   const items = firstOfEach(facts.items);
-  return arbitrate([
+  const candidates = [
     ...items.flatMap(progression),
     ...facts.swaps.flatMap((one) => swap(one, facts.items)),
     ...review(facts),
-  ]);
+  ];
+  return arbitrate(candidates.filter(isOpen));
 }

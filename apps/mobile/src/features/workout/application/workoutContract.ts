@@ -24,6 +24,8 @@ export interface WorkoutDependencies {
   readonly hasSupersets?: () => boolean;
   /** Percent: after a break the last weights are offered lighter. */
   readonly lighterBy?: (lastDay: LocalDate | null) => number;
+  /** The default rest of the person, in seconds; -1: the exercise decides. */
+  readonly restSetting?: () => number;
   /** The workout is stored as finished. */
   readonly onFinished?: (id: SessionId) => void;
 }

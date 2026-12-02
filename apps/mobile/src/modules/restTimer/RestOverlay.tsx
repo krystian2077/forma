@@ -24,7 +24,7 @@ import {
 } from '@/ui';
 
 import { RestTimer } from './RestTimer';
-import { useRestAlarm } from './useRestAlarm';
+import { alarmFor } from './restAlarm';
 
 const DIAMETER = 264;
 const THICKNESS = 12;
@@ -39,7 +39,11 @@ const timeText = (seconds: number): string => {
 /** One for a workout store, so folding the workout for a moment does not lose the rest. */
 const timers = new WeakMap<WorkoutStore, RestTimer>();
 
-function timerOf(store: WorkoutStore, haptics: ReturnType<typeof useHaptics>): RestTimer {
+function timerOf(
+  store: WorkoutStore,
+  haptics: ReturnType<typeof useHaptics>,
+  settings: ReturnType<typeof useSettings>,
+): RestTimer {
   const known = timers.get(store);
   if (known) return known;
   const timer = new RestTimer({
@@ -51,6 +55,11 @@ function timerOf(store: WorkoutStore, haptics: ReturnType<typeof useHaptics>): R
     },
   });
   timers.set(store, timer);
+  // With the store, not with the screen: a workout that ends unseen takes its rest along.
+  store.subscribe(() => {
+    if (!store.view()) timer.skip();
+  });
+  timer.subscribe(() => alarmFor(timer.view()?.endsAt ?? null, store, settings));
   return timer;
 }
 
@@ -59,7 +68,7 @@ function useRestTimer(): RestTimer {
   const haptics = useHaptics();
   const store = useWorkoutStore();
   const settings = useSettings();
-  const [timer] = useState(() => timerOf(store, haptics));
+  const [timer] = useState(() => timerOf(store, haptics, settings));
   useEffect(
     () =>
       store.onSaved(({ isWarmup, isExerciseDone, rest, isCompound, isRoundOpen }) => {
@@ -69,13 +78,6 @@ function useRestTimer(): RestTimer {
         if (isRest) timer.start(restOf({ planned: rest, setting, isCompound }));
       }),
     [store, settings, timer],
-  );
-  useEffect(
-    () =>
-      store.subscribe(() => {
-        if (!store.view()) timer.skip();
-      }),
-    [store, timer],
   );
   return timer;
 }
@@ -194,7 +196,6 @@ function FoldedRest({ timer }: Pick<RestProps, 'timer'>) {
 
 export function RestOverlay() {
   const timer = useRestTimer();
-  useRestAlarm(timer, useNextText());
   const view = useSyncExternalStore(timer.subscribe, timer.view);
   if (!view) return null;
   return view.isOpen ? <OpenRest timer={timer} total={view.total} /> : <FoldedRest timer={timer} />;

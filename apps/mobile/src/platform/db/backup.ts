@@ -25,12 +25,25 @@ export interface Backup {
 
 /** Everything of the person, without what was removed, as one file they keep where they like. */
 export function backupOf(local: LocalDatabase, now: number): string {
-  const tables = Object.fromEntries(
-    (Object.keys(syncedTables) as TableName[]).map((name) => {
-      const table = tableOf(name);
-      const rows = local.db.select().from(table).where(isNull(table.deleted_at)).all();
-      return [name, rows.map((row) => ({ id: row.id, ...payloadOf(name, row) }))];
-    }),
+  const all = (name: TableName): Row[] => {
+    const table = tableOf(name);
+    const rows = local.db.select().from(table).where(isNull(table.deleted_at)).all();
+    return rows.map((row) => ({ id: row.id, ...payloadOf(name, row) }));
+  };
+  const tables: Partial<Record<TableName, Row[]>> = Object.fromEntries(
+    (Object.keys(syncedTables) as TableName[]).map((name) => [name, all(name)]),
+  );
+  // A workout still running would come back as running: it belongs to the phone it is on.
+  const running = new Set(
+    (tables.sessions ?? []).filter(({ status }) => status === 'active').map(({ id }) => id),
+  );
+  tables.sessions = (tables.sessions ?? []).filter(({ id }) => !running.has(id));
+  tables.session_exercises = (tables.session_exercises ?? []).filter(
+    ({ session_id }) => !running.has(String(session_id)),
+  );
+  const exercises = new Set(tables.session_exercises.map(({ id }) => id));
+  tables.sets = (tables.sets ?? []).filter(({ session_exercise_id }) =>
+    exercises.has(String(session_exercise_id)),
   );
   return JSON.stringify({ format: FORMAT, version: VERSION, createdAt: now, tables });
 }
@@ -67,7 +80,8 @@ export interface Restored {
 /** A plan from the copy next to the one in use waits in the archive. */
 function planOf(local: LocalDatabase, payload: AnyPayload): AnyPayload {
   const plans = tableOf('plans');
-  const hasOwn = local.db.select().from(plans).where(isNull(plans.deleted_at)).all().length > 0;
+  const inUse = local.db.select().from(plans).where(isNull(plans.deleted_at)).all();
+  const hasOwn = inUse.some((row) => Reflect.get(row, 'status') === 'active');
   return hasOwn && payload['status'] === 'active' ? { ...payload, status: 'archived' } : payload;
 }
 
@@ -82,6 +96,7 @@ export function restore(local: LocalDatabase, { tables }: Backup): Restored {
     for (const name of RESTORED) {
       for (const { id, ...given } of tables[name] ?? []) {
         if (findRow(local.db, { table: name, id }) || !isStorable(name, given)) continue;
+        if (name === 'sessions' && given['status'] === 'active') continue;
         const payload = name === 'plans' ? planOf(local, given) : given;
         local.save(name, id, payload as Payload<typeof name>);
         rows += 1;

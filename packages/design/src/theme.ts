@@ -34,7 +34,10 @@ export function createTheme({ accent, background }: ThemeChoice, isLegible = fal
     colors: {
       ...palettes[background],
       ...(isLegible
-        ? legibleAccentColors(accent, scheme, palettes[background].bg)
+        ? legibleAccentColors(accent, scheme, [
+            palettes[background].bg,
+            ...(palettes[background].card as readonly Hex[]),
+          ])
         : accentColors(accent, scheme)),
       ...semanticColors,
       record: recordColor(accent),
