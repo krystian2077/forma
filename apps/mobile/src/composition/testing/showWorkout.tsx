@@ -178,6 +178,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     clock: container.clock,
     plan: plan.store,
     history: history.store.repository,
+    isReturning: () => false,
     catalog: library.exercises,
   });
   history.store.changes.subscribe(proposals.refresh);

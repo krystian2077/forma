@@ -17,9 +17,13 @@ const item = (changes: Partial<Planned> = {}): Planned => ({
   isDumbbell: false,
   sessions: [],
   ready: null,
+  leastReps: null,
+  fromReps: 8,
+  below: null,
   ...changes,
 });
 const facts = (changes: Partial<Facts> = {}): Facts => ({
+  isReturning: false,
   items: [],
   planId: 'plan',
   planDays: 10,
@@ -56,6 +60,7 @@ describe('progression', () => {
         grams: 47_500,
         sets: 3,
         reps: 12,
+        why: 'top',
       },
     ]);
   });
@@ -78,6 +83,39 @@ describe('progression', () => {
   ])('a step from %s kg (dumbbell: %s) is proposed: %s', (kg, isDumbbell, isProposed) => {
     const items = [item({ ready, isDumbbell, sessions: [session(2, kg)] })];
     expect(told({ items })).toHaveLength(isProposed ? 1 : 0);
+  });
+
+  it.each([
+    [12, 0],
+    [17, 0],
+    [18, 1],
+    [20, 1],
+  ])('a big step from 10 kg after %i repetitions is proposed %i times', (leastReps, times) => {
+    // 12,5 kg is 25% more: 8 repetitions with it equal about 18 with 10 kg.
+    const items = [item({ ready, leastReps, sessions: [session(2, 10)] })];
+    const found = proposalsFrom(facts({ items }));
+    expect(found).toHaveLength(times);
+    if (times) expect(found).toMatchObject([{ grams: 12_500, why: 'earned' }]);
+  });
+
+  it.each([
+    [45, false, 42.5],
+    [100, false, 90],
+    [20, true, 18],
+    [9, true, 8],
+    [5, false, 2.5],
+    [2.5, false, null],
+    [1, true, null],
+  ])('%s kg (dumbbell: %s) that is too heavy twice becomes %s kg', (kg, isDumbbell, lower) => {
+    const items = [item({ below: 8, isDumbbell, sessions: [session(9, kg), session(2, kg)] })];
+    expect(proposalsFrom(facts({ items })).map((one) => 'grams' in one && one.grams)).toEqual(
+      lower === null ? [] : [lower * 1000],
+    );
+  });
+
+  it('waits while somebody is coming back after a break', () => {
+    const items = [item({ ready, sessions: [session(2, 45)] })];
+    expect(told({ items, isReturning: true })).toEqual([]);
   });
 
   it('an exercise on two days is proposed once', () => {
@@ -109,6 +147,11 @@ describe('a swap done again and again', () => {
       proposalsFrom(facts({ items, swaps: swaps(3).map((one) => ({ ...one, itemId })) }))[0]
         ?.itemId;
     expect([place('b'), place('a'), place('gone'), place(null)]).toEqual(['b', 'a', 'a', 'a']);
+  });
+
+  it('yields to a new weight for the same exercise', () => {
+    const items = [item({ ready: { sets: 3, reps: 12 }, sessions: [session(2, 45)] })];
+    expect(told({ items, swaps: swaps(3) })).toEqual(['progression:row:day-2']);
   });
 
   it('is not when the other one is in the plan, or the first one no longer is', () => {

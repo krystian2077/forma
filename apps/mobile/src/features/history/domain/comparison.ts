@@ -46,6 +46,30 @@ export function isReadyForMore(done: readonly Performance[], target: Target): bo
   );
 }
 
+interface Least {
+  readonly sets: number;
+  readonly leastReps: number;
+}
+
+/** All the sets were done with one weight, and not one reached the range (docs/22 §3). */
+function isBelow(done: readonly Performance[], target: Least): boolean {
+  if (target.sets === 0 || done.length < target.sets) return false;
+  const grams = done[0]?.whole?.grams ?? 0;
+  return (
+    grams > 0 && done.every(({ whole }) => whole?.grams === grams && whole.reps < target.leastReps)
+  );
+}
+
+/** The last two times: one weight, and too heavy both times. */
+export function isTwiceBelow(
+  sessions: readonly (readonly Performance[])[],
+  target: Least,
+): boolean {
+  const [before = [], last = []] = sessions.slice(-2);
+  const isSame = before[0]?.whole?.grams === last[0]?.whole?.grams;
+  return isSame && isBelow(before, target) && isBelow(last, target);
+}
+
 export interface PastVolume {
   readonly daysAgo: number;
   readonly grams: number;

@@ -10,7 +10,7 @@ export { Upcoming } from './presentation/Upcoming';
 export { gramsTyped } from './presentation/gramsTyped';
 export { useWorkoutTexts } from './presentation/useWorkoutTexts';
 export { RecoverySheet } from './presentation/RecoveryLine';
-export { recoveryOf } from './domain/recovery';
+export { lighterFor, recoveryOf } from './domain/recovery';
 export { ChooseScreen } from './presentation/ChooseScreen';
 export { MainScreen } from './presentation/MainScreen';
 export { valuesText } from './presentation/useWorkoutTexts';

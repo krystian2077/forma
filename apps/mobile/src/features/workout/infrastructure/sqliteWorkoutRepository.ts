@@ -13,6 +13,7 @@ import type { NewWorkout, WorkoutExercise, WorkoutRepository } from '../applicat
 import type { SessionId } from '../domain/Session';
 import { describeExercise, exercisePlan, setTypeOf } from './exercisePlans';
 import { parseProgress } from './parseProgress';
+import { lastDone } from './lastDone';
 import { createSqliteSessionRepository } from './sqliteSessionRepository';
 import { toEntries, toStoredSets } from './storedSets';
 
@@ -168,27 +169,11 @@ class SqliteWorkoutRepository implements WorkoutRepository {
   }
 
   lastValues(exerciseId: string) {
-    const last = this.db
-      .select({ id: sessionExercises.id })
-      .from(sessionExercises)
-      .innerJoin(sessions, eq(sessions.id, sessionExercises.session_id))
-      .where(
-        and(
-          eq(sessionExercises.exercise_id, exerciseId),
-          eq(sessions.status, 'finished'),
-          isNull(sessions.deleted_at),
-          isNull(sessionExercises.deleted_at),
-        ),
-      )
-      .orderBy(desc(sessions.started_at))
-      .all();
-    for (const { id } of last) {
-      const first = this.setsOf(id)
-        .filter(({ isWarmup }) => !isWarmup)
-        .sort((a, b) => a.position - b.position)[0];
-      if (first) return first.values;
-    }
-    return null;
+    return lastDone(this.db, exerciseId, (id) => this.setsOf(id))?.values ?? null;
+  }
+
+  lastDay(exerciseId: string) {
+    return lastDone(this.db, exerciseId, (id) => this.setsOf(id))?.day ?? null;
   }
 
   progress(id: SessionId) {

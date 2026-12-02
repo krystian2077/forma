@@ -6,6 +6,7 @@ import type { IdGenerator } from '@/core/application/IdGenerator';
 import {
   bestMax,
   bySession,
+  isTwiceBelow,
   isReadyForMore,
   performances,
   wholeLifts,
@@ -31,6 +32,7 @@ interface Dependencies {
   readonly plan: PlanStore;
   readonly history: HistoryRepository;
   readonly catalog: ExerciseCatalog;
+  readonly isReturning: () => boolean;
 }
 
 type Item = PlanDay['items'][number];
@@ -45,7 +47,7 @@ function mostFrequent<Value>(values: readonly (Value | null)[]): Value | null {
 
 /** Joins the plan, the history and the library: proposals know none of them. */
 export function createProposals(deps: Dependencies): ProposalStore {
-  const { local, ids, clock, plan, history, catalog } = deps;
+  const { local, ids, clock, plan, history, catalog, isReturning } = deps;
 
   const daysAgo = (date: string): number => {
     const parsed = LocalDate.parse(date);
@@ -69,12 +71,26 @@ export function createProposals(deps: Dependencies): ProposalStore {
     });
   }
 
+  const lastOf = (exerciseId: string) =>
+    bySession(performances(history.setsOf(exerciseId))).at(-1) ?? [];
+
   function readyOf({ exerciseId, sets, reps }: Item): Planned['ready'] {
     if (!reps) return null;
-    const last = bySession(performances(history.setsOf(exerciseId))).at(-1) ?? [];
     const target = { sets, mostReps: reps[1] };
-    return isReadyForMore(last, target) ? { sets, reps: reps[1] } : null;
+    return isReadyForMore(lastOf(exerciseId), target) ? { sets, reps: reps[1] } : null;
   }
+
+  function leastOf(exerciseId: string): number | null {
+    const lifts = wholeLifts(lastOf(exerciseId));
+    const isOne = lifts.every(({ grams }) => grams === lifts[0]?.grams);
+    return isOne && lifts.length > 0 ? Math.min(...lifts.map(({ reps }) => reps)) : null;
+  }
+
+  const belowOf = ({ exerciseId, sets, reps }: Item): Planned['below'] =>
+    reps &&
+    isTwiceBelow(bySession(performances(history.setsOf(exerciseId))), { sets, leastReps: reps[0] })
+      ? reps[0]
+      : null;
 
   function plannedOf(item: Item, dayName: string): Planned[] {
     const exercise = catalog.find(item.exerciseId);
@@ -91,6 +107,9 @@ export function createProposals(deps: Dependencies): ProposalStore {
         isDumbbell: exercise.equipment === 'dumbbell',
         sessions: sessionsOf(item.exerciseId),
         ready: readyOf(item),
+        leastReps: leastOf(item.exerciseId),
+        fromReps: item.reps?.[0] ?? null,
+        below: belowOf(item),
       },
     ];
   }
@@ -143,6 +162,7 @@ export function createProposals(deps: Dependencies): ProposalStore {
     const days = current?.days ?? [];
     const begun = current?.createdAt ?? clock.now().getTime();
     return {
+      isReturning: isReturning(),
       items: days.flatMap(({ items, name }) => items.flatMap((item) => plannedOf(item, name))),
       planId: current?.id ?? '',
       planDays: Math.floor((clock.now().getTime() - begun) / DAY_MS),

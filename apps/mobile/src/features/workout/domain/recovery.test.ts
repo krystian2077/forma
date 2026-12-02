@@ -1,6 +1,6 @@
 import { LocalDate } from '@/core/domain/LocalDate';
 
-import { choiceFor, lighter, lighterValues, recoveryOf } from './recovery';
+import { choiceFor, lighter, lighterFor, lighterValues, recoveryOf } from './recovery';
 
 const day = (text: string): LocalDate => {
   const parsed = LocalDate.parse(text);
@@ -27,20 +27,40 @@ describe('a break', () => {
   });
 
   it('is counted from the last workout, in whatever order they come', () => {
-    expect(recovery([60, 20, 40])).toEqual({ days: 20, percent: 15 });
-    expect(recovery([20, 2])).toBeNull();
+    expect(recovery([60, 20, 40])).toMatchObject({ days: 20, percent: 15, back: null });
   });
 
   it('is none before the first workout', () => {
     expect(recovery([])).toBeNull();
-    expect(choiceFor({ sessions: [] }, 10)).toBe('');
+  });
+
+  it.each([
+    [[25, 0], 15],
+    [[20, 6], 15],
+    [[20, 6, 4, 2], 15],
+    [[21, 7], null],
+    [[20, 7], null],
+    [[40, 12, 3], null],
+    [[60, 30, 10, 5], null],
+  ])('done %j days ago: the week after it is lighter by %s%%', (days, percent) => {
+    expect(recovery(days)?.percent ?? null).toBe(percent);
+  });
+
+  it('an exercise done since the return is not made lighter twice', () => {
+    const found = recovery([20, 3]);
+    if (!found) throw new Error('a break');
+    expect(found.back?.toString()).toBe(ago(3).date.toString());
+    expect(lighterFor(found, null)).toBe(15);
+    expect(lighterFor(found, ago(25).date)).toBe(15);
+    expect(lighterFor(found, ago(20).date)).toBe(15);
+    expect(lighterFor(found, ago(3).date)).toBe(0);
   });
 
   it('a choice counts for this break only', () => {
-    const sessions = [ago(20)];
-    const chosen = choiceFor({ sessions }, 20);
+    const choice = (days: number, percent: number) => choiceFor({ last: ago(days).date }, percent);
+    const chosen = choice(20, 20);
     expect(recovery([20], chosen)?.percent).toBe(20);
-    expect(recovery([20], choiceFor({ sessions }, 0))?.percent).toBe(0);
+    expect(recovery([20], choice(20, 0))?.percent).toBe(0);
     expect(recovery([30], chosen)?.percent).toBe(25);
   });
 });

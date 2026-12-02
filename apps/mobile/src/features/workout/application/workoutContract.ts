@@ -1,3 +1,4 @@
+import type { LocalDate } from '@/core/domain/LocalDate';
 import type { Clock } from '@/core/application/Clock';
 import type { IdGenerator } from '@/core/application/IdGenerator';
 
@@ -22,7 +23,7 @@ export interface WorkoutDependencies {
   /** Supersets are a module; a workout begun without it has none. */
   readonly hasSupersets?: () => boolean;
   /** Percent: after a break the last weights are offered lighter. */
-  readonly lighterBy?: () => number;
+  readonly lighterBy?: (lastDay: LocalDate | null) => number;
   /** The workout is stored as finished. */
   readonly onFinished?: (id: SessionId) => void;
 }

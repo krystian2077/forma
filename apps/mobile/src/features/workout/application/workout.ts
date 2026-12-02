@@ -106,6 +106,8 @@ export interface WorkoutRepository {
   close(id: SessionId, status: 'finished' | 'discarded', at: Date): void;
   /** The first working set of the exercise in its latest finished workout. */
   lastValues(exercise: ExerciseId): SetValues | null;
+  /** The day of that workout. */
+  lastDay(exercise: ExerciseId): LocalDate | null;
   progress(id: SessionId): Progress | null;
   keepProgress(id: SessionId, progress: Progress): void;
   plannedDays(): readonly PlannedDay[];

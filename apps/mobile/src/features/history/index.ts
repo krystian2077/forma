@@ -12,7 +12,7 @@ export type { PastWorkout } from './application/ports';
 export { volumeText } from './presentation/useHistoryTexts';
 export { useCurrentMonth, useHasRecords } from './presentation/useCurrentMonth';
 export { bySession, performances, wholeLifts } from './domain/lifts';
-export { isReadyForMore } from './domain/comparison';
+export { isReadyForMore, isTwiceBelow } from './domain/comparison';
 export { award } from './application/award';
 export type { HistoryRepository } from './application/ports';
 export type { HistoryStore } from './application/HistoryStore';

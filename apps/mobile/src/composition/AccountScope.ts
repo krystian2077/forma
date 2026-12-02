@@ -2,7 +2,6 @@ import { createApi, type ApiClient } from '@forma/api';
 
 import type { Clock } from '@/core/application/Clock';
 import type { IdGenerator } from '@/core/application/IdGenerator';
-import { LocalDate } from '@/core/domain/LocalDate';
 import {
   createApiAccountRemover,
   createAuthorizedFetch,
@@ -33,7 +32,7 @@ import {
   createSqliteWorkoutRepository,
   CorrectionStore,
   createSqliteCorrection,
-  recoveryOf,
+  lighterFor,
   WorkoutStore,
   type Agenda,
   type SessionRepository,
@@ -56,6 +55,7 @@ import { LocalDatabase } from '@/platform/db/LocalDatabase';
 import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
 
 import { Arrival } from './Arrival';
+import { recoveryNow } from './recoveryNow';
 import { createHistory } from './createHistory';
 import { createPlan } from './createPlan';
 import { createProposals } from './createProposals';
@@ -156,20 +156,16 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     breathe: () => deps.timers.breathe(),
     onCrash: deps.onCrash,
   });
+  const recovery = recoveryNow({ settings, clock, workouts });
   const workout: WorkoutStore = new WorkoutStore({
     repository: workouts,
     clock,
     ids: deps.ids,
     defer: (work) => void deps.timers.after(0, work),
     onFinished: (id) => history.onFinished(id),
-    lighterBy: () => {
-      if (!settings.get('hints.returnAfterBreak')) return 0;
-      const recovery = recoveryOf({
-        today: LocalDate.fromInstant(clock.now()),
-        sessions: workouts.finishedSessions(),
-        chosen: settings.get('hints.recovery'),
-      });
-      return recovery?.percent ?? 0;
+    lighterBy: (lastDay) => {
+      const now = recovery();
+      return now ? lighterFor(now, lastDay) : 0;
     },
     hasSupersets: () => settings.getFlag('modules.supersets') ?? false,
   });
@@ -212,6 +208,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     clock,
     plan: plan.store,
     history: history.store.repository,
+    isReturning: () => recovery() !== null,
     catalog: library.exercises,
   });
   history.store.changes.subscribe(proposals.refresh);

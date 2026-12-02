@@ -316,6 +316,12 @@ Robocze:
 - **R-140. Domyślna przerwa zależy od ćwiczenia:** 3:00 po wielostawowych, 2:00 po pozostałych (zastępuje 6:00; zaakceptowane 1.12). Zapisane jako `training.restDefault = -1`; plan i własna wartość mają pierwszeństwo. Własne ćwiczenia liczą się jako 2:00, bo apka nie wie, ile stawów pracuje. Szacowany czas dnia w Planie liczy 2:00.
 - **R-141. Powiadomienie o końcu przerwy tylko na życzenie** (Moduły → Timer przerwy), o zgodę pyta dopiero przełącznik. Osobny rodzaj powiadomień: nowy harmonogram przypomnień go nie kasuje, wylogowanie tak (uzupełnia ADR 0046).
 - **R-142. Cofnięcie suplementu wziętego z pustego opakowania nic do niego nie dokłada**, dopóki apka działa; po jej zabiciu nadal dokłada jeden, bo log nie pamięta stanu.
+- **R-143. Jeden tryb dla całej apki: zwykły albo powrót** (docs/22 §3, pierwszy krok silnika). Powrót trwa od przerwy ≥14 dni do tygodnia po pierwszym treningu. Liczy go jedno miejsce (`composition/recoveryNow`), czytają go „Jak ostatnio”, linijka i propozycje. Lżejszy tydzień i „Mam 30 minut” dojdą jako kolejne tryby.
+- **R-144. Lżej po przerwie przez cały tydzień powrotu, ale każde ćwiczenie tylko raz:** ćwiczenie zrobione już po powrocie ma swój lżejszy ciężar i nie chudnie drugi raz (dotąd lżej było tylko na pierwszym treningu, R-114).
+- **R-145. W tygodniu powrotu propozycje milczą.** Ciężary są wtedy lekkie celowo, więc „czas na więcej” byłby fałszywy.
+- **R-146. Ciężar w dół:** dwa treningi z rzędu tym samym ciężarem, wszystkie serie, żadna nie doszła do dolnej granicy zakresu → propozycja o 10% mniej (co najmniej jeden krok). Ten sam rodzaj propozycji co „w górę” (`progression`, pole `why`), więc serwer i starsze wersje nic nie muszą wiedzieć.
+- **R-147. Krok większy niż 10% jest proponowany, gdy jest zapracowany:** z najsłabszej serii ostatniego razu (wzór Epleya) wychodzi, że nowym ciężarem dojdzie się do dolnej granicy zakresu (zmienia R-131: dotąd takiego kroku nie było wcale). Pierwsza wersja, „+2 powtórzenia ponad zakres”, w symulacji dawała 5,1% za ciężkich propozycji; ta daje 2,5% (140 osób, 26 tygodni, 0 naruszeń).
+- **R-148. Sędzia: jedna propozycja na ćwiczenie**, w kolejności ciężar → zamiana → przegląd.
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
