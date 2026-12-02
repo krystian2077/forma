@@ -19,6 +19,7 @@ const SHEETS = [
   'me/name',
   'me/height',
   'me/weight',
+  'me/circumferences',
   'me/goal',
 ];
 const SHORT_SHEETS = [

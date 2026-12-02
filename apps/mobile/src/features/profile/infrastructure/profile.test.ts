@@ -127,3 +127,37 @@ describe('body weight', () => {
     expect(db.select().from(outbox).all()).toMatchObject([{ id: 'w-1' }]);
   });
 });
+
+describe('circumferences', () => {
+  function weights() {
+    const { local } = createLocalDatabase();
+    let count = 0;
+    return createSqliteBodyWeight({
+      local,
+      ids: { next: () => `m-${(count += 1)}` },
+      now: () => 1,
+    });
+  }
+
+  it('share the row of the day with the weight, and neither clears the other', () => {
+    const store = weights();
+    store.save('2026-12-01', 70_000);
+    store.measure('2026-12-01', 'waist', 805);
+    store.measure('2026-12-01', 'arm', 330);
+    store.save('2026-12-01', 69_800);
+    expect(store.all()).toEqual([{ date: '2026-12-01', grams: 69_800 }]);
+    expect(store.circumferences()).toEqual([
+      { date: '2026-12-01', part: 'arm', mm: 330 },
+      { date: '2026-12-01', part: 'waist', mm: 805 },
+    ]);
+  });
+
+  it('a day with a tape alone has no weight, and taking one back leaves the rest', () => {
+    const store = weights();
+    store.measure('2026-12-02', 'calf', 370);
+    store.measure('2026-12-02', 'hips', 990);
+    store.measure('2026-12-02', 'calf', null);
+    expect(store.all()).toEqual([]);
+    expect(store.circumferences()).toEqual([{ date: '2026-12-02', part: 'hips', mm: 990 }]);
+  });
+});

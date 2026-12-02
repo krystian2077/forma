@@ -9,6 +9,13 @@ export const bodyMeasurements = sqliteTable('body_measurements', {
   waist_mm: integer(),
   // Rows from Apple Health stay on this phone; the outbox refuses them.
   source: text().$type<Field<'body_measurements', 'source'> | 'health_local'>().notNull(),
+  // Added later: ALTER TABLE puts them after everything else.
+  chest_mm: integer(),
+  belly_mm: integer(),
+  hips_mm: integer(),
+  arm_mm: integer(),
+  thigh_mm: integer(),
+  calf_mm: integer(),
 });
 
 export const supplements = sqliteTable('supplements', {

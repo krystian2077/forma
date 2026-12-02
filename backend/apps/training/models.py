@@ -280,6 +280,12 @@ class BodyMeasurement(SyncedModel):
     date = models.DateField()
     weight_g = optional_int()
     waist_mm = optional_int()
+    chest_mm = optional_int()
+    belly_mm = optional_int()
+    hips_mm = optional_int()
+    arm_mm = optional_int()
+    thigh_mm = optional_int()
+    calf_mm = optional_int()
     source = text(20)
 
     class Meta:

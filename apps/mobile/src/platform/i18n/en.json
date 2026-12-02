@@ -874,7 +874,22 @@
     "weighInNote": "In the morning, on days without one. Only on this phone.",
     "weighInAt": "Time",
     "weighInTitle": "Weight today",
-    "trend": "Average: {{kg}} kg"
+    "trend": "Average: {{kg}} kg",
+    "circumferences": "Circumferences",
+    "circumferencesNote": "Measure in the morning, at the same place of the body. Kept in your account, without judgements or goals.",
+    "byCm": "By 1 cm",
+    "byHalfCm": "By 0.5 cm",
+    "measured": "places: {{count}}",
+    "parts": {
+      "chest": "Chest",
+      "arm": "Arm (biceps)",
+      "waist": "Waist",
+      "belly": "Belly (at the navel)",
+      "hips": "Hips",
+      "thigh": "Thigh",
+      "calf": "Calf"
+    },
+    "sinceFirst": "{{change}} cm since the first"
   },
   "account": {
     "apple": "Signed in with Apple",

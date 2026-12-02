@@ -169,6 +169,12 @@ class BodyMeasurementPayload(Payload):
     date: Date
     weight_g: f.Positive | None = None
     waist_mm: f.Positive | None = None
+    chest_mm: f.Positive | None = None
+    belly_mm: f.Positive | None = None
+    hips_mm: f.Positive | None = None
+    arm_mm: f.Positive | None = None
+    thigh_mm: f.Positive | None = None
+    calf_mm: f.Positive | None = None
     source: c.MeasurementSource
 
 

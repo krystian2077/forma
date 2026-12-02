@@ -874,7 +874,22 @@
     "weighInNote": "Rano, w dni bez wpisu. Tylko na tym telefonie.",
     "weighInAt": "Godzina",
     "weighInTitle": "Waga dziś",
-    "trend": "Średnia: {{kg}} kg"
+    "trend": "Średnia: {{kg}} kg",
+    "circumferences": "Obwody",
+    "circumferencesNote": "Mierz rano, w tym samym miejscu ciała. Zostają na Twoim koncie, bez ocen i celów.",
+    "byCm": "Co 1 cm",
+    "byHalfCm": "Co 0,5 cm",
+    "measured": "miejsc: {{count}}",
+    "parts": {
+      "chest": "Klatka piersiowa",
+      "arm": "Ramię (biceps)",
+      "waist": "Talia",
+      "belly": "Pas (na wysokości pępka)",
+      "hips": "Pośladki",
+      "thigh": "Udo",
+      "calf": "Łydka"
+    },
+    "sinceFirst": "od pierwszego pomiaru {{change}} cm"
   },
   "account": {
     "apple": "Zalogowano przez Apple",

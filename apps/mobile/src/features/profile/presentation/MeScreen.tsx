@@ -21,7 +21,7 @@ import {
   Text,
 } from '@/ui';
 
-import { useBodyWeight, useProfile } from './ProfileContext';
+import { useBodyWeight, useCircumferences, useProfile } from './ProfileContext';
 
 const AVATAR = 92;
 const GLOW = 260;
@@ -86,6 +86,7 @@ function MyData() {
   const router = useRouter();
   const profile = useProfile();
   const last = useBodyWeight().at(-1);
+  const measured = new Set(useCircumferences().map(({ part }) => part)).size;
   // Before the first pull there is nothing to change yet.
   if (!profile) return null;
   const { heightMm, goal } = profile;
@@ -103,6 +104,12 @@ function MyData() {
         icon={<IconSquare symbol="scalemass.fill" color={settingsIconColors.account} />}
         value={last ? `${formatNumber(last.grams / GRAMS)}\u00a0kg` : t('me.none')}
         onPress={() => router.push('/me/weight')}
+      />
+      <ListRow
+        title={t('me.circumferences')}
+        icon={<IconSquare symbol="ruler" color={settingsIconColors.account} />}
+        {...(measured > 0 ? { value: t('me.measured', { count: measured }) } : {})}
+        onPress={() => router.push('/me/circumferences')}
       />
       <ListRow
         title={t('me.goal')}
