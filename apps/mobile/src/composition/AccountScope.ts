@@ -46,6 +46,7 @@ import {
   createSqliteBodyWeight,
   createSqliteProfile,
   ProfileStore,
+  type Alarms,
   type BodyWeight,
 } from '@/features/profile';
 import { createSqliteRecipes, type RecipeRepository } from '@/features/recipes';
@@ -55,6 +56,7 @@ import { LocalDatabase } from '@/platform/db/LocalDatabase';
 import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
 
 import { Arrival } from './Arrival';
+import { createWeighIn } from './createWeighIn';
 import { recoveryNow } from './recoveryNow';
 import { createHistory } from './createHistory';
 import { createPlan } from './createPlan';
@@ -75,7 +77,7 @@ export interface ScopeDependencies {
   readonly watch: (onOpportunity: () => void) => () => void;
   /** The copy of the content in the app; tests bring their own. */
   readonly bundle?: typeof appBundle;
-  readonly notifier: Notifier;
+  readonly notifier: Notifier & Alarms;
   readonly onCrash: (error: unknown) => void;
 }
 
@@ -187,6 +189,9 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     const first = history.store.repository.workouts().at(-1)?.startedAt;
     person.ensure(deps.session.current()?.displayName ?? '', first ?? now());
   });
+  const bodyWeight = createSqliteBodyWeight({ local, ids: deps.ids, now });
+  const { notifier: alarms, onCrash } = deps;
+  const weighIn = createWeighIn({ weights: bodyWeight, settings, clock, alarms, onCrash });
   const supplements = createSupplements({ local, ids: deps.ids, clock, plan: plan.store });
   const hasSupplements = () => settings.getFlag('modules.supplements') ?? false;
   const reminders = new ReminderStore({
@@ -236,6 +241,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     settings.close();
     workout.close();
     reminders.close();
+    weighIn.close();
     arrival.close();
     stopWatching?.();
   };
@@ -256,7 +262,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     plan,
     ownExercises: createOwnExercises({ local, ids: deps.ids, now }),
     person,
-    bodyWeight: createSqliteBodyWeight({ local, ids: deps.ids, now }),
+    bodyWeight,
     remover: createApiAccountRemover(api),
     arrival,
     reminders,
@@ -280,6 +286,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
       updateContent();
       history.start();
       reminders.start();
+      weighIn.start();
     },
     close() {
       release();

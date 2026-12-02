@@ -95,6 +95,8 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
         isAllowed: () => Promise.resolve(true),
         ask: () => Promise.resolve(true),
         clear: () => Promise.resolve(),
+        ringOnce: () => Promise.resolve(),
+        silence: () => Promise.resolve(),
         replace: (triggers) => {
           if (triggers.length > 64) fault('more than 64 notifications', String(triggers.length));
           return Promise.resolve();

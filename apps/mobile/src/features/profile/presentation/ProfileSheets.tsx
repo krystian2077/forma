@@ -19,8 +19,9 @@ import {
   useTheme,
 } from '@/ui';
 
-import { changeHeight, changeWeight, startingWeight } from '../domain/bodyWeight';
+import { changeHeight, changeWeight, startingWeight, trendOf } from '../domain/bodyWeight';
 import { Dial } from './Dial';
+import { TrendLine, WeighInRow } from './WeighInRow';
 import { useBodyWeight, useBodyWeightStore, useProfile, useProfileStore } from './ProfileContext';
 
 const GRAMS = 1000;
@@ -141,6 +142,7 @@ export function WeightSheet() {
   };
   const [first] = recent;
   const last = recent.at(-1);
+  const trend = all.length > 2 ? trendOf(all) : null;
   return (
     <Sheet title={t('me.weight')} closeLabel={t('close')} onClose={() => router.back()}>
       <Dial
@@ -159,7 +161,11 @@ export function WeightSheet() {
           accessibilityLabel={t('me.weightChart')}
         />
       ) : null}
+      {trend === null ? null : (
+        <TrendLine text={t('me.trend', { kg: formatNumber(trend / GRAMS) })} />
+      )}
       <PrimaryButton label={t('plan.save')} isQuiet onPress={save} />
+      <WeighInRow />
     </Sheet>
   );
 }

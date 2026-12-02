@@ -58,6 +58,8 @@ export async function createPhone(person: string) {
         ask: () => Promise.resolve(false),
         replace: () => Promise.resolve(),
         clear: () => Promise.resolve(),
+        ringOnce: () => Promise.resolve(),
+        silence: () => Promise.resolve(),
       },
       timers: {
         ...phoneTimers,
