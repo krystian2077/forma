@@ -31,6 +31,7 @@ _(wpisuj tutaj, z datą)_
 ## Znane problemy / dług techniczny
 | Priorytet | Problem | Plan |
 |---|---|---|
+| średni | `expo.install.exclude` w apps/mobile/package.json wyłącza sprawdzanie wersji 7 paczek Expo: 2.12 wyszło Expo 58.1.1 i `expo-doctor` (pobiera oczekiwane wersje z sieci) zaczął zgłaszać łatki, których nie wolno jeszcze zainstalować przez minimalny wiek paczek | po kilku dniach: `npx expo install --fix`, usunąć `exclude`, podnieść przypięte `expo-widgets` |
 | średni | Na iPhonie niesprawdzone: zamykanie i pełna wysokość arkusza, „Ogranicz ruch”, VoiceOver, większy tekst, płynność animacji | Krystian: lista z wpisu Sesji 1 |
 | wysoki | Brak konta Apple Developer, więc brak development buildu (konto Expo jest) | komendy w docs/00 §8 |
 | niski | Kontrast poniżej 4,5:1. Biały na akcencie: niebieski 3,84, różowy 3,11, fioletowy 3,15, czerwony 3,41. Indygo jako tekst: 4,15 na czarnym, 3,73 na grafitowym. Jasny motyw: wszystkie poza indygo | kolory zostają (D-21); test w `packages/design` pilnuje listy, przegląd w Sesji 15 |
