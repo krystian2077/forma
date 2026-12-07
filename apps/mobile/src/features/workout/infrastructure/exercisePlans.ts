@@ -16,6 +16,7 @@ type SetType = ExercisePlan['setType'];
 interface Description {
   readonly name: string;
   readonly equipment: string;
+  readonly gear: string;
   readonly isUnilateral: boolean;
   readonly isCompound: boolean;
   readonly loadBasis: 'perHand' | 'withBar' | null;
@@ -43,6 +44,7 @@ function loadBasisOf({ equipment, unilateral }: ContentData): Description['loadB
 const UNKNOWN: Description = {
   name: UNKNOWN_EXERCISE,
   equipment: '',
+  gear: '',
   isUnilateral: false,
   isCompound: false,
   loadBasis: null,
@@ -56,6 +58,7 @@ export function describeExercise(db: Database, id: string): Description {
     return {
       name: data.short_pl ?? data.name_pl ?? UNKNOWN.name,
       equipment: data.equipment_detail_pl ?? data.equipment ?? '',
+      gear: data.equipment ?? '',
       isUnilateral: data.unilateral ?? false,
       isCompound: data.mechanic === 'compound',
       loadBasis: loadBasisOf(data),
@@ -66,6 +69,7 @@ export function describeExercise(db: Database, id: string): Description {
     ? {
         name: own.name,
         equipment: own.equipment,
+        gear: own.equipment,
         isUnilateral: own.unilateral,
         isCompound: false,
         loadBasis: null,
@@ -114,7 +118,10 @@ const ofItem = (item: PlanItem | undefined) => ({
 
 export function exercisePlan(db: Database, source: PlanSource): ExercisePlan {
   const { exerciseId, setType, item } = source;
-  const { name, equipment, isUnilateral, isCompound, loadBasis } = describeExercise(db, exerciseId);
+  const { name, equipment, gear, isUnilateral, isCompound, loadBasis } = describeExercise(
+    db,
+    exerciseId,
+  );
   // After a swap the item still describes the exercise it was made for.
   const planned = item?.exercise_id === exerciseId ? item.unilateral : null;
   return {
@@ -122,6 +129,7 @@ export function exercisePlan(db: Database, source: PlanSource): ExercisePlan {
     exerciseId: createId(exerciseId),
     name,
     equipment,
+    gear,
     isCompound,
     loadBasis,
     shape: shapeOf(setType, planned ?? isUnilateral),

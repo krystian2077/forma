@@ -311,7 +311,7 @@
     },
     "short": "Mam {{minutes}} minut: {{name}}, krócej",
     "nudge": {
-      "kg": "2,5 kg",
+      "kg": "{{kg}} kg",
       "reps": "1 powt."
     },
     "lastResult": "Ostatnio: {{sets}}",
@@ -819,7 +819,7 @@
       "restNotification": "Gdy telefon jest zablokowany albo jesteś w innej aplikacji",
       "reserve": "Po zapisanej serii: ile powtórzeń zostało w zapasie, 0–4+",
       "dayLine": "Jedna linijka pod „Dziś”; przytrzymaj ją, żeby zobaczyć dlaczego",
-      "nudge": "±2,5 kg albo ±1 powtórzenie w polu, które ma już wartość",
+      "nudge": "± jeden krok ciężaru (sztanga 2,5 kg, hantle 1–2 kg, kettle 4 kg) albo ±1 powtórzenie w polu, które ma już wartość",
       "lastResult": "Wszystkie serie z ostatniego razu pod nazwą ćwiczenia; pola zostają puste",
       "liveActivity": "Ćwiczenie, seria i przerwa na ekranie blokady i w Dynamic Island, dopóki trwa trening"
     },
@@ -1381,6 +1381,7 @@
     "none": "Nic nie proponuję",
     "noneNote": "Propozycje pojawiają się tutaj po treningach.",
     "module": "Moduł Inteligentny plan · do wyłączenia w Modułach",
+    "atDay": "{{name}} ({{day}})",
     "progression": {
       "title": "{{name}}: czas na {{kg}} kg",
       "detail": "{{sets}} × {{reps}} we wszystkich seriach ostatnim razem. Następnym razem {{kg}} kg, zakres od nowa.",

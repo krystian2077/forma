@@ -52,7 +52,9 @@ export class SetKinds {
 
   /** ± on the field being typed. */
   readonly nudge = (by: 1 | -1): void =>
-    this.access.update((state) => changeDraft(state, (draft) => nudge(draft, by)));
+    this.access.update((state) =>
+      changeDraft(state, (draft) => nudge(draft, by, state.exercise.gear)),
+    );
 
   readonly forgetTiming = (): void => this.access.update((state) => patch(state, { timing: null }));
 }

@@ -1,7 +1,6 @@
-import { kilogramsText, type CellKey, type SetDraft } from './setDraft';
+import { stepDownFor, stepFor } from '@/core/domain/weightStep';
 
-/** One step of the common plates and of a repetition. */
-const STEP_G = 2_500;
+import { kilogramsText, type CellKey, type SetDraft } from './setDraft';
 
 const fieldOf = (cell: CellKey) => cell.split('.')[1];
 
@@ -10,19 +9,26 @@ const grams = (text: string): number | null => {
   return text === '' || Number.isNaN(value) ? null : Math.round(value * 1000);
 };
 
+/** How many grams ± moves the weight being typed by; null when the field holds no weight. */
+export function nudgeGrams(draft: SetDraft, by: 1 | -1, equipment: string): number | null {
+  const value = fieldOf(draft.active) === 'kg' ? grams(draft.cells[draft.active] ?? '') : null;
+  if (value === null) return null;
+  return by > 0 ? stepFor(equipment, value) : stepDownFor(equipment, value);
+}
+
 /**
- * ± on the field being typed: 2,5 kg or one repetition. An empty field stays empty: there is
- * nothing to change yet, and the fields of a set begin empty on purpose (product rule 3).
+ * ± on the field being typed: one step of the equipment (docs/09 §4) or one repetition. An empty
+ * field stays empty: there is nothing to change yet, and the fields of a set begin empty on purpose
+ * (product rule 3).
  */
-export function nudge(draft: SetDraft, by: 1 | -1): SetDraft {
+export function nudge(draft: SetDraft, by: 1 | -1, equipment: string): SetDraft {
   const { active } = draft;
   const text = draft.cells[active] ?? '';
-  const field = fieldOf(active);
+  const step = nudgeGrams(draft, by, equipment);
   let next: string | null = null;
-  if (field === 'kg') {
-    const value = grams(text);
-    next = value === null ? null : kilogramsText(Math.max(0, value + by * STEP_G));
-  } else if (field === 'reps' && text !== '') {
+  if (step !== null) {
+    next = kilogramsText(Math.max(0, (grams(text) ?? 0) + by * step));
+  } else if (fieldOf(active) === 'reps' && text !== '') {
     next = String(Math.max(0, Number(text) + by));
   }
   return next === null
