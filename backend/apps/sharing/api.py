@@ -2,6 +2,7 @@ from http import HTTPStatus
 from typing import Annotated
 
 from django.http import HttpRequest
+from django.urls import reverse
 from ninja import Path, Router, Status
 
 from apps.accounts.auth import signed_in
@@ -24,7 +25,7 @@ Token = Annotated[str, Path(pattern=r"^[A-Za-z0-9_-]{22}$")]
 )
 def share(request: HttpRequest, body: ShareIn) -> Status[ShareOut]:
     plan = services.share_plan(auth_of(request).user_id, body.plan_snapshot.model_dump())
-    url = request.build_absolute_uri(f"/api/v1/plans/share/{plan.token}")
+    url = request.build_absolute_uri(reverse("shared-plan", args=[plan.token]))
     return Status(
         HTTPStatus.CREATED, ShareOut(token=plan.token, url=url, expires_at=plan.expires_at)
     )
