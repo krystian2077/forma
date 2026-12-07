@@ -77,12 +77,12 @@ describe('progression', () => {
     await tap('Przyjmij');
     expect(screen.queryByText(title)).toBeNull();
     expect(screen.getByText('Przysiad: cel na następny raz zapisany')).toBeTruthy();
-    expect(shown.proposals.goal('pulldown')).toBe(47_500);
+    expect(shown.proposals.goal('day-0')).toBe(47_500);
     expect(world.db.select().from(table).all()).toMatchObject([
       { kind: 'progression', status: 'accepted' },
     ]);
     await tap('Cofnij');
-    expect(shown.proposals.goal('pulldown')).toBeNull();
+    expect(shown.proposals.goal('day-0')).toBeNull();
     expect(screen.getByText(title)).toBeTruthy();
   });
 
@@ -99,7 +99,7 @@ describe('progression', () => {
   it('put off, it comes back after a week', async () => {
     const shown = await show(ready(), <ProposalsScreen />, ON);
     await tap('Później');
-    expect(shown.proposals.goal('pulldown')).toBeNull();
+    expect(shown.proposals.goal('day-0')).toBeNull();
     expect(screen.queryByText(title)).toBeNull();
     now += 6 * DAY;
     await act(async () => shown.proposals.refresh());
@@ -115,7 +115,7 @@ describe('progression', () => {
     await tap('Przyjmij');
     world.advance(DAY);
     await act(async () => train(world, ['47,5', '8'], ['47,5', '8']));
-    expect(shown.proposals.goal('pulldown')).toBeNull();
+    expect(shown.proposals.goal('day-0')).toBeNull();
   });
 
   it('is shown in the plan as a goal, as long as the module is on', async () => {

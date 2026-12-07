@@ -1,4 +1,4 @@
-import { proposalsFrom, type Facts, type Proposal } from '../domain/rules';
+import { covers, isAbout, proposalsFrom, type Facts, type Proposal } from '../domain/rules';
 
 export type Status = 'accepted' | 'dismissed' | 'snoozed';
 
@@ -30,8 +30,8 @@ interface Dependencies {
   readonly repository: ProposalRepository;
   readonly plan: PlanAccess;
   readonly facts: () => Facts;
-  /** When the exercise was done last; null when never. */
-  readonly lastDone: (exerciseId: string) => number | null;
+  /** When the exercise was done last at this place in the plan; null when never. */
+  readonly lastDone: (itemId: string) => number | null;
   readonly now: () => number;
 }
 
@@ -70,7 +70,7 @@ export class ProposalStore {
     const isOpen = ({ key }: Proposal) =>
       answers.every(
         ({ proposal, status, at }) =>
-          proposal.key !== key || (status === 'snoozed' && now() - at >= SNOOZED_MS),
+          !covers(proposal, key) || (status === 'snoozed' && now() - at >= SNOOZED_MS),
       );
     this.cached = proposalsFrom(facts(), isOpen);
     return this.cached;
@@ -97,15 +97,15 @@ export class ProposalStore {
     this.refresh();
   }
 
-  /** An accepted weight is a goal until the exercise is done again. */
-  goal(exerciseId: string): number | null {
-    const done = this.deps.lastDone(exerciseId) ?? 0;
+  /** An accepted weight is a goal until the exercise is done again at this place of the plan. */
+  goal(itemId: string): number | null {
+    const done = this.deps.lastDone(itemId) ?? 0;
     const accepted = this.deps.repository
       .all()
       .filter(
         ({ proposal, status, at }) =>
           proposal.kind === 'progression' &&
-          proposal.exerciseId === exerciseId &&
+          isAbout(proposal, itemId) &&
           status === 'accepted' &&
           at > done,
       )

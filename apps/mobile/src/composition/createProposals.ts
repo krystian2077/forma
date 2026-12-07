@@ -36,6 +36,9 @@ interface Dependencies {
 }
 
 type Item = PlanDay['items'][number];
+/** The exercise at every place of the current plan. */
+type Places = ReadonlyMap<string, string>;
+type Workouts = ReturnType<typeof bySession>;
 
 const DAY_MS = 86_400_000;
 const SWAPS_DAYS = 28;
@@ -54,8 +57,45 @@ export function createProposals(deps: Dependencies): ProposalStore {
     return parsed.ok ? parsed.value.daysUntil(LocalDate.fromInstant(clock.now())) : 0;
   };
 
-  function sessionsOf(exerciseId: string): readonly Session[] {
-    return bySession(performances(history.setsOf(exerciseId))).flatMap((done) => {
+  /**
+   * What was done at this place in the plan, and wherever else the plan has no place of the
+   * exercise (a free workout, an older plan, a swap for today). Two days of one exercise with
+   * different ranges have different goals (docs/23 §4).
+   */
+  const setsOf = ({ id, exerciseId }: Item, places: Places) =>
+    history
+      .setsOf(exerciseId)
+      .filter(({ itemId }) => !itemId || itemId === id || places.get(itemId) !== exerciseId);
+
+  const placesOf = (days: readonly PlanDay[]): Places =>
+    new Map(days.flatMap(({ items }) => items.map(({ id, exerciseId }) => [id, exerciseId])));
+
+  function plannedOf(item: Item, dayName: string, places: Places): Planned[] {
+    const exercise = catalog.find(item.exerciseId);
+    if (!exercise) return [];
+    const [main] = exercise.primaryMuscles;
+    const done = bySession(performances(setsOf(item, places)));
+    return [
+      {
+        itemId: item.id,
+        exerciseId: item.exerciseId,
+        name: exercise.shortName,
+        dayName,
+        sets: item.sets,
+        part: main ? partOfMuscle(main) : null,
+        equipment: exercise.equipment,
+        sessions: sessionsOf(done),
+        ready: readyOf(item, done),
+        leastReps: leastOf(done),
+        body: wholeLifts(done.at(-1) ?? [])[0]?.body ?? 0,
+        fromReps: item.reps?.[0] ?? null,
+        below: belowOf(item, done),
+      },
+    ];
+  }
+
+  function sessionsOf(workouts: Workouts): readonly Session[] {
+    return workouts.flatMap((done) => {
       const lifts = wholeLifts(done);
       const [first] = lifts;
       if (!first) return [];
@@ -71,48 +111,20 @@ export function createProposals(deps: Dependencies): ProposalStore {
     });
   }
 
-  const lastOf = (exerciseId: string) =>
-    bySession(performances(history.setsOf(exerciseId))).at(-1) ?? [];
-
-  function readyOf({ exerciseId, sets, reps }: Item): Planned['ready'] {
+  function readyOf({ sets, reps }: Item, workouts: Workouts): Planned['ready'] {
     if (!reps) return null;
     const target = { sets, mostReps: reps[1] };
-    return isReadyForMore(lastOf(exerciseId), target) ? { sets, reps: reps[1] } : null;
+    return isReadyForMore(workouts.at(-1) ?? [], target) ? { sets, reps: reps[1] } : null;
   }
 
-  function leastOf(exerciseId: string): number | null {
-    const lifts = wholeLifts(lastOf(exerciseId));
+  function leastOf(workouts: Workouts): number | null {
+    const lifts = wholeLifts(workouts.at(-1) ?? []);
     const isOne = lifts.every(({ grams }) => grams === lifts[0]?.grams);
     return isOne && lifts.length > 0 ? Math.min(...lifts.map(({ reps }) => reps)) : null;
   }
 
-  const belowOf = ({ exerciseId, sets, reps }: Item): Planned['below'] =>
-    reps &&
-    isTwiceBelow(bySession(performances(history.setsOf(exerciseId))), { sets, leastReps: reps[0] })
-      ? reps[0]
-      : null;
-
-  function plannedOf(item: Item, dayName: string): Planned[] {
-    const exercise = catalog.find(item.exerciseId);
-    if (!exercise) return [];
-    const [main] = exercise.primaryMuscles;
-    return [
-      {
-        itemId: item.id,
-        exerciseId: item.exerciseId,
-        name: exercise.shortName,
-        dayName,
-        sets: item.sets,
-        part: main ? partOfMuscle(main) : null,
-        isDumbbell: exercise.equipment === 'dumbbell',
-        sessions: sessionsOf(item.exerciseId),
-        ready: readyOf(item),
-        leastReps: leastOf(item.exerciseId),
-        fromReps: item.reps?.[0] ?? null,
-        below: belowOf(item),
-      },
-    ];
-  }
+  const belowOf = ({ sets, reps }: Item, workouts: Workouts): Planned['below'] =>
+    reps && isTwiceBelow(workouts, { sets, leastReps: reps[0] }) ? reps[0] : null;
 
   function load(days: readonly PlanDay[]) {
     return loadOf(
@@ -161,9 +173,12 @@ export function createProposals(deps: Dependencies): ProposalStore {
     const current = plan.plan();
     const days = current?.days ?? [];
     const begun = current?.createdAt ?? clock.now().getTime();
+    const places = placesOf(days);
     return {
       isReturning: isReturning(),
-      items: days.flatMap(({ items, name }) => items.flatMap((item) => plannedOf(item, name))),
+      items: days.flatMap(({ items, name }) =>
+        items.flatMap((item) => plannedOf(item, name, places)),
+      ),
       planId: current?.id ?? '',
       planDays: Math.floor((clock.now().getTime() - begun) / DAY_MS),
       load: load(days),
@@ -191,7 +206,12 @@ export function createProposals(deps: Dependencies): ProposalStore {
     repository: createSqliteProposals({ local, ids }),
     plan: access,
     facts,
-    lastDone: (exerciseId) => history.setsOf(exerciseId).at(-1)?.startedAt ?? null,
+    lastDone: (itemId) => {
+      const item = plan.item(itemId);
+      return item
+        ? (setsOf(item, placesOf(plan.plan()?.days ?? [])).at(-1)?.startedAt ?? null)
+        : null;
+    },
     now: () => clock.now().getTime(),
   });
   plan.subscribe(store.refresh);

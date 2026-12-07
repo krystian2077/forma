@@ -56,14 +56,20 @@ function useNext() {
   return { day, weekday: tile.weekday, inDays: 'inDays' in tile ? tile.inDays : after };
 }
 
-function LastTime({ exerciseId }: { readonly exerciseId: string }) {
+function LastTime({
+  itemId,
+  exerciseId,
+}: {
+  readonly itemId: string;
+  readonly exerciseId: string;
+}) {
   const { t } = useTranslation();
   const styles = useStyles();
   const { records } = useHistory();
   const version = useHistoryVersion();
   const name = usePlanExercises().find(exerciseId)?.name ?? '–';
   const last = version >= 0 ? records.of(exerciseId).points.at(-1) : undefined;
-  const accepted = useGoal(exerciseId);
+  const accepted = useGoal(itemId);
   const goal = useModule('smartPlan').isEnabled ? accepted : null;
   const reps = `${last?.reps}`;
   const text =
@@ -113,7 +119,7 @@ const nextWorkout: CardDefinition = {
         <Section title={t('cards.name.nextWorkout')} detail={when ?? weekdayLong(weekday)}>
           <Text variant="title3">{day.name}</Text>
           {day.items.slice(0, SHOWN).map(({ id, exerciseId }) => (
-            <LastTime key={id} exerciseId={exerciseId} />
+            <LastTime key={id} itemId={id} exerciseId={exerciseId} />
           ))}
           {more > 0 ? (
             <Text variant="callout" color="textSecondary">

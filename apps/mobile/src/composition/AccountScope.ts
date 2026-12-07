@@ -154,9 +154,12 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
   });
   const updateContent = () => void content.run().catch(deps.onCrash);
   const workouts = createSqliteWorkoutRepository(local);
+  const now = () => clock.now().getTime();
+  const bodyWeight = createSqliteBodyWeight({ local, ids: deps.ids, now });
   const history = createHistory({
     local,
     userId,
+    bodyWeights: () => bodyWeight.all(),
     workouts,
     isWorkingOut: () => workout.view() !== null,
     breathe: () => deps.timers.breathe(),
@@ -186,7 +189,6 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     repository: workouts,
     onContent: (listener) => void library.exercises.subscribe(listener),
   });
-  const now = () => clock.now().getTime();
   const plan = createPlan({ local, catalog: library.exercises, ids: deps.ids, clock });
   const person = new ProfileStore(createSqliteProfile(local, userId));
   sync.subscribe(() => {
@@ -194,7 +196,6 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     const first = history.store.repository.workouts().at(-1)?.startedAt;
     person.ensure(deps.session.current()?.displayName ?? '', first ?? now());
   });
-  const bodyWeight = createSqliteBodyWeight({ local, ids: deps.ids, now });
   const { notifier: alarms, onCrash } = deps;
   const weighIn = createWeighIn({ weights: bodyWeight, settings, clock, alarms, onCrash });
   const supplements = createSupplements({ local, ids: deps.ids, clock, plan: plan.store });
@@ -232,7 +233,6 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
   });
   library.exercises.subscribe(() => workout.reload());
   let stopWatching: (() => void) | null = null;
-
   const release = () => {
     sync.stop();
     content.stop();

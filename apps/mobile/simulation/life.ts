@@ -494,10 +494,12 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
         else count('plateau of somebody who stands still');
       }
       if (proposal.kind === 'progression') {
-        const last = app.history.repository
+        // A proposal is for one place in the plan: compared with what was done there.
+        const working = app.history.repository
           .setsOf(proposal.exerciseId)
-          .filter(({ isWarmup }) => !isWarmup)
-          .at(-1);
+          .filter(({ isWarmup }) => !isWarmup);
+        const last =
+          working.filter(({ itemId }) => itemId === proposal.itemId).at(-1) ?? working.at(-1);
         const isDown = proposal.why === 'below';
         count(`proposed weight ${proposal.why ?? 'top'}`);
         if (

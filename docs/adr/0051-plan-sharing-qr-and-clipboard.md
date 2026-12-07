@@ -1,6 +1,6 @@
 # 0051. Plan sharing: a QR code drawn with react-native-svg, expo-clipboard, a page that opens the app
 
-- Status: accepted (working decision R-176)
+- Status: accepted (working decision R-177)
 - Date: 2026-12-07
 
 ## Context

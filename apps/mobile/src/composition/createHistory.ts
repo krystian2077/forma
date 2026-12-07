@@ -7,13 +7,20 @@ import type { LocalDatabase } from '@/platform/db/LocalDatabase';
 interface Dependencies {
   readonly local: LocalDatabase;
   readonly userId: string;
+  /** Of the person, the oldest first: added weight is lifted together with the body. */
+  readonly bodyWeights?: () => readonly { readonly date: string; readonly grams: number }[];
   readonly workouts: WorkoutRepository;
   readonly isWorkingOut: () => boolean;
   readonly breathe: () => Promise<void>;
   readonly onCrash: (error: unknown) => void;
 }
 
-const SOURCES: readonly TableName[] = ['sessions', 'session_exercises', 'sets'];
+const SOURCES: readonly TableName[] = [
+  'sessions',
+  'session_exercises',
+  'sets',
+  'body_measurements',
+];
 
 /** Joins the history with the workout: neither feature knows the other one. */
 export function createHistory(deps: Dependencies) {
@@ -22,6 +29,7 @@ export function createHistory(deps: Dependencies) {
     local,
     userId,
     nameOf: (id) => describeExercise(local.db, id).name,
+    bodyWeights: deps.bodyWeights ?? (() => []),
   });
   const records = new RecordKeeper(repository, deps.breathe);
   const refresh = () => void records.refresh().catch(onCrash);

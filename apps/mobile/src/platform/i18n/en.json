@@ -311,7 +311,7 @@
     },
     "short": "I have {{minutes}} minutes: {{name}}, shorter",
     "nudge": {
-      "kg": "2.5 kg",
+      "kg": "{{kg}} kg",
       "reps": "1 rep"
     },
     "lastResult": "Last: {{sets}}",
@@ -819,7 +819,7 @@
       "restNotification": "When the phone is locked or you are in another app",
       "reserve": "After a saved set: how many repetitions were left, 0–4+",
       "dayLine": "One line below “Today”; hold it to see why",
-      "nudge": "±2.5 kg or ±1 repetition in a field that has a value",
+      "nudge": "± one weight step (barbell 2.5 kg, dumbbells 1–2 kg, kettlebell 4 kg) or ±1 repetition in a field that has a value",
       "lastResult": "Every set of the last time below the name; the fields stay empty",
       "liveActivity": "Exercise, set and rest on the lock screen and in the Dynamic Island while the workout lasts"
     },
@@ -1381,6 +1381,7 @@
     "none": "Nothing to propose",
     "noneNote": "Proposals appear here after workouts.",
     "module": "The module Smart plan · can be turned off in Modules",
+    "atDay": "{{name}} ({{day}})",
     "progression": {
       "title": "{{name}}: time for {{kg}} kg",
       "detail": "{{sets}} × {{reps}} in every set the last time. Next time {{kg}} kg, the range from the start.",

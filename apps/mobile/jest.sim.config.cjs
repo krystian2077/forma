@@ -4,7 +4,8 @@ const base = require('./jest.config.cjs');
 module.exports = {
   ...base,
   roots: ['<rootDir>/simulation'],
-  testMatch: ['<rootDir>/simulation/**/*.sim.ts'],
+  // Relative: an absolute pattern misses when the path has a dot folder (a worktree in .claude).
+  testMatch: ['**/simulation/**/*.sim.ts'],
   testTimeout: 3_000_000,
   coverageThreshold: undefined,
 };

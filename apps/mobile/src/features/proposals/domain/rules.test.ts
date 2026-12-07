@@ -1,47 +1,16 @@
-import { nextGrams, proposalsFrom, type Facts, type Planned, type Session } from './rules';
-
-const session = (daysAgo: number, kg: number, totalReps = 30): Session => ({
-  daysAgo,
-  date: `day-${daysAgo}`,
-  max: kg * 1300,
-  grams: kg * 1000,
-  totalReps,
-});
-const item = (changes: Partial<Planned> = {}): Planned => ({
-  itemId: 'item',
-  exerciseId: 'row',
-  name: 'Wiosłowanie',
-  dayName: 'Góra',
-  sets: 3,
-  part: 'back',
-  isDumbbell: false,
-  sessions: [],
-  ready: null,
-  leastReps: null,
-  fromReps: 8,
-  below: null,
-  ...changes,
-});
-const facts = (changes: Partial<Facts> = {}): Facts => ({
-  isReturning: false,
-  items: [],
-  planId: 'plan',
-  planDays: 10,
-  load: [],
-  swaps: [],
-  ...changes,
-});
-const told = (changes: Partial<Facts>) => proposalsFrom(facts(changes)).map(({ key }) => key);
+import { nextGrams, proposalsFrom, type Planned } from './rules';
+import { facts, item, session, told } from './testing/facts';
 
 describe('the next weight', () => {
   it.each([
-    [45, false, 47.5],
-    [45, true, 47],
-    [10, true, 12],
-    [8, true, 9],
-    [8, false, 10.5],
-  ])('after %s kg (dumbbell: %s) is %s kg', (kg, isDumbbell, next) => {
-    expect(nextGrams(kg * 1000, isDumbbell)).toBe(next * 1000);
+    [45, 'barbell', 47.5],
+    [45, 'dumbbell', 47],
+    [10, 'dumbbell', 12],
+    [8, 'dumbbell', 9],
+    [8, 'cable', 10.5],
+    [16, 'kettlebell', 20],
+  ])('after %s kg (%s) is %s kg', (kg, equipment, next) => {
+    expect(nextGrams(kg * 1000, equipment)).toBe(next * 1000);
   });
 });
 
@@ -53,7 +22,7 @@ describe('progression', () => {
     expect(proposalsFrom(facts({ items }))).toEqual([
       {
         kind: 'progression',
-        key: 'progression:row:day-2',
+        key: 'progression:item:day-2',
         itemId: 'item',
         exerciseId: 'row',
         name: 'Wiosłowanie',
@@ -74,14 +43,16 @@ describe('progression', () => {
   });
 
   it.each([
-    [25, false, true],
-    [22.5, false, false],
-    [10, false, false],
-    [8, true, false],
-    [10, true, false],
-    [20, true, true],
-  ])('a step from %s kg (dumbbell: %s) is proposed: %s', (kg, isDumbbell, isProposed) => {
-    const items = [item({ ready, isDumbbell, sessions: [session(2, kg)] })];
+    [25, 'barbell', true],
+    [22.5, 'barbell', false],
+    [10, 'barbell', false],
+    [8, 'dumbbell', false],
+    [10, 'dumbbell', false],
+    [20, 'dumbbell', true],
+    [40, 'kettlebell', true],
+    [16, 'kettlebell', false],
+  ])('a step from %s kg (%s) is proposed: %s', (kg, equipment, isProposed) => {
+    const items = [item({ ready, equipment, sessions: [session(2, kg)] })];
     expect(told({ items })).toHaveLength(isProposed ? 1 : 0);
   });
 
@@ -99,15 +70,17 @@ describe('progression', () => {
   });
 
   it.each([
-    [45, false, 42.5],
-    [100, false, 90],
-    [20, true, 18],
-    [9, true, 8],
-    [5, false, 2.5],
-    [2.5, false, null],
-    [1, true, null],
-  ])('%s kg (dumbbell: %s) that is too heavy twice becomes %s kg', (kg, isDumbbell, lower) => {
-    const items = [item({ below: 8, isDumbbell, sessions: [session(9, kg), session(2, kg)] })];
+    [45, 'barbell', 42.5],
+    [100, 'barbell', 90],
+    [20, 'dumbbell', 18],
+    [10, 'dumbbell', 9],
+    [9, 'dumbbell', 8],
+    [16, 'kettlebell', 12],
+    [5, 'machine', 2.5],
+    [2.5, 'machine', null],
+    [1, 'dumbbell', null],
+  ])('%s kg (%s) that is too heavy twice becomes %s kg', (kg, equipment, lower) => {
+    const items = [item({ below: 8, equipment, sessions: [session(9, kg), session(2, kg)] })];
     expect(proposalsFrom(facts({ items })).map((one) => 'grams' in one && one.grams)).toEqual(
       lower === null ? [] : [lower * 1000],
     );
@@ -123,9 +96,20 @@ describe('progression', () => {
     expect(told({ items, isReturning: true })).toEqual([]);
   });
 
-  it('an exercise on two days is proposed once', () => {
-    const one = item({ ready, sessions: [session(2, 45)] });
-    expect(told({ items: [one, { ...one, itemId: 'second' }] })).toEqual(['progression:row:day-2']);
+  describe('with added weight', () => {
+    // A weighted pull-up: +10 kg on the belt, 80 kg of body.
+    const pullUp = (changes: Partial<Planned>) =>
+      item({ ready, equipment: 'bodyweight', sessions: [session(2, 10)], ...changes });
+
+    it('a step that is small for the body and the belt together is proposed', () => {
+      expect(proposalsFrom(facts({ items: [pullUp({ body: 80_000 })] }))).toMatchObject([
+        { grams: 12_500, why: 'top' },
+      ]);
+    });
+
+    it('without a weighing the step is as big as the belt alone says', () => {
+      expect(told({ items: [pullUp({ body: 0 })] })).toEqual([]);
+    });
   });
 });
 
@@ -156,7 +140,17 @@ describe('a swap done again and again', () => {
 
   it('yields to a new weight for the same exercise', () => {
     const items = [item({ ready: { sets: 3, reps: 12 }, sessions: [session(2, 45)] })];
-    expect(told({ items, swaps: swaps(3) })).toEqual(['progression:row:day-2']);
+    expect(told({ items, swaps: swaps(3) })).toEqual(['progression:item:day-2']);
+  });
+
+  it('yields to a new weight for the same exercise at another place too', () => {
+    const items = [
+      item({ itemId: 'a' }),
+      item({ itemId: 'b', ready: { sets: 3, reps: 12 }, sessions: [session(2, 45)] }),
+    ];
+    expect(told({ items, swaps: swaps(3).map((one) => ({ ...one, itemId: 'a' })) })).toEqual([
+      'progression:b:day-2',
+    ]);
   });
 
   it('comes once the new weight was answered', () => {
