@@ -52,3 +52,4 @@ Format: [MADR](https://adr.github.io/madr/). Product decisions stay in [docs/02]
 | 0046 | [Local notifications](0046-local-notifications.md) | accepted |
 | 0047 | [Muscle map from BodyParts3D](0047-muscle-map-from-bodyparts3d.md) | accepted |
 | 0048 | [Widget and Live Activity with expo-widgets](0048-widgets-with-expo-widgets.md) | accepted |
+| 0049 | [A workout's end always wins; totals are derived](0049-workout-end-wins-and-derived-totals.md) | accepted |

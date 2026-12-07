@@ -58,6 +58,21 @@ _(wpisuj tutaj, z datą)_
 
 ## Wpisy
 
+### 7.12.2026 — Synchronizacja dwóch telefonów (etap 1 planu domknięcia)
+**Zrobione (R-177, ADR 0049, docs/design/005):**
+- Trening zakończony na jednym telefonie zostaje zakończony, nawet gdy drugi telefon zapisze później serię. Reguła działa na serwerze i na telefonie: koniec treningu idzie tylko do przodu.
+- Sumy treningu liczy każdy telefon sam ze swoich serii, także po pobraniu serii z drugiego telefonu. Zapis serii nie wysyła już całego wiersza treningu.
+- Seria odrzucona, bo jej ćwiczenie jeszcze nie dotarło na serwer, wraca do kolejki, gdy ćwiczenie dotrze (najwyżej 5 razy). Usunięty rodzic liczy się jako brak.
+- Trening zakończony na drugim telefonie znika z ekranu treningu sam, bez pytania.
+- Konto → „Kopia na koncie” mówi, ile zmian nie dotarło na konto na stałe (bez alertu).
+- ESLint pomija `.claude/` (worktree równoległych sesji wywracały `pnpm check`).
+
+**Sprawdzone:** `pnpm check` (4386 testów), `check:api` (468 testów, pokrycie 99%), E2E telefon ↔ serwer (12 scenariuszy, w tym nowy: A trenuje offline, B kończy, A zapisuje serię), backendowy scenariusz E2E, paczka produkcyjna. Nowy test losowy: 40 przebiegów dwóch telefonów z przesuniętymi zegarami i zgubionymi odpowiedziami; po wyłączeniu reguły końca nie przechodzi.
+**Nie sprawdzone:** na iPhonie. Symulacja ludzi nadal ma jeden telefon (dwa sprawdza test losowy).
+**Sprawdź na iPhonie (dwa urządzenia jednego konta):** zacznij trening na jednym, zakończ na drugim, zapisz serię na pierwszym w trybie samolotowym, włącz sieć: trening na pierwszym powinien się zamknąć, a w Historii obu telefonów ta sama liczba serii. Nowy build EAS niepotrzebny (migracja bazy telefonu 0005 wchodzi sama).
+
+**Do zrozumienia:** „nowszy wygrywa” na całym wierszu myli dwie różne rzeczy: dane, które człowiek wpisał (notatka, status), i dane wyliczone z innych wierszy (sumy). Wyliczonych nie warto synchronizować wcale: każdy telefon policzy je sam, a gdy jadą razem z wierszem, ciągną ze sobą stare pola, tu status. Druga lekcja: niektóre pola mają kierunek. Koniec treningu jest jak podpis pod dokumentem; późniejszy zapis bez podpisu nie może go wymazać, więc dla tych trzech pól scalamy po polu, a nie po czasie.
+
 ### 7.12.2026 — Etap 2: poprawność inteligencji (propozycje na pozycję, ciężar dodatkowy, kroki sprzętu)
 **Zrobione (gałąź `fix/proposals-per-item`):**
 - R-174: propozycja ciężaru i cel na **pozycję planu**, nie na ćwiczenie. Historia pozycji = serie zrobione na niej + serie tego ćwiczenia spoza innych jego pozycji (wolny trening, stary plan, zamiana „tylko dziś”). Dwie pozycje idące w tę samą stronę do tego samego ciężaru → jedna karta; inaczej dwie, z nazwą dnia. Stare odpowiedzi dostają przy odczycie klucz pozycji (`upgradeKey`), więc odłożone nie wracają.
