@@ -46,10 +46,10 @@ Stan: `main` po PR 57 i poprawkach z audytu. Nic z tego nie było sprawdzone na 
 |---|---|---|
 | wysoka | Sync dwóch telefonów: przywrócenie zakończonego treningu, nieświeże sumy po pullu, dzieci zaparkowane na zawsze | dokument projektowy + test dwóch urządzeń w symulacji, potem zmiana protokołu |
 | wysoka | Wszystko z 2.12 niesprawdzone na iPhonie | scenariusz w docs/16, build EAS |
-| średnia | Ćwiczenie w dwóch dniach planu z różnymi zakresami miesza cele propozycji | propozycja na pozycję planu, nie na ćwiczenie |
-| średnia | Ciężar dodatkowy (podciąganie z obciążeniem) liczony bez masy ciała w szacunku siły | doliczać masę ciała, gdy jest wpisana |
+| ~~średnia~~ | ~~Ćwiczenie w dwóch dniach planu z różnymi zakresami miesza cele propozycji~~ | **naprawione 7.12** (R-174): propozycja i cel na pozycję planu |
+| ~~średnia~~ | ~~Ciężar dodatkowy (podciąganie z obciążeniem) liczony bez masy ciała w szacunku siły~~ | **naprawione 7.12** (R-175, robocza): masa ciała z ostatniego ważenia + ciężar dodatkowy w 1RM i propozycjach |
 | średnia | Limit miejsca na konto na serwerze, admin publicznie, dokumentacja API na produkcji | przed publicznym wydaniem |
-| niska | Krok ciężaru dla kettli (2,5 kg zamiast 4 kg), lżejsze hantle co 0,5 kg | kroki według sprzętu |
+| ~~niska~~ | ~~Krok ciężaru dla kettli (2,5 kg zamiast 4 kg), lżejsze hantle co 0,5 kg~~ | **naprawione 7.12** (R-176): `stepFor` według sprzętu w propozycjach, ± i „lżej po przerwie” |
 | niska | Wibracje „Zapis serii” i „Koniec treningu” użyte też przy akcjach planu | osobne zdarzenie „sukces” |
 | niska | Mieszany głos apki („przypomnę” i „usuniemy”), „PR” obok „rekord” | jedna zasada w docs/03 |
 | niska | Plan „fullbody_ab_3” jako „sprawność” z zakresem 6–8; martwy ciąg (zaawansowany) w planie średnim | przegląd planów przez trenera |

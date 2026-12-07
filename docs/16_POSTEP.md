@@ -16,7 +16,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 7 | Plan i biblioteka | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 kod gotowy; czeka: konto Apple Developer, TestFlight, scenariusze na iPhonie, polityka prywatności |
 | 9 | Personalizacja i typy serii | 🟡 kod gotowy; czeka: scenariusze na iPhonie (5 wpisów) |
-| 10 | Inteligencja | 🟡 generator, podpowiedzi, propozycje; brak: lżejszy tydzień, postęp planu; czeka: iPhone |
+| 10 | Inteligencja | 🟡 generator, podpowiedzi, propozycje (na pozycję planu, kroki sprzętu, ciężar dodatkowy z masą ciała); brak: lżejszy tydzień, postęp planu; czeka: iPhone |
 | 11 | Suplementy, przepisy, ciało, udostępnianie | 🟡 suplementy i przepisy gotowe; brak: zdjęcia i pomiary, udostępnianie planu |
 | 12 | iOS natywnie | ⬜ |
 | 13 | Wpis głosem | ⬜ |
@@ -57,6 +57,20 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 7.12.2026 — Etap 2: poprawność inteligencji (propozycje na pozycję, ciężar dodatkowy, kroki sprzętu)
+**Zrobione (gałąź `fix/proposals-per-item`):**
+- R-174: propozycja ciężaru i cel na **pozycję planu**, nie na ćwiczenie. Historia pozycji = serie zrobione na niej + serie tego ćwiczenia spoza innych jego pozycji (wolny trening, stary plan, zamiana „tylko dziś”). Dwie pozycje idące w tę samą stronę do tego samego ciężaru → jedna karta; inaczej dwie, z nazwą dnia. Stare odpowiedzi dostają przy odczycie klucz pozycji (`upgradeKey`), więc odłożone nie wracają.
+- R-175 (robocza): seria z ciężarem dodatkowym liczy siłę jako masa ciała (ostatnie ważenie w dniu serii lub wcześniej) + obciążenie — w 1RM i propozycjach. Rekord „najciężej” i objętość bez zmian. Nowe ważenie przelicza rekordy (`RULES = 2`, odcisk z ważeniami).
+- R-176: `stepFor(equipment, grams)` w `core/domain/weightStep.ts` dla propozycji, ± (etykieta pokazuje krok) i „lżej po przerwie”. Kettle 4 kg, hantle 1/2 kg, reszta 2,5 kg.
+- Symulacja nie startowała w worktree (`testMatch` z bezwzględną ścieżką gubi folder `.claude`); wzorzec względny. Sprawdzian „propozycja w złą stronę” porównuje teraz z serią z tej samej pozycji.
+
+**Sprawdzone:** `pnpm check` (4385 testów, pokrycie, architektura). Symulacja 55 osób × 26 tygodni (`pnpm --filter mobile simulate`, domyślna populacja): przed 0 naruszeń, za ciężkie propozycje 5,71% (70/1226); po 0 naruszeń, 5,08% (71/1397). Propozycji więcej, bo ćwiczenie w dwóch dniach dostaje dwie.
+**Nie sprawdzone:** iPhone (karta z nazwą dnia, etykieta ±). Nie trzeba nowego buildu EAS — sam JavaScript.
+
+**Zostało:** etap 4 (lżejszy tydzień) buduje na tym. R-175 do oceny na ludziach (czy ważą się dość często).
+
+**Do zrozumienia:** klucz propozycji to jej tożsamość: od niego zależy, co jest „już odpowiedziane”. Zmiana klucza (ćwiczenie → pozycja) bez migracji wyskoczyłaby ludziom ze wszystkimi odłożonymi propozycjami naraz, łamiąc zasadę „nic nie wyskakuje”. Migracja przy odczycie (a nie w bazie) jest idempotentna i nie wymaga wersji schematu ani synchronizacji — stary wiersz zostaje, tylko czytamy go po nowemu. Druga lekcja: krok ciężaru musiał trafić do `core/domain`, bo reguła zależności zabrania domenie jednej funkcjonalności importować domenę innej — wspólne pojęcie należy do wspólnego jądra.
 
 ### 2.12.2026 (dzień) — Reszta etapów C, D, F, G oraz I i J
 **Zrobione (PR 49–55):**
