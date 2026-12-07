@@ -12,9 +12,10 @@ import { BADGE_KINDS, type Badge, type BadgeKind } from '../domain/badges';
 import type { Target } from '../domain/comparison';
 import type { LiftedSet } from '../domain/lifts';
 import type { ExerciseRecords } from '../domain/records';
+import { bodyOn, weighingsPrint, type Weighing } from '../domain/weighings';
 
 /** Raise after every change of the rules: all records are then computed again. */
-const RULES = 1;
+const RULES = 2;
 
 type SessionRow = typeof sessions.$inferSelect;
 type ItemRow = typeof planItems.$inferSelect;
@@ -52,6 +53,8 @@ interface HistoryDependencies {
   readonly local: LocalDatabase;
   readonly userId: string;
   readonly nameOf: (exerciseId: string) => string;
+  /** Of the person, the oldest first; what a weighted pull-up lifts besides the belt. */
+  readonly bodyWeights: () => readonly Weighing[];
 }
 
 class SqliteHistory implements HistoryRepository {
@@ -84,7 +87,10 @@ class SqliteHistory implements HistoryRepository {
       .where(isAlive)
       .groupBy(sessionExercises.exercise_id)
       .all();
-    return new Map(rows.map(({ id, count, times: sum }) => [id, `${RULES}:${count}:${sum}`]));
+    const body = weighingsPrint(this.deps.bodyWeights());
+    return new Map(
+      rows.map(({ id, count, times: sum }) => [id, `${RULES}:${count}:${sum}:${body}`]),
+    );
   }
 
   knownFingerprints() {
@@ -254,6 +260,7 @@ class SqliteHistory implements HistoryRepository {
         reps: sets.reps,
         rpe: sets.rpe,
         sessionId: sessions.id,
+        itemId: sessionExercises.plan_item_id,
         startedAt: sessions.started_at,
         date: sessions.local_date,
       })
@@ -269,17 +276,22 @@ class SqliteHistory implements HistoryRepository {
         asc(sets.side),
       )
       .all();
-    return rows.map(({ parent, weight, added, band, reps, ...row }) => ({
-      parent,
-      set: {
-        ...row,
-        place: `${parent}:${row.isWarmup ? 'warmup' : 'work'}:${row.position}`,
-        grams: added ?? band ?? weight,
-        ...(added !== null ? { load: 'added' as const } : {}),
-        ...(added === null && band !== null ? { load: 'band' as const } : {}),
-        reps: reps ?? 0,
-      },
-    }));
+    const weighings = this.deps.bodyWeights();
+    return rows.map(({ parent, weight, added, band, reps, ...row }) => {
+      const body = added === null ? undefined : bodyOn(weighings, row.date);
+      return {
+        parent,
+        set: {
+          ...row,
+          place: `${parent}:${row.isWarmup ? 'warmup' : 'work'}:${row.position}`,
+          grams: added ?? band ?? weight,
+          ...(added !== null ? { load: 'added' as const } : {}),
+          ...(body !== undefined ? { body } : {}),
+          ...(added === null && band !== null ? { load: 'band' as const } : {}),
+          reps: reps ?? 0,
+        },
+      };
+    });
   }
 }
 

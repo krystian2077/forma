@@ -1,3 +1,5 @@
+import { stepDownFor, stepFor } from '@/core/domain/weightStep';
+
 /** One workout of an exercise, as far as the rules are concerned. */
 export interface Session {
   /** Days before today. */
@@ -16,11 +18,14 @@ export interface Planned {
   readonly dayName: string;
   readonly sets: number;
   readonly part: string | null;
-  readonly isDumbbell: boolean;
-  /** The oldest first. */
+  /** The code of the library (`barbell`, `dumbbell`…): what a step of weight is. */
+  readonly equipment: string;
+  /** Workouts of this place in the plan, and of the exercise done at no other place. The oldest first. */
   readonly sessions: readonly Session[];
   /** "3 × 12 in every set" the last time; null when it was not. */
   readonly ready: { readonly sets: number; readonly reps: number } | null;
+  /** Lifted besides the weight the last time: the body under added weight; zero otherwise. */
+  readonly body: number;
   /** The fewest repetitions of a set the last time; null when not every set had one weight. */
   readonly leastReps: number | null;
   /** The lower end of the range. */
@@ -63,6 +68,10 @@ export type Proposal =
       readonly reps: number;
       /** Missing in answers of older versions, which knew only the way up. */
       readonly why?: 'top' | 'earned' | 'below';
+      /** The exercise is at more than one place of the plan, and this card is for one of them. */
+      readonly dayName?: string;
+      /** Other places of the exercise going the same way to the same weight: one card for all. */
+      readonly also?: readonly { readonly itemId: string; readonly key: string }[];
     })
   | (Base & {
       /** A plateau is no longer proposed: it could not tell progress from standing still. Answers given before stay. */
@@ -77,16 +86,9 @@ export type Proposal =
       readonly add: number;
     });
 
-const STEP_G = 2_500;
-const DUMBBELL_STEP_G = 2_000;
-const LIGHT_DUMBBELL_STEP_G = 1_000;
-const LIGHT_G = 10_000;
-
 /** What comes after this weight (docs/09 §4). */
-export function nextGrams(grams: number, isDumbbell: boolean): number {
-  if (!isDumbbell) return grams + STEP_G;
-  return grams + (grams < LIGHT_G ? LIGHT_DUMBBELL_STEP_G : DUMBBELL_STEP_G);
-}
+export const nextGrams = (grams: number, equipment: string): number =>
+  grams + stepFor(equipment, grams);
 
 /** A bigger step than that has to be earned with repetitions first (docs/22 §3). */
 const LARGEST_STEP = 1.1;
@@ -95,8 +97,8 @@ const LARGEST_STEP = 1.1;
 const LOWER = 0.9;
 const REPS_SCALE = 30;
 
-function lowerGrams(grams: number, isDumbbell: boolean): number {
-  const step = nextGrams(grams, isDumbbell) - grams;
+function lowerGrams(grams: number, equipment: string): number {
+  const step = stepDownFor(equipment, grams);
   return Math.min(grams - step, Math.ceil((grams * LOWER) / step) * step);
 }
 
@@ -105,19 +107,22 @@ function lowerGrams(grams: number, isDumbbell: boolean): number {
 const repsAt = (grams: number, reps: number, other: number): number =>
   REPS_SCALE * ((grams * (1 + reps / REPS_SCALE)) / other - 1);
 
-/** A big step is earned when the repetitions of the last time would still reach the range. */
-const isEarned = ({ leastReps, fromReps }: Planned, grams: number, up: number): boolean =>
-  leastReps !== null && fromReps !== null && repsAt(grams, leastReps, up) >= fromReps;
+/**
+ * A big step is earned when the repetitions of the last time would still reach the range. With
+ * added weight the body is lifted too: +2,5 kg on a 10 kg belt is not a quarter more.
+ */
+const isEarned = ({ leastReps, fromReps, body }: Planned, grams: number, up: number): boolean =>
+  leastReps !== null && fromReps !== null && repsAt(grams + body, leastReps, up + body) >= fromReps;
 
 function next(item: Planned, grams: number) {
-  const { ready, below, sets, isDumbbell } = item;
+  const { ready, below, sets, equipment, body } = item;
   if (ready) {
-    const up = nextGrams(grams, isDumbbell);
-    const isSmall = up <= grams * LARGEST_STEP;
+    const up = nextGrams(grams, equipment);
+    const isSmall = up + body <= (grams + body) * LARGEST_STEP;
     if (!isSmall && !isEarned(item, grams, up)) return null;
     return { ...ready, grams: up, why: isSmall ? ('top' as const) : ('earned' as const) };
   }
-  const down = lowerGrams(grams, isDumbbell);
+  const down = lowerGrams(grams, equipment);
   if (below === null || down <= 0) return null;
   return { sets, reps: below, grams: down, why: 'below' as const };
 }
@@ -131,7 +136,7 @@ function progression(item: Planned): Proposal[] {
   const decision = last && isFresh && last.grams > 0 ? next(item, last.grams) : null;
   if (!last || !decision) return [];
   const { itemId, exerciseId, name } = item;
-  const key = `progression:${exerciseId}:${last.date}`;
+  const key = `progression:${itemId}:${last.date}`;
   return [{ kind: 'progression', key, itemId, exerciseId, name, ...decision }];
 }
 
@@ -177,31 +182,86 @@ function review({ items, planId, planDays, load }: Facts): Proposal[] {
   return [];
 }
 
-/** An exercise done on two days of the plan is one exercise. */
-const firstOfEach = (items: readonly Planned[]): readonly Planned[] =>
-  items.filter(
-    (item, index) => items.findIndex(({ exerciseId }) => exerciseId === item.exerciseId) === index,
-  );
+const isUp = (proposal: Proposal): boolean =>
+  proposal.kind === 'progression' && proposal.why !== 'below';
 
-/** One exercise, one proposal: two about the same thing would contradict each other. */
-const arbitrate = (candidates: readonly Proposal[]): readonly Proposal[] =>
-  candidates.filter(
-    ({ exerciseId }, index) =>
-      candidates.findIndex((one) => one.exerciseId === exerciseId) === index,
-  );
+/** Two places of one exercise going the same way to the same weight: one card says it. */
+const isSameWay = (one: Proposal, other: Proposal): boolean =>
+  one.kind === 'progression' &&
+  other.kind === 'progression' &&
+  one.exerciseId === other.exerciseId &&
+  isUp(one) === isUp(other) &&
+  one.grams === other.grams;
+
+/**
+ * One place in the plan, one proposal: two about the same thing would contradict each other. An
+ * exercise that gets more weight somewhere is not replaced elsewhere at the same time.
+ */
+function arbitrate(candidates: readonly Proposal[], items: readonly Planned[]): Proposal[] {
+  const chosen: Proposal[] = [];
+  for (const candidate of candidates) {
+    if (chosen.some(({ itemId }) => itemId === candidate.itemId)) continue;
+    const isReplaced = candidate.kind === 'swap' || candidate.kind === 'plateau';
+    const isGrowing = chosen.some(
+      (one) => one.kind === 'progression' && one.exerciseId === candidate.exerciseId,
+    );
+    if (isReplaced && isGrowing) continue;
+    const same = chosen.findIndex((one) => isSameWay(one, candidate));
+    const found = chosen[same];
+    if (found) chosen[same] = merged(found, candidate);
+    else chosen.push(candidate);
+  }
+  return chosen.map((one) => withDay(one, items));
+}
+
+/** One card for two places: an answer to it is about both. */
+function merged(card: Proposal, other: Proposal): Proposal {
+  if (card.kind !== 'progression') return card;
+  const { dayName: _day, ...rest } = card;
+  return { ...rest, also: [...(card.also ?? []), { itemId: other.itemId, key: other.key }] };
+}
+
+/** A card for one of two places of an exercise says which day it is about. */
+function withDay(proposal: Proposal, items: readonly Planned[]): Proposal {
+  if (proposal.kind !== 'progression' || proposal.also) return proposal;
+  const places = items.filter(({ exerciseId }) => exerciseId === proposal.exerciseId);
+  const day = places.find(({ itemId }) => itemId === proposal.itemId)?.dayName;
+  return places.length > 1 && day !== undefined ? { ...proposal, dayName: day } : proposal;
+}
+
+const OLD_PROGRESSION = /^progression:([^:]+):(.+)$/;
+
+/**
+ * Before 7.12.2026 a weight was proposed for an exercise, not for a place in the plan. An answer
+ * of then gets the key it would have now, so that what was put off does not come back.
+ */
+export function upgradeKey(proposal: Proposal): Proposal {
+  const match = OLD_PROGRESSION.exec(proposal.key);
+  if (proposal.kind !== 'progression' || match?.[1] !== proposal.exerciseId) return proposal;
+  return { ...proposal, key: `progression:${proposal.itemId}:${match[2] ?? ''}` };
+}
+
+/** Whether an answer to this proposal is an answer about that place too. */
+export const covers = (proposal: Proposal, key: string): boolean =>
+  proposal.key === key ||
+  (proposal.kind === 'progression' && (proposal.also ?? []).some((one) => one.key === key));
+
+/** Whether this proposal is about that place in the plan. */
+export const isAbout = (proposal: Proposal, itemId: string): boolean =>
+  proposal.itemId === itemId ||
+  (proposal.kind === 'progression' && (proposal.also ?? []).some((one) => one.itemId === itemId));
 
 /** Everything worth proposing today, in the order of importance. */
-/** `isOpen`: one already answered must not hide another about the same exercise. */
+/** `isOpen`: one already answered must not hide another about the same place. */
 export function proposalsFrom(
   facts: Facts,
   isOpen: (proposal: Proposal) => boolean = () => true,
 ): readonly Proposal[] {
   if (facts.isReturning) return [];
-  const items = firstOfEach(facts.items);
   const candidates = [
-    ...items.flatMap(progression),
+    ...facts.items.flatMap(progression),
     ...facts.swaps.flatMap((one) => swap(one, facts.items)),
     ...review(facts),
   ];
-  return arbitrate(candidates.filter(isOpen));
+  return arbitrate(candidates.filter(isOpen), facts.items);
 }

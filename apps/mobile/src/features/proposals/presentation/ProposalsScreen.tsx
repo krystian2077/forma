@@ -37,7 +37,10 @@ const ICONS: Readonly<Record<Proposal['kind'], SymbolName>> = {
 function useProposalText() {
   const { t } = useTranslation();
   return (one: Proposal): { title: string; detail: string; accept: string; refuse: string } => {
-    const { name } = one;
+    const name =
+      one.kind === 'progression' && one.dayName !== undefined
+        ? t('proposals.atDay', { name: one.name, day: one.dayName })
+        : one.name;
     switch (one.kind) {
       case 'progression': {
         const { sets, reps, why } = one;

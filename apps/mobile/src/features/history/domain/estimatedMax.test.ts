@@ -21,6 +21,12 @@ it.each([
   expect(estimatedMax({ grams, reps }, 'epley')).toBeNull();
 });
 
+it('of added weight is of the body and the belt together', () => {
+  // +10 kg × 5 with 80 kg of body: 90 kg × 5.
+  expect(estimatedMax({ grams: 10_000, reps: 5, body: 80_000 }, 'epley')).toBe(105_000);
+  expect(estimatedMax({ grams: 0, reps: 5, body: 80_000 }, 'epley')).toBe(93_500);
+});
+
 it('takes the best of many, whichever set it was', () => {
   const lifts = [
     { grams: 60_000, reps: 5 },
