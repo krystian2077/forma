@@ -15,4 +15,6 @@ export const effects = {
   tabBarFade: { opacity: 0.85, at: 0.55 },
   disabledOpacity: 0.4,
   selectedRing: 2,
+  /** linear-gradient(135deg, accentWash, card end 70%) */
+  cornerWash: { angle: 135, end: 0.7 },
 } as const;

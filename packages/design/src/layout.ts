@@ -93,4 +93,7 @@ export const size = {
   setRowSide: 52,
   setCellSide: 44,
   key: 44,
+  /** The tile of a QR code; the code itself leaves a quiet zone of `qrCodeMargin`. */
+  qrCode: 150,
+  qrCodeMargin: 12,
 } as const;
