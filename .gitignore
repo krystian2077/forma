@@ -38,3 +38,6 @@ backend/.mypy_cache/
 .coverage
 backend/staticfiles/
 content/drafts/
+
+# People simulation output (apps/mobile/simulation)
+apps/mobile/sim-*.json
