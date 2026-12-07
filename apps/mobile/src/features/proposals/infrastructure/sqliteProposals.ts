@@ -5,7 +5,7 @@ import type { LocalDatabase } from '@/platform/db/LocalDatabase';
 import { proposals } from '@/platform/db/schema/plan';
 
 import type { Answer, ProposalRepository, Status } from '../application/ProposalStore';
-import type { Proposal } from '../domain/rules';
+import { upgradeKey, type Proposal } from '../domain/rules';
 
 interface Dependencies {
   readonly local: LocalDatabase;
@@ -23,7 +23,7 @@ function toAnswer({ id, payload, status, resolved_at, undo_payload }: Row): Answ
   return [
     {
       id,
-      proposal: payload as unknown as Proposal,
+      proposal: upgradeKey(payload as unknown as Proposal),
       status: status as Status,
       at: resolved_at,
       undo: undo_payload,

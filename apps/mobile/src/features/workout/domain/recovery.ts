@@ -1,4 +1,5 @@
 import type { LocalDate } from '@/core/domain/LocalDate';
+import { stepFor } from '@/core/domain/weightStep';
 
 import type { SetValues, SideValues } from './setDraft';
 
@@ -75,26 +76,22 @@ export const lighterFor = ({ last, percent }: Recovery, done: LocalDate | null):
 export const choiceFor = ({ last }: Pick<Recovery, 'last'>, percent: number): string =>
   `${last.toString()}:${percent}`;
 
-const STEP = 2_500;
-const SMALL_STEP = 500;
-const SMALL = 10_000;
-
-/** Down to what a machine or a pair of dumbbells can be set to; never to nothing. */
-export function lighter(grams: number, percent: number): number {
+/** Down to what the equipment can be set to (a pair of dumbbells, a stack); never to nothing. */
+export function lighter(grams: number, percent: number, equipment: string): number {
   const target = (grams * (100 - percent)) / 100;
-  const step = target < SMALL ? SMALL_STEP : STEP;
+  const step = stepFor(equipment, target);
   return Math.max(Math.min(step, grams), Math.floor(target / step) * step);
 }
 
-const lighterSide = (side: SideValues, percent: number): SideValues =>
+const lighterSide = (side: SideValues, percent: number, equipment: string): SideValues =>
   side.grams === null || side.load === 'band'
     ? side
-    : { ...side, grams: lighter(side.grams, percent) };
+    : { ...side, grams: lighter(side.grams, percent, equipment) };
 
 /** A band helps, so it is not taken away; what has no weight stays as it was. */
-export const lighterValues = (values: SetValues, percent: number): SetValues =>
+export const lighterValues = (values: SetValues, percent: number, equipment: string): SetValues =>
   percent === 0
     ? values
     : Object.fromEntries(
-        Object.entries(values).map(([side, one]) => [side, lighterSide(one, percent)]),
+        Object.entries(values).map(([side, one]) => [side, lighterSide(one, percent, equipment)]),
       );

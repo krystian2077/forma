@@ -54,7 +54,7 @@ Liczone dla serii roboczych (nie rozgrzewka), osobno per ćwiczenie (ze **wszyst
 
 - Warunek: wszystkie serie robocze ćwiczenia w sesji mają ten sam ciężar i reps ≥ `reps_max` z planu (np. 12 przy 8–12), a liczba serii ≥ `sets` z planu.
 - Komunikat w podsumowaniu (ustawienie, domyślnie włączone): „Lat pulldown: 3 × 12 we wszystkich seriach — następnym razem możesz podnieść ciężar.”
-- Krok zwiększenia (domyślny, do zmiany w ustawieniach modułu smartPlan): sztanga +2,5 kg; maszyna/wyciąg +2,5 kg (albo +1 stopień); hantle +1–2 kg (do najbliższej dostępnej pary: 1 kg do 10 kg, potem 2 kg); masa ciała: +2,5 kg obciążenia albo +2 reps.
+- Krok zwiększenia (domyślny, do zmiany w ustawieniach modułu smartPlan): sztanga +2,5 kg; maszyna/wyciąg +2,5 kg (albo +1 stopień); hantle +1–2 kg (do najbliższej dostępnej pary: 1 kg do 10 kg, potem 2 kg); kettle +4 kg; w dół krok od lżejszego ciężaru (R-176, `core/domain/weightStep.ts`); masa ciała: +2,5 kg obciążenia albo +2 reps.
 - Na ekranie serii **nic się nie pokazuje** (zasada produktu), chyba że moduł smartPlan i ustawienie „cel na następny trening” są włączone.
 
 ## §5. Generator treningu „na teraz” (OnbSzybki)

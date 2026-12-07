@@ -67,43 +67,52 @@ describe('a break', () => {
 
 describe('a lighter weight', () => {
   it.each([
-    [50_000, 15, 42_500],
-    [60_000, 15, 50_000],
-    [47_500, 25, 35_000],
-    [100_000, 35, 65_000],
-    [20_000, 10, 17_500],
-    [10_000, 15, 8_500],
-    [8_000, 15, 6_500],
-    [1_000, 35, 500],
-    [500, 35, 500],
-    [250, 35, 250],
-    [0, 35, 0],
-  ])('%s g by %s%% is %s g', (grams, percent, expected) => {
-    expect(lighter(grams, percent)).toBe(expected);
+    ['barbell', 50_000, 15, 42_500],
+    ['barbell', 60_000, 15, 50_000],
+    ['barbell', 47_500, 25, 35_000],
+    ['barbell', 100_000, 35, 65_000],
+    ['machine', 20_000, 10, 17_500],
+    ['machine', 8_000, 15, 5_000],
+    ['dumbbell', 10_000, 15, 8_000],
+    ['dumbbell', 8_000, 15, 6_000],
+    ['dumbbell', 24_000, 15, 20_000],
+    ['dumbbell', 1_000, 35, 1_000],
+    ['kettlebell', 16_000, 25, 12_000],
+    ['kettlebell', 8_000, 35, 4_000],
+    ['barbell', 250, 35, 250],
+    ['barbell', 0, 35, 0],
+  ])('%s: %s g by %s%% is %s g', (...[equipment, grams, percent, expected]) => {
+    expect(lighter(grams, percent, equipment)).toBe(expected);
   });
 
   it('is never heavier and never nothing', () => {
     for (let grams = 250; grams <= 200_000; grams += 250) {
       for (const percent of [10, 15, 20, 25, 35]) {
-        const result = lighter(grams, percent);
-        expect(result).toBeLessThanOrEqual(grams);
-        expect(result).toBeGreaterThan(0);
+        for (const equipment of ['barbell', 'dumbbell', 'kettlebell']) {
+          const result = lighter(grams, percent, equipment);
+          expect(result).toBeLessThanOrEqual(grams);
+          expect(result).toBeGreaterThan(0);
+        }
       }
     }
   });
 
   it('is for both sides, but not for a band and not for what has no weight', () => {
     expect(
-      lighterValues({ left: { grams: 20_000, reps: 10 }, right: { grams: 22_500, reps: 9 } }, 15),
+      lighterValues(
+        { left: { grams: 20_000, reps: 10 }, right: { grams: 22_500, reps: 9 } },
+        15,
+        'barbell',
+      ),
     ).toEqual({ left: { grams: 15_000, reps: 10 }, right: { grams: 17_500, reps: 9 } });
     const band = { both: { grams: 15_000, reps: 8, load: 'band' as const } };
     const body = { both: { grams: null, reps: 12 } };
-    expect(lighterValues(band, 15)).toEqual(band);
-    expect(lighterValues(body, 15)).toEqual(body);
+    expect(lighterValues(band, 15, 'bodyweight')).toEqual(band);
+    expect(lighterValues(body, 15, 'bodyweight')).toEqual(body);
   });
 
   it('by nothing is the same object', () => {
     const values = { both: { grams: 20_000, reps: 10 } };
-    expect(lighterValues(values, 0)).toBe(values);
+    expect(lighterValues(values, 0, 'barbell')).toBe(values);
   });
 });

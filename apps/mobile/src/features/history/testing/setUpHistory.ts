@@ -21,7 +21,14 @@ const gramsOf = (kg: number | null) => (kg === null ? null : kg * 1000);
 export function setUpHistory() {
   const phone = createLocalDatabase(Date.UTC(2026, 10, 30));
   const { local } = phone;
-  const repository = createSqliteHistory({ local, userId: USER, nameOf: (id) => `name of ${id}` });
+  /** Of the person, the oldest first. */
+  const weighings: { date: string; grams: number }[] = [];
+  const repository = createSqliteHistory({
+    local,
+    userId: USER,
+    nameOf: (id) => `name of ${id}`,
+    bodyWeights: () => weighings,
+  });
   const keeper = new RecordKeeper(repository, () => Promise.resolve());
 
   const addSets = (parent: string, at: number, sets: readonly Sketch[]) => {
@@ -90,5 +97,11 @@ export function setUpHistory() {
       }),
     );
 
-  return { ...phone, repository, keeper, addWorkout, addPlanDay };
+  /** Kept in order, as the profile keeps them. */
+  const weighIn = (date: string, kg: number) => {
+    weighings.push({ date, grams: kg * 1000 });
+    weighings.sort((a, b) => a.date.localeCompare(b.date));
+  };
+
+  return { ...phone, repository, keeper, addWorkout, addPlanDay, weighIn };
 }

@@ -25,8 +25,8 @@ export function useProposals(): readonly Proposal[] {
   return useSyncExternalStore(store.subscribe, store.open);
 }
 
-/** Grams to reach the next time; null without a goal. */
-export function useGoal(exerciseId: string): number | null {
+/** Grams to reach the next time at this place of the plan; null without a goal. */
+export function useGoal(itemId: string): number | null {
   const store = useProposalStore();
-  return useSyncExternalStore(store.subscribe, () => store.goal(exerciseId));
+  return useSyncExternalStore(store.subscribe, () => store.goal(itemId));
 }

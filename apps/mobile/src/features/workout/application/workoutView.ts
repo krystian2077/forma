@@ -1,10 +1,9 @@
-import type { ExerciseId } from '../domain/Session';
 import { nextStep, type SetDraft, type SetValues, type Step } from '../domain/setDraft';
 import { quickRepeat, rowsOf, type QuickRepeat, type Row } from '../domain/setGrid';
 import { draftIn, gridOf, isDone, shapeIn, type ExerciseState } from './exerciseState';
 import type { Running } from './running';
 import { supersetOf, type SupersetView } from './superset';
-import type { Progress, WorkoutExercise } from './workout';
+import type { ExercisePlan, Progress, WorkoutExercise } from './workout';
 
 export interface WorkoutView {
   readonly id: string;
@@ -50,7 +49,7 @@ export function nextIndex({ states, index }: Running): number | null {
 
 interface ViewContext {
   readonly canUndo: boolean;
-  readonly last: (exercise: ExerciseId) => SetValues | null;
+  readonly last: (exercise: Pick<ExercisePlan, 'exerciseId' | 'gear'>) => SetValues | null;
   readonly before: WorkoutView | null;
 }
 
@@ -118,7 +117,7 @@ export function createView(running: Running, context: ViewContext): WorkoutView 
     isEditing: progress.editing !== null,
     timing: progress.timing ?? null,
     step: draft ? nextStep(draft) : WAIT,
-    repeat: grid && quickRepeat(grid, context.last(exercise.exerciseId)),
+    repeat: grid && quickRepeat(grid, context.last(exercise)),
     nextName: nextNameOf(running),
     superset: sameSuperset(supersetOf(running), context.before),
     canUndo: context.canUndo,

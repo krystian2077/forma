@@ -15,6 +15,10 @@ export interface LiftedSet {
   readonly reps: number;
   /** What the kilograms are, when they are not the weight itself. */
   readonly load?: 'added' | 'band';
+  /** With added weight: the body weight of that day, when the person weighed in before it. */
+  readonly body?: number;
+  /** The place in the plan it was done at; null outside of the plan. */
+  readonly itemId?: string | null;
   readonly seconds?: number | null;
   readonly meters?: number | null;
   /** Tenths; null without an answer. */
@@ -28,6 +32,8 @@ export interface Lift {
   readonly date: string;
   readonly grams: number;
   readonly reps: number;
+  /** Lifted besides the grams: the body under added weight. Strength is both together. */
+  readonly body?: number;
 }
 
 /** A whole working set. */
@@ -41,12 +47,13 @@ export interface Performance {
   readonly totalReps: number;
 }
 
-const toLift = ({ id, sessionId, date, grams, reps }: LiftedSet): Lift => ({
+const toLift = ({ id, sessionId, date, grams, reps, body }: LiftedSet): Lift => ({
   setId: id,
   sessionId,
   date,
   grams: grams ?? 0,
   reps,
+  ...(body !== undefined ? { body } : {}),
 });
 
 /** Kilograms first, then repetitions. */

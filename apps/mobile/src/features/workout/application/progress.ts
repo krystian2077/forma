@@ -4,7 +4,7 @@ import type { ExerciseId } from '../domain/Session';
 import { lighterValues } from '../domain/recovery';
 import type { SetValues } from '../domain/setDraft';
 import { NO_PROGRESS } from './exerciseState';
-import type { WorkoutRepository } from './workout';
+import type { ExercisePlan, WorkoutRepository } from './workout';
 import { progressOf } from './workoutView';
 import type { Running } from './running';
 
@@ -52,11 +52,11 @@ export class LastValues {
     private readonly percent: (lastDay: LocalDate | null) => number,
   ) {}
 
-  readonly of = (id: ExerciseId): SetValues | null => {
+  readonly of = ({ exerciseId: id, gear }: Pick<ExercisePlan, 'exerciseId' | 'gear'>) => {
     const known = this.known.get(id);
     if (known !== undefined) return known;
     const last = this.repository.lastValues(id);
-    const values = last && lighterValues(last, this.percent(this.repository.lastDay(id)));
+    const values = last && lighterValues(last, this.percent(this.repository.lastDay(id)), gear);
     this.known.set(id, values);
     return values;
   };

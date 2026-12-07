@@ -18,7 +18,10 @@ export interface ExercisePlan {
   readonly exerciseId: ExerciseId;
   readonly planItemId: string | null;
   readonly name: string;
+  /** As people read it: „sztanga”, „hantle (para)”. */
   readonly equipment: string;
+  /** The code of the library (`dumbbell`, `kettlebell`…): what a step of weight is. */
+  readonly gear: string;
   readonly plannedSets: number;
   readonly reps: readonly [number, number] | null;
   /** How long a set takes; null when it is not measured by time. */
