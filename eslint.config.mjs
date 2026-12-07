@@ -32,6 +32,8 @@ export default defineConfig([
     '**/dist',
     '**/coverage',
     '**/.expo',
+    // Worktrees of parallel Claude Code sessions: other branches, checked in their own runs.
+    '.claude',
     'makieta',
     'docs',
     // A research tool, not a part of the app; to be cut into pieces together with the engine (docs/22).
