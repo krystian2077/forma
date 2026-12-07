@@ -159,6 +159,11 @@ export class PlanStore {
     this.deps.repository.restore(planId);
   }
 
+  /** A copy of a plan somebody sent, to be taken from the archive when one wants it. */
+  keepShared(name: string, days: readonly PlanDay[]): void {
+    this.deps.repository.keepShared(name, days);
+  }
+
   private copy({ name, items }: ProgramDay, weekdays: readonly IsoWeekday[]): PlanDay {
     const known = items.flatMap((item) => {
       const exercise = this.deps.exercises.byKey(item.exercise);

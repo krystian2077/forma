@@ -147,6 +147,21 @@ class SqlitePlan implements PlanRepository {
     });
   }
 
+  keepShared(name: string, days: readonly PlanDay[]): void {
+    this.deps.local.transaction(() => {
+      const id = this.deps.ids.next();
+      const now = this.deps.now();
+      this.deps.local.save('plans', id, {
+        created_at: now,
+        name,
+        source: 'shared',
+        status: 'archived',
+        archived_at: now,
+      });
+      days.forEach((day) => this.writeDay(day, id));
+    });
+  }
+
   item(id: string) {
     const row = this.db
       .select()

@@ -1,4 +1,5 @@
 import type { ModuleManifest } from '../contract/ModuleManifest';
+import { ShareRow } from './ShareRow';
 
 export const planSharing: ModuleManifest = {
   id: 'planSharing',
@@ -6,5 +7,6 @@ export const planSharing: ModuleManifest = {
   section: 'sharing',
   isOnByDefault: false,
   presets: ['all'],
-  stage: 'stage3',
+  stage: 'mvp',
+  slots: { 'plan.end': ShareRow },
 };
