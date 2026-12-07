@@ -15,6 +15,7 @@ const emptyStore: SyncStore = {
   requeueEverything: () => undefined,
   startOver: () => undefined,
   finishPull: () => undefined,
+  stuck: () => 0,
 };
 
 const settle = () => new Promise((resolve) => setImmediate(resolve));
@@ -77,9 +78,17 @@ describe('Synchronizer', () => {
     synchronizer.request();
     await answer();
     expect(seen).toEqual([
-      { isRunning: true, last: null },
-      { isRunning: false, last: 'Done' },
+      { isRunning: true, last: null, stuck: 0 },
+      { isRunning: false, last: 'Done', stuck: 0 },
     ]);
+  });
+
+  it('counts the changes the server will never take', async () => {
+    const { synchronizer, answer, store } = setUp();
+    store.stuck = () => 2;
+    synchronizer.request();
+    await answer();
+    expect(synchronizer.current()).toMatchObject({ last: 'Done', stuck: 2 });
   });
 
   it.each(['request', 'edited'] as const)(
@@ -178,7 +187,7 @@ describe('Synchronizer', () => {
     synchronizer.request();
     await answer();
     expect(crashes).toEqual([failure]);
-    expect(synchronizer.current()).toEqual({ isRunning: false, last: 'Crashed' });
+    expect(synchronizer.current()).toEqual({ isRunning: false, last: 'Crashed', stuck: 0 });
     expect(delay()).toBe(FIRST_RETRY_MS);
   });
 

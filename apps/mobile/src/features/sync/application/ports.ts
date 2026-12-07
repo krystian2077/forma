@@ -56,6 +56,8 @@ export interface SyncStore {
   /** The phone missed deletions: pull everything, then `finishPull` drops what did not come. */
   startOver(): void;
   finishPull(): void;
+  /** Changes the server refused for good; they stay on the phone. */
+  stuck(): number;
 }
 
 export interface Timers {

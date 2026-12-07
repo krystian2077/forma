@@ -1,0 +1,1 @@
+ALTER TABLE `sync_outbox` ADD `attempts` integer DEFAULT 0 NOT NULL;

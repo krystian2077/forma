@@ -157,4 +157,42 @@ describe('a whole workout', () => {
     tablet.close();
     app.close();
   });
+
+  it('ends on both phones when one ends it while the other, offline, saves one more set', async () => {
+    const someone = `workout-${uuid()}`;
+    const phone = await createPhone(someone);
+    const seeded = await nodeFetch(new Request(`${APPLE}/control/seed?user=${phone.userId}`));
+    expect(seeded.status).toBe(200);
+    const app = phone.launch();
+    app.start();
+    await until(() => dayWith(/bułg/i, app.agenda.get().days) !== undefined);
+    expect(app.workout.start(dayWith(/bułg/i, app.agenda.get().days)?.id ?? '')).toBe('Started');
+    saveSet(app.workout);
+    await until(() => phone.db.select().from(outbox).all().length === 0);
+
+    const second = await createPhone(someone);
+    const tablet = second.launch();
+    tablet.start();
+    // The workout started on the phone runs on the tablet too.
+    await until(() => tablet.workout.view() !== null);
+
+    phone.setOnline(false);
+    expect(tablet.workout.finish()).toBe('finished');
+    await until(() => second.db.select().from(outbox).all().length === 0);
+    saveSet(app.workout);
+
+    phone.setOnline(true);
+    app.sync.request();
+    const statusOf = ({ db }: Awaited<ReturnType<typeof createPhone>>) =>
+      db.select().from(sessions).all()[0]?.status;
+    // The phone hears of the end and stops the workout by itself, without asking anything.
+    await until(() => app.workout.view() === null);
+    expect(statusOf(phone)).toBe('finished');
+    await reached(app, tablet, () => second.db.select().from(sets).all().length === 2);
+    await until(() => totalOf(second) === totalOf(phone));
+    expect(statusOf(second)).toBe('finished');
+    expect(totalOf(phone)).toBeGreaterThan(0);
+    tablet.close();
+    app.close();
+  });
 });

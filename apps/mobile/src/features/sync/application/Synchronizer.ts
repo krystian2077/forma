@@ -9,6 +9,8 @@ export const LAST_RETRY_MS = 5 * 60_000;
 export interface SyncStatus {
   readonly isRunning: boolean;
   readonly last: CycleOutcome | 'Crashed' | null;
+  /** Changes the server will never take; known after a cycle. */
+  readonly stuck: number;
 }
 
 export interface SynchronizerDependencies {
@@ -22,7 +24,7 @@ export interface SynchronizerDependencies {
 
 /** Decides when a cycle runs: one at a time, again after a failure, never after `stop`. */
 export class Synchronizer {
-  private status: SyncStatus = { isRunning: false, last: null };
+  private status: SyncStatus = { isRunning: false, last: null, stuck: 0 };
   private isStopped = false;
   private isWanted = false;
   private failures = 0;
@@ -64,7 +66,7 @@ export class Synchronizer {
     this.isWanted = false;
     this.change({ ...this.status, isRunning: true });
     const outcome = await this.cycle();
-    this.change({ isRunning: false, last: outcome });
+    this.change({ isRunning: false, last: outcome, stuck: this.deps.store.stuck() });
     this.planNext(outcome);
   }
 

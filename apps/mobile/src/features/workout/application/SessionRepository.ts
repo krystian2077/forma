@@ -14,6 +14,8 @@ export interface SessionRepository {
   saveSet(entry: SetEntry): void;
   /** After a set was taken away. */
   refreshTotals(exercise: SessionExerciseId): void;
+  /** After rows of these workouts came from another phone. */
+  refreshTotalsOf(ids: Iterable<SessionId>): void;
   find(id: SessionId): SessionSummary | null;
   /** In the order of exercises, then of positions. */
   setsOf(id: SessionId): readonly SetEntry[];

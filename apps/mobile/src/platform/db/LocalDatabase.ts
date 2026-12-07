@@ -1,9 +1,10 @@
 import type { Payload, TableName } from '@forma/api';
+import { eq } from 'drizzle-orm';
 
 import type { Clock } from '@/core/application/Clock';
 
 import type { Database } from './Database';
-import { enqueue, findRow, writeRow, type AnyPayload, type RecordRef } from './rows';
+import { enqueue, findRow, tableOf, writeRow, type AnyPayload, type RecordRef } from './rows';
 
 type Listener = (tables: ReadonlySet<TableName>) => void;
 
@@ -37,6 +38,19 @@ export class LocalDatabase {
 
   save<Table extends TableName>(table: Table, id: string, payload: Payload<Table>): void {
     this.write({ table, id }, payload);
+  }
+
+  /**
+   * Columns that every phone works out for itself from other rows, such as the totals of a
+   * workout. No outbox entry and no new `updated_at`: a figure computed here must never win over
+   * an edit from another phone, and the server gets the row with its next real change.
+   */
+  derive<Table extends TableName>(table: Table, id: string, fields: Partial<Payload<Table>>): void {
+    this.transaction(() => {
+      const target = tableOf(table);
+      this.db.update(target).set(fields).where(eq(target.id, id)).run();
+      this.touch(table);
+    });
   }
 
   remove(table: TableName, id: string): void {

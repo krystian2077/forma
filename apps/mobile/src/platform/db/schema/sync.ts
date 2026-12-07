@@ -34,6 +34,18 @@ export const TABLE_ORDER = [
   'reminders',
 ] as const satisfies readonly TableName[];
 
+/**
+ * The tables whose records the server refuses without a living parent (`missing_parent`).
+ * The same list as `parent=` in backend/apps/training/tables.py.
+ */
+export const PARENTS: Partial<Record<TableName, { column: string; table: TableName }>> = {
+  plan_days: { column: 'plan_id', table: 'plans' },
+  plan_items: { column: 'plan_day_id', table: 'plan_days' },
+  session_exercises: { column: 'session_id', table: 'sessions' },
+  sets: { column: 'session_exercise_id', table: 'session_exercises' },
+  supplement_logs: { column: 'supplement_id', table: 'supplements' },
+};
+
 const knownTables = sql.raw(TABLE_ORDER.map((name) => `'${name}'`).join(', '));
 
 /** One entry per record. Replacing it assigns a new `seq`, which AUTOINCREMENT never reuses. */
@@ -47,6 +59,8 @@ export const outbox = sqliteTable(
     payload: json().$type<Record<string, unknown>>(),
     updated_at: integer().notNull(),
     parked: text(),
+    /** How many times a change refused for a missing parent was sent again. */
+    attempts: integer().notNull().default(0),
   },
   (table) => [
     uniqueIndex('sync_outbox_by_record').on(table.table, table.id),
