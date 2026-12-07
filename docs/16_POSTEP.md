@@ -59,7 +59,7 @@ _(wpisuj tutaj, z datą)_
 ## Wpisy
 
 ### 7.12.2026 — Etap 6: udostępnianie planu (telefon)
-**Zrobione (gałąź `feat/plan-sharing`, R-176, ADR 0050):**
+**Zrobione (gałąź `feat/plan-sharing`, R-176, ADR 0051):**
 - Moduł 19 „Udostępnianie planu” wydany (był w etapie 3, niewidoczny). Z modułem włączonym pod planem pojawia się wiersz „Udostępnij plan” (nowy slot `plan.end`); wyłączony nie zostawia śladu (test).
 - Arkusz UdostepnijPlan jak w makiecie: karta planu („Mój plan · 5 dni”, treningi tygodnia z „×2”), kod QR, „Kopiuj link” (z chwilowym „Skopiowano”), „Wyślij” (arkusz systemowy), dopisek o kopii. Stany: tworzenie linku, bez internetu (sam ponawia po powrocie sieci), limit 50 linków, błąd serwera.
 - Odbiór `forma://plan/share/<token>`: podgląd dni i ćwiczeń, „Dodaj kopię” kładzie plan do archiwum (`source = 'shared'`), nie zamiast obecnego; stany: bez internetu, link nieważny (wygasł albo wyłączony), błąd. Ćwiczenia nieznane bibliotece odbiorcy są pomijane z informacją przed dodaniem.
