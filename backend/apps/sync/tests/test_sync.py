@@ -146,6 +146,11 @@ class TestPush:
         assert push(anna, delete("plans", PLAN, NOW - 10)) == ["stale"]
         assert pull(anna)["changes"][0]["payload"]["name"] == "new"
 
+    def test_a_deleted_parent_is_missing(self, anna: Api) -> None:
+        push(anna, upsert("plans"), delete("plans", PLAN, NOW - 500))
+
+        assert push(anna, upsert("plan_days")) == ["missing_parent"]
+
     def test_equal_time_takes_the_later_push(self, anna: Api) -> None:
         push(anna, upsert("plans", PLAN, NOW, name="first"))
         push(anna, upsert("plans", PLAN, NOW, name="second"))
@@ -264,6 +269,73 @@ class TestPush:
 
         push(anna, upsert("plans"))
         assert count(1) == count(150)
+
+
+SESSION = PARENT_IDS["sessions"]
+ACTIVE = {"status": "active", "ended_at": None, "duration_s": 0}
+FINISHED = {"status": "finished", "ended_at": NOW - 2000, "duration_s": 3600}
+
+
+def session_on_server(api: Api) -> dict[str, Any]:
+    changes = pull(api)["changes"]
+    return next(change["payload"] for change in changes if change["id"] == SESSION)
+
+
+@pytest.mark.django_db
+class TestSessionEnd:
+    """A workout ended on one phone stays ended, whatever the other phone sends later."""
+
+    def test_a_newer_active_row_keeps_the_end(self, anna: Api) -> None:
+        push(anna, upsert("sessions", SESSION, NOW - 3000, **FINISHED))
+
+        outcome = push(anna, upsert("sessions", SESSION, NOW - 1000, note="dobrze", **ACTIVE))
+
+        assert outcome == ["ok"]
+        assert session_on_server(anna) | FINISHED == session_on_server(anna)
+        assert session_on_server(anna)["note"] == "dobrze"
+
+    def test_an_older_end_still_ends_the_workout(self, anna: Api) -> None:
+        push(anna, upsert("sessions", SESSION, NOW - 1000, note="nowsza", **ACTIVE))
+
+        outcome = push(anna, upsert("sessions", SESSION, NOW - 3000, note="starsza", **FINISHED))
+
+        assert outcome == ["ok"]
+        stored = session_on_server(anna)
+        assert stored | FINISHED == stored
+        assert stored["note"] == "nowsza"
+
+    def test_the_end_reaches_the_other_phone(self, anna: Api) -> None:
+        push(anna, upsert("sessions", SESSION, NOW - 1000, **ACTIVE))
+        cursor = pull(anna)["cursor"]
+
+        push(anna, upsert("sessions", SESSION, NOW - 3000, **FINISHED))
+
+        assert [change["payload"]["status"] for change in pull(anna, cursor)["changes"]] == [
+            "finished"
+        ]
+
+    def test_an_older_active_row_is_stale(self, anna: Api) -> None:
+        push(anna, upsert("sessions", SESSION, NOW - 1000, **FINISHED))
+
+        assert push(anna, upsert("sessions", SESSION, NOW - 3000, **ACTIVE)) == ["stale"]
+
+    def test_an_older_end_does_not_replace_another_end(self, anna: Api) -> None:
+        push(anna, upsert("sessions", SESSION, NOW - 1000, status="discarded"))
+
+        assert push(anna, upsert("sessions", SESSION, NOW - 3000, **FINISHED)) == ["stale"]
+        assert session_on_server(anna)["status"] == "discarded"
+
+    def test_a_newer_end_replaces_another_end(self, anna: Api) -> None:
+        push(anna, upsert("sessions", SESSION, NOW - 3000, **FINISHED))
+
+        assert push(anna, upsert("sessions", SESSION, NOW - 1000, status="discarded")) == ["ok"]
+        assert session_on_server(anna)["status"] == "discarded"
+
+    def test_an_end_of_a_deleted_session_changes_nothing(self, anna: Api) -> None:
+        push(anna, upsert("sessions", SESSION, NOW - 3000, **ACTIVE))
+        push(anna, delete("sessions", SESSION, NOW - 1000))
+
+        assert push(anna, upsert("sessions", SESSION, NOW - 2000, **FINISHED)) == ["stale"]
 
 
 @pytest.mark.django_db
