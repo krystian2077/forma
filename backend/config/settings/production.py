@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives.serialization import load_pem_private_key
 
 from apps.common.sentry import scrub_event
 from config.settings.base import *  # noqa: F403
-from config.settings.base import env
+from config.settings.base import env, secret_path
 
 DEBUG = False
 SECRET_KEY = env("SECRET_KEY")
@@ -16,6 +16,10 @@ JWT_SIGNING_KEY = env("JWT_SIGNING_KEY")
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 CSRF_TRUSTED_ORIGINS = [f"https://{host}" for host in ALLOWED_HOSTS]
 DATABASES = {"default": {**env.db("DATABASE_URL"), "CONN_MAX_AGE": 60, "CONN_HEALTH_CHECKS": True}}
+
+# Caddy also lets only the addresses in ADMIN_IPS reach it (deploy/Caddyfile).
+ADMIN_PATH = secret_path(env("ADMIN_PATH"))
+API_DOCS = False
 
 APPLE_BUNDLE_ID = env("APPLE_BUNDLE_ID")
 APPLE_TEAM_ID = env("APPLE_TEAM_ID")

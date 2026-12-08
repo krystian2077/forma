@@ -78,6 +78,29 @@ CACHES: dict[str, dict[str, object]] = {
 # 200 changes fit easily; a client that gets 413 sends smaller batches.
 DATA_UPLOAD_MAX_MEMORY_SIZE = 4 * 1024 * 1024
 
+# Rows one account may keep per table, deleted ones included until they are purged. Far above
+# a lifetime of training (about 7 000 sets a year), low enough that one account cannot fill
+# the disk. Tables not listed get the default.
+SYNC_ROW_LIMIT = 20_000
+SYNC_ROW_LIMITS = {
+    "sets": 300_000,
+    "session_exercises": 60_000,
+    "plan_items": 50_000,
+    "supplement_logs": 100_000,
+}
+
+# Production hides both: the admin under a path from the environment, the API docs entirely.
+ADMIN_PATH = "admin/"
+API_DOCS = True
+
+
+def secret_path(value: str) -> str:
+    """A path only the owner knows, so the admin login is not found by scanners."""
+    if len(value) < 17 or not value.endswith("/") or not value[:-1].replace("-", "").isalnum():
+        raise RuntimeError("ADMIN_PATH needs 16+ letters, digits or hyphens and a trailing slash")
+    return value
+
+
 APPLE_BUNDLE_ID = "pl.krystianpotaczek.forma"
 # Expo Go signs in with its own identifier; only the development settings accept it.
 APPLE_EXPO_GO_AUDIENCE: str | None = None

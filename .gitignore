@@ -41,3 +41,6 @@ content/drafts/
 
 # People simulation output (apps/mobile/simulation)
 apps/mobile/sim-*.json
+
+# Restore leaves the list of deleted accounts next to the scripts until it is used.
+deploy/deleted-accounts.csv

@@ -20,7 +20,11 @@ class _PerRequest(SimpleRateThrottle):
 
 
 class AuthThrottle(_PerRequest, AnonRateThrottle):
-    scope = "sign-in"
+    """Per address and scope, so a burst of sign-ins does not block refreshing and back."""
+
+    def __init__(self, scope: str, rate: str) -> None:
+        self.scope = scope
+        super().__init__(rate)
 
 
 class PublicThrottle(_PerRequest, AnonRateThrottle):

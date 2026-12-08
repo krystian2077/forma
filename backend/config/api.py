@@ -2,6 +2,7 @@ import logging
 from http import HTTPStatus
 
 import sentry_sdk
+from django.conf import settings
 from django.core.exceptions import RequestDataTooBig
 from django.db import connection
 from django.http import HttpRequest, HttpResponse
@@ -22,7 +23,14 @@ class HealthOut(Schema):
     status: str
 
 
-api = NinjaAPI(title="Forma API", version="1.0.0", urls_namespace="api-v1")
+api = NinjaAPI(
+    title="Forma API",
+    version="1.0.0",
+    urls_namespace="api-v1",
+    # The client is generated from a committed schema, so production needs neither.
+    docs_url="/docs" if settings.API_DOCS else None,
+    openapi_url="/openapi.json" if settings.API_DOCS else None,
+)
 api.add_router("", accounts)
 api.add_router("/sync", sync)
 api.add_router("/content", content)

@@ -63,6 +63,16 @@ describe('push', () => {
     );
   });
 
+  it('parks a change the account has no room for, so it shows among the stuck ones', async () => {
+    const { gateway } = answering({
+      accepted: [],
+      rejected: [{ table: 'plans', id: 'p', index: 0, code: 'quota' }],
+    });
+    expect(await gateway.push([change(7)])).toEqual(
+      ok([{ seq: 7, kind: 'park', reason: 'quota' }]),
+    );
+  });
+
   it.each([
     [400, 'BatchRefused'],
     [413, 'BatchRefused'],

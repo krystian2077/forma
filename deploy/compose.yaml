@@ -49,6 +49,8 @@ services:
     environment:
       DOMAIN: ${DOMAIN:?}
       TLS: ${TLS:-}
+      ADMIN_PATH: ${ADMIN_PATH:?}
+      ADMIN_IPS: ${ADMIN_IPS:?}
     ports: ['${HTTP_PORT:-80}:80', '${HTTPS_PORT:-443}:443']
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro

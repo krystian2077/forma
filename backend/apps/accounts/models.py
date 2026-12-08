@@ -5,6 +5,7 @@ from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
 from django.db import models
 from django.db.models import Q
+from django.utils import timezone
 
 
 class UserManager(BaseUserManager["User"]):
@@ -64,6 +65,7 @@ class RefreshToken(models.Model):
     token_hash = models.CharField(max_length=64, unique=True)
     successor = models.OneToOneField("self", on_delete=models.SET_NULL, null=True)
     superseded = models.BooleanField(default=False)
+    created_at = models.DateTimeField(default=timezone.now)
     expires_at = models.DateTimeField(db_index=True)
 
     def __str__(self) -> str:
@@ -87,3 +89,16 @@ class PendingAppleRevocation(models.Model):
 
     def __str__(self) -> str:
         return str(self.pk)
+
+
+class DeletedAccount(models.Model):
+    """Who deleted their account and when, so a restored backup can forget them again.
+
+    Only a hash of Apple's identifier: enough to recognise the account, nothing about the person.
+    """
+
+    apple_sub_hash = models.CharField(max_length=64, primary_key=True)
+    deleted_at = models.DateTimeField(db_index=True)
+
+    def __str__(self) -> str:
+        return self.apple_sub_hash

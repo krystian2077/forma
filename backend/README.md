@@ -33,7 +33,7 @@ uv run python manage.py import_exercises ../content/exercises
 uv run python manage.py load_programs ../content/programs
 ```
 
-Documentation of the API: http://localhost:8000/api/docs. Errors always look like `{"error": {"code": "...", "message": "..."}}`; the app reacts to the code.
+Documentation of the API: http://localhost:8000/api/v1/docs. Errors always look like `{"error": {"code": "...", "message": "..."}}`; the app reacts to the code.
 
 Development settings accept Sign in with Apple from Expo Go (audience `host.exp.Exponent`). Production settings cannot.
 

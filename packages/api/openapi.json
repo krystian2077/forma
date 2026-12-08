@@ -1181,7 +1181,8 @@
           "unknown_table",
           "invalid_payload",
           "missing_parent",
-          "invalid_id"
+          "invalid_id",
+          "quota"
         ],
         "title": "Rejection",
         "type": "string"

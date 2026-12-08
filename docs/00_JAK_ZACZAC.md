@@ -123,7 +123,7 @@ Masz trzy sposoby podglądu. Główny to Twój iPhone.
 ```powershell
 # terminal 1 — backend (od Sesji 2)
 cd D:\forma
-pnpm dev:api          # PostgreSQL w Dockerze + Django na http://localhost:8000 (docs API: /api/docs)
+pnpm dev:api          # PostgreSQL w Dockerze + Django na http://localhost:8000 (docs API: /api/v1/docs)
 
 # terminal 2 — aplikacja
 pnpm dev:mobile       # Metro + QR; otwórz apkę Forma (development build) na iPhonie
@@ -140,7 +140,7 @@ Albo jedną komendą `pnpm dev` (oba naraz). Zmiany w kodzie pojawiają się na 
    New-NetFirewallRule -DisplayName "Forma API" -Direction Inbound -Protocol TCP -LocalPort 8000 -Profile Private -Action Allow
    ```
    Reguła działa tylko w sieci prywatnej (Ustawienia → Sieć → Właściwości). W publicznej Windows pyta o zgodę osobno dla Pythona i Node.
-4. Sprawdź w Safari na iPhonie: `http://<IP-komputera>:8000/api/docs`.
+4. Sprawdź w Safari na iPhonie: `http://<IP-komputera>:8000/api/v1/docs`.
 5. Adres API apka bierze z adresu Metro, więc lokalnie nic nie ustawiasz. Wyjątek: przy `--tunnel` podaj `EXPO_PUBLIC_API_URL` w `apps/mobile/.env.local`.
 
 ### Pierwszy podgląd bez kont (Sesja 1)
@@ -171,7 +171,7 @@ pnpm dlx eas-cli build -p ios --profile development
 ### Podgląd poza apką
 - **Galeria komponentów** (Ustawienia deweloperskie w apce) — wszystkie przyciski, karty, kolory w każdym stanie.
 - **Makieta** — `makieta/index.html` obok, do porównania 1:1.
-- **Backend** — `http://localhost:8000/api/docs` (interaktywna dokumentacja API) i `/admin`.
+- **Backend** — `http://localhost:8000/api/v1/docs` (interaktywna dokumentacja API) i `/admin`.
 - **TestFlight** — wersja „jak ze sklepu” dla Ciebie i testerów po każdym etapie.
 
 ### Na koniec każdej sesji

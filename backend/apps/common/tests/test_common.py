@@ -19,11 +19,8 @@ def test_health(anonymous: Api) -> None:
 
 
 @pytest.mark.django_db
-def test_docs_have_a_stable_address(anonymous: Api) -> None:
-    response = anonymous.client.get("/api/docs", follow=True)
-
-    assert response.status_code == 200
-    assert response.redirect_chain[0][0] == "/api/v1/docs"
+def test_docs_are_there_outside_production(anonymous: Api) -> None:
+    assert anonymous.client.get("/api/v1/docs").status_code == 200
 
 
 @pytest.mark.django_db
