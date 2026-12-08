@@ -1597,5 +1597,50 @@
     "week": "This week: {{done}} of {{all}}",
     "set": "Set {{number}}",
     "done": "Exercise done"
+  },
+  "planSharing": {
+    "title": "Share plan",
+    "open": "Share plan",
+    "openDetail": "A link and a QR code, no history",
+    "eyebrow": "A plan from Forma",
+    "scan": "Scan with the camera or send the link",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "send": "Send",
+    "note": "The recipient gets a copy of the plan. Your history and results stay with you.",
+    "qr": "QR code with a link to the plan {{name}}",
+    "message": "My workout plan in Forma: {{name}}",
+    "making": "Making the link",
+    "offline": "The link will be made when you are back online.",
+    "tooMany": "You already have 50 active links. Each expires after 90 days.",
+    "unavailable": "The link could not be made. Try again in a moment.",
+    "retry": "Try again",
+    "received": {
+      "title": "Shared plan",
+      "loading": "Opening the plan",
+      "keep": "Add a copy",
+      "keepNote": "The copy goes to your plan archive. Your current plan and history stay as they are.",
+      "skipped": {
+        "one": "{{count}} exercise is not in your library. The copy will be without it.",
+        "few": "{{count}} exercises are not in your library. The copy will be without them.",
+        "many": "{{count}} exercises are not in your library. The copy will be without them."
+      },
+      "kept": "The copy is in the archive",
+      "keptDetail": "Take it whenever you like: Plan → Archived plans.",
+      "showArchive": "Show archive",
+      "nothingKnown": "None of these exercises are in your library, so there is nothing to copy.",
+      "offline": {
+        "title": "No internet",
+        "description": "The plan opens by itself when you are back online."
+      },
+      "gone": {
+        "title": "This link no longer works",
+        "description": "It expired or its author turned it off. Ask for a new one."
+      },
+      "unavailable": {
+        "title": "The plan could not be opened",
+        "description": "Try again in a moment."
+      }
+    }
   }
 }

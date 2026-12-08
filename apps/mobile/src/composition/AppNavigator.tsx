@@ -16,6 +16,8 @@ const SHEETS = [
   'cards/add',
   'plan/item',
   'plan/add',
+  'plan/share/index',
+  'plan/share/[token]',
   'me/name',
   'me/height',
   'me/weight',

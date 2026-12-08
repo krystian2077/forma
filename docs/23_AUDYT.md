@@ -44,7 +44,7 @@ Stan: `main` po PR 57 i poprawkach z audytu. Nic z tego nie było sprawdzone na 
 
 | Waga | Problem | Plan |
 |---|---|---|
-| ~~wysoka~~ | ~~Sync dwóch telefonów: przywrócenie zakończonego treningu, nieświeże sumy po pullu, dzieci zaparkowane na zawsze~~ | **naprawione 7.12** (R-177, ADR 0049, docs/design/005) |
+| ~~wysoka~~ | ~~Sync dwóch telefonów: przywrócenie zakończonego treningu, nieświeże sumy po pullu, dzieci zaparkowane na zawsze~~ | **naprawione 7.12** (R-178, ADR 0049, docs/design/005) |
 | wysoka | Wszystko z 2.12 niesprawdzone na iPhonie | scenariusz w docs/16, build EAS |
 | ~~średnia~~ | ~~Ćwiczenie w dwóch dniach planu z różnymi zakresami miesza cele propozycji~~ | **naprawione 7.12** (R-174): propozycja i cel na pozycję planu |
 | ~~średnia~~ | ~~Ciężar dodatkowy (podciąganie z obciążeniem) liczony bez masy ciała w szacunku siły~~ | **naprawione 7.12** (R-175, robocza): masa ciała z ostatniego ważenia + ciężar dodatkowy w 1RM i propozycjach |

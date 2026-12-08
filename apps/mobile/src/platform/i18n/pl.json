@@ -1597,5 +1597,50 @@
     "week": "Ten tydzień: {{done}} z {{all}}",
     "set": "Seria {{number}}",
     "done": "Ćwiczenie zrobione"
+  },
+  "planSharing": {
+    "title": "Udostępnij plan",
+    "open": "Udostępnij plan",
+    "openDetail": "Link i kod QR, bez historii",
+    "eyebrow": "Plan z Formy",
+    "scan": "Zeskanuj aparatem albo wyślij link",
+    "copy": "Kopiuj link",
+    "copied": "Skopiowano",
+    "send": "Wyślij",
+    "note": "Odbiorca dostaje kopię planu. Twoja historia i wyniki zostają u Ciebie.",
+    "qr": "Kod QR z linkiem do planu {{name}}",
+    "message": "Mój plan treningowy w Formie: {{name}}",
+    "making": "Tworzę link",
+    "offline": "Link powstanie, gdy wróci internet.",
+    "tooMany": "Masz już 50 aktywnych linków. Każdy wygasa po 90 dniach.",
+    "unavailable": "Nie udało się zrobić linku. Spróbuj za chwilę.",
+    "retry": "Spróbuj ponownie",
+    "received": {
+      "title": "Udostępniony plan",
+      "loading": "Otwieram plan",
+      "keep": "Dodaj kopię",
+      "keepNote": "Kopia trafi do archiwum planów. Twój obecny plan i historia zostają bez zmian.",
+      "skipped": {
+        "one": "{{count}} ćwiczenia nie ma w Twojej bibliotece. Kopia będzie bez niego.",
+        "few": "{{count}} ćwiczeń nie ma w Twojej bibliotece. Kopia będzie bez nich.",
+        "many": "{{count}} ćwiczeń nie ma w Twojej bibliotece. Kopia będzie bez nich."
+      },
+      "kept": "Kopia jest w archiwum",
+      "keptDetail": "Weź ją, kiedy zechcesz: Plan → Archiwum planów.",
+      "showArchive": "Pokaż archiwum",
+      "nothingKnown": "Żadnego z tych ćwiczeń nie ma w Twojej bibliotece, więc nie ma czego skopiować.",
+      "offline": {
+        "title": "Brak internetu",
+        "description": "Plan otworzy się sam, gdy wróci połączenie."
+      },
+      "gone": {
+        "title": "Ten link już nie działa",
+        "description": "Wygasł albo autor go wyłączył. Poproś o nowy."
+      },
+      "unavailable": {
+        "title": "Nie udało się otworzyć planu",
+        "description": "Spróbuj ponownie za chwilę."
+      }
+    }
   }
 }

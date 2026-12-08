@@ -34,7 +34,6 @@ import { START } from '@/features/workout/testing/setUpWorkout';
 import { Modules } from '@/modules/contract/Modules';
 import { MANIFESTS, RELEASED_STAGES } from '@/modules/registry';
 import '@/platform/i18n/i18n';
-
 import { HapticsProvider } from '@/ui';
 
 import { createHistory } from '../createHistory';
@@ -50,6 +49,7 @@ import { ContainerProvider } from '../ContainerProvider';
 import { ModulesProvider } from '../modules';
 import { container } from './testContainer';
 import { createFakeNotifier } from './fakeNotifier';
+import { sharingOf } from './sharingOf';
 
 export { container };
 const silent = () => undefined;
@@ -192,6 +192,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     createSqliteLayouts({ local: world.local, userId: USER, now: () => START }),
   );
   const account = createFakeAccount(world.local);
+  const shared = sharingOf(plan, library.exercises);
   const notifier = createFakeNotifier();
   const recipes = createSqliteRecipes({
     local: world.local,
@@ -236,7 +237,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
                                     scope={account.scope as unknown as AccountScope}
                                   >
                                     <CardsProvider account={{ layouts }} catalog={CARDS}>
-                                      <Appearance>{page}</Appearance>
+                                      <Appearance>{shared.wrap(page)}</Appearance>
                                     </CardsProvider>
                                   </AccountScopeProvider>
                                 </AccountProvider>
@@ -275,6 +276,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     proposals,
     supplements,
     recipes,
+    ...shared,
   };
 }
 

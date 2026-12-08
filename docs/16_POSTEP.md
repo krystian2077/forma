@@ -17,7 +17,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 kod gotowy; czeka: konto Apple Developer, TestFlight, scenariusze na iPhonie, polityka prywatności |
 | 9 | Personalizacja i typy serii | 🟡 kod gotowy; czeka: scenariusze na iPhonie (5 wpisów) |
 | 10 | Inteligencja | 🟡 generator, podpowiedzi, propozycje (na pozycję planu, kroki sprzętu, ciężar dodatkowy z masą ciała); brak: lżejszy tydzień, postęp planu; czeka: iPhone |
-| 11 | Suplementy, przepisy, ciało, udostępnianie | 🟡 suplementy i przepisy gotowe; brak: zdjęcia i pomiary, udostępnianie planu |
+| 11 | Suplementy, przepisy, ciało, udostępnianie | 🟡 suplementy, przepisy i udostępnianie planu gotowe; brak: zdjęcia i pomiary; czeka: iPhone |
 | 12 | iOS natywnie | ⬜ |
 | 13 | Wpis głosem | ⬜ |
 | 14 | Apple Watch | ⬜ |
@@ -59,7 +59,7 @@ _(wpisuj tutaj, z datą)_
 ## Wpisy
 
 ### 7.12.2026 — Synchronizacja dwóch telefonów (etap 1 planu domknięcia)
-**Zrobione (R-177, ADR 0049, docs/design/005):**
+**Zrobione (R-178, ADR 0049, docs/design/005):**
 - Trening zakończony na jednym telefonie zostaje zakończony, nawet gdy drugi telefon zapisze później serię. Reguła działa na serwerze i na telefonie: koniec treningu idzie tylko do przodu.
 - Sumy treningu liczy każdy telefon sam ze swoich serii, także po pobraniu serii z drugiego telefonu. Zapis serii nie wysyła już całego wiersza treningu.
 - Seria odrzucona, bo jej ćwiczenie jeszcze nie dotarło na serwer, wraca do kolejki, gdy ćwiczenie dotrze (najwyżej 5 razy). Usunięty rodzic liczy się jako brak.
@@ -72,6 +72,22 @@ _(wpisuj tutaj, z datą)_
 **Sprawdź na iPhonie (dwa urządzenia jednego konta):** zacznij trening na jednym, zakończ na drugim, zapisz serię na pierwszym w trybie samolotowym, włącz sieć: trening na pierwszym powinien się zamknąć, a w Historii obu telefonów ta sama liczba serii. Nowy build EAS niepotrzebny (migracja bazy telefonu 0005 wchodzi sama).
 
 **Do zrozumienia:** „nowszy wygrywa” na całym wierszu myli dwie różne rzeczy: dane, które człowiek wpisał (notatka, status), i dane wyliczone z innych wierszy (sumy). Wyliczonych nie warto synchronizować wcale: każdy telefon policzy je sam, a gdy jadą razem z wierszem, ciągną ze sobą stare pola, tu status. Druga lekcja: niektóre pola mają kierunek. Koniec treningu jest jak podpis pod dokumentem; późniejszy zapis bez podpisu nie może go wymazać, więc dla tych trzech pól scalamy po polu, a nie po czasie.
+### 7.12.2026 — Etap 6: udostępnianie planu (telefon)
+**Zrobione (gałąź `feat/plan-sharing`, R-177, ADR 0051):**
+- Moduł 19 „Udostępnianie planu” wydany (był w etapie 3, niewidoczny). Z modułem włączonym pod planem pojawia się wiersz „Udostępnij plan” (nowy slot `plan.end`); wyłączony nie zostawia śladu (test).
+- Arkusz UdostepnijPlan jak w makiecie: karta planu („Mój plan · 5 dni”, treningi tygodnia z „×2”), kod QR, „Kopiuj link” (z chwilowym „Skopiowano”), „Wyślij” (arkusz systemowy), dopisek o kopii. Stany: tworzenie linku, bez internetu (sam ponawia po powrocie sieci), limit 50 linków, błąd serwera.
+- Odbiór `forma://plan/share/<token>`: podgląd dni i ćwiczeń, „Dodaj kopię” kładzie plan do archiwum (`source = 'shared'`), nie zamiast obecnego; stany: bez internetu, link nieważny (wygasł albo wyłączony), błąd. Ćwiczenia nieznane bibliotece odbiorcy są pomijane z informacją przed dodaniem.
+- Serwer: link to teraz `https://<host>/p/<token>`, mała strona bez JavaScriptu i bez zaglądania do bazy, która otwiera Formę (testy). `TODO(krystian): domena` na universal links.
+- Kod: `features/planSharing` (domena: migawka pole po polu i kopia dla odbiorcy; aplikacja: `PlanSharing`; infrastruktura: brama API), `modules/planSharing` (tylko wiersz w slocie), `ui/QrCode` (jedna ścieżka SVG). Przy okazji: przypomnienia wydzielone z `AccountScope` do `createReminders` (plik był na limicie 300 linii).
+
+**Sprawdzone:** `pnpm check` (format, typy, lint, architektura, wszystkie testy), `pnpm check:api` (465 testów, e2e). Podgląd w przeglądarce (`pnpm preview`, 402×874): arkusz zgodny z PNG makiety, odbiór i „Dodaj kopię” przeklikane; porównanie w `docs/design/udostepnij-plan-porownanie.jpg`.
+**Nie sprawdzone:** nic na iPhonie: skanowanie kodu aparatem, schowek, arkusz systemowy, otwarcie linku z Wiadomości (strona `/p/` → `forma://`).
+
+**Sprawdź na iPhonie:** Moduły → Udostępnianie planu → Plan → Udostępnij plan; zeskanuj kod drugim telefonem; „Kopiuj link” i wklej w Notatkach; „Wyślij” przez Wiadomości i stuknij link na drugim telefonie z Formą → „Dodaj kopię” → Plan → Archiwum planów. **Potrzebny nowy development build EAS** (`expo-clipboard` to nowy moduł natywny; Expo Go go ma).
+
+**Zostało:** cofanie linku w apce (API ma `DELETE`), universal links po zakupie domeny, link otwarty przed zalogowaniem nie jest zapamiętywany na później.
+
+**Do zrozumienia:** pierwsza wersja migawki rozkładała pozycję planu operatorem `...item` i wysłałaby na serwer także jej `id` i notatkę — serwer odrzuciłby to (422), a notatka to dane, które nie mają opuszczać telefonu. Dopiero test ekranu z prawdziwymi danymi to pokazał, bo typ TypeScriptu pozwala na dodatkowe pola. Stąd zasada przy danych wychodzących na zewnątrz: lista dozwolonych pól wypisana jawnie, nigdy rozkładanie obiektu.
 
 ### 7.12.2026 — Etap 2: poprawność inteligencji (propozycje na pozycję, ciężar dodatkowy, kroki sprzętu)
 **Zrobione (gałąź `fix/proposals-per-item`):**
