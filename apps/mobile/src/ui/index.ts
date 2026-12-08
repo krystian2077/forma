@@ -60,3 +60,4 @@ export { CardFace } from './CardFace';
 export { Meter } from './Meter';
 export { FormField, FormPart } from './FormParts';
 export { LineView } from './LineView';
+export * from './QrCode';

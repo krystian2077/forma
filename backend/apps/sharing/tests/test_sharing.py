@@ -33,10 +33,32 @@ def test_anyone_with_the_link_sees_the_plan_and_nothing_else(anna: Api, anonymou
     assert SharedPlan.objects.get().opens == 1
 
 
-def test_the_url_leads_to_the_plan(anna: Api, anonymous: Api) -> None:
-    url = share(anna).json()["url"]
+def test_the_url_opens_the_plan_in_the_app(anna: Api, anonymous: Api) -> None:
+    created = share(anna).json()
+    page = anonymous.client.get(created["url"])
 
-    assert anonymous.client.get(url).status_code == 200
+    assert created["url"].endswith(f"/p/{created['token']}")
+    assert page.status_code == 200
+    assert f"forma://plan/share/{created['token']}".encode() in page.content
+    assert page["Referrer-Policy"] == "no-referrer"
+    assert "noindex" in page["X-Robots-Tag"]
+
+
+def test_the_page_tells_nothing_about_the_plan(anna: Api, anonymous: Api) -> None:
+    token = share(anna).json()["token"]
+    page = anonymous.client.get(f"/p/{token}")
+
+    assert "Mój plan".encode() not in page.content
+    assert SharedPlan.objects.get().opens == 0
+
+
+@pytest.mark.parametrize("path", ["/p/short", "/p/" + "x" * 23, "/p/" + "<" * 22])
+def test_the_page_needs_a_token(anonymous: Api, path: str) -> None:
+    assert anonymous.client.get(path).status_code == 404
+
+
+def test_the_page_is_only_read(anonymous: Api) -> None:
+    assert anonymous.client.post("/p/" + "x" * 22).status_code == 405
 
 
 def test_the_token_has_128_bits(anna: Api) -> None:

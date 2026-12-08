@@ -12,6 +12,7 @@ import { createApi } from '@forma/api';
 import { openPreviewDatabase } from './database';
 import { driver } from './driver';
 import { seedHistory, seedPlan, seedProfile } from './seed';
+import { createPreviewSharing } from './sharing';
 
 export type { App };
 
@@ -86,7 +87,7 @@ export function createApp(): App {
       clock,
       ids: uuidGenerator,
       open: () => database,
-      send: offline,
+      send: createPreviewSharing(offline),
       timers: phoneTimers,
       notifier: {
         isAllowed: () => Promise.resolve(true),

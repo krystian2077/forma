@@ -44,6 +44,8 @@ export interface AccentColors {
   readonly accentTintStrong: Hex;
   readonly accentGlow: Hex;
   readonly accentSoft: Hex;
+  /** Washes a card from its corner (UdostepnijPlan). */
+  readonly accentWash: Hex;
   readonly accentMuted: Hex;
   readonly accentMutedStrong: Hex;
   readonly accentInProgress: Hex;
@@ -55,6 +57,7 @@ const ALPHA = {
   tintStrong: 0x38 / 255,
   glow: 0x29 / 255,
   soft: 0x66 / 255,
+  wash: 0x40 / 255,
   muted: 0x55 / 255,
   mutedStrong: 0x88 / 255,
   inProgress: 0.45,
@@ -68,6 +71,7 @@ const derive = (accent: Hex, onAccent: Hex): AccentColors => ({
   accentTintStrong: withAlpha(accent, ALPHA.tintStrong),
   accentGlow: withAlpha(accent, ALPHA.glow),
   accentSoft: withAlpha(accent, ALPHA.soft),
+  accentWash: withAlpha(accent, ALPHA.wash),
   accentMuted: withAlpha(accent, ALPHA.muted),
   accentMutedStrong: withAlpha(accent, ALPHA.mutedStrong),
   accentInProgress: withAlpha(accent, ALPHA.inProgress),

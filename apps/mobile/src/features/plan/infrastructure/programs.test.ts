@@ -165,3 +165,31 @@ describe('a generated plan', () => {
     expect(store.plan()).toEqual(before);
   });
 });
+
+describe('a plan somebody sent', () => {
+  it('goes to the archive and leaves the plan in use alone', () => {
+    const { store, addDay, alive, sent } = setUpPlan();
+    addDay('Góra', 'lat_pulldown');
+    const before = sent().length;
+    const item = store.newItem(idOf('leg_press'));
+    if (!item) throw new Error('no item');
+    store.keepShared('Plan od Ani', [{ id: 'd1', name: 'Nogi', weekdays: [2], items: [item] }]);
+    expect(store.plan()?.days.map(({ name }) => name)).toEqual(['Góra']);
+    expect(store.archived()).toMatchObject([{ name: 'Plan od Ani', days: 1 }]);
+    expect(alive.plans().find(({ name }) => name === 'Plan od Ani')).toMatchObject({
+      source: 'shared',
+      status: 'archived',
+    });
+    // The plan, its day and its exercise wait to be synchronized.
+    expect(sent().length - before).toBe(3);
+  });
+
+  it('can be taken from the archive like any other', () => {
+    const { store } = setUpPlan();
+    const item = store.newItem(idOf('leg_press'));
+    if (!item) throw new Error('no item');
+    store.keepShared('Plan od Ani', [{ id: 'd1', name: 'Nogi', weekdays: [], items: [item] }]);
+    store.restore(store.archived()[0]?.id ?? '');
+    expect(store.plan()).toMatchObject({ name: 'Plan od Ani', days: [{ name: 'Nogi' }] });
+  });
+});

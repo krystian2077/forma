@@ -15,6 +15,10 @@ export const dropShadow = ({ y, blur, spread }: Shadow, color: string): string =
 export const verticalGradient = ([from, to]: Gradient): string =>
   `linear-gradient(180deg, ${from} 0%, ${to} 100%)`;
 
+/** The accent from the top left corner, giving way to the card. */
+export const cornerWash = (color: string, card: string): string =>
+  `linear-gradient(${effects.cornerWash.angle}deg, ${color} 0%, ${card} ${effects.cornerWash.end * 100}%)`;
+
 interface Sheen {
   readonly from: string;
   readonly to: string;

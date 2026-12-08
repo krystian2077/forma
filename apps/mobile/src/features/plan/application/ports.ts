@@ -52,6 +52,8 @@ export interface PlanRepository {
   /** The newest first. */
   archived(): readonly ArchivedPlan[];
   restore(planId: string): void;
+  /** A plan somebody sent goes straight to the archive; the plan in use stays. */
+  keepShared(name: string, days: readonly PlanDay[]): void;
   item(id: string): { readonly day: PlanDay } | null;
   programs(): readonly Program[];
 }

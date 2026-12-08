@@ -160,6 +160,12 @@ export const semanticColors = {
   white: '#FFFFFF',
 } as const;
 
+/** A code is read by cameras: black on white in every theme. */
+export const codeColors = {
+  ink: '#000000',
+  paper: '#FFFFFF',
+} as const;
+
 const RECORD = '#FF4F8B';
 
 /** Records are pink, unless pink already is the accent: they must stand out. */

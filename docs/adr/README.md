@@ -52,3 +52,4 @@ Format: [MADR](https://adr.github.io/madr/). Product decisions stay in [docs/02]
 | 0046 | [Local notifications](0046-local-notifications.md) | accepted |
 | 0047 | [Muscle map from BodyParts3D](0047-muscle-map-from-bodyparts3d.md) | accepted |
 | 0048 | [Widget and Live Activity with expo-widgets](0048-widgets-with-expo-widgets.md) | accepted |
+| 0051 | [Plan sharing: QR code, clipboard, a page that opens the app](0051-plan-sharing-qr-and-clipboard.md) | accepted |

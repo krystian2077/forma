@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import type { IsoWeekday } from '@/core/domain/LocalDate';
+import { Slot } from '@/composition/modules';
 import { CardGrid, CustomizePill } from '@/features/cards';
 import { useExerciseSearch } from '@/features/library';
 import { useSetting } from '@/features/settings';
@@ -260,6 +261,7 @@ export function PlanScreen() {
       <CardGrid screen="plan" />
       <Appear index={1}>
         <Discover />
+        <Slot name="plan.end" />
         <Archive />
       </Appear>
     </ScreenTab>

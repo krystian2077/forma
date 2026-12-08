@@ -12,6 +12,7 @@ export type SlotName =
   | 'summary.badges'
   | 'summary.end'
   | 'details.end'
+  | 'plan.end'
   | 'settings.moduleScreens'
   | 'tabbar.tabs';
 

@@ -41,6 +41,7 @@ import {
 import { createSqliteLayouts, LayoutStore } from '@/features/cards';
 import type { HistoryStore } from '@/features/history';
 import type { PlanServices } from '@/features/plan';
+import type { PlanSharing } from '@/features/planSharing';
 import type { ProposalStore } from '@/features/proposals';
 import {
   createSqliteBodyWeight,
@@ -51,7 +52,7 @@ import {
 } from '@/features/profile';
 import { createSqliteRecipes, type RecipeRepository } from '@/features/recipes';
 import type { SupplementStore } from '@/features/supplements';
-import { createSqliteReminders, ReminderStore, type Notifier } from '@/features/reminders';
+import type { Notifier, ReminderStore } from '@/features/reminders';
 import { LocalDatabase } from '@/platform/db/LocalDatabase';
 import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
 
@@ -60,8 +61,10 @@ import { createWeighIn } from './createWeighIn';
 import { recoveryNow } from './recoveryNow';
 import { createHistory } from './createHistory';
 import { createPlan } from './createPlan';
+import { createPlanSharing } from './createPlanSharing';
 import { createProposals } from './createProposals';
-import { createSupplements, remindersOf } from './createSupplements';
+import { createReminders } from './createReminders';
+import { createSupplements } from './createSupplements';
 
 export interface ScopeDependencies {
   readonly session: AuthSession;
@@ -96,6 +99,7 @@ export interface AccountScope {
   readonly history: HistoryStore;
   readonly correction: CorrectionStore;
   readonly plan: PlanServices;
+  readonly sharing: PlanSharing;
   readonly ownExercises: OwnExercises;
   readonly person: ProfileStore;
   readonly bodyWeight: BodyWeight;
@@ -195,19 +199,14 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
   const { notifier: alarms, onCrash } = deps;
   const weighIn = createWeighIn({ weights: bodyWeight, settings, clock, alarms, onCrash });
   const supplements = createSupplements({ local, ids: deps.ids, clock, plan: plan.store });
-  const hasSupplements = () => settings.getFlag('modules.supplements') ?? false;
-  const reminders = new ReminderStore({
-    others: () => (hasSupplements() ? remindersOf(supplements) : []),
-    repository: createSqliteReminders({ local, ids: deps.ids, now }),
-    notifier: deps.notifier,
-    onCrash: deps.onCrash,
-  });
-  supplements.subscribe(reminders.refresh);
-  let wereOn = hasSupplements();
-  settings.subscribe(() => {
-    if (hasSupplements() === wereOn) return;
-    wereOn = !wereOn;
-    reminders.refresh();
+  const reminders = createReminders({
+    local,
+    settings,
+    supplements,
+    ids: deps.ids,
+    now,
+    notifier: alarms,
+    onCrash,
   });
   const proposals = createProposals({
     local,
@@ -260,6 +259,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     history: history.store,
     correction,
     plan,
+    sharing: createPlanSharing({ plan, catalog: library.exercises, api, ids: deps.ids, clock }),
     ownExercises: createOwnExercises({ local, ids: deps.ids, now }),
     person,
     bodyWeight,

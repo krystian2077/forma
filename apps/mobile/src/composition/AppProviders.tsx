@@ -16,6 +16,7 @@ import { CardsProvider } from '@/features/cards';
 import { HistoryProvider } from '@/features/history';
 import { LibraryProvider } from '@/features/library';
 import { PlanProvider } from '@/features/plan';
+import { PlanSharingProvider } from '@/features/planSharing';
 import { RecipeProvider } from '@/features/recipes';
 import { SupplementProvider } from '@/features/supplements';
 import { ProposalProvider } from '@/features/proposals';
@@ -100,7 +101,9 @@ export function AppProviders({ children }: AppProvidersProps) {
                                       <PersonProvider person={scope}>
                                         <CardsProvider account={scope} catalog={CARDS}>
                                           {scope ? <NativeSurfaces /> : null}
-                                          <Appearance>{children(stage)}</Appearance>
+                                          <PlanSharingProvider account={scope}>
+                                            <Appearance>{children(stage)}</Appearance>
+                                          </PlanSharingProvider>
                                         </CardsProvider>
                                       </PersonProvider>
                                     </RecipeProvider>
