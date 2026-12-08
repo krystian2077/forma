@@ -26,6 +26,7 @@ export const CARD_TYPES = [
   'month',
   'proposals',
   'supplements',
+  'planProgress',
 ] as const;
 
 export type CardType = (typeof CARD_TYPES)[number];
@@ -42,6 +43,8 @@ export interface CardSummary {
   readonly detail: string;
   /** Why this card, for a person who uses the app like this one. */
   readonly recommended?: string | null;
+  /** Why the card cannot be put on the screen now (D-11); null or missing when it can. */
+  readonly unavailable?: string | null;
 }
 
 /**

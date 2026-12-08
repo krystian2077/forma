@@ -1,5 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 
@@ -12,12 +13,17 @@ import { LineView, SecondaryButton, Sheet, Text, type SymbolName } from '@/ui';
 
 import { dayLineOf, type DayLine as Line } from '../domain/dayLine';
 import { useWorkoutTexts } from './useWorkoutTexts';
-import { useAgenda, useOverview, useRecovery } from './WorkoutContext';
+import { useAgenda, useLighterWeek, useOverview, useRecovery } from './WorkoutContext';
 
 const SYMBOLS: Partial<Record<Line['kind'], SymbolName>> = {
   recovery: 'sparkles',
+  lighterWeek: 'arrow.down',
   message: 'text.quote',
 };
+
+/** Lighter weights after a break, or the same ones when the person chose so. */
+const recoveryText = (t: TFunction, percent: number): string =>
+  percent > 0 ? t('hints.lighter', { percent }) : t('hints.sameWeights');
 
 const LONG_AWAY_MS = 30 * 60_000;
 
@@ -51,11 +57,23 @@ function useLine(): { line: Line; today: string; hour: number } {
   const today = useToday();
   const hour = useHour();
   const recovery = useRecovery()?.percent ?? null;
+  const { isNow: isLighterWeek } = useLighterWeek();
   const { isEnabled: hasNotes } = useModule('workoutNote');
   const isUnweighed = useIsUnweighed(today.toString());
   const line = useMemo(
-    () => dayLineOf({ overview, sessions, days, today, hour, recovery, hasNotes, isUnweighed }),
-    [overview, sessions, days, today, hour, recovery, hasNotes, isUnweighed],
+    () =>
+      dayLineOf({
+        overview,
+        sessions,
+        days,
+        today,
+        hour,
+        recovery,
+        isLighterWeek,
+        hasNotes,
+        isUnweighed,
+      }),
+    [overview, sessions, days, today, hour, recovery, isLighterWeek, hasNotes, isUnweighed],
   );
   return { line, today: today.toString(), hour };
 }
@@ -65,9 +83,9 @@ function useText(line: Line): string {
   const { size, ago } = useWorkoutTexts();
   switch (line.kind) {
     case 'recovery':
-      return line.percent > 0
-        ? t('hints.lighter', { percent: line.percent })
-        : t('hints.sameWeights');
+      return recoveryText(t, line.percent);
+    case 'lighterWeek':
+      return t('line.lighterWeek');
     case 'weight':
       return t('line.weight');
     case 'message':
@@ -95,12 +113,13 @@ export function DayLine() {
 }
 
 /** What the core says first; modules speak only where none of these has anything to say. */
-const FIRST: ReadonlySet<Line['kind']> = new Set(['recovery', 'weight', 'message']);
+const FIRST: ReadonlySet<Line['kind']> = new Set(['recovery', 'lighterWeek', 'weight', 'message']);
 
 function CoreLine({ line }: { readonly line: Line }) {
   const { t } = useTranslation();
   const router = useRouter();
   const text = useText(line);
+  const lighterWeek = useLighterWeek();
   const why = () => router.push({ pathname: '/workout/line', params: { kind: line.kind } });
   const actions: Partial<
     Record<Line['kind'], { label: string; spoken: string; onPress: () => void }>
@@ -109,6 +128,11 @@ function CoreLine({ line }: { readonly line: Line }) {
       label: t('line.weigh'),
       spoken: t('line.weigh'),
       onPress: () => router.push('/me/weight'),
+    },
+    lighterWeek: {
+      label: t('line.endLighter'),
+      spoken: `${t('line.endLighter')}: ${text}`,
+      onPress: lighterWeek.end,
     },
     recovery: {
       label: t('hints.change'),

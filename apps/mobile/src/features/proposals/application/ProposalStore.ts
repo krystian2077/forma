@@ -1,3 +1,6 @@
+import { LocalDate } from '@/core/domain/LocalDate';
+
+import { isLighterNow, lighterWeekAfter, type LighterWeek } from '../domain/deload';
 import { covers, isAbout, proposalsFrom, type Facts, type Proposal } from '../domain/rules';
 
 export type Status = 'accepted' | 'dismissed' | 'snoozed';
@@ -29,7 +32,8 @@ export interface PlanAccess {
 interface Dependencies {
   readonly repository: ProposalRepository;
   readonly plan: PlanAccess;
-  readonly facts: () => Facts;
+  /** What the plan and the history say; what was answered here the store knows itself. */
+  readonly facts: () => Omit<Facts, 'sinceLighterWeek'>;
   /** When the exercise was done last at this place in the plan; null when never. */
   readonly lastDone: (itemId: string) => number | null;
   readonly now: () => number;
@@ -72,9 +76,38 @@ export class ProposalStore {
         ({ proposal, status, at }) =>
           !covers(proposal, key) || (status === 'snoozed' && now() - at >= SNOOZED_MS),
       );
-    this.cached = proposalsFrom(facts(), isOpen);
+    this.cached = proposalsFrom({ ...facts(), sinceLighterWeek: this.sinceLighterWeek() }, isOpen);
     return this.cached;
   };
+
+  /** The accepted lighter week that is the newest; null when there is none. */
+  lighterWeek(): LighterWeek | null {
+    const accepted = this.acceptedDeload();
+    return accepted ? lighterWeekAfter(this.dayOf(accepted.at)) : null;
+  }
+
+  /** Half of the sets this week, because the person said yes to it. */
+  readonly isLighterWeek = (): boolean => isLighterNow(this.sinceLighterWeek());
+
+  /** Back to the plan before the week is over: the answer becomes "no", so it is not asked again. */
+  endLighterWeek(): void {
+    const accepted = this.acceptedDeload();
+    if (accepted) this.answer(accepted.proposal, 'dismissed', null);
+  }
+
+  private acceptedDeload() {
+    return this.deps.repository
+      .all()
+      .filter(({ proposal, status }) => proposal.kind === 'deload' && status === 'accepted')
+      .at(-1);
+  }
+
+  private sinceLighterWeek(): number | null {
+    const week = this.lighterWeek();
+    return week ? week.last.daysUntil(this.dayOf(this.deps.now())) : null;
+  }
+
+  private readonly dayOf = (ms: number): LocalDate => LocalDate.fromInstant(new Date(ms));
 
   /** False when the place in the plan is gone meanwhile. */
   accept(proposal: Proposal): boolean {
@@ -91,7 +124,8 @@ export class ProposalStore {
     const { repository, plan } = this.deps;
     const found = repository.all().filter(({ proposal }) => proposal.key === key);
     for (const { id, proposal, undo } of found) {
-      if (undo && proposal.kind !== 'progression') plan.bringBack(proposal.itemId, undo);
+      const isPlanChange = proposal.kind !== 'progression' && proposal.kind !== 'deload';
+      if (undo && isPlanChange) plan.bringBack(proposal.itemId, undo);
       repository.remove(id);
     }
     this.refresh();
@@ -118,6 +152,9 @@ export class ProposalStore {
     switch (proposal.kind) {
       // The plan holds no weights: accepting one makes it the goal of the next time.
       case 'progression':
+        return {};
+      // Nor does it know weeks: the week is the answer itself, and taking it back ends it.
+      case 'deload':
         return {};
       case 'plateau':
       case 'swap':

@@ -92,10 +92,12 @@ describe('one exercise on two days', () => {
     now = START + 120_000;
     const shown = await show(world, <ProposalsScreen />, ON);
     const open = shown.proposals.open();
-    expect(open.map((one) => [one.itemId, 'grams' in one && one.grams])).toEqual([
-      ['day-0', 47_500],
-      ['other-day-0', 62_500],
-    ]);
+    expect(open.map((one) => ['itemId' in one && one.itemId, 'grams' in one && one.grams])).toEqual(
+      [
+        ['day-0', 47_500],
+        ['other-day-0', 62_500],
+      ],
+    );
     await act(async () => void open.forEach((one) => shown.proposals.accept(one)));
     expect([shown.proposals.goal('day-0'), shown.proposals.goal('other-day-0')]).toEqual([
       47_500, 62_500,

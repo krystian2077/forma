@@ -31,6 +31,7 @@ export const facts = (changes: Partial<Facts> = {}): Facts => ({
   planDays: 10,
   load: [],
   swaps: [],
+  sinceLighterWeek: null,
   ...changes,
 });
 export const told = (changes: Partial<Facts>) =>

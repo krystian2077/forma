@@ -256,7 +256,7 @@ describe('where they are', () => {
     const world = ready();
     const shown = await show(world, <ProposalsScreen />, ON);
     const [first] = shown.proposals.open();
-    const swap = first && {
+    const swap = first?.kind === 'progression' && {
       ...first,
       kind: 'swap' as const,
       to: { id: 'squat', name: 'Przysiad' },

@@ -1,5 +1,6 @@
 export { parsePlan, type ParsedDay, type ParsedExercise } from './domain/parsePlan';
 export { minutesOf, type PlanDay } from './domain/planDay';
+export { planProgressOf, type Milestone, type PlanProgress } from './domain/progress';
 export { DayEditor } from './application/DayEditor';
 export { PlanStore } from './application/PlanStore';
 export type { PlanExercise, PlanExercises } from './application/ports';

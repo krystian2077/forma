@@ -89,6 +89,7 @@ Wejście: dni (2–6), czas (45/60/90), cel (siła/sylwetka/sprawność), priory
 
 ### 6.4 Lżejszy tydzień (deload)
 - Warunek: ≥ 4 tygodnie treningów i (≥ 3 ćwiczenia w zastoju albo spadek sumy powtórzeń o > 10% w 2 kolejnych tygodniach). Propozycja `deload`: „Tydzień z połową serii i tym samym ciężarem” — przyjęcie ustawia flagę na najbliższy tydzień (plan_items × 0,5 serii, zaokrąglone w górę, min 1).
+- Doprecyzowanie (R-184, R-185): „zastój” = średni szacowany maks z ostatnich 2 tygodni < 97,5% średniej z 2 wcześniejszych, w ≥ 3 ćwiczeniach i ≥ połowie porównywalnych; spadek powtórzeń liczony tylko przy tym samym ciężarze. „Flaga” to ostatnia przyjęta odpowiedź `deload`: tydzień od następnego poniedziałku, propozycje w nim milczą, kolejny lżejszy tydzień najwcześniej 28 dni po nim.
 
 ### 6.5 Powrót po przerwie (podpowiedź, ustawienie domyślnie włączone)
 - Warunek: ostatnia sesja ≥ 14 dni temu. Współczynnik: 14–27 dni → 0,85; 28–55 → 0,75; ≥ 56 → 0,65.

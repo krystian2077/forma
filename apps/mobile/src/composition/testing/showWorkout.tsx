@@ -40,6 +40,7 @@ import { createHistory } from '../createHistory';
 import { Appearance } from '../Appearance';
 import { createPlan } from '../createPlan';
 import { createProposals } from '../createProposals';
+import { lighterWeekNow } from '../modeNow';
 import { createSupplements, remindersOf } from '../createSupplements';
 import type { AccountScope } from '../AccountScope';
 import { AccountScopeProvider } from '../AccountScopeContext';
@@ -99,11 +100,7 @@ function libraryOf({ local }: World) {
       substitutesOf: all,
       subscribe: () => silent,
     },
-    notes: createExerciseNotes({
-      local,
-      userId: USER,
-      clock: container.clock,
-    }),
+    notes: createExerciseNotes({ local, userId: USER, clock: container.clock }),
   };
 }
 
@@ -182,6 +179,8 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     catalog: library.exercises,
   });
   history.store.changes.subscribe(proposals.refresh);
+  const lighterWeek = lighterWeekNow({ proposals, settings, isReturning: () => false });
+  world.setLighterWeek(lighterWeek.isNow);
   const person = new ProfileStore(createSqliteProfile(world.local, USER));
   const bodyWeight = createSqliteBodyWeight({
     local: world.local,
@@ -223,7 +222,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
           <HapticsProvider haptics={container.haptics}>
             <LibraryProvider library={library}>
               <HistoryProvider history={history.store}>
-                <WorkoutProvider services={{ workout: world.store, agenda }}>
+                <WorkoutProvider services={{ workout: world.store, agenda, lighterWeek }}>
                   <CorrectionProvider store={correction}>
                     <PlanProvider services={plan}>
                       <ReminderProvider account={{ reminders }}>

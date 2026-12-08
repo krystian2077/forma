@@ -9,12 +9,12 @@ import {
   afterSaving,
   draftIn,
   edits,
-  NO_PROGRESS,
   patch,
   placeFor,
   setToSave,
   startEditing,
   stopEditing,
+  swappedProgress,
   withDraft,
   withReserve,
   withSaved,
@@ -185,7 +185,7 @@ export class WorkoutStore {
       this.setSkipped(true);
       return this.append(exerciseId);
     }
-    this.commit({ ...state, progress: NO_PROGRESS }, () =>
+    this.commit({ ...state, progress: swappedProgress(state.progress) }, () =>
       this.deps.repository.swap(state.exercise.id, exerciseId),
     );
     this.reload();

@@ -9,10 +9,13 @@ import { choiceFor, recoveryOf, type Recovery } from '../domain/recovery';
 import { parseShift } from '../domain/shift';
 import { overviewOf, type Overview } from '../domain/overview';
 import type { Agenda } from '../application/Agenda';
+import type { LighterWeekMode } from '../application/workoutContract';
 
 interface WorkoutServices {
   readonly workout: WorkoutStore;
   readonly agenda: Agenda;
+  /** Missing where nothing can accept a lighter week. */
+  readonly lighterWeek?: LighterWeekMode;
 }
 
 const WorkoutContext = createContext<WorkoutServices | null>(null);
@@ -44,6 +47,19 @@ export function useWorkout<Part>(select: (view: WorkoutView | null) => Part): Pa
 }
 
 export const useAgenda = (): Agenda => useServices().agenda;
+
+const NEVER: LighterWeekMode = {
+  isNow: () => false,
+  subscribe: () => () => undefined,
+  end: () => undefined,
+};
+
+/** Half of the sets this week, and how to have them all back. */
+export function useLighterWeek(): { readonly isNow: boolean; readonly end: () => void } {
+  const mode = useServices().lighterWeek ?? NEVER;
+  const isNow = useSyncExternalStore(mode.subscribe, mode.isNow);
+  return { isNow, end: mode.end };
+}
 
 export function useOverview(): Overview {
   const { agenda } = useServices();

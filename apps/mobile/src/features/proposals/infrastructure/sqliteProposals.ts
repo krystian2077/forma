@@ -18,7 +18,9 @@ const STATUSES: readonly string[] = ['accepted', 'dismissed', 'snoozed'] satisfi
 
 /** A newer version of the app may have kept a kind this one does not know. */
 function toAnswer({ id, payload, status, resolved_at, undo_payload }: Row): Answer[] {
-  const isKnown = typeof payload['key'] === 'string' && typeof payload['itemId'] === 'string';
+  // A lighter week is about the whole plan; everything else is about one place in it.
+  const isAbout = typeof payload['itemId'] === 'string' || payload['kind'] === 'deload';
+  const isKnown = typeof payload['key'] === 'string' && isAbout;
   if (!isKnown || !STATUSES.includes(status) || resolved_at === null) return [];
   return [
     {

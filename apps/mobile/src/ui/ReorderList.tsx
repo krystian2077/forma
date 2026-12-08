@@ -17,6 +17,8 @@ export interface ReorderItem {
   readonly id: string;
   readonly title: string;
   readonly subtitle?: string;
+  /** Drawn in place of the title and subtitle, which the control then speaks for. */
+  readonly content?: ReactNode;
   readonly control: ReactNode;
   readonly onPress?: () => void;
 }
@@ -30,8 +32,15 @@ interface RowProps {
   readonly onMove: (from: number, to: number) => void;
 }
 
-function Title({ item: { title, subtitle, onPress } }: { readonly item: ReorderItem }) {
+function Title({ item: { title, subtitle, content, onPress } }: { readonly item: ReorderItem }) {
   const styles = useStyles();
+  if (content) {
+    return (
+      <View style={styles.still} accessibilityElementsHidden>
+        {content}
+      </View>
+    );
+  }
   if (!onPress) {
     return (
       <View style={styles.still} accessibilityElementsHidden>

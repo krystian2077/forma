@@ -10,6 +10,7 @@ import { planDays, planItems, plans } from '@/platform/db/schema/plan';
 import type { ArchivedPlan, Plan, PlanOrigin, PlanRepository } from '../application/ports';
 import { minutesOf, type PlanDay, type PlanItem } from '../domain/planDay';
 import type { Program } from '../domain/program';
+import type { PlanLength } from '../domain/progress';
 import { toProgram } from './toProgram';
 
 type PlanRow = typeof plans.$inferSelect;
@@ -54,6 +55,13 @@ const columnsOf = ({ reps, ...item }: PlanItem) => ({
   note: item.note,
 });
 
+/** A ready-made plan with its weeks and the day it was begun; anything else has no length. */
+function lengthOf({ source, length_weeks: weeks, start_date: start }: PlanRow): PlanLength | null {
+  const startedOn = start ? LocalDate.parse(start) : null;
+  if (source !== 'program' || !weeks || weeks <= 0 || !startedOn?.ok) return null;
+  return { weeks, startedOn: startedOn.value };
+}
+
 const minutesFor = ({ items }: PlanDay) => (items.length > 0 ? minutesOf(items) : null);
 
 const payloadOf = <Row extends { id: string; updated_at: number; version: number }>(row: Row) => {
@@ -81,7 +89,7 @@ class SqlitePlan implements PlanRepository {
     const row = this.activePlans()[0];
     if (!row) return null;
     const { id, name, created_at: createdAt } = row;
-    return { id, name, createdAt, days: this.daysOf(id).map(this.toDay) };
+    return { id, name, createdAt, days: this.daysOf(id).map(this.toDay), length: lengthOf(row) };
   }
 
   day(id: string): PlanDay | null {

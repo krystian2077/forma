@@ -1,4 +1,4 @@
-import { layout, spacing } from '@forma/design';
+import { effects, layout, spacing } from '@forma/design';
 import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +21,53 @@ import {
 import type { CardDefinition } from '@/core/presentation/CardDefinition';
 import { MOST_CARDS } from '../domain/layout';
 import { useCards, useCatalog, useLayouts } from './CardsContext';
+
+interface SectionProps {
+  readonly definition: CardDefinition;
+  readonly isOn: boolean;
+  readonly isFull: boolean;
+  readonly onToggle: () => void;
+}
+
+/** A section that cannot stand under this plan is dimmed, and says why (D-11). */
+function SectionTexts({ definition }: Pick<SectionProps, 'definition'>) {
+  const { t } = useTranslation();
+  const styles = useStyles();
+  const { detail, unavailable } = definition.useSummary();
+  const { type, module } = definition;
+  return (
+    <View style={[styles.texts, unavailable ? styles.dimmed : null]}>
+      <Text>{t(`cards.name.${type}`)}</Text>
+      <Text variant="footnote" color="textSecondary">
+        {detail}
+      </Text>
+      {module ? (
+        <Text variant="caption" color="accent">
+          {t('cards.ofModule', { name: t(`modules.${module}.name`) })}
+        </Text>
+      ) : null}
+      {unavailable ? (
+        <Text variant="caption" color="accent">
+          {unavailable}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+function SectionToggle({ definition, isOn, isFull, onToggle }: SectionProps) {
+  const { t } = useTranslation();
+  const { unavailable } = definition.useSummary();
+  const name = t(`cards.name.${definition.type}`);
+  return (
+    <Toggle
+      accessibilityLabel={unavailable ? `${name}, ${unavailable}` : name}
+      isOn={isOn}
+      isDisabled={!isOn && (isFull || Boolean(unavailable))}
+      onChange={onToggle}
+    />
+  );
+}
 
 /** PlanEdycja: the sections of the plan are switches, because a plan is a tool. */
 export function SectionsScreen() {
@@ -75,15 +122,13 @@ export function SectionsScreen() {
           items={all.map((one) => ({
             id: one.type,
             title: t(`cards.name.${one.type}`),
-            subtitle: one.module
-              ? t('cards.ofModule', { name: t(`modules.${one.module}.name`) })
-              : '',
+            content: <SectionTexts definition={one} />,
             control: (
-              <Toggle
-                accessibilityLabel={t(`cards.name.${one.type}`)}
+              <SectionToggle
+                definition={one}
                 isOn={on.includes(one)}
-                isDisabled={isFull && !on.includes(one)}
-                onChange={() => toggle(one)}
+                isFull={isFull}
+                onToggle={() => toggle(one)}
               />
             ),
           }))}
@@ -121,4 +166,6 @@ const useStyles = makeStyles(({ colors }) => ({
   lead: { marginHorizontal: spacing.x4, marginBottom: spacing.x18 },
   label: { marginTop: spacing.x14, marginBottom: spacing.x8 },
   note: { marginTop: spacing.x10, marginHorizontal: spacing.x16 },
+  texts: { gap: spacing.x2 },
+  dimmed: { opacity: effects.unavailableOpacity },
 }));

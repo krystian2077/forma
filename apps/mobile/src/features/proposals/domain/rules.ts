@@ -1,5 +1,7 @@
 import { stepDownFor, stepFor } from '@/core/domain/weightStep';
 
+import { deloadOf, isLighterNow, type Deload } from './deload';
+
 /** One workout of an exercise, as far as the rules are concerned. */
 export interface Session {
   /** Days before today. */
@@ -50,6 +52,8 @@ export interface Facts {
     readonly to: { readonly id: string; readonly name: string };
     readonly times: number;
   }[];
+  /** Days since the last day of the last lighter week; zero or less while it lasts or waits. */
+  readonly sinceLighterWeek: number | null;
 }
 
 interface Base {
@@ -60,7 +64,8 @@ interface Base {
   readonly name: string;
 }
 
-export type Proposal =
+/** A proposal about one place in the plan. */
+export type ItemProposal =
   | (Base & {
       readonly kind: 'progression';
       readonly grams: number;
@@ -85,6 +90,8 @@ export type Proposal =
       readonly dayName: string;
       readonly add: number;
     });
+
+export type Proposal = ItemProposal | Deload;
 
 /** What comes after this weight (docs/09 §4). */
 export const nextGrams = (grams: number, equipment: string): number =>
@@ -130,7 +137,7 @@ function next(item: Planned, grams: number) {
 /** An exercise not done for four weeks says nothing about today's strength. */
 const FRESH_DAYS = 28;
 
-function progression(item: Planned): Proposal[] {
+function progression(item: Planned): ItemProposal[] {
   const last = item.sessions.at(-1);
   const isFresh = last !== undefined && last.daysAgo <= FRESH_DAYS;
   const decision = last && isFresh && last.grams > 0 ? next(item, last.grams) : null;
@@ -145,7 +152,7 @@ const TIMES = 3;
 function swap(
   { from, itemId, to, times }: Facts['swaps'][number],
   items: readonly Planned[],
-): Proposal[] {
+): ItemProposal[] {
   const places = items.filter(({ exerciseId }) => exerciseId === from);
   const item = places.find((one) => one.itemId === itemId) ?? places[0];
   if (!item || times < TIMES || items.some(({ exerciseId }) => exerciseId === to.id)) return [];
@@ -161,7 +168,7 @@ const MOST_SETS = 5;
 /** Every six weeks: the part that gets the least, and where to give it more. */
 const ACTIVE_DAYS = 21;
 
-function review({ items, planId, planDays, load }: Facts): Proposal[] {
+function review({ items, planId, planDays, load }: Facts): ItemProposal[] {
   const block = Math.floor(planDays / BLOCK_DAYS);
   // A plan nobody trains with lately needs a workout, not more sets.
   const isTrained = items.some(({ sessions }) =>
@@ -182,11 +189,11 @@ function review({ items, planId, planDays, load }: Facts): Proposal[] {
   return [];
 }
 
-const isUp = (proposal: Proposal): boolean =>
+const isUp = (proposal: ItemProposal): boolean =>
   proposal.kind === 'progression' && proposal.why !== 'below';
 
 /** Two places of one exercise going the same way to the same weight: one card says it. */
-const isSameWay = (one: Proposal, other: Proposal): boolean =>
+const isSameWay = (one: ItemProposal, other: ItemProposal): boolean =>
   one.kind === 'progression' &&
   other.kind === 'progression' &&
   one.exerciseId === other.exerciseId &&
@@ -197,8 +204,8 @@ const isSameWay = (one: Proposal, other: Proposal): boolean =>
  * One place in the plan, one proposal: two about the same thing would contradict each other. An
  * exercise that gets more weight somewhere is not replaced elsewhere at the same time.
  */
-function arbitrate(candidates: readonly Proposal[], items: readonly Planned[]): Proposal[] {
-  const chosen: Proposal[] = [];
+function arbitrate(candidates: readonly ItemProposal[], items: readonly Planned[]): ItemProposal[] {
+  const chosen: ItemProposal[] = [];
   for (const candidate of candidates) {
     if (chosen.some(({ itemId }) => itemId === candidate.itemId)) continue;
     const isReplaced = candidate.kind === 'swap' || candidate.kind === 'plateau';
@@ -215,14 +222,14 @@ function arbitrate(candidates: readonly Proposal[], items: readonly Planned[]): 
 }
 
 /** One card for two places: an answer to it is about both. */
-function merged(card: Proposal, other: Proposal): Proposal {
+function merged(card: ItemProposal, other: ItemProposal): ItemProposal {
   if (card.kind !== 'progression') return card;
   const { dayName: _day, ...rest } = card;
   return { ...rest, also: [...(card.also ?? []), { itemId: other.itemId, key: other.key }] };
 }
 
 /** A card for one of two places of an exercise says which day it is about. */
-function withDay(proposal: Proposal, items: readonly Planned[]): Proposal {
+function withDay(proposal: ItemProposal, items: readonly Planned[]): ItemProposal {
   if (proposal.kind !== 'progression' || proposal.also) return proposal;
   const places = items.filter(({ exerciseId }) => exerciseId === proposal.exerciseId);
   const day = places.find(({ itemId }) => itemId === proposal.itemId)?.dayName;
@@ -248,7 +255,7 @@ export const covers = (proposal: Proposal, key: string): boolean =>
 
 /** Whether this proposal is about that place in the plan. */
 export const isAbout = (proposal: Proposal, itemId: string): boolean =>
-  proposal.itemId === itemId ||
+  (proposal.kind !== 'deload' && proposal.itemId === itemId) ||
   (proposal.kind === 'progression' && (proposal.also ?? []).some((one) => one.itemId === itemId));
 
 /** Everything worth proposing today, in the order of importance. */
@@ -257,11 +264,13 @@ export function proposalsFrom(
   facts: Facts,
   isOpen: (proposal: Proposal) => boolean = () => true,
 ): readonly Proposal[] {
-  if (facts.isReturning) return [];
-  const candidates = [
+  // One mode at a time (R-143): after a break and in a lighter week the plan waits.
+  if (facts.isReturning || isLighterNow(facts.sinceLighterWeek)) return [];
+  const candidates: ItemProposal[] = [
     ...facts.items.flatMap(progression),
     ...facts.swaps.flatMap((one) => swap(one, facts.items)),
     ...review(facts),
   ];
-  return arbitrate(candidates.filter(isOpen), facts.items);
+  const lighter = deloadOf(facts).filter(isOpen);
+  return [...lighter, ...arbitrate(candidates.filter(isOpen), facts.items)];
 }

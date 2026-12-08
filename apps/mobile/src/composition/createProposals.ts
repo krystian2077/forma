@@ -169,7 +169,7 @@ export function createProposals(deps: Dependencies): ProposalStore {
     });
   }
 
-  function facts(): Facts {
+  function facts(): Omit<Facts, 'sinceLighterWeek'> {
     const current = plan.plan();
     const days = current?.days ?? [];
     const begun = current?.createdAt ?? clock.now().getTime();

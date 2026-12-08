@@ -14,6 +14,8 @@ export const effects = {
   glow: { soft: 0.16, medium: 0.22, strong: 0.25, blur: 60 },
   tabBarFade: { opacity: 0.85, at: 0.55 },
   disabledOpacity: 0.4,
+  /** A row that cannot be switched on here, with a note why (PlanEdycja). */
+  unavailableOpacity: 0.55,
   selectedRing: 2,
   /** linear-gradient(135deg, accentWash, card end 70%) */
   cornerWash: { angle: 135, end: 0.7 },

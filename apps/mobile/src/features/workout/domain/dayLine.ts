@@ -5,6 +5,7 @@ import type { FinishedSession, Overview, PlannedDay } from './overview';
 /** The one line under Today: the only place of the main screen that changes by itself. */
 export type DayLine =
   | { readonly kind: 'recovery'; readonly percent: number }
+  | { readonly kind: 'lighterWeek' }
   | { readonly kind: 'message'; readonly text: string; readonly daysAgo: number }
   | { readonly kind: 'weight' }
   | { readonly kind: 'tomorrow'; readonly day: PlannedDay }
@@ -21,6 +22,8 @@ export interface LineFacts {
   readonly hour: number;
   /** How much lighter after a break; null without one. */
   readonly recovery: number | null;
+  /** Half of the sets this week, because the person accepted it. */
+  readonly isLighterWeek?: boolean;
   /** Notes are a module: without it what was written stays where it was. */
   readonly hasNotes?: boolean;
   /** Asked for a morning weight and has none today. */
@@ -58,11 +61,18 @@ function lastOf({ sessions, days, today }: LineFacts): DayLine {
   return { kind: 'last', name, daysAgo: Math.max(0, last.date.daysUntil(today)) };
 }
 
+/** The mode of the app (R-143), on a day with a workout still to do. */
+function modeOf({ overview, recovery, isLighterWeek }: LineFacts): DayLine | null {
+  if (overview.today === null || overview.today.isDone) return null;
+  if (recovery !== null) return { kind: 'recovery', percent: recovery };
+  return isLighterWeek ? { kind: 'lighterWeek' } : null;
+}
+
 /** Docs/22 §5, in the order of importance; the first that has something to say speaks. */
 export function dayLineOf(facts: LineFacts): DayLine {
-  const { overview, sessions, recovery } = facts;
-  const isTrainingDay = overview.today !== null && !overview.today.isDone;
-  if (recovery !== null && isTrainingDay) return { kind: 'recovery', percent: recovery };
+  const { sessions } = facts;
+  const mode = modeOf(facts);
+  if (mode) return mode;
   const [from, to] = MORNING;
   if (facts.isUnweighed && facts.hour >= from && facts.hour < to) return { kind: 'weight' };
   const message = messageOf(facts);
