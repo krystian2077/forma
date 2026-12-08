@@ -2,6 +2,7 @@ import type { LocalDate } from '@/core/domain/LocalDate';
 
 import type { PlanDay, SetType } from '../domain/planDay';
 import type { Program } from '../domain/program';
+import type { PlanLength } from '../domain/progress';
 
 export interface Plan {
   readonly id: string;
@@ -9,6 +10,8 @@ export interface Plan {
   /** When it was begun, in milliseconds. */
   readonly createdAt: number;
   readonly days: readonly PlanDay[];
+  /** Only a ready-made plan knows how long it lasts; null for every other plan. */
+  readonly length: PlanLength | null;
 }
 
 export interface ArchivedPlan {

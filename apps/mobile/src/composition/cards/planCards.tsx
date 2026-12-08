@@ -1,6 +1,5 @@
 import { radius, spacing } from '@forma/design';
 import { useRouter } from 'expo-router';
-import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -14,34 +13,13 @@ import { BodyMap, Card, makeStyles, Symbol, Text, Touchable } from '@/ui';
 
 import { useModule } from '../modules';
 import { useToday } from '../useToday';
+import { Section } from './PlanSection';
+import { planProgress } from './planProgressCard';
 
 const SHOWN = 3;
 const MAP = 62;
 const NBSP = ' ';
 const WEEK = 7;
-
-interface SectionProps {
-  readonly title: string;
-  readonly detail: string;
-  readonly children: ReactNode;
-}
-
-function Section({ title, detail, children }: SectionProps) {
-  const styles = useStyles();
-  return (
-    <Card cornerRadius={radius.setGrid} style={styles.card}>
-      <View style={styles.head}>
-        <Text variant="bodyRowStrong" accessibilityRole="header">
-          {title}
-        </Text>
-        <Text variant="callout" color="textSecondary">
-          {detail}
-        </Text>
-      </View>
-      {children}
-    </Card>
-  );
-}
 
 /** The training of today until it is done, then the next one in the week. */
 function useNext() {
@@ -243,17 +221,11 @@ export const PLAN_CARDS: readonly CardDefinition[] = [
   planBalance,
   muscleMap,
   weekTime,
+  planProgress,
 ];
 
 const useStyles = makeStyles(() => ({
   card: { padding: spacing.x16, gap: spacing.x12 },
-  head: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'baseline',
-    justifyContent: 'space-between',
-    columnGap: spacing.x8,
-  },
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',

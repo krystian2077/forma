@@ -7,10 +7,10 @@ import { HistoryScreen } from '@/features/history';
 import { PlanScreen } from '@/features/plan';
 import { MainScreen } from '@/features/workout';
 import { setUpCorrection } from '@/features/workout/testing/setUpCorrection';
-import { setUp } from '@/features/workout/testing/setUpWorkout';
+import { setUp, START } from '@/features/workout/testing/setUpWorkout';
 import { BalanceScreen } from '@/modules/balance/BalanceScreen';
 
-import { exerciseId, show, tap } from './testing/showWorkout';
+import { container as root, exerciseId, show, tap } from './testing/showWorkout';
 
 jest.mock('@/platform/network/useIsOffline', () => ({ useIsOffline: () => false }));
 jest.mock('expo-crypto', () => ({}));
@@ -114,6 +114,7 @@ describe('editing the sections', () => {
       'Bilans planu true',
       'Mapa mięśni false',
       'Czas tygodnia false',
+      'Postęp planu, tylko przy gotowym planie z określoną długością false',
       'Propozycje false',
     ]);
     expect(screen.getByText('Sekcje pod planem · 2 z 4')).toBeTruthy();
@@ -126,7 +127,7 @@ describe('editing the sections', () => {
   it('a section of a module turns it on', async () => {
     const shown = await planned(<SectionsScreen />);
     expect(shown.modules.isActive('smartPlan')).toBe(false);
-    await act(async () => native(shown, 'Toggle')[4]?.props.onIsOnChange(true));
+    await act(async () => native(shown, 'Toggle')[5]?.props.onIsOnChange(true));
     expect(shown.modules.isActive('smartPlan')).toBe(true);
     expect(toggles(shown)[2]).toBe('Propozycje true');
   });
@@ -162,6 +163,52 @@ describe('editing the sections', () => {
     const shown = await planned(<SectionsScreen />);
     await choose(shown, 'week');
     expect(shown.setting('plan.view')).toBe('week');
+  });
+});
+
+describe('the progress of a plan', () => {
+  const DAY = 86_400_000;
+  /** A ready-made plan of eight weeks, begun three weeks and two days ago (START is a Monday). */
+  const ready = (world: ReturnType<typeof setUp>) =>
+    world.local.save('plans', 'plan', {
+      created_at: 1,
+      name: 'Góra / Dół',
+      source: 'program',
+      status: 'active',
+      length_weeks: 8,
+      start_date: '2026-11-07',
+    });
+
+  it('is greyed out in the sections, and says why, for a plan of one’s own', async () => {
+    const shown = await planned(<SectionsScreen />);
+    const toggle = native(shown, 'Toggle').find(({ props }) => /^Postęp planu/.test(props.label));
+    expect(toggle?.props.modifiers).toEqual(
+      expect.arrayContaining([expect.objectContaining({ disabled: true })]),
+    );
+    // The texts of a row are spoken by its switch.
+    const note = 'tylko przy gotowym planie z określoną długością';
+    expect(screen.getByText(note, { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByText('„tydzień 4 z 8”', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('says the week, the workouts and what comes next for a ready-made plan', async () => {
+    const world = setUp(ITEMS);
+    ready(world);
+    jest.spyOn(root.clock, 'now').mockImplementation(() => new Date(START + 2 * DAY));
+    const shown = await show(world, <PlanScreen />);
+    await act(async () => shown.layouts.add('plan', 'planProgress', 'large'));
+    expect(screen.getByText('Tydzień 4')).toBeTruthy();
+    expect(screen.getByText('z 8')).toBeTruthy();
+    expect(screen.getByText('Góra / Dół · 8 tygodni')).toBeTruthy();
+    expect(
+      screen.getByText('Od 5. tygodnia druga połowa planu. 0 z 7 treningów zrobione.'),
+    ).toBeTruthy();
+  });
+
+  it('is not there when the plan has no length', async () => {
+    const { layouts } = await planned();
+    await act(async () => layouts.add('plan', 'planProgress', 'large'));
+    expect(screen.queryByText('Postęp planu')).toBeNull();
   });
 });
 
