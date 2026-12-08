@@ -24,7 +24,7 @@
 - Podstawa: wykonanie umowy (świadczenie usługi apki); prawnie uzasadniony interes dla zgłaszania awarii: bez danych osobowych, z możliwością wyłączenia (D-26, **do potwierdzenia prawnego**).
 - Serwer i baza w UE. Podmioty przetwarzające: hosting (UE), Sentry, Apple (logowanie). Lista w polityce.
 - Prawa: dostęp i przenoszenie (eksport CSV w apce), usunięcie (usuń konto w apce), sprostowanie (edycja w apce), kontakt e-mail.
-- Retencja: dane do usunięcia konta; po usunięciu — usunięcie z bazy natychmiast, z kopii zapasowych w cyklu ich rotacji (np. 30 dni).
+- Retencja: dane do usunięcia konta; po usunięciu — usunięcie z bazy natychmiast, z kopii zapasowych w cyklu ich rotacji (30 dni). Po odtworzeniu kopii serwer usuwa ponownie konta skasowane po jej wykonaniu: pamięta przez 35 dni sam skrót identyfikatora Apple i datę (`DeletedAccount`, runbook `database-unavailable.md`).
 - Bez profilowania marketingowego, bez sprzedaży danych, bez SDK reklamowych i analitycznych firm trzecich (ewentualnie prosta, anonimowa analityka własna lub żadna).
 
 ## 3. Wymogi App Store (checklista)

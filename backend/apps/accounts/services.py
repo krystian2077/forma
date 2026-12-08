@@ -1,7 +1,7 @@
 import logging
 import uuid
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import datetime, timedelta
 from http import HTTPStatus
 
 from django.conf import settings
@@ -10,13 +10,24 @@ from django.utils import timezone
 
 from apps.accounts import apple, tokens
 from apps.accounts.crypto import decrypt, encrypt
-from apps.accounts.models import Device, PendingAppleRevocation, RefreshToken, UsedNonce, User
+from apps.accounts.models import (
+    DeletedAccount,
+    Device,
+    PendingAppleRevocation,
+    RefreshToken,
+    UsedNonce,
+    User,
+)
 from apps.common.auth import Auth
 from apps.common.errors import ApiError, UnauthorizedError
 
 logger = logging.getLogger("forma.accounts")
 
 NONCE_MARGIN = timedelta(hours=1)
+# Backups are kept for 30 days (deploy/backup.sh); a little longer covers the newest one.
+DELETED_ACCOUNT_MEMORY = timedelta(days=35)
+# Long enough to retry a refresh whose response was lost; past it a second use looks like theft.
+REFRESH_GRACE = timedelta(seconds=30)
 
 
 @dataclass(frozen=True)
@@ -138,9 +149,11 @@ def _rotate(raw: str) -> Tokens | None:
 
 
 def _take(current: RefreshToken) -> bool:
-    """An old token works until its successor is used: the phone may have lost the response."""
+    """An old token works briefly until its successor is used: the response may have been lost."""
     successor = current.successor
     if current.superseded or (successor and successor.successor_id):
+        return False
+    if successor and successor.created_at < timezone.now() - REFRESH_GRACE:
         return False
     if successor:
         successor.superseded = True
@@ -175,11 +188,41 @@ def _delete_rows(auth: Auth) -> PendingAppleRevocation | None:
     user = User.objects.select_for_update().filter(id=auth.user_id).first()
     if user is None:
         return None
+    if user.apple_sub:
+        DeletedAccount.objects.update_or_create(
+            apple_sub_hash=tokens.hash_token(user.apple_sub),
+            defaults={"deleted_at": timezone.now()},
+        )
+    return _remove(user)
+
+
+def _remove(user: User) -> PendingAppleRevocation | None:
     pending = None
     if user.apple_refresh_token:
         pending = PendingAppleRevocation.objects.create(encrypted_token=user.apple_refresh_token)
     user.delete()
     return pending
+
+
+@transaction.atomic
+def forget_deleted_accounts(deleted: dict[str, datetime]) -> int:
+    """Deletes again the accounts a restored backup brought back. Apple is asked once more at night.
+
+    `deleted` maps a hash of Apple's identifier to when that account was deleted.
+    """
+    for sub_hash, deleted_at in deleted.items():
+        DeletedAccount.objects.update_or_create(
+            apple_sub_hash=sub_hash, defaults={"deleted_at": deleted_at}
+        )
+    remembered = dict(DeletedAccount.objects.values_list("apple_sub_hash", "deleted_at"))
+    count = 0
+    for user in User.objects.select_for_update().filter(apple_sub__isnull=False):
+        when = remembered.get(tokens.hash_token(user.apple_sub or ""))
+        # Signing in again after deleting starts a new account, which stays.
+        if when and user.created_at < when:
+            _remove(user)
+            count += 1
+    return count
 
 
 def try_revoke(pending: PendingAppleRevocation) -> bool:
@@ -209,3 +252,4 @@ def forget_expired() -> None:
     RefreshToken.objects.filter(expires_at__lt=now).delete()
     devices = Device.objects.filter(revoked_at__lt=now - tokens.REFRESH_LIFETIME)
     devices.delete()
+    DeletedAccount.objects.filter(deleted_at__lt=now - DELETED_ACCOUNT_MEMORY).delete()
