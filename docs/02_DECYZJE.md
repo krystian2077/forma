@@ -359,6 +359,10 @@ Robocze:
 - **R-182. Odtworzenie kopii pamięta o usuniętych kontach (RODO):** tabela `DeletedAccount` (skrót identyfikatora Apple, data, 35 dni), lista z obecnej bazy zapisywana przez `restore.sh`, komenda `forget_deleted_accounts` po przełączeniu. Konto założone ponownie po usunięciu zostaje.
 - **R-183. Odświeżanie tokenu z 30 s łaski:** stary token działa ponownie tylko, gdy następca jest nieużyty i młodszy niż 30 s; później to kradzież i unieważnienie urządzenia. Osobne limity: logowanie 30/min, odświeżanie 60/min na adres (wiele osób dzieli jeden adres).
 
+- **R-189. Wibracje treningu tylko w treningu** (docs/10): `setSaved`, `record`, `restEnd` i `workoutEnd` grają wyłącznie w treningu (i przy poprawce serii w historii). Plan, propozycje, biblioteka, wklejony plan i formularze dostają nowe zdarzenie `success` (`notificationSuccess`), odhaczenie suplementu `press` (lekka, jak w katalogu animacji #12). `success` nie ma własnego przełącznika, jak `press` i `selection`: wycisza je systemowa „Haptyka systemu”. Dzięki temu wyłączenie „Zapisu serii” nie wycisza planu, a wibracja serii znaczy zawsze to samo.
+- **R-190. Minutnik w przepisie ma własne zdarzenie `timerEnd`**: ten sam wzór co koniec przerwy (3× success co 150 ms, telefon leży na blacie), ale niezależny od ustawienia „Koniec przerwy” i od modułu Timer. Bez przełącznika: minutnik włącza się tylko ręcznie.
+- **R-191. Apka mówi w 1. osobie liczby pojedynczej** (docs/03 §11): „usunę”, „nie dotykam”, „biorę”; nigdy „my”, nigdy „PR”, bez wykrzykników. Na odznace rekordu ciężaru zamiast „PR” stoi „kg” (para z „×” na rekordzie powtórzeń). docs/20 poprawione tak samo; „Zacznijmy” zostaje jako zaproszenie, „Napisz do nas” w Pomocy mówią ludzie, nie apka.
+
 ## Otwarte (do rozstrzygnięcia w trakcie)
 
 - O-01. Nazwa w App Store (D-01).

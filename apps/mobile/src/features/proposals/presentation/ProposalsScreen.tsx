@@ -152,7 +152,7 @@ function useShown() {
     done,
     accept(proposal: Proposal, place: number) {
       if (!store.accept(proposal)) return;
-      haptics.setSaved();
+      haptics.success();
       setDone({ proposal, place });
     },
     refuse: (proposal: Proposal) =>

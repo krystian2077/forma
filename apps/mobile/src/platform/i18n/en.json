@@ -382,7 +382,7 @@
       "workouts": "{{level}}",
       "tons": "{{level}} t",
       "months": "{{level}} m",
-      "record": "PR",
+      "record": "kg",
       "repsRecord": "×",
       "fullWeek": "7",
       "weeks": "{{level}}",
@@ -930,13 +930,13 @@
     "removeDetail": "Deletes the account and everything on the server",
     "removeTitle": "Delete the account?",
     "irreversible": "This cannot be undone.",
-    "willRemove": "We delete",
+    "willRemove": "I delete",
     "gone": {
       "account": "The account and the copy of workouts on the server",
       "plans": "Plans, records, measurements and settings, also on this iPhone",
       "apple": "The connection with Sign in with Apple"
     },
-    "willStay": "We do not touch",
+    "willStay": "I leave alone",
     "health": "Data in Apple Health. It is yours and stays.",
     "firstExport": "Save a full copy first",
     "firstExportDetail": "workouts, plans and exercises in one file, restorable without an account",
@@ -962,7 +962,7 @@
     "about": "About",
     "version": "Version",
     "library": "Exercise library",
-    "libraryDetail": "Our own descriptions, a draft",
+    "libraryDetail": "Written for Forma, a draft",
     "free": "Forma is free. No ads, no subscriptions.",
     "offline": {
       "question": "Does Forma work without the internet?",

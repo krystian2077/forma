@@ -142,7 +142,7 @@ export function PasteScreen() {
   const choose = (key: string, chosen: string) => setChoices(new Map([...choices, [key, chosen]]));
   const add = () => {
     save(days);
-    haptics.setSaved();
+    haptics.success();
     router.dismissTo('/plan');
   };
   return (

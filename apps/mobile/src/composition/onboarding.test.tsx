@@ -67,7 +67,7 @@ function somebody(name: string = PROFILE.display_name) {
 describe('the first questions', () => {
   it('begin with the name Apple gave', async () => {
     const { person } = await show(somebody(), <NameScreen />);
-    expect(screen.getByText('Imię bierzemy z konta Apple. Możesz je zmienić.')).toBeTruthy();
+    expect(screen.getByText('Imię biorę z konta Apple. Możesz je zmienić.')).toBeTruthy();
     await fireEvent.changeText(screen.getByLabelText('Imię'), 'Ewa');
     await tap('Dalej');
     expect(person.view()?.name).toBe('Ewa');

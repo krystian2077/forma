@@ -48,7 +48,7 @@ Dobierz parametry tak, żeby odczucie było jak w natywnych apkach Apple (porów
 | 17 | Pigułka „Offline” | wsuwa się z góry o 8 pt + fade | `smooth` | brak |
 | 18 | Klawisz klawiatury | tło rozjaśnia się na czas dotknięcia (`#2C2C2E`), bez skali | 80 ms | `selection` — bardzo lekko, jak klawiatura iOS; wyłącza się razem z ustawieniem „Zapis serii” |
 
-## Haptyka (`src/lib/haptics.ts`)
+## Haptyka (port `src/core/application/Haptics.ts`, adapter `src/platform/haptics/createHaptics.ts`)
 
 ```ts
 haptics.press()        // impactLight
@@ -57,9 +57,21 @@ haptics.setSaved()     // impactMedium   — ustawienie „Zapis serii”
 haptics.record()       // podwójna       — ustawienie „Nowy rekord”
 haptics.restEnd()      // 3× success     — ustawienie „Koniec przerwy”
 haptics.workoutEnd()   // notificationSuccess — ustawienie „Koniec treningu” (domyślnie wyłączone)
+haptics.success()      // notificationSuccess — zmiana poza treningiem się udała (bez ustawienia)
+haptics.timerEnd()     // 3× success co 150 ms — minutnik w przepisie się skończył (bez ustawienia)
 haptics.error()        // notificationWarning, słabo — nieprawidłowy klawisz
 ```
-Każda funkcja sprawdza swoje ustawienie użytkownika. Telefon leży na ławce, więc wibracje mają być krótkie i wyraźne. Dźwięki: domyślnie brak; jeśli kiedyś, to krótkie systemowe.
+Każda funkcja z ustawieniem sprawdza je przy każdym wywołaniu. `press`, `selection`, `success`, `timerEnd` i `error` nie mają własnego przełącznika — wyłącza je systemowe „Haptyka systemu” w iOS (R-189).
+
+**Trening ma swoje wibracje na wyłączność.** `setSaved`, `record`, `restEnd` i `workoutEnd` grają tylko w treningu (i przy poprawce serii w historii — to też zapis serii). Wszystko poza treningiem używa zdarzeń ogólnych, żeby wyłączenie „Zapisu serii” nie wyciszało planu, a wibracja serii nie traciła znaczenia:
+
+| Moment poza treningiem | Haptyka |
+|---|---|
+| Plan: weź dzień lub cały program, dodaj ćwiczenie, zapisz dzień, przywróć z archiwum, „Gotowe” w nowym planie, przyjmij udostępniony plan | `success` |
+| Propozycje: przyjęcie; Biblioteka: dodanie do planu; Wklej plan: zapis | `success` |
+| Formularze: ustawienia, profil, obwody, przypomnienia, suplement, przepis | `success` |
+| Odhaczenie suplementu (#12) | `press` (lekka) |
+| Koniec minutnika w przepisie | `timerEnd` — ten sam wzór co koniec przerwy, bo telefon leży na blacie, ale osobne zdarzenie: działa też przy wyłączonym „Końcu przerwy” i bez modułu Timer (R-190) | Telefon leży na ławce, więc wibracje mają być krótkie i wyraźne. Dźwięki: domyślnie brak; jeśli kiedyś, to krótkie systemowe.
 
 ## Zegarek
 Przy zapisie serii: `WKInterfaceDevice.current().play(.success)`; koniec przerwy: `.notification` ×3; obrót koronką: `.click` co 2,5 kg (albo co krok sprzętu).
@@ -85,7 +97,7 @@ Zasada: **każda zmiana stanu widoczna dla użytkownika jest płynna** — nic n
 | Wygląd | zmiana koloru (#11) z kafelka: obwódka skacze sprężyną do wybranego koloru, podgląd przelicza się na żywo |
 | Onboarding | przejścia natywne push; wybór karty (radio) — wypełnienie sprężyną; „Plan zmienia się na żywo” — lista dni animuje układ przy każdej zmianie segmentu; wklejony tekst — rozpoznane wiersze pojawiają się kaskadowo z ✓ |
 | Suplementy | odhaczenie (#12), pierścień dopełnia się, hero zmienia tekst przenikaniem |
-| Przepisy | stepper porcji — ilości składników przewijają się (#7); tryb gotowania — kroki przesuwają się w poziomie, minutnik jak timer |
+| Przepisy | stepper porcji — ilości składników przewijają się (#7); tryb gotowania — kroki przesuwają się w poziomie, minutnik jak timer (koniec: `timerEnd`) |
 | Zegarek | natywne SwiftUI: `.contentTransition(.numericText())` dla liczb, sprężyny, haptyka |
 
 Zawsze: tryb „Spokojne”/„Ogranicz ruch” zamienia przesunięcia i skale na przenikanie; „Bez” — natychmiast. Animacje nigdy nie opóźniają możliwości dotknięcia (interakcja dostępna od pierwszej klatki animacji).

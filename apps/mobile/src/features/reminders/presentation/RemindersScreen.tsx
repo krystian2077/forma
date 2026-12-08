@@ -166,7 +166,7 @@ function NewReminder() {
     );
   const add = () => {
     void store.add({ title, time: toTime(time), weekdays });
-    haptics.setSaved();
+    haptics.success();
     setTitle('');
   };
   return (

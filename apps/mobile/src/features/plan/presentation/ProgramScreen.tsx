@@ -46,12 +46,12 @@ function useTake(program: Program, day: ProgramDay) {
   const take = () => {
     if (mode === 'choose') {
       if (editor.addAll(day.items) === 0) return;
-      haptics.setSaved();
+      haptics.success();
       router.dismiss(2);
       return;
     }
     if (!store.take(program, day.key)) return;
-    haptics.setSaved();
+    haptics.success();
     setIsTaken(true);
   };
   return { isTaken, take, isChoosing: mode === 'choose' };
@@ -152,7 +152,7 @@ function Use({ program }: { readonly program: Program }) {
   if (mode === 'choose') return null;
   const use = () => {
     if (!store.use(program)) return;
-    haptics.workoutEnd();
+    haptics.success();
     router.dismissTo('/plan');
   };
   return (
