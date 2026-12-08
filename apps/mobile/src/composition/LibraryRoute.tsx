@@ -87,7 +87,7 @@ export function OwnExerciseRoute() {
   const save = (exercise: OwnExercise) => {
     const id = scope?.ownExercises.add(exercise);
     if (!id) return;
-    haptics.setSaved();
+    haptics.success();
     router.back();
     if (mode === 'choose') editor.add(id);
     else if (!mode) router.push({ pathname: '/plan/add', params: { exercise: id } });

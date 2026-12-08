@@ -143,7 +143,7 @@ export function WeightSheet() {
   const recent = all.filter(({ date }) => date >= from).slice(-SHOWN);
   const save = () => {
     store.save(today.toString(), grams);
-    haptics.setSaved();
+    haptics.success();
     router.back();
   };
   const [first] = recent;

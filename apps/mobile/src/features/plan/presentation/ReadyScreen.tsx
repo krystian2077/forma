@@ -166,7 +166,7 @@ export function ReadyScreen() {
   const begin = () => {
     const days = plan?.days.map((day) => ({ ...day, name: nameOf(day) })) ?? [];
     if (!store.useGenerated(t('forMe.planName'), days)) return;
-    haptics.setSaved();
+    haptics.success();
     router.dismissTo('/plan');
   };
   return (

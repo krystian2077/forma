@@ -214,7 +214,7 @@ export function SupplementFormScreen() {
   const change = (next: Partial<SupplementForm>) => setForm((now) => ({ ...now, ...next }));
   const save = () => {
     store.save(known?.id ?? null, form);
-    haptics.setSaved();
+    haptics.success();
     if (form.hasReminder) ask();
     router.back();
   };

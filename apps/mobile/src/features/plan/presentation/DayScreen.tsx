@@ -163,7 +163,7 @@ function Content({ day }: { readonly day: PlanDay }) {
   };
   const save = () => {
     if (!editor.save()) return;
-    haptics.setSaved();
+    haptics.success();
     router.back();
   };
   return (

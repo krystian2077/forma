@@ -77,7 +77,7 @@ export function CircumferenceSheet() {
           isQuiet
           onPress={() => {
             store.measure(today, part, mm);
-            haptics.setSaved();
+            haptics.success();
             setPart(null);
           }}
         />
