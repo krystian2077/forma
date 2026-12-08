@@ -8,6 +8,7 @@ import { useAccountScope } from '@/composition/AccountScopeContext';
 import { useBackup } from '@/composition/useBackup';
 import { useExport } from '@/composition/useExport';
 import { useEnter } from '@/features/account';
+import { pluralForm } from '@/platform/format/plural';
 import type { Synchronizer } from '@/features/sync';
 import {
   Card,
@@ -23,22 +24,22 @@ import {
 
 import { FlagRow } from './SettingRows';
 
-type Copy = 'running' | 'done' | 'waiting' | 'signedOut' | 'failed';
+type Copy = 'running' | 'done' | 'stuck' | 'waiting' | 'signedOut' | 'failed';
 
-function copyOf({ isRunning, last }: ReturnType<Synchronizer['current']>): Copy {
+function copyOf({ isRunning, last, stuck }: ReturnType<Synchronizer['current']>): Copy {
   if (isRunning || last === null) return 'running';
-  if (last === 'Done') return 'done';
+  if (last === 'Done') return stuck > 0 ? 'stuck' : 'done';
   if (last === 'SignedOut') return 'signedOut';
   return last === 'Offline' || last === 'Stopped' ? 'waiting' : 'failed';
 }
 
 /** K5 SyncBlad: never an alert, only this row. */
 function CopyRow({ sync }: { readonly sync: Synchronizer }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const enter = useEnter();
   const status = useSyncExternalStore(sync.subscribe, sync.current);
   const copy = copyOf(status);
-  const hasTrouble = copy === 'failed' || copy === 'signedOut';
+  const hasTrouble = copy === 'failed' || copy === 'signedOut' || copy === 'stuck';
   const color = hasTrouble ? settingsIconColors.rest : settingsIconColors.summary;
   const action =
     copy === 'signedOut'
@@ -49,7 +50,13 @@ function CopyRow({ sync }: { readonly sync: Synchronizer }) {
   return (
     <ListRow
       title={t('account.copy')}
-      subtitle={t(`account.copyState.${copy}`)}
+      subtitle={
+        copy === 'stuck'
+          ? t(`account.copyState.stuck.${pluralForm(status.stuck, i18n.language)}`, {
+              count: status.stuck,
+            })
+          : t(`account.copyState.${copy}`)
+      }
       icon={
         <IconSquare
           symbol={hasTrouble ? 'exclamationmark.triangle' : 'arrow.triangle.2.circlepath'}

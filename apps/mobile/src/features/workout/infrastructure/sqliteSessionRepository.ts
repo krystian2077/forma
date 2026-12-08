@@ -96,10 +96,23 @@ export function createSqliteSessionRepository(local: LocalDatabase): SessionRepo
       .all()
       .map(({ entry }) => toEntry(entry));
 
-  const refreshTotals = (exercise: SessionExerciseId): void => {
-    const { id, updated_at, deleted_at, version, ...session } = ownerOf(exercise);
-    const { volume, sets: count } = sessionTotals(setsOf(createId(id)));
-    local.save('sessions', id, { ...session, total_volume_g: volume.grams, total_sets: count });
+  /**
+   * Totals are worked out on every phone from its sets and never sent as an edit: saving them as
+   * one would carry this phone's whole row, status included, over the end from another phone.
+   */
+  const deriveTotals = (row: SessionRow): void => {
+    const { volume, sets: count } = sessionTotals(setsOf(createId(row.id)));
+    if (row.total_volume_g === volume.grams && row.total_sets === count) return;
+    local.derive('sessions', row.id, { total_volume_g: volume.grams, total_sets: count });
+  };
+
+  const refreshTotals = (exercise: SessionExerciseId): void => deriveTotals(ownerOf(exercise));
+
+  const refreshTotalsOf = (ids: Iterable<SessionId>): void => {
+    for (const id of ids) {
+      const row = rowOf(id);
+      if (row) deriveTotals(row);
+    }
   };
 
   return {
@@ -140,6 +153,8 @@ export function createSqliteSessionRepository(local: LocalDatabase): SessionRepo
     },
 
     refreshTotals,
+
+    refreshTotalsOf,
 
     find(id) {
       const row = rowOf(id);

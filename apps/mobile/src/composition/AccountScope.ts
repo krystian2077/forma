@@ -28,6 +28,7 @@ import {
 import { createApiSyncGateway, createSqliteSyncStore, Synchronizer } from '@/features/sync';
 import {
   createSqliteSessionRepository,
+  createTotalsAfterPull,
   createAgenda,
   createSqliteWorkoutRepository,
   CorrectionStore,
@@ -58,6 +59,7 @@ import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
 
 import { Arrival } from './Arrival';
 import { createWeighIn } from './createWeighIn';
+import { followWorkouts } from './followWorkouts';
 import { recoveryNow } from './recoveryNow';
 import { createHistory } from './createHistory';
 import { createPlan } from './createPlan';
@@ -129,7 +131,7 @@ function createScopeApi(userId: string, { session, baseUrl, send }: ScopeDepende
 function createSynchronizer(local: LocalDatabase, api: ApiClient, deps: ScopeDependencies) {
   const { timers, onCrash } = deps;
   return new Synchronizer({
-    store: createSqliteSyncStore(local),
+    store: createSqliteSyncStore(local, { onApplied: createTotalsAfterPull(local) }),
     gateway: createApiSyncGateway(api),
     timers,
     random: Math.random,
@@ -227,10 +229,8 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     isPulling: () => sync.current().last === null || sync.current().isRunning,
     sources: [person, sync, plan.store, history.store.changes, workout],
   });
-  // A workout that another phone started.
-  local.subscribe((tables) => {
-    if (tables.has('sessions') && !workout.view()) workout.reload();
-  });
+  const sessions = createSqliteSessionRepository(local);
+  followWorkouts({ local, workout, sessions, timers: deps.timers });
   library.exercises.subscribe(() => workout.reload());
   let stopWatching: (() => void) | null = null;
   const release = () => {
@@ -250,7 +250,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     local,
     settings,
     profile: createSqliteProfileReader(local),
-    sessions: createSqliteSessionRepository(local),
+    sessions,
     exercises: library.exercises,
     notes: createExerciseNotes({ local, userId, clock }),
     agenda,

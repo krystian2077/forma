@@ -1,5 +1,6 @@
 import type { Payload, TableName } from '@forma/api';
 
+import type { LocalDatabase } from '@/platform/db/LocalDatabase';
 import { findRow, payloadOf } from '@/platform/db/rows';
 import { plans } from '@/platform/db/schema/plan';
 import { outbox } from '@/platform/db/schema/sync';
@@ -7,7 +8,7 @@ import { createLocalDatabase } from '@/platform/db/testing/createTestDatabase';
 
 import type { SyncStore } from '../application/ports';
 import { runCycle } from '../application/syncCycle';
-import { createSqliteSyncStore } from '../infrastructure/sqliteSyncStore';
+import { createSqliteSyncStore, type SyncStoreHooks } from '../infrastructure/sqliteSyncStore';
 import { connect, FakeServer } from './fakeServer';
 
 export const plan = (name: string): Payload<'plans'> => ({
@@ -18,11 +19,14 @@ export const plan = (name: string): Payload<'plans'> => ({
 });
 
 /** A phone with a real database, talking to the fake server. */
-export function createDevice(server: FakeServer) {
+export function createDevice(
+  server: FakeServer,
+  hooks: (local: LocalDatabase) => SyncStoreHooks = () => ({}),
+) {
   const phone = createLocalDatabase(server.now);
   const { local, db } = phone;
   const connection = connect(server);
-  const store = createSqliteSyncStore(local);
+  const store = createSqliteSyncStore(local, hooks(local));
   let isStopped = false;
 
   const syncWith = (used: SyncStore) =>

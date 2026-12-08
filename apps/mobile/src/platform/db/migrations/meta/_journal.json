@@ -36,6 +36,13 @@
       "when": 1796235756645,
       "tag": "0004_body_circumferences",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796677006260,
+      "tag": "0005_outbox_attempts",
+      "breakpoints": true
     }
   ]
 }

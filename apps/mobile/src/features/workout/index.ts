@@ -5,6 +5,7 @@ export type { Agenda } from './application/Agenda';
 export { createAgenda } from './infrastructure/agenda';
 export { createSqliteWorkoutRepository } from './infrastructure/sqliteWorkoutRepository';
 export { createSqliteSessionRepository } from './infrastructure/sqliteSessionRepository';
+export { createTotalsAfterPull } from './infrastructure/totalsAfterPull';
 export { ThisWeek } from './presentation/WeekTiles';
 export { Upcoming } from './presentation/Upcoming';
 export { gramsTyped } from './presentation/gramsTyped';

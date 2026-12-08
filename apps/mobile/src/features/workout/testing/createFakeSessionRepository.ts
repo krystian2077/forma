@@ -24,6 +24,11 @@ export function createFakeSessionRepository(): SessionRepository {
           SIDES.indexOf(a.side) - SIDES.indexOf(b.side),
       );
 
+  const refresh = (id: string): void => {
+    const session = sessions.get(id);
+    if (session) sessions.set(session.id, { ...session, ...sessionTotals(setsOf(session.id)) });
+  };
+
   return {
     start: (session) =>
       void sessions.set(session.id, { ...session, status: 'active', volume: Weight.zero, sets: 0 }),
@@ -39,8 +44,10 @@ export function createFakeSessionRepository(): SessionRepository {
       sessions.set(session.id, { ...session, ...sessionTotals(setsOf(session.id)) });
     },
     refreshTotals(id) {
-      const session = sessions.get(exercises.get(id)?.sessionId ?? '');
-      if (session) sessions.set(session.id, { ...session, ...sessionTotals(setsOf(session.id)) });
+      refresh(exercises.get(id)?.sessionId ?? '');
+    },
+    refreshTotalsOf(ids) {
+      for (const id of ids) refresh(id);
     },
     find: (id) => sessions.get(id) ?? null,
     setsOf,

@@ -909,6 +909,11 @@
     "copyState": {
       "running": "synchronizing…",
       "done": "up to date",
+      "stuck": {
+        "one": "{{count}} change did not reach your account. It is safe on the phone.",
+        "few": "{{count}} changes did not reach your account. They are safe on the phone.",
+        "many": "{{count}} changes did not reach your account. They are safe on the phone."
+      },
       "waiting": "waits for a connection. Your data is safe on the phone.",
       "signedOut": "the session expired. Your data is safe on the phone.",
       "failed": "did not work. Your data is safe on the phone."

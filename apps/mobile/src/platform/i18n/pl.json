@@ -909,6 +909,11 @@
     "copyState": {
       "running": "synchronizuję…",
       "done": "aktualna",
+      "stuck": {
+        "one": "{{count}} zmiana nie dotarła na konto. Jest bezpieczna na telefonie.",
+        "few": "{{count}} zmiany nie dotarły na konto. Są bezpieczne na telefonie.",
+        "many": "{{count}} zmian nie dotarło na konto. Są bezpieczne na telefonie."
+      },
       "waiting": "Czeka na połączenie. Dane są bezpieczne na telefonie.",
       "signedOut": "Sesja wygasła. Dane są bezpieczne na telefonie.",
       "failed": "Nie udało się. Dane są bezpieczne na telefonie."
