@@ -10,6 +10,7 @@ class Rejection(StrEnum):
     INVALID_PAYLOAD = "invalid_payload"
     MISSING_PARENT = "missing_parent"
     INVALID_ID = "invalid_id"
+    QUOTA = "quota"
 
 
 @dataclass(frozen=True)
