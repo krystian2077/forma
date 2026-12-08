@@ -121,14 +121,48 @@ function MyData() {
   );
 }
 
+/** Moje: what modules add to Ja; gone with the last of them. */
+function Mine() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { isEnabled: hasBody } = useModule('body');
+  const { isEnabled: hasRecords } = useModule('records');
+  const { isEnabled: hasRecipes } = useModule('recipes');
+  if (!hasBody && !hasRecords && !hasRecipes) return null;
+  return (
+    <SettingsGroup title={t('me.mine')}>
+      {hasBody ? (
+        <ListRow
+          title={t('physique.title')}
+          subtitle={t('physique.row')}
+          icon={<IconSquare symbol="figure.stand" color={settingsIconColors.account} />}
+          onPress={() => router.push('/me/body')}
+        />
+      ) : null}
+      {hasRecords ? (
+        <ListRow
+          title={t('modules.records.name')}
+          icon={<IconSquare symbol="trophy.fill" color={settingsIconColors.reminders} />}
+          onPress={() => router.push('/history/records')}
+        />
+      ) : null}
+      {hasRecipes ? (
+        <ListRow
+          title={t('modules.recipes.name')}
+          icon={<IconSquare symbol="fork.knife" color={settingsIconColors.units} />}
+          onPress={() => router.push('/recipes')}
+        />
+      ) : null}
+    </SettingsGroup>
+  );
+}
+
 /** D1 Ja. */
 export function MeScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const styles = useStyles();
   const profile = useProfile();
-  const { isEnabled: hasRecords } = useModule('records');
-  const { isEnabled: hasRecipes } = useModule('recipes');
   return (
     <ScreenPush
       title=""
@@ -148,24 +182,7 @@ export function MeScreen() {
       ) : null}
       <Totals />
       <MyData />
-      {hasRecords || hasRecipes ? (
-        <SettingsGroup title={t('me.mine')}>
-          {hasRecords ? (
-            <ListRow
-              title={t('modules.records.name')}
-              icon={<IconSquare symbol="trophy.fill" color={settingsIconColors.reminders} />}
-              onPress={() => router.push('/history/records')}
-            />
-          ) : null}
-          {hasRecipes ? (
-            <ListRow
-              title={t('modules.recipes.name')}
-              icon={<IconSquare symbol="fork.knife" color={settingsIconColors.units} />}
-              onPress={() => router.push('/recipes')}
-            />
-          ) : null}
-        </SettingsGroup>
-      ) : null}
+      <Mine />
       <SettingsGroup>
         <ListRow
           title={t('settings.title')}

@@ -7,6 +7,7 @@ import { createFakeGateway, createFakeStore, signedIn } from '@/features/account
 import { exportCsv } from '@/features/history';
 import { appBundle } from '@/features/library';
 import { generatePlan } from '@/features/plan/domain/generator';
+import { createFakePhotoFiles, createFakePicker } from '@/features/profile/testing/fakePhotos';
 import {
   toRequest,
   EQUIPMENT,
@@ -115,6 +116,7 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
       },
       watch: () => () => undefined,
       bundle: () => BUNDLE,
+      photos: { files: () => createFakePhotoFiles(), picker: createFakePicker() },
       onCrash: (error) => void fault('onCrash', String(error)),
     });
   let app = open();

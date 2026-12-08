@@ -16,12 +16,8 @@ import { SupplementProvider } from '@/features/supplements';
 import { ProposalProvider } from '@/features/proposals';
 import { createSqliteReminders, ReminderProvider, ReminderStore } from '@/features/reminders';
 import { AccountProvider } from '@/features/account';
-import {
-  createSqliteBodyWeight,
-  createSqliteProfile,
-  PersonProvider,
-  ProfileStore,
-} from '@/features/profile';
+import { PersonProvider } from '@/features/profile';
+import { createTestPerson } from '@/features/profile/testing/fakePhotos';
 import {
   CorrectionProvider,
   CorrectionStore,
@@ -181,11 +177,9 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
   history.store.changes.subscribe(proposals.refresh);
   const lighterWeek = lighterWeekNow({ proposals, settings, isReturning: () => false });
   world.setLighterWeek(lighterWeek.isNow);
-  const person = new ProfileStore(createSqliteProfile(world.local, USER));
-  const bodyWeight = createSqliteBodyWeight({
-    local: world.local,
-    ids: { next: () => `weight-${(added += 1)}` },
-    now: () => START,
+  const { person, bodyWeight, bodyPhotos, photoPicker } = createTestPerson(world.local, {
+    userId: USER,
+    now: START,
   });
   const layouts = new LayoutStore(
     createSqliteLayouts({ local: world.local, userId: USER, now: () => START }),
@@ -229,7 +223,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
                         <ProposalProvider account={{ proposals }}>
                           <SupplementProvider account={{ supplements, reminders }}>
                             <RecipeProvider account={{ recipes }}>
-                              <PersonProvider person={{ person, bodyWeight }}>
+                              <PersonProvider person={{ person, bodyWeight, bodyPhotos }}>
                                 <AccountProvider enter={account.enter}>
                                   <AccountScopeProvider
                                     active={account.active as unknown as ActiveAccount}
@@ -267,6 +261,8 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     plan,
     person,
     bodyWeight,
+    bodyPhotos,
+    photoPicker,
     account,
     modules,
     reminders,

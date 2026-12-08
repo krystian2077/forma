@@ -5,6 +5,7 @@ import { ok } from '@/core/domain/Result';
 import { AuthSession, createApiAccountGateway, createSignIn } from '@/features/account';
 import { createFakeStore } from '@/features/account/testing/fakes';
 import { appBundle } from '@/features/library';
+import { createFakePhotoFiles, createFakePicker } from '@/features/profile/testing/fakePhotos';
 import { createLocalDatabase } from '@/platform/db/testing/createTestDatabase';
 import { outbox } from '@/platform/db/schema/sync';
 import { phoneTimers } from '@/platform/timers/phoneTimers';
@@ -67,6 +68,7 @@ export async function createPhone(person: string) {
       },
       watch: () => () => undefined,
       bundle: () => bundle,
+      photos: { files: () => createFakePhotoFiles(), picker: createFakePicker() },
       onCrash: (error) => {
         throw error;
       },

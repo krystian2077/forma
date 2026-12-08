@@ -14,6 +14,8 @@ import { watchPhone } from '@/features/sync';
 import { systemClock } from '@/platform/clock/systemClock';
 import { API_URL, SENTRY_DSN } from '@/platform/config/config';
 import { openDatabase } from '@/platform/db/openDatabase';
+import { createPhotoFiles } from '@/platform/photos/photoFiles';
+import { imagePicker } from '@/platform/photos/pickPhoto';
 import { createHaptics, type HapticEvent } from '@/platform/haptics/createHaptics';
 import { expoHapticEngine } from '@/platform/haptics/expoHapticEngine';
 import { uuidGenerator } from '@/platform/ids/ids';
@@ -70,6 +72,7 @@ export function createApp(): App {
       send: (request) => fetch(request),
       timers: phoneTimers,
       notifier: expoNotifier,
+      photos: { files: createPhotoFiles, picker: imagePicker },
       watch: watchPhone,
       onCrash: (error) => errors.report(error),
     }),

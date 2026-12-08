@@ -96,6 +96,7 @@ describe('a module', () => {
       'workoutNote',
       'monthSummary',
       'supplements',
+      'body',
       'recipes',
       'planSharing',
     ]);

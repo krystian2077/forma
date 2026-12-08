@@ -2,6 +2,7 @@ import { AuthSession } from '@/features/account';
 import { createFakeGateway, createFakeStore } from '@/features/account/testing/fakes';
 import { createTestDatabase } from '@/platform/db/testing/createTestDatabase';
 import type { Database } from '@/platform/db/Database';
+import { createFakePhotoFiles, createFakePicker } from '@/features/profile/testing/fakePhotos';
 
 import { openAccountScope, type ScopeDependencies } from '../AccountScope';
 import { ActiveAccount } from '../ActiveAccount';
@@ -75,6 +76,7 @@ export function setUpScopes() {
       opportunities.push(onOpportunity);
       return () => events.push('unwatch');
     },
+    photos: { files: () => createFakePhotoFiles(), picker: createFakePicker() },
     bundle: () => ({ hash: 'none', items: () => [{ id: 'x', data: { version: 1 } }] }),
     onCrash: (error) => events.push(String(error)),
   };

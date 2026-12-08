@@ -1670,5 +1670,59 @@
         "description": "Spróbuj ponownie za chwilę."
       }
     }
+  },
+  "physique": {
+    "title": "Ciało",
+    "weight": "Waga · {{date}}",
+    "weightTitle": "Waga",
+    "noWeight": "Jeszcze bez pomiaru",
+    "inWeeks": {
+      "one": "{{change}} w {{count}} tydzień",
+      "few": "{{change}} w {{count}} tygodnie",
+      "many": "{{change}} w {{count}} tygodni"
+    },
+    "inDays": {
+      "one": "{{change}} w {{count}} dzień",
+      "few": "{{change}} w {{count}} dni",
+      "many": "{{change}} w {{count}} dni"
+    },
+    "addWeight": "Dodaj pomiar wagi",
+    "photos": "Zdjęcia sylwetki",
+    "count": {
+      "one": "{{count}} zdjęcie",
+      "few": "{{count}} zdjęcia",
+      "many": "{{count}} zdjęć"
+    },
+    "add": "Dodaj",
+    "compare": "Porównaj",
+    "private": "Zdjęcia zostają tylko na tym iPhonie",
+    "pose": {
+      "front": "Przód",
+      "side": "Bok",
+      "back": "Tył"
+    },
+    "poseLabel": "Poza",
+    "photoLabel": "Zdjęcie z {{date}}, {{pose}}",
+    "addTitle": "Dodaj zdjęcie",
+    "camera": "Zrób zdjęcie",
+    "library": "Wybierz z biblioteki",
+    "tip": "Stań w tym samym miejscu i świetle, a porównanie będzie uczciwe.",
+    "denied": "Forma nie ma dostępu do aparatu. Włączysz go w Ustawieniach iPhone’a.",
+    "openSettings": "Otwórz Ustawienia",
+    "failed": "Nie udało się zapisać zdjęcia. Spróbuj jeszcze raz.",
+    "removePhoto": "Usuń zdjęcie",
+    "removeTitle": "Usunąć zdjęcie?",
+    "removeNote": "Zniknie z tego iPhone’a. Tego nie da się cofnąć.",
+    "keep": "Zostaw",
+    "compareTitle": "Porównanie",
+    "apart": {
+      "one": "{{count}} dzień między zdjęciami",
+      "few": "{{count}} dni między zdjęciami",
+      "many": "{{count}} dni między zdjęciami"
+    },
+    "needTwo": "Dodaj drugie zdjęcie w tej pozie, żeby porównać.",
+    "earlier": "Wcześniejsze",
+    "later": "Późniejsze",
+    "row": "waga i zdjęcia"
   }
 }

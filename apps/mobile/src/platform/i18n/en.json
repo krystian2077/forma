@@ -1670,5 +1670,59 @@
         "description": "Try again in a moment."
       }
     }
+  },
+  "physique": {
+    "title": "Body",
+    "weight": "Weight · {{date}}",
+    "weightTitle": "Weight",
+    "noWeight": "Not weighed yet",
+    "inWeeks": {
+      "one": "{{change}} in {{count}} week",
+      "few": "{{change}} in {{count}} weeks",
+      "many": "{{change}} in {{count}} weeks"
+    },
+    "inDays": {
+      "one": "{{change}} in {{count}} day",
+      "few": "{{change}} in {{count}} days",
+      "many": "{{change}} in {{count}} days"
+    },
+    "addWeight": "Add a weight",
+    "photos": "Body photos",
+    "count": {
+      "one": "{{count}} photo",
+      "few": "{{count}} photos",
+      "many": "{{count}} photos"
+    },
+    "add": "Add",
+    "compare": "Compare",
+    "private": "Photos stay on this iPhone only",
+    "pose": {
+      "front": "Front",
+      "side": "Side",
+      "back": "Back"
+    },
+    "poseLabel": "Pose",
+    "photoLabel": "Photo of {{date}}, {{pose}}",
+    "addTitle": "Add a photo",
+    "camera": "Take a photo",
+    "library": "Choose from library",
+    "tip": "Stand in the same place and light, and the comparison will be fair.",
+    "denied": "Forma has no access to the camera. You can turn it on in the iPhone Settings.",
+    "openSettings": "Open Settings",
+    "failed": "The photo could not be saved. Try again.",
+    "removePhoto": "Delete photo",
+    "removeTitle": "Delete this photo?",
+    "removeNote": "It will be gone from this iPhone. This cannot be undone.",
+    "keep": "Keep",
+    "compareTitle": "Compare",
+    "apart": {
+      "one": "{{count}} day between the photos",
+      "few": "{{count}} days between the photos",
+      "many": "{{count}} days between the photos"
+    },
+    "needTwo": "Add a second photo in this pose to compare.",
+    "earlier": "Earlier",
+    "later": "Later",
+    "row": "weight and photos"
   }
 }

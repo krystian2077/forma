@@ -6,6 +6,7 @@ import type { Haptics } from '@/core/application/Haptics';
 import { AuthSession, createApiAccountGateway, type StoredSession } from '@/features/account';
 import { createMemorySettingsRepository, SettingsStore } from '@/features/settings';
 import { uuidGenerator } from '@/platform/ids/ids';
+import { imagePicker } from '@/platform/photos/pickPhoto';
 import { phoneTimers } from '@/platform/timers/phoneTimers';
 import { createApi } from '@forma/api';
 
@@ -98,6 +99,16 @@ export function createApp(): App {
         ringOnce: async ({ name }) => console.info('alarm', name),
         silence: async () => undefined,
         replace: async (triggers) => console.info('reminders', triggers.length),
+      },
+      // The browser has no files of the app: a picked photo stays where the picker put it.
+      photos: {
+        files: () => ({
+          keep: (temporary) => Promise.resolve(temporary),
+          uriOf: (file) => file,
+          remove: () => undefined,
+          removeAll: () => undefined,
+        }),
+        picker: imagePicker,
       },
       watch: () => () => undefined,
       onCrash: (error) => console.error(error),
