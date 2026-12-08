@@ -1115,7 +1115,8 @@
       "notes": "Notes",
       "month": "The month in brief",
       "proposals": "Proposals",
-      "supplements": "Supplements today"
+      "supplements": "Supplements today",
+      "planProgress": "Plan progress"
     },
     "detail": {
       "thisWeek": "bar of days",
@@ -1136,7 +1137,8 @@
       "notes": "the latest ones",
       "month": "summary of a month",
       "proposals": "one line with a way in",
-      "supplements": "ticked off today"
+      "supplements": "ticked off today",
+      "planProgress": "“week 4 of 8”"
     },
     "category": {
       "progress": "Progress",
@@ -1210,7 +1212,23 @@
     "tomorrow": "tomorrow",
     "hours": "{{hours}} h {{minutes}} min",
     "goal": "goal {{kg}} kg",
-    "ofModule": "from the module {{name}}"
+    "ofModule": "from the module {{name}}",
+    "unavailable": {
+      "planProgress": "only with a ready-made plan of a set length"
+    },
+    "progress": {
+      "week": "Week {{week}}",
+      "of": "of {{weeks}}",
+      "half": "From week {{week}}, the second half of the plan.",
+      "end": "The plan ends in week {{week}}.",
+      "last": "The last week of the plan.",
+      "over": "The plan is behind you: every week of it.",
+      "done": {
+        "one": "{{done}} of {{planned}} workout done.",
+        "few": "{{done}} of {{planned}} workouts done.",
+        "many": "{{done}} of {{planned}} workouts done."
+      }
+    }
   },
   "pin": {
     "times": {
@@ -1410,12 +1428,19 @@
       "progression": "{{name}}: the goal for the next time is kept",
       "plateau": "{{name}}: replaced in the plan",
       "swap": "{{name}}: replaced in the plan",
-      "review": "{{name}}: sets added"
+      "review": "{{name}}: sets added",
+      "deload": "A lighter week from Monday: half of the sets"
     },
     "count": {
       "one": "{{count}} proposal to the plan",
       "few": "{{count}} proposals to the plan",
       "many": "{{count}} proposals to the plan"
+    },
+    "fromMonday": "From Monday",
+    "deload": {
+      "title": "A lighter week?",
+      "stalled": "Weaker in {{count}} exercises for 2 weeks. A week with half of the sets and the same weights helps you come back stronger.",
+      "fewer": "Fewer repetitions two weeks in a row, {{percent}}% in all. A week with half of the sets and the same weights helps you come back stronger."
     }
   },
   "supplements": {
@@ -1570,7 +1595,7 @@
     "message": "From you, {{when}}: “{{text}}”",
     "why": "Why do I see this",
     "whyHint": "Hold to see where this line comes from",
-    "order": "The line shows one thing at a time, in this order: coming back after a break, the morning weight (with the reminder on), a message from you, supplements of this part of the day, today’s record, tomorrow’s workout (in the evening), the first workouts, the last workout. Never proposals or ads.",
+    "order": "The line shows one thing at a time, in this order: coming back after a break, a lighter week, the morning weight (with the reminder on), a message from you, supplements of this part of the day, today’s record, tomorrow’s workout (in the evening), the first workouts, the last workout. Never proposals or ads.",
     "off": "Do not show the line",
     "because": {
       "recovery": "Because today is a training day and at least 14 days have passed since the last one.",
@@ -1581,7 +1606,8 @@
       "calm": "Because there are no workouts yet.",
       "weight": "Because the weight reminder is on, it is before 11:00 and there is no weight today.",
       "supplements": "Because the Supplements module is on and something of this part of the day is still waiting.",
-      "record": "Because a record was set today."
+      "record": "Because a record was set today.",
+      "lighterWeek": "Because a lighter week was accepted in Proposals. It lasts until Sunday, and “End” brings the whole plan back."
     },
     "weight": "Weight today",
     "weigh": "Enter",
@@ -1591,7 +1617,9 @@
       "evening": "Supplements in the evening: {{taken}} of {{all}}"
     },
     "open": "Open",
-    "record": "New record: {{name}} {{record}}"
+    "record": "New record: {{name}} {{record}}",
+    "lighterWeek": "A lighter week: half of the sets, the same weights",
+    "endLighter": "End"
   },
   "widget": {
     "week": "This week: {{done}} of {{all}}",

@@ -133,8 +133,9 @@ describe('a swap done again and again', () => {
   it('is proposed where it was done', () => {
     const items = [item({ itemId: 'a' }), item({ itemId: 'b' })];
     const place = (itemId: string | null) =>
-      proposalsFrom(facts({ items, swaps: swaps(3).map((one) => ({ ...one, itemId })) }))[0]
-        ?.itemId;
+      proposalsFrom(facts({ items, swaps: swaps(3).map((one) => ({ ...one, itemId })) }))
+        .flatMap((one) => (one.kind === 'swap' ? [one.itemId] : []))
+        .at(0);
     expect([place('b'), place('a'), place('gone'), place(null)]).toEqual(['b', 'a', 'a', 'a']);
   });
 

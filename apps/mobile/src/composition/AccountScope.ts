@@ -33,7 +33,6 @@ import {
   createSqliteWorkoutRepository,
   CorrectionStore,
   createSqliteCorrection,
-  lighterFor,
   WorkoutStore,
   type Agenda,
   type SessionRepository,
@@ -60,7 +59,7 @@ import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
 import { Arrival } from './Arrival';
 import { createWeighIn } from './createWeighIn';
 import { followWorkouts } from './followWorkouts';
-import { recoveryNow } from './recoveryNow';
+import { lighterWeekNow, recoveryNow, type LighterWeekMode } from './modeNow';
 import { createHistory } from './createHistory';
 import { createPlan } from './createPlan';
 import { createPlanSharing } from './createPlanSharing';
@@ -110,6 +109,7 @@ export interface AccountScope {
   readonly reminders: ReminderStore;
   readonly layouts: LayoutStore;
   readonly proposals: ProposalStore;
+  readonly lighterWeek: LighterWeekMode;
   readonly supplements: SupplementStore;
   readonly recipes: RecipeRepository;
   readonly sync: Synchronizer;
@@ -167,19 +167,17 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     breathe: () => deps.timers.breathe(),
     onCrash: deps.onCrash,
   });
-  const recovery = recoveryNow({ settings, clock, workouts });
+  const { isReturning, lighterBy } = recoveryNow({ settings, clock, workouts });
   const workout: WorkoutStore = new WorkoutStore({
     repository: workouts,
     clock,
     ids: deps.ids,
     defer: (work) => void deps.timers.after(0, work),
     onFinished: (id) => history.onFinished(id),
-    lighterBy: (lastDay) => {
-      const now = recovery();
-      return now ? lighterFor(now, lastDay) : 0;
-    },
+    lighterBy,
     hasSupersets: () => settings.getFlag('modules.supersets') ?? false,
     restSetting: () => settings.get('training.restDefault'),
+    isLighterWeek: () => lighterWeek.isNow(),
   });
   const correction = new CorrectionStore({
     repository: createSqliteCorrection(local, deps.ids),
@@ -216,9 +214,10 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     clock,
     plan: plan.store,
     history: history.store.repository,
-    isReturning: () => (recovery()?.percent ?? 0) > 0,
+    isReturning,
     catalog: library.exercises,
   });
+  const lighterWeek = lighterWeekNow({ proposals, settings, isReturning });
   history.store.changes.subscribe(proposals.refresh);
   const arrival = new Arrival({
     isEmpty: () =>
@@ -267,6 +266,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     arrival,
     reminders,
     proposals,
+    lighterWeek,
     supplements,
     recipes: createSqliteRecipes({ local, ids: deps.ids, now }),
     layouts: new LayoutStore(createSqliteLayouts({ local, userId, now })),

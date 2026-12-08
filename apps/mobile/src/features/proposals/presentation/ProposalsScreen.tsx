@@ -1,6 +1,7 @@
 import { layout, radius, spacing } from '@forma/design';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { View } from 'react-native';
 import Animated, { FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
 
@@ -21,7 +22,8 @@ import {
   type SymbolName,
 } from '@/ui';
 
-import type { Proposal } from '../domain/rules';
+import type { Deload } from '../domain/deload';
+import type { ItemProposal, Proposal } from '../domain/rules';
 import { useProposals, useProposalStore } from './ProposalContext';
 
 const UNDO_MS = 10_000;
@@ -32,15 +34,40 @@ const ICONS: Readonly<Record<Proposal['kind'], SymbolName>> = {
   plateau: 'arrow.right',
   swap: 'arrow.triangle.swap',
   review: 'chart.bar.fill',
+  deload: 'arrow.up',
 };
+
+interface Texts {
+  readonly title: string;
+  readonly detail: string;
+  readonly accept: string;
+  readonly refuse: string;
+}
+
+/** The whole plan, so no exercise in the title: why, and the week it would be. */
+function deloadText(t: TFunction, { stalled, drop }: Deload): Texts {
+  return {
+    title: t('proposals.deload.title'),
+    detail: t(`proposals.deload.${stalled > 0 ? 'stalled' : 'fewer'}`, {
+      count: stalled,
+      percent: drop,
+    }),
+    accept: t('proposals.fromMonday'),
+    refuse: t('proposals.notNow'),
+  };
+}
+
+/** The exercise, and the day when it is at more than one place of the plan. */
+const nameOf = (t: TFunction, one: ItemProposal): string =>
+  one.kind === 'progression' && one.dayName !== undefined
+    ? t('proposals.atDay', { name: one.name, day: one.dayName })
+    : one.name;
 
 function useProposalText() {
   const { t } = useTranslation();
-  return (one: Proposal): { title: string; detail: string; accept: string; refuse: string } => {
-    const name =
-      one.kind === 'progression' && one.dayName !== undefined
-        ? t('proposals.atDay', { name: one.name, day: one.dayName })
-        : one.name;
+  return (one: Proposal): Texts => {
+    if (one.kind === 'deload') return deloadText(t, one);
+    const name = nameOf(t, one);
     switch (one.kind) {
       case 'progression': {
         const { sets, reps, why } = one;
@@ -127,7 +154,9 @@ function Done({ proposal, onUndo }: DoneProps) {
   return (
     <Card cornerRadius={radius.setGrid} style={styles.done}>
       <Text variant="callout" color="textSecondary" style={styles.texts}>
-        {t(`proposals.done.${proposal.kind}`, { name: proposal.name })}
+        {t(`proposals.done.${proposal.kind}`, {
+          name: proposal.kind === 'deload' ? '' : proposal.name,
+        })}
       </Text>
       <TextButton label={t('proposals.undo')} onPress={onUndo} />
     </Card>

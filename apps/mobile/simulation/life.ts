@@ -174,6 +174,7 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
   const book: { readonly id: string; readonly sets: Typed[] }[] = [];
   let finished = 0;
   let plateaus = 0;
+  let deloads = 0;
 
   const press = (text: string) => [...text].forEach((key) => app.workout.press(key as Key));
   const text = (kg: number) => String(Math.round(kg * 100) / 100).replace('.', ',');
@@ -264,6 +265,9 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
     );
     if (started !== 'Started')
       return void (dayId && fault('a planned workout did not start', started));
+    // A lighter week (docs/09 §6.4): the grid of a day of the plan has half of its sets.
+    const isLighter = dayId !== null && app.lighterWeek.isNow();
+    if (isLighter) count('workouts in a lighter week');
     const mine: Typed[] = [];
     const sessionId = app.workout.view()?.id ?? '';
     for (let guard = 0; guard < 14; guard += 1) {
@@ -280,7 +284,13 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
           fault('lighter after a break is heavier than ever');
       }
       const max = oneMax(view.exercise.exerciseId as string) * (0.975 + 0.05 * r.next());
-      const planned = view.exercise.plannedSets;
+      const working = view.rows.filter(({ slot }) => !slot.isWarmup);
+      const isFresh = working.every(({ state }) => state !== 'saved');
+      const half = Math.max(1, Math.ceil(view.exercise.plannedSets / 2));
+      if (isLighter && isFresh && view.exercise.planItemId && working.length !== half)
+        fault('a lighter week without half of the sets', `${working.length} of ${half}`);
+      // Somebody who said yes to a lighter week does what the grid shows.
+      const planned = isLighter ? working.length : view.exercise.plannedSets;
       const [, hi] = view.exercise.reps ?? [8, 12];
       const before = app.history.repository.setsOf(view.exercise.exerciseId as string);
       const lastGrams = before.filter(({ isWarmup }) => !isWarmup).at(-1)?.grams ?? null;
@@ -476,9 +486,12 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
       fault('a proposal while coming back after a break', list.map(({ kind }) => kind).join());
     const keys = list.map(({ key }) => key);
     if (new Set(keys).size !== keys.length) fault('the same proposal twice');
+    if (app.lighterWeek.isNow() && list.length > 0)
+      fault('a proposal during a lighter week', list.map(({ kind }) => kind).join());
     const byExercise = new Map<string, string[]>();
     for (const one of list)
-      byExercise.set(one.exerciseId, [...(byExercise.get(one.exerciseId) ?? []), one.kind]);
+      if (one.kind !== 'deload')
+        byExercise.set(one.exerciseId, [...(byExercise.get(one.exerciseId) ?? []), one.kind]);
     for (const [exerciseId, kinds] of byExercise) {
       if (kinds.includes('progression') && (kinds.includes('plateau') || kinds.includes('swap')))
         fault(
@@ -492,6 +505,12 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
         plateaus += 1;
         if (traits.gain >= 0.25) count('plateau of somebody who makes progress');
         else count('plateau of somebody who stands still');
+      }
+      if (proposal.kind === 'deload') {
+        deloads += 1;
+        count(`deload because ${proposal.stalled >= 3 ? 'exercises stand still' : 'reps fall'}`);
+        if (traits.gain >= 0.25) count('deload of somebody who makes progress');
+        else count('deload of somebody who stands still');
       }
       if (proposal.kind === 'progression') {
         // A proposal is for one place in the plan: compared with what was done there.
@@ -535,6 +554,13 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
         continue;
       }
       count('accepted');
+      if (proposal.kind === 'deload') {
+        const week = app.proposals.lighterWeek();
+        const today = LocalDate.fromInstant(new Date(now));
+        if (!week || week.first.isoWeekday !== 1 || !today.isBefore(week.first))
+          fault('a lighter week that does not begin on the next Monday', week?.first.toString());
+        if (app.lighterWeek.isNow()) fault('a lighter week at once, not from Monday');
+      }
       if (proposal.kind === 'plateau' || proposal.kind === 'swap') {
         const to = app.exercises.find(proposal.to.id);
         const groups = GEAR[traits.gear].flatMap((group) => EQUIPMENT[group] as readonly string[]);
@@ -552,6 +578,8 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
       if (traits.answer === 'acceptAndUndo') {
         app.proposals.undo(proposal.key);
         if (planText() !== before) fault('undo did not bring the plan back', proposal.kind);
+        if (proposal.kind === 'deload' && app.proposals.lighterWeek())
+          fault('a lighter week taken back is still there');
         app.proposals.dismiss(proposal);
       }
     }
@@ -631,6 +659,9 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
   if (firstDay && firstDay.daysUntil(START_DAY) > 0) fault('a workout before the beginning');
   count('people');
   if (plateaus > 0) count('people with a plateau flag');
+  if (deloads > 0) count('people offered a lighter week');
+  if (traits.gain >= 0.25 && deloads > 0) count('people who progress, offered a lighter week');
+  if (traits.gain < 0.25 && deloads > 0) count('people who stand still, offered a lighter week');
   if (traits.gain >= 0.25) count('people who progress');
   if (traits.gain >= 0.25 && plateaus > 0) count('people who progress, flagged');
   if (traits.gain < 0.25) count('people who stand still');

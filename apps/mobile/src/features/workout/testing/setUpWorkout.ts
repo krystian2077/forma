@@ -38,6 +38,11 @@ export function setUp(items: Parameters<typeof addDay>[2] = ITEMS) {
   const setLighter = (next: number) => {
     percent = next;
   };
+  let isLighterWeek = () => false;
+  /** A lighter week, or where to ask about it. */
+  const setLighterWeek = (next: boolean | (() => boolean)) => {
+    isLighterWeek = typeof next === 'boolean' ? () => next : next;
+  };
   const repository = createSqliteWorkoutRepository(phone.local);
   const createStore = () =>
     new WorkoutStore({
@@ -48,6 +53,7 @@ export function setUp(items: Parameters<typeof addDay>[2] = ITEMS) {
       onFinished: (id) => onFinished(id),
       hasSupersets: () => areSupersetsOn,
       lighterBy: () => percent,
+      isLighterWeek: () => isLighterWeek(),
     });
   const store = createStore();
   const advance = (milliseconds: number) => {
@@ -85,6 +91,7 @@ export function setUp(items: Parameters<typeof addDay>[2] = ITEMS) {
     setOnFinished,
     setSupersets,
     setLighter,
+    setLighterWeek,
   };
 }
 

@@ -24,10 +24,20 @@ export interface WorkoutDependencies {
   readonly hasSupersets?: () => boolean;
   /** Percent: after a break the last weights are offered lighter. */
   readonly lighterBy?: (lastDay: LocalDate | null) => number;
+  /** A lighter week the person accepted: a day of the plan begins with half of its sets. */
+  readonly isLighterWeek?: () => boolean;
   /** The default rest of the person, in seconds; -1: the exercise decides. */
   readonly restSetting?: () => number;
   /** The workout is stored as finished. */
   readonly onFinished?: (id: SessionId) => void;
+}
+
+/** A lighter week, as the workout sees it: the composition decides which mode wins. */
+export interface LighterWeekMode {
+  isNow(): boolean;
+  subscribe(listener: () => void): () => void;
+  /** Back to the whole plan before the week is over. */
+  end(): void;
 }
 
 /** A set was done; what reacts to it (the rest timer) does not have to watch every change. */

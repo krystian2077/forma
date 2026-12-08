@@ -1,5 +1,6 @@
 export type { SessionRepository } from './application/SessionRepository';
 export type { WorkoutRepository } from './application/workout';
+export type { LighterWeekMode } from './application/workoutContract';
 export { WorkoutStore } from './application/WorkoutStore';
 export type { Agenda } from './application/Agenda';
 export { createAgenda } from './infrastructure/agenda';
@@ -17,6 +18,7 @@ export { ChooseScreen } from './presentation/ChooseScreen';
 export { MainScreen } from './presentation/MainScreen';
 export { valuesText } from './presentation/useWorkoutTexts';
 export {
+  useAgenda,
   useOverview,
   useWorkout,
   useWorkoutStore,

@@ -44,6 +44,12 @@ export const NO_PROGRESS: ExerciseProgress = {
   editDraft: null,
 };
 
+/** Another exercise in the place: fewer sets than the plan (a lighter week, a shorter day) stay. */
+export const swappedProgress = ({ extra }: ExerciseProgress): ExerciseProgress => ({
+  ...NO_PROGRESS,
+  extra: Math.min(0, extra),
+});
+
 export const gridOf = ({ exercise, progress }: ExerciseState): GridInput => ({
   planned: exercise.plannedSets,
   extra: progress.extra,
