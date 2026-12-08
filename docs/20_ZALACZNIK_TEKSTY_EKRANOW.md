@@ -115,7 +115,7 @@ Linki: „Wstecz: Historia” → Historia; „Edytuj” → TreningPoprawka
 
 Obraz: `makieta/ekrany/03_Historia-i-postepy/Rekordy.png`
 
-Teksty: Rekordy i odznaki · Odznaki · 6 z 9 · ×3 · Pełny tydzień · 25 · Treningi · PR · Nowy rekord · ↑ · Poziom wyżej · 10 t · Tony · 1 m · Miesiąc z Formą · 4 · Seria tygodni · L=P · Równowaga L/P · 50 · Treningi · Rekordy · Ciężar · Powtórzenia · Lat pulldown · 30 listopada · 47,5 kg · Hip thrust · 26 listopada · 90 kg · RDL · 24 listopada · 60 kg · Trening · Plan · Historia
+Teksty: Rekordy i odznaki · Odznaki · 6 z 9 · ×3 · Pełny tydzień · 25 · Treningi · kg · Nowy rekord · ↑ · Poziom wyżej · 10 t · Tony · 1 m · Miesiąc z Formą · 4 · Seria tygodni · L=P · Równowaga L/P · 50 · Treningi · Rekordy · Ciężar · Powtórzenia · Lat pulldown · 30 listopada · 47,5 kg · Hip thrust · 26 listopada · 90 kg · RDL · 24 listopada · 60 kg · Trening · Plan · Historia
 
 Linki: „Wstecz: Historia” → Historia; „Trening” → Main; „Plan” → Plan; „Historia” → Historia
 
@@ -301,7 +301,7 @@ Linki: „Kontynuuj z Apple” → OnbImie
 
 Obraz: `makieta/ekrany/08_Rejestracja-pierwsze-uruchomienie-i-konto/OnbImie.png`
 
-Teksty: 1/3 · Cześć!Jak masz na imię? · Imię bierzemy z konta Apple. Możesz je zmienić. · IMIĘ · Twoje imię · Opcjonalnie · dodasz też później w Ja · WZROST · — cm · WAGA · — kg · kg, cm · lb, ft · Dalej
+Teksty: 1/3 · Cześć. Jak masz na imię? · Imię biorę z konta Apple. Możesz je zmienić. · IMIĘ · Twoje imię · Opcjonalnie · dodasz też później w Ja · WZROST · — cm · WAGA · — kg · kg, cm · lb, ft · Dalej
 
 Linki: „Wstecz: Wstecz” → Powitanie; „Dalej” → OnbPlan
 
@@ -325,7 +325,7 @@ Linki: „Wstecz: Jak chcesz zacząć” → OnbPlan; „Wybierz Góra / Dół�
 
 Obraz: `makieta/ekrany/08_Rejestracja-pierwsze-uruchomienie-i-konto/OnbKolor.png`
 
-Teksty: 3/3 · Twój kolor · Cała apka od razu zmieni kolor. Zmienisz go w każdej chwili. · Niebieski · Różowy · Fioletowy · Indygo · Miętowy · Zielony · Pomarańcz · Czerwony · Nie pytamy teraz o powiadomienia ani o Zdrowie. Zapytamy dopiero, gdy sama coś włączysz. · Zaczynamy
+Teksty: 3/3 · Twój kolor · Cała apka od razu zmieni kolor. Zmienisz go w każdej chwili. · Niebieski · Różowy · Fioletowy · Indygo · Miętowy · Zielony · Pomarańcz · Czerwony · Nie pytam teraz o powiadomienia ani o Zdrowie. Zapytam dopiero, gdy coś włączysz. · Zaczynamy
 
 Linki: „Wstecz: Wstecz” → OnbPlan; „Zaczynamy” → Main
 
@@ -663,11 +663,11 @@ Teksty: Superserie i obwody · Dwa ćwiczenia na zmianę, krótszy trening · PO
 
 Linki: „Wstecz: Moduły” → Moduly
 
-### UstawieniaZegarek — Apple Watch i Zdrowie: co czytamy i zapisujemy
+### UstawieniaZegarek — Apple Watch i Zdrowie: co czytam i zapisuję
 
 Obraz: `makieta/ekrany/17_Ustawienia-i-moduly-szukanie-zestawy-podglad/UstawieniaZegarek.png`
 
-Teksty: Apple Watch i Zdrowie · Dane z Apple Zdrowie zostają na tym iPhonie. Nie wysyłamy ich na serwer. · ZEGAREK · Apple Watch · połączony · Forma zainstalowana · Start z zegarka · trening bez wyjmowania telefonu · Przerwa na zegarku · pełny ekran z odliczaniem · Zegarek bez telefonu · moduł · wyłączony · Włącz · ODCZYT Z ZDROWIA · Tętno · w trakcie i w podsumowaniu · Waga · uzupełnia wykres wagi · Kroki · do karty Aktywność · ZAPIS DO ZDROWIA · Treningi · jako trening siłowy, z kaloriami · Uprawnienia zmienisz też w aplikacji Zdrowie › Źródła › Forma.
+Teksty: Apple Watch i Zdrowie · Dane z Apple Zdrowie zostają na tym iPhonie. Nie wysyłam ich na serwer. · ZEGAREK · Apple Watch · połączony · Forma zainstalowana · Start z zegarka · trening bez wyjmowania telefonu · Przerwa na zegarku · pełny ekran z odliczaniem · Zegarek bez telefonu · moduł · wyłączony · Włącz · ODCZYT Z ZDROWIA · Tętno · w trakcie i w podsumowaniu · Waga · uzupełnia wykres wagi · Kroki · do karty Aktywność · ZAPIS DO ZDROWIA · Treningi · jako trening siłowy, z kaloriami · Uprawnienia zmienisz też w aplikacji Zdrowie › Źródła › Forma.
 
 Linki: „Wstecz: Ustawienia” → Ustawienia; „Zegarek bez telefonu moduł · wyłączony Włącz” → Moduly
 
@@ -785,7 +785,7 @@ Linki: „Anuluj” → Biblioteka; „Dodaj „Hip thrust smith”” → Wlasn
 
 Obraz: `makieta/ekrany/20_Poprawki-pomoc-i-konto/UsunKonto.png`
 
-Teksty: Usunąć konto? · Tego nie da się cofnąć. · USUNIEMY · Konto i kopię treningów z serwera w UE · Plany, rekordy, suplementy i przepisy · Połączenie z Zaloguj się przez Apple · NIE DOTYKAMY · Danych w Apple Zdrowie — są Twoje i zostają · Najpierw pobierz kopię · wszystkie treningi w pliku CSV · Usuń konto na zawsze · Zostaję
+Teksty: Usunąć konto? · Tego nie da się cofnąć. · USUNĘ · Konto i kopię treningów z serwera w UE · Plany, rekordy, suplementy i przepisy · Połączenie z Zaloguj się przez Apple · NIE DOTYKAM · Danych w Apple Zdrowie — są Twoje i zostają · Najpierw pobierz kopię · wszystkie treningi w pliku CSV · Usuń konto na zawsze · Zostaję
 
 Linki: „Wstecz: Konto i dane” → Konto; „Najpierw pobierz kopię wszystkie treningi w pliku CSV” → Konto; „Zostaję” → Konto
 

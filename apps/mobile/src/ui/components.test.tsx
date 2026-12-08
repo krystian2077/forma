@@ -46,6 +46,8 @@ const createRecordingHaptics = () => {
     record: on('record'),
     restEnd: on('restEnd'),
     workoutEnd: on('workoutEnd'),
+    success: on('success'),
+    timerEnd: on('timerEnd'),
     error: on('error'),
   };
   return { haptics, played };

@@ -13,6 +13,8 @@ export const container: Container = {
     record: silent,
     restEnd: silent,
     workoutEnd: silent,
+    success: silent,
+    timerEnd: silent,
     error: silent,
   },
 };

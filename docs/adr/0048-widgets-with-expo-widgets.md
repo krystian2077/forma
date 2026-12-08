@@ -23,6 +23,6 @@ blokady" on (product rule 1).
 ## Consequences
 - A new native module: the next development build must be made with EAS; Expo Go cannot show it.
 - 58.0.31 was released on the day of this decision; `pnpm` wanted an exception from the minimum release
-  age, which was refused. Raise the pin once 58.0.31 is old enough.
+  age, which was refused. Raised to 58.0.31 on 2026-12-08 (stage 7), once it was old enough.
 - The App Group must exist on the Apple Developer account; EAS creates it with the credentials.
 - Not seen on a device. A Watch app (Session 14) still needs a Mac.

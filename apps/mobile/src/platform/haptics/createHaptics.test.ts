@@ -32,6 +32,8 @@ describe('haptics', () => {
     ['setSaved', ['medium']],
     ['record', ['heavy', 'medium']],
     ['restEnd', ['success', 'success', 'success']],
+    ['success', ['success']],
+    ['timerEnd', ['success', 'success', 'success']],
     ['error', ['warning']],
   ] as const)('%s plays its pattern', async (name, expected) => {
     const { engine, played } = createRecordingEngine();

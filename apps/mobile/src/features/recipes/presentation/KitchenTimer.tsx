@@ -33,7 +33,7 @@ export function KitchenTimer({ seconds, note }: KitchenTimerProps) {
       setLeft(rest);
       if (rest > 0) return;
       setEnd(null);
-      haptics.restEnd();
+      haptics.timerEnd();
     };
     const timer = setInterval(tick, SECOND / 4);
     return () => clearInterval(timer);

@@ -12,6 +12,8 @@ const silentHaptics: Haptics = {
   record: noop,
   restEnd: noop,
   workoutEnd: noop,
+  success: noop,
+  timerEnd: noop,
   error: noop,
 };
 

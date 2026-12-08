@@ -230,7 +230,7 @@ export function RecipeFormScreen() {
   const change = (next: Partial<Draft>) => setDraft((now) => ({ ...now, ...next }));
   const save = () => {
     repository.save(known?.id ?? null, formOf(draft));
-    haptics.setSaved();
+    haptics.success();
     router.back();
   };
   const remove = () => {

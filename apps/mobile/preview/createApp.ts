@@ -52,6 +52,8 @@ const haptics: Haptics = {
   record: felt('record'),
   restEnd: felt('restEnd'),
   workoutEnd: felt('workoutEnd'),
+  success: felt('success'),
+  timerEnd: felt('timerEnd'),
   error: felt('error'),
 };
 

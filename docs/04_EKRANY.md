@@ -170,7 +170,7 @@ WIBRACJE: Zapis serii, Nowy rekord, Koniec przerwy, Koniec treningu (przełączn
 ### D10. UstawieniaZegarek — ZEGAREK (Apple Watch, Start z zegarka, Przerwa na zegarku, Zegarek bez telefonu → moduł), ODCZYT Z ZDROWIA (Tętno, Waga, Kroki), ZAPIS DO ZDROWIA (Treningi), stopka o uprawnieniach w apce Zdrowie.
 ### D11. UstawieniaDostepnosc — Wielkość tekstu (Jak system | Własna + suwak), Większy kontrast, Pogrubiony tekst, Ogranicz ruch (Auto), VoiceOver (opis), Duże przyciski w treningu, Wibracje zamiast dźwięków.
 ### D12. Konto — Zalogowano przez Apple (e-mail ukryty), SYNCHRONIZACJA (Kopia na koncie „przed chwilą”, Urządzenia), TWOJE DANE (Eksportuj CSV, Importuj z CSV), PRYWATNOŚĆ (Polityka, Regulamin, Zgłaszanie awarii [przełącznik]), Wyloguj, Usuń konto → **UsunKonto**. Błąd: **SyncBlad** (K5).
-### D13. UsunKonto — co usuniemy (✕ ×3), czego nie dotykamy (✓ Apple Zdrowie), „Najpierw pobierz kopię” → eksport, „Usuń konto na zawsze” (czerwony), „Zostaję”. Po usunięciu: unieważnienie tokenu Apple, czyszczenie danych lokalnych, powrót do Powitania.
+### D13. UsunKonto — „Usunę” (✕ ×3), „Nie dotykam” (✓ Apple Zdrowie), „Najpierw pobierz kopię” → eksport, „Usuń konto na zawsze” (czerwony), „Zostaję”. Po usunięciu: unieważnienie tokenu Apple, czyszczenie danych lokalnych, powrót do Powitania.
 ### D14. Pomoc — wyszukiwarka, NAJCZĘSTSZE (3 artykuły), NAPISZ DO NAS (wiadomość e-mail, zgłoś błąd z danymi technicznymi, zaproponuj funkcję), INFORMACJE (Polityka, Regulamin, Licencje i baza ćwiczeń, Wersja), stopka „Forma jest darmowa. Bez reklam, bez subskrypcji.”
 
 ---

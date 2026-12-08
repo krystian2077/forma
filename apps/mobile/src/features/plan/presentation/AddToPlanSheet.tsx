@@ -81,7 +81,7 @@ function How({ day, exerciseId }: HowProps) {
   const labels = { less: t('plan.less'), more: t('plan.more') };
   const when = day.weekdays.length > 0 ? ` (${weekdays(day.weekdays)})` : '';
   const add = () => {
-    if (store.add(day.id, exerciseId, { sets, reps })) haptics.setSaved();
+    if (store.add(day.id, exerciseId, { sets, reps })) haptics.success();
     router.back();
   };
   return (

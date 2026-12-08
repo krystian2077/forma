@@ -21,7 +21,7 @@ export function ArchiveScreen() {
   const { days } = usePlanTexts();
   const restore = (id: string) => {
     store.restore(id);
-    haptics.setSaved();
+    haptics.success();
     router.dismissTo('/plan');
   };
   return (

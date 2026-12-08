@@ -194,7 +194,7 @@ describe('cooking', () => {
 
   it('the timer tells the truth also after the phone slept, and rings once', async () => {
     jest.useFakeTimers({ doNotFake: ['performance'] });
-    const ring = jest.spyOn(container.haptics, 'restEnd');
+    const ring = jest.spyOn(container.haptics, 'timerEnd');
     await show(await withRecipe(), <CookingScreen />);
     const pass = (ms: number) =>
       act(async () => {
