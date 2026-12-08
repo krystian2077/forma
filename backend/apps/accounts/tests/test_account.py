@@ -123,13 +123,13 @@ class TestSignIn:
 
     def test_guessing_is_throttled(self, anonymous: Api) -> None:
         statuses = [
-            anonymous.post("/auth/refresh", {"refresh": "x"}).status_code for _ in range(31)
+            anonymous.post("/auth/refresh", {"refresh": "x"}).status_code for _ in range(61)
         ]
 
         assert statuses[-2:] == [401, 429]
 
     def test_signing_in_has_its_own_limit(self, anna: Api, anonymous: Api) -> None:
-        for _ in range(10):
+        for _ in range(30):
             anonymous.post("/auth/apple", {})
 
         assert anonymous.post("/auth/apple", {}).status_code == 429

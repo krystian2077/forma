@@ -357,7 +357,7 @@ Robocze:
 - **R-180. Panel admina** pod ścieżką z `ADMIN_PATH` (co najmniej 16 znaków, inaczej serwer nie wstaje), a Caddy odpowiada 404 spoza `ADMIN_IPS`.
 - **R-181. Dokumentacja i schemat API wyłączone na produkcji**; klient powstaje z `openapi.json` w repozytorium. Bez przekierowania `/api/docs`.
 - **R-182. Odtworzenie kopii pamięta o usuniętych kontach (RODO):** tabela `DeletedAccount` (skrót identyfikatora Apple, data, 35 dni), lista z obecnej bazy zapisywana przez `restore.sh`, komenda `forget_deleted_accounts` po przełączeniu. Konto założone ponownie po usunięciu zostaje.
-- **R-183. Odświeżanie tokenu z 30 s łaski:** stary token działa ponownie tylko, gdy następca jest nieużyty i młodszy niż 30 s; później to kradzież i unieważnienie urządzenia. Osobne limity: logowanie 10/min, odświeżanie 30/min na adres.
+- **R-183. Odświeżanie tokenu z 30 s łaski:** stary token działa ponownie tylko, gdy następca jest nieużyty i młodszy niż 30 s; później to kradzież i unieważnienie urządzenia. Osobne limity: logowanie 30/min, odświeżanie 60/min na adres (wiele osób dzieli jeden adres).
 
 ## Otwarte (do rozstrzygnięcia w trakcie)
 

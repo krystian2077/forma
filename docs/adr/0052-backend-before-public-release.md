@@ -24,7 +24,8 @@ successor was used, with signing in and refreshing sharing one rate limit.
    asked to revoke again by the nightly retry.
 5. **A 30-second grace for refresh tokens.** An old token works again only while its successor is unused
    and younger than 30 s (a lost response); after that its use is treated as theft and the device is
-   revoked. `/auth/apple` (10/min per address) and `/auth/refresh` (30/min) have separate limits.
+   revoked. `/auth/apple` (30/min per address) and `/auth/refresh` (60/min) have separate limits; many people
+   share one address (gym wifi, carrier NAT).
 
 ## Considered
 - **A byte quota:** closer to the real cost, but it needs the size of every row; rows are small and

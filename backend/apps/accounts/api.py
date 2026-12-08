@@ -11,9 +11,10 @@ from apps.common.responses import errors
 from apps.common.throttling import AuthThrottle, UserThrottle
 
 router = Router(tags=["account"])
-# Signing in happens once per device; refreshing every 15 minutes per device behind one address.
-sign_in_limit = AuthThrottle("sign-in", "10/m")
-refresh_limit = AuthThrottle("refresh", "30/m")
+# Per address, and many people share one (gym wifi, carrier NAT). Separate, so a burst of
+# sign-ins never blocks the refreshes of phones already signed in.
+sign_in_limit = AuthThrottle("sign-in", "30/m")
+refresh_limit = AuthThrottle("refresh", "60/m")
 user_limit = UserThrottle("account", "120/m")
 
 

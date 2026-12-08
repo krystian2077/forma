@@ -65,7 +65,7 @@ _(wpisuj tutaj, z datą)_
 - Panel admina pod `ADMIN_PATH` (produkcja nie wstaje bez ścieżki ≥ 16 znaków), Caddy daje 404 spoza `ADMIN_IPS`. Nowe zmienne w `deploy/.env.example`; CI sprawdza Caddyfile (`caddy validate`).
 - Na produkcji nie ma `/api/v1/docs` ani `/api/v1/openapi.json`; przekierowanie `/api/docs` usunięte (lokalnie: `/api/v1/docs`).
 - RODO: `DeletedAccount` (skrót identyfikatora Apple + data, 35 dni), `restore.sh` zapisuje listę z obecnej bazy, `forget_deleted_accounts` usuwa ponownie wskrzeszone konta. Runbook `database-unavailable.md` i docs/12 poprawione.
-- Token odświeżania: 30 s łaski na zgubioną odpowiedź, potem kradzież i unieważnienie urządzenia. Osobne limity logowania (10/min) i odświeżania (30/min).
+- Token odświeżania: 30 s łaski na zgubioną odpowiedź, potem kradzież i unieważnienie urządzenia. Osobne limity logowania (30/min) i odświeżania (60/min) na adres; 10/min wywróciło E2E z wieloma telefonami — to samo spotkałoby siłownię na jednym wifi.
 
 **Sprawdzone:** `check:api` (ruff, mypy, import-linter, 487 testów, pokrycie accounts+sync ≥ 90%), backendowy E2E, `caddy validate` z przykładowymi zmiennymi, testy synchronizacji w apce. **Nie sprawdzone:** na prawdziwym serwerze (brak stagingu); `restore.sh` tylko składniowo (`bash -n`) — do comiesięcznego testu odtworzenia.
 **Na serwerze przy wdrożeniu:** dopisać `ADMIN_PATH` i `ADMIN_IPS` do `.env`, migracja `accounts 0002` przejdzie sama. Nowy build EAS niepotrzebny.
