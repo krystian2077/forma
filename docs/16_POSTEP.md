@@ -53,10 +53,24 @@ _(wpisuj tutaj, z datą)_
 | niski | Data po polsku także w angielskiej wersji (`formatLongDate`) | Sesja 8, razem z wyborem języka |
 | niski | `glob` (umiarkowana podatność) przez narzędzia Sentry | przy aktualizacji Sentry |
 | niski | ESLint 9 (ADR 0017), `expo-updates` nieobecne (R-07) | przy najbliższej okazji |
+| niski | Zmiana odrzucona za limit miejsca (`quota`, R-179) wraca do kolejki dopiero po edycji rekordu albo odtworzeniu serwera, nie po podniesieniu limitu | gdy czyjekolwiek konto zbliży się do limitu: ponowna próba parkowanych `quota` po wdrożeniu |
 
 ---
 
 ## Wpisy
+
+### 8.12.2026 — Etap 3: serwer przed publicznym wydaniem
+**Zrobione (R-179–R-183, ADR 0052, gałąź `fix/backend-hardening`):**
+- Limit miejsca na konto: liczba wierszy na tabelę (`SYNC_ROW_LIMITS`), nowa odmowa `quota`. Telefon parkuje taką zmianę i liczy ją w Konto → Kopia na koncie (test bramki API w apce).
+- Panel admina pod `ADMIN_PATH` (produkcja nie wstaje bez ścieżki ≥ 16 znaków), Caddy daje 404 spoza `ADMIN_IPS`. Nowe zmienne w `deploy/.env.example`; CI sprawdza Caddyfile (`caddy validate`).
+- Na produkcji nie ma `/api/v1/docs` ani `/api/v1/openapi.json`; przekierowanie `/api/docs` usunięte (lokalnie: `/api/v1/docs`).
+- RODO: `DeletedAccount` (skrót identyfikatora Apple + data, 35 dni), `restore.sh` zapisuje listę z obecnej bazy, `forget_deleted_accounts` usuwa ponownie wskrzeszone konta. Runbook `database-unavailable.md` i docs/12 poprawione.
+- Token odświeżania: 30 s łaski na zgubioną odpowiedź, potem kradzież i unieważnienie urządzenia. Osobne limity logowania (10/min) i odświeżania (30/min).
+
+**Sprawdzone:** `check:api` (ruff, mypy, import-linter, 487 testów, pokrycie accounts+sync ≥ 90%), backendowy E2E, `caddy validate` z przykładowymi zmiennymi, testy synchronizacji w apce. **Nie sprawdzone:** na prawdziwym serwerze (brak stagingu); `restore.sh` tylko składniowo (`bash -n`) — do comiesięcznego testu odtworzenia.
+**Na serwerze przy wdrożeniu:** dopisać `ADMIN_PATH` i `ADMIN_IPS` do `.env`, migracja `accounts 0002` przejdzie sama. Nowy build EAS niepotrzebny.
+
+**Do zrozumienia:** kopia zapasowa to maszyna czasu — przywraca też to, co ktoś kazał zapomnieć. Dlatego lista usuniętych musi przeżyć odtworzenie: bierzemy ją z bazy *przed* podmianą, a trzymamy tylko skrót identyfikatora, żeby sama lista nie była daną osobową do usunięcia. Okno łaski tokenu to kompromis bezpieczeństwo ↔ wygoda: bez okna zgubiona odpowiedź wylogowuje, z oknem bez końca skradziony token żyje, dopóki telefon nie odświeży. Pytanie: „Dlaczego limit wierszy, a nie bajtów?” → wiersze są małe i podobne, a policzenie ich to jeden `COUNT` po indeksie na tabelę w pushu.
 
 ### 7.12.2026 — Synchronizacja dwóch telefonów (etap 1 planu domknięcia)
 **Zrobione (R-178, ADR 0049, docs/design/005):**
