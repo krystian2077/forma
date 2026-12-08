@@ -46,6 +46,16 @@ const config: ExpoConfig = {
       },
     ],
     [
+      // Body photos (ADR 0053): the system picker needs no permission, the camera asks once.
+      'expo-image-picker',
+      {
+        cameraPermission: 'Forma robi zdjęcie sylwetki, które zostaje tylko na tym iPhonie.',
+        photosPermission:
+          'Forma bierze wybrane zdjęcie sylwetki, które zostaje tylko na tym iPhonie.',
+        microphonePermission: false,
+      },
+    ],
+    [
       'expo-splash-screen',
       { backgroundColor: '#000000', image: './assets/splash.png', imageWidth: 84 },
     ],
