@@ -50,3 +50,27 @@ const START_MM = 1_700;
 
 export const changeHeight = (millimeters: number | null, centimeters: number): number =>
   Math.min(TALLEST_MM, Math.max(SHORTEST_MM, (millimeters ?? START_MM) + centimeters * 10));
+
+/** How far back the screen Ciało looks for the change of weight (C5: "w 8 tygodni"). */
+export const CHANGE_DAYS = 56;
+
+export interface WeightChange {
+  readonly grams: number;
+  /** Between the two measurements compared. */
+  readonly days: number;
+}
+
+const dayNumber = (date: string): number => Date.parse(`${date}T00:00:00Z`) / MS_PER_DAY;
+
+/**
+ * The last measurement against the first one of the last eight weeks before it; null without two
+ * measurements in that time.
+ */
+export function recentChange(measurements: readonly Measurement[]): WeightChange | null {
+  const last = measurements.at(-1);
+  if (!last) return null;
+  const from = dayNumber(last.date) - CHANGE_DAYS;
+  const first = measurements.find(({ date }) => dayNumber(date) >= from);
+  if (!first || first === last) return null;
+  return { grams: last.grams - first.grams, days: dayNumber(last.date) - dayNumber(first.date) };
+}
