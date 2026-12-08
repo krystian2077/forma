@@ -264,7 +264,8 @@ Własna ilustracja SVG (przód i tył), proporcje jak w makiecie (szerokość 40
 
 ## 11. Głos i teksty
 
-- Krótko, po ludzku, bez wykrzykników i bez żargonu. Bezosobowo albo w 2. osobie („Zacznij trening”, „Zapisz serię”).
+- Krótko, po ludzku, bez wykrzykników i bez żargonu. Do osoby w 2. osobie („Zacznij trening”, „Zapisz serię”).
+- **Apka mówi o sobie w 1. osobie liczby pojedynczej** — „przypomnę”, „ułożę”, „usunę”, „Imię biorę z konta Apple”; nigdy „my” („usuniemy”, „nie dotykamy”). Zawsze „rekord”, nigdy „PR” (na odznace rekordu ciężaru stoi „kg”, jak „×” na rekordzie powtórzeń). Żadnych wykrzykników, także w powitaniu („Cześć.”). Ta sama zasada w angielskim (`I`, nigdy `we`). Zaproszenie „Zacznijmy” jest w porządku (apka i osoba razem), a „Napisz do nas” w Pomocy mówią ludzie stojący za Formą, nie apka. R-191.
 - **Neutralnie płciowo** — apka jest dla każdego. Unikaj form „zrobiłaś/zrobiłeś”, „gotowa”. Używaj „Pierwszy trening za Tobą”, „Wybierz…”, czasowników w trybie rozkazującym albo bezosobowych.
 - Liczby po polsku: przecinek dziesiętny (22,5 kg), spacja tysięcy (6 840 kg), znak × w „3 × 12”, półpauza w zakresach („8–12”).
 - Daty: „poniedziałek, 30 listopada”, skróty dni „Pn Wt Śr Czw Pt Sb Nd”.
