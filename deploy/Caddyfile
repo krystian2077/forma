@@ -5,6 +5,12 @@
 	request_body {
 		max_size 4MB
 	}
+	# The admin only from the owner's addresses; everyone else does not even learn it exists.
+	@outsider {
+		path /{$ADMIN_PATH}*
+		not remote_ip {$ADMIN_IPS}
+	}
+	respond @outsider 404
 	reverse_proxy api:8000 {
 		header_up X-Forwarded-For {remote_host}
 	}
