@@ -31,7 +31,6 @@ _(wpisuj tutaj, z datą)_
 ## Znane problemy / dług techniczny
 | Priorytet | Problem | Plan |
 |---|---|---|
-| średni | `expo.install.exclude` w apps/mobile/package.json wyłącza sprawdzanie wersji 7 paczek Expo: 2.12 wyszło Expo 58.1.1 i `expo-doctor` (pobiera oczekiwane wersje z sieci) zaczął zgłaszać łatki, których nie wolno jeszcze zainstalować przez minimalny wiek paczek | po kilku dniach: `npx expo install --fix`, usunąć `exclude`, podnieść przypięte `expo-widgets` |
 | średni | Na iPhonie niesprawdzone: zamykanie i pełna wysokość arkusza, „Ogranicz ruch”, VoiceOver, większy tekst, płynność animacji | Krystian: lista z wpisu Sesji 1 |
 | wysoki | Brak konta Apple Developer, więc brak development buildu (konto Expo jest) | komendy w docs/00 §8 |
 | niski | Kontrast poniżej 4,5:1. Biały na akcencie: niebieski 3,84, różowy 3,11, fioletowy 3,15, czerwony 3,41. Indygo jako tekst: 4,15 na czarnym, 3,73 na grafitowym. Jasny motyw: wszystkie poza indygo | kolory zostają (D-21); test w `packages/design` pilnuje listy, przegląd w Sesji 15 |
@@ -57,6 +56,18 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 8.12.2026 — Etap 7: drobne szlify (haptyka, głos apki, łatki Expo)
+**Zrobione (R-189–R-191):**
+- Haptyka: nowe zdarzenia `success` (zmiana poza treningiem się udała) i `timerEnd` (koniec minutnika w przepisie). Plan, propozycje, biblioteka, wklejony plan, udostępniony plan i formularze nie używają już `setSaved` ani `workoutEnd`; odhaczenie suplementu to lekka `press` (docs/10 #12). `setSaved`, `record`, `restEnd`, `workoutEnd` grają tylko w treningu. docs/10 ma tabelę „moment poza treningiem → haptyka”.
+- Głos apki (docs/03 §11): apka mówi o sobie w 1. osobie liczby pojedynczej, „rekord” zamiast „PR”, bez wykrzykników. Poprawione „Usunę”, „Nie dotykam”, „Imię biorę z konta Apple”, odznaka rekordu „kg” zamiast „PR” (pl i en), docs/20 i docs/04 tak samo.
+- Expo 58.1.1 i łatki (`@expo/ui` 58.1.0, `expo-router` 58.0.34, `expo-notifications` 58.1.11, `expo-file-system` 58.0.16, `@expo/metro-runtime` 58.0.18), `expo-widgets` przypięte do 58.0.31 (ADR 0048). Wszystkie wydane 2.12, więc starsze niż minimalny wiek; `expo.install.exclude` usunięte, wiersz w „Znanych problemach” zamknięty. `expo-doctor`: 20/20.
+
+**Sprawdzone:** `pnpm check` (4519 testów), `pnpm bundle:check`, `npx expo-doctor`, `/przeglad-kodu`.
+**Nie sprawdzone:** na iPhonie (odczucie nowych wibracji).
+**Sprawdź na iPhonie:** weź dzień z gotowego planu, przyjmij propozycję, zapisz suplement — krótka wibracja „sukces”; wyłącz Ustawienia → Wibracje → „Zapis serii”: plan dalej wibruje, seria w treningu nie; włącz minutnik w przepisie — na końcu trzy mocne impulsy także przy wyłączonym „Końcu przerwy”. **Potrzebny nowy build EAS** (podbite natywne wersje Expo, w tym `expo-widgets`).
+
+**Do zrozumienia:** port `Haptics` nazywa zdarzenia tym, co się stało, a nie tym, jak drga telefon. Gdy plan używał `setSaved`, zdarzenie zaczęło znaczyć dwie rzeczy, a jedno ustawienie („Zapis serii”) wyciszało obie — to ten sam zapach co pole bazy używane do dwóch celów. Osobne zdarzenie kosztuje jedną linijkę w adapterze, a ustawienia i znaczenie zostają czyste. Przy łatkach: minimalny wiek paczek to obrona przed przejętą paczką (atak łańcucha dostaw zwykle wykrywa się w ciągu godzin–dni), dlatego czekamy, zamiast dopisywać wyjątek.
 
 ### 7.12.2026 — Synchronizacja dwóch telefonów (etap 1 planu domknięcia)
 **Zrobione (R-178, ADR 0049, docs/design/005):**
