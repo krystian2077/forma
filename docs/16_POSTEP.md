@@ -16,7 +16,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 7 | Plan i biblioteka | 🟡 kod gotowy; czeka: scenariusz na iPhonie (wpis) |
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 kod gotowy; czeka: konto Apple Developer, TestFlight, scenariusze na iPhonie, polityka prywatności |
 | 9 | Personalizacja i typy serii | 🟡 kod gotowy; czeka: scenariusze na iPhonie (5 wpisów) |
-| 10 | Inteligencja | 🟡 generator, podpowiedzi, propozycje (na pozycję planu, kroki sprzętu, ciężar dodatkowy z masą ciała); brak: lżejszy tydzień, postęp planu; czeka: iPhone |
+| 10 | Inteligencja | 🟡 kod gotowy: generator, podpowiedzi, propozycje (na pozycję planu, kroki sprzętu, ciężar dodatkowy z masą ciała), lżejszy tydzień, postęp planu; czeka: iPhone |
 | 11 | Suplementy, przepisy, ciało, udostępnianie | 🟡 suplementy, przepisy i udostępnianie planu gotowe; brak: zdjęcia i pomiary; czeka: iPhone |
 | 12 | iOS natywnie | ⬜ |
 | 13 | Wpis głosem | ⬜ |
@@ -57,6 +57,24 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 8.12.2026 — Etap 4: lżejszy tydzień i postęp planu (koniec Sesji 10)
+**Zrobione (gałąź `feat/deload-progress`, R-184–R-188, zamyka R-120):**
+- Propozycja „Lżejszy tydzień?” w Plan → Propozycje (tylko tam): `features/proposals/domain/deload.ts`. Warunek z docs/09 §6.4 zaostrzony po symulacji (R-184): ≥ 28 dni treningów i ≥ 3 ćwiczenia słabsze (i ≥ połowa porównywalnych) albo dwa tygodnie z rzędu > 10% mniej powtórzeń przy tym samym ciężarze.
+- „Od poniedziałku” włącza tryb na cały następny tydzień (R-185): połowa serii (w górę, min 1), te same ciężary, puste pola. Liczone przy starcie treningu w `begin` tym samym `fewer`, co „Mam 30 minut”, więc Historia zapisuje, co zrobiono. Linijka dnia: „Lżejszy tydzień: połowa serii, ten sam ciężar · Zakończ”. Propozycje milczą w tym tygodniu; „Cofnij” 10 s; powrót po przerwie wygrywa, bez modułu nie ma trybu. Tryb wynika z odpowiedzi w tabeli propozycji, więc bez migracji.
+- Jedno miejsce trybu: `composition/recoveryNow.ts` → `composition/modeNow.ts` (powrót + lżejszy tydzień, R-143).
+- Przy okazji: zamiana ćwiczenia w trakcie gubiła „mniej serii” (także przy „Mam 30 minut”); `swappedProgress` to naprawia. Złapała to symulacja.
+- Sekcja Planu „Postęp planu” (R-186): tydzień x z y, paski tygodni, kamień milowy, treningi zrobione z zaplanowanych. Tylko dla gotowego planu z długością (`Plan.length` z `source = 'program'`, `length_weeks`, `start_date`); domena `features/plan/domain/progress.ts`.
+- PlanEdycja wyszarza sekcję, która nie pasuje do planu, z dopiskiem dlaczego (R-187, D-11); token `effects.unavailableOpacity`, `ReorderItem.content`.
+- Symulacja ludzi liczy lżejsze tygodnie i ma nowe naruszenia: propozycja w lżejszym tygodniu, lżejszy tydzień bez połowy serii, tydzień nie od poniedziałku, tydzień po „Cofnij”.
+
+**Sprawdzone:** `pnpm check` (format, typy, lint, architektura, wszystkie testy z pokryciem). Symulacja 300 osób × 26 tygodni (55 parami + 245 losowych, `SIM_RANDOM=245`): 0 naruszeń, 0 błędów; 20 propozycji lżejszego tygodnia (9 przez słabsze ćwiczenia, 11 przez spadek powtórzeń) u 15 osób: 6 ze 188 robiących postęp (3,2%), 9 ze 112 stojących w miejscu (8%); 10 treningów w lżejszym tygodniu na 17 799. Podgląd (`pnpm preview`, 402×874): Postęp planu zgodny z PNG PlanGotowySekcje (poza tekstem kamienia, R-186), wyszarzenie w PlanEdycja. Karta propozycji to ten sam komponent co pozostałe; jej tekst i przyciski sprawdza test ekranu (podgląd nie ma danych, z których wyszłaby ta propozycja).
+**Nie sprawdzone:** iPhone. Symulacja nie ma modelu zmęczenia: mówi, jak często apka myli się u osób, którym lżejszy tydzień niepotrzebny, nie mówi, czy trafia u zmęczonych.
+**Sprawdź na iPhonie:** Plan → Dostosuj: „Postęp planu” wyszarzony przy własnym planie; wybierz gotowy plan (np. Góra / Dół), włącz sekcję i obejrzyj kartę. Lżejszy tydzień trudno wywołać na żywo (4 tygodnie danych) — wystarczy obejrzeć w podglądzie. Nowy build EAS niepotrzebny (sam JavaScript).
+
+**Zostało:** zakres 6–8 przy zastoju, automatyczny cel, stosowanie `weekly_changes` gotowych planów (wtedy kamień milowy jak w makiecie). Po „Zakończ” przerwa 28 dni przed kolejnym lżejszym tygodniem nie obowiązuje (odpowiedź jest „nie”), zostaje tylko klucz bloku.
+
+**Do zrozumienia:** reguła z dokumentu („3 ćwiczenia bez poprawy”) brzmiała rozsądnie, a w symulacji zaczepiała 40% osób, które robią postęp. Postęp siłowy jest schodkowy: dwa płaskie tygodnie to norma, nie sygnał. Dlatego reguła porównuje średnie dwóch okien z marginesem (2,5%, mniej więcej jedno powtórzenie albo jeden krok ciężaru) i wymaga, żeby słabło większość ćwiczeń, a nie trzy z dwunastu. Druga lekcja to „tryb zamiast zmiany”: lżejszy tydzień nie dotyka planu. Jest wyliczany z przyjętej odpowiedzi i daty, więc nie ma czego „pamiętać cofnąć”, „Cofnij” i „Zakończ” to tylko zmiana odpowiedzi, a synchronizacja dostaje go za darmo, bo odpowiedzi już się synchronizują.
 
 ### 7.12.2026 — Synchronizacja dwóch telefonów (etap 1 planu domknięcia)
 **Zrobione (R-178, ADR 0049, docs/design/005):**
