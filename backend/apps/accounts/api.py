@@ -11,7 +11,10 @@ from apps.common.responses import errors
 from apps.common.throttling import AuthThrottle, UserThrottle
 
 router = Router(tags=["account"])
-sign_in_limit = AuthThrottle("30/m")
+# Per address, and many people share one (gym wifi, carrier NAT). Separate, so a burst of
+# sign-ins never blocks the refreshes of phones already signed in.
+sign_in_limit = AuthThrottle("sign-in", "30/m")
+refresh_limit = AuthThrottle("refresh", "60/m")
 user_limit = UserThrottle("account", "120/m")
 
 
@@ -35,7 +38,7 @@ def sign_in_with_apple(request: HttpRequest, body: AppleSignInIn) -> SignInOut:
     "/auth/refresh",
     response={200: TokensOut, **errors(400, 401, 413, 422, 429)},
     operation_id="refreshTokens",
-    throttle=sign_in_limit,
+    throttle=refresh_limit,
 )
 def refresh(request: HttpRequest, body: RefreshIn) -> services.Tokens:
     return services.refresh(body.refresh)

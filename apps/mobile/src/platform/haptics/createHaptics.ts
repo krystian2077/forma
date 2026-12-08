@@ -3,7 +3,7 @@ import type { Haptics } from '@/core/application/Haptics';
 import type { HapticEngine } from './HapticEngine';
 
 const RECORD_GAP_MS = 120;
-const REST_END_GAP_MS = 150;
+const TRIPLE_GAP_MS = 150;
 
 export type HapticEvent = keyof Haptics;
 
@@ -22,6 +22,10 @@ async function playSequence(
   }
 }
 
+/** Three strong pulses: loud enough for a phone lying on a bench or a kitchen counter. */
+const playTriple = (engine: HapticEngine): Promise<void> =>
+  playSequence([engine.success, engine.success, engine.success], TRIPLE_GAP_MS);
+
 export function createHaptics(
   engine: HapticEngine,
   isEnabled: (event: HapticEvent) => boolean = isEnabledByDefault,
@@ -36,10 +40,10 @@ export function createHaptics(
     selection: pattern('selection', () => engine.selection()),
     setSaved: pattern('setSaved', () => engine.medium()),
     record: pattern('record', () => playSequence([engine.heavy, engine.medium], RECORD_GAP_MS)),
-    restEnd: pattern('restEnd', () =>
-      playSequence([engine.success, engine.success, engine.success], REST_END_GAP_MS),
-    ),
+    restEnd: pattern('restEnd', () => playTriple(engine)),
     workoutEnd: pattern('workoutEnd', () => engine.success()),
+    success: pattern('success', () => engine.success()),
+    timerEnd: pattern('timerEnd', () => playTriple(engine)),
     error: pattern('error', () => engine.warning()),
   };
 }

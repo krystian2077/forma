@@ -31,7 +31,6 @@ _(wpisuj tutaj, z datą)_
 ## Znane problemy / dług techniczny
 | Priorytet | Problem | Plan |
 |---|---|---|
-| średni | `expo.install.exclude` w apps/mobile/package.json wyłącza sprawdzanie wersji 7 paczek Expo: 2.12 wyszło Expo 58.1.1 i `expo-doctor` (pobiera oczekiwane wersje z sieci) zaczął zgłaszać łatki, których nie wolno jeszcze zainstalować przez minimalny wiek paczek | po kilku dniach: `npx expo install --fix`, usunąć `exclude`, podnieść przypięte `expo-widgets` |
 | średni | Na iPhonie niesprawdzone: zamykanie i pełna wysokość arkusza, „Ogranicz ruch”, VoiceOver, większy tekst, płynność animacji | Krystian: lista z wpisu Sesji 1 |
 | wysoki | Brak konta Apple Developer, więc brak development buildu (konto Expo jest) | komendy w docs/00 §8 |
 | niski | Kontrast poniżej 4,5:1. Biały na akcencie: niebieski 3,84, różowy 3,11, fioletowy 3,15, czerwony 3,41. Indygo jako tekst: 4,15 na czarnym, 3,73 na grafitowym. Jasny motyw: wszystkie poza indygo | kolory zostają (D-21); test w `packages/design` pilnuje listy, przegląd w Sesji 15 |
@@ -53,6 +52,7 @@ _(wpisuj tutaj, z datą)_
 | niski | Data po polsku także w angielskiej wersji (`formatLongDate`) | Sesja 8, razem z wyborem języka |
 | niski | `glob` (umiarkowana podatność) przez narzędzia Sentry | przy aktualizacji Sentry |
 | niski | ESLint 9 (ADR 0017), `expo-updates` nieobecne (R-07) | przy najbliższej okazji |
+| niski | Zmiana odrzucona za limit miejsca (`quota`, R-179) wraca do kolejki dopiero po edycji rekordu albo odtworzeniu serwera, nie po podniesieniu limitu | gdy czyjekolwiek konto zbliży się do limitu: ponowna próba parkowanych `quota` po wdrożeniu |
 
 ---
 
@@ -75,6 +75,31 @@ _(wpisuj tutaj, z datą)_
 **Zostało:** zakres 6–8 przy zastoju, automatyczny cel, stosowanie `weekly_changes` gotowych planów (wtedy kamień milowy jak w makiecie). Po „Zakończ” przerwa 28 dni przed kolejnym lżejszym tygodniem nie obowiązuje (odpowiedź jest „nie”), zostaje tylko klucz bloku.
 
 **Do zrozumienia:** reguła z dokumentu („3 ćwiczenia bez poprawy”) brzmiała rozsądnie, a w symulacji zaczepiała 40% osób, które robią postęp. Postęp siłowy jest schodkowy: dwa płaskie tygodnie to norma, nie sygnał. Dlatego reguła porównuje średnie dwóch okien z marginesem (2,5%, mniej więcej jedno powtórzenie albo jeden krok ciężaru) i wymaga, żeby słabło większość ćwiczeń, a nie trzy z dwunastu. Druga lekcja to „tryb zamiast zmiany”: lżejszy tydzień nie dotyka planu. Jest wyliczany z przyjętej odpowiedzi i daty, więc nie ma czego „pamiętać cofnąć”, „Cofnij” i „Zakończ” to tylko zmiana odpowiedzi, a synchronizacja dostaje go za darmo, bo odpowiedzi już się synchronizują.
+
+### 8.12.2026 — Etap 3: serwer przed publicznym wydaniem
+**Zrobione (R-179–R-183, ADR 0052, gałąź `fix/backend-hardening`):**
+- Limit miejsca na konto: liczba wierszy na tabelę (`SYNC_ROW_LIMITS`), nowa odmowa `quota`. Telefon parkuje taką zmianę i liczy ją w Konto → Kopia na koncie (test bramki API w apce).
+- Panel admina pod `ADMIN_PATH` (produkcja nie wstaje bez ścieżki ≥ 16 znaków), Caddy daje 404 spoza `ADMIN_IPS`. Nowe zmienne w `deploy/.env.example`; CI sprawdza Caddyfile (`caddy validate`).
+- Na produkcji nie ma `/api/v1/docs` ani `/api/v1/openapi.json`; przekierowanie `/api/docs` usunięte (lokalnie: `/api/v1/docs`).
+- RODO: `DeletedAccount` (skrót identyfikatora Apple + data, 35 dni), `restore.sh` zapisuje listę z obecnej bazy, `forget_deleted_accounts` usuwa ponownie wskrzeszone konta. Runbook `database-unavailable.md` i docs/12 poprawione.
+- Token odświeżania: 30 s łaski na zgubioną odpowiedź, potem kradzież i unieważnienie urządzenia. Osobne limity logowania (30/min) i odświeżania (60/min) na adres; 10/min wywróciło E2E z wieloma telefonami — to samo spotkałoby siłownię na jednym wifi.
+
+**Sprawdzone:** `check:api` (ruff, mypy, import-linter, 487 testów, pokrycie accounts+sync ≥ 90%), backendowy E2E, `caddy validate` z przykładowymi zmiennymi, testy synchronizacji w apce. **Nie sprawdzone:** na prawdziwym serwerze (brak stagingu); `restore.sh` tylko składniowo (`bash -n`) — do comiesięcznego testu odtworzenia.
+**Na serwerze przy wdrożeniu:** dopisać `ADMIN_PATH` i `ADMIN_IPS` do `.env`, migracja `accounts 0002` przejdzie sama. Nowy build EAS niepotrzebny.
+
+**Do zrozumienia:** kopia zapasowa to maszyna czasu — przywraca też to, co ktoś kazał zapomnieć. Dlatego lista usuniętych musi przeżyć odtworzenie: bierzemy ją z bazy *przed* podmianą, a trzymamy tylko skrót identyfikatora, żeby sama lista nie była daną osobową do usunięcia. Okno łaski tokenu to kompromis bezpieczeństwo ↔ wygoda: bez okna zgubiona odpowiedź wylogowuje, z oknem bez końca skradziony token żyje, dopóki telefon nie odświeży. Pytanie: „Dlaczego limit wierszy, a nie bajtów?” → wiersze są małe i podobne, a policzenie ich to jeden `COUNT` po indeksie na tabelę w pushu.
+
+### 8.12.2026 — Etap 7: drobne szlify (haptyka, głos apki, łatki Expo)
+**Zrobione (R-189–R-191):**
+- Haptyka: nowe zdarzenia `success` (zmiana poza treningiem się udała) i `timerEnd` (koniec minutnika w przepisie). Plan, propozycje, biblioteka, wklejony plan, udostępniony plan i formularze nie używają już `setSaved` ani `workoutEnd`; odhaczenie suplementu to lekka `press` (docs/10 #12). `setSaved`, `record`, `restEnd`, `workoutEnd` grają tylko w treningu. docs/10 ma tabelę „moment poza treningiem → haptyka”.
+- Głos apki (docs/03 §11): apka mówi o sobie w 1. osobie liczby pojedynczej, „rekord” zamiast „PR”, bez wykrzykników. Poprawione „Usunę”, „Nie dotykam”, „Imię biorę z konta Apple”, odznaka rekordu „kg” zamiast „PR” (pl i en), docs/20 i docs/04 tak samo.
+- Expo 58.1.1 i łatki (`@expo/ui` 58.1.0, `expo-router` 58.0.34, `expo-notifications` 58.1.11, `expo-file-system` 58.0.16, `@expo/metro-runtime` 58.0.18), `expo-widgets` przypięte do 58.0.31 (ADR 0048). Wszystkie wydane 2.12, więc starsze niż minimalny wiek; `expo.install.exclude` usunięte, wiersz w „Znanych problemach” zamknięty. `expo-doctor`: 20/20.
+
+**Sprawdzone:** `pnpm check` (4519 testów), `pnpm bundle:check`, `npx expo-doctor`, `/przeglad-kodu`.
+**Nie sprawdzone:** na iPhonie (odczucie nowych wibracji).
+**Sprawdź na iPhonie:** weź dzień z gotowego planu, przyjmij propozycję, zapisz suplement — krótka wibracja „sukces”; wyłącz Ustawienia → Wibracje → „Zapis serii”: plan dalej wibruje, seria w treningu nie; włącz minutnik w przepisie — na końcu trzy mocne impulsy także przy wyłączonym „Końcu przerwy”. **Potrzebny nowy build EAS** (podbite natywne wersje Expo, w tym `expo-widgets`).
+
+**Do zrozumienia:** port `Haptics` nazywa zdarzenia tym, co się stało, a nie tym, jak drga telefon. Gdy plan używał `setSaved`, zdarzenie zaczęło znaczyć dwie rzeczy, a jedno ustawienie („Zapis serii”) wyciszało obie — to ten sam zapach co pole bazy używane do dwóch celów. Osobne zdarzenie kosztuje jedną linijkę w adapterze, a ustawienia i znaczenie zostają czyste. Przy łatkach: minimalny wiek paczek to obrona przed przejętą paczką (atak łańcucha dostaw zwykle wykrywa się w ciągu godzin–dni), dlatego czekamy, zamiast dopisywać wyjątek.
 
 ### 7.12.2026 — Synchronizacja dwóch telefonów (etap 1 planu domknięcia)
 **Zrobione (R-178, ADR 0049, docs/design/005):**

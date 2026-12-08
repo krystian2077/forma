@@ -340,7 +340,7 @@ export interface components {
          * Rejection
          * @enum {string}
          */
-        Rejection: "stale" | "unknown_table" | "invalid_payload" | "missing_parent" | "invalid_id";
+        Rejection: "stale" | "unknown_table" | "invalid_payload" | "missing_parent" | "invalid_id" | "quota";
         /** ChangeIn */
         ChangeIn: {
             /** Table */

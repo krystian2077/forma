@@ -27,6 +27,8 @@ const createFixedContainer = (start: Date) => {
       record: silent,
       restEnd: silent,
       workoutEnd: silent,
+      success: silent,
+      timerEnd: silent,
       error: silent,
     },
   };

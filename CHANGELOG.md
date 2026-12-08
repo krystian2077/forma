@@ -16,6 +16,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Production image, encrypted backups, runbooks, threat model.
 - Workout, Plan and History tabs with empty states.
 
+### Security
+
+- Server before a public release: a row quota per account, the admin under a secret path and only from listed addresses, no API docs on production, a restored backup deletes again the accounts deleted after it, a 30-second grace for refresh tokens and separate limits for signing in and refreshing (ADR 0052).
+
 ### Fixed
 
 - Two phones: a workout ended on one phone stays ended; totals count sets from the other phone; a change refused for a missing parent is sent again when the parent arrives (ADR 0049).

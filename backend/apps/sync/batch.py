@@ -3,6 +3,7 @@
 import uuid
 from typing import Any
 
+from django.conf import settings
 from pydantic import ValidationError
 
 from apps.sync.changes import Change, Rejection
@@ -23,6 +24,7 @@ class Batch:
         self._user_id = state.user_id
         self._now = now
         self._rows: dict[str, Rows] = {}
+        self._room = 0  # new rows the table being applied still has space for
 
     def apply(self, changes: list[Change]) -> list[Rejection | None]:
         """The outcome of each change, in the order they came."""
@@ -38,6 +40,9 @@ class Batch:
     ) -> None:
         rows = self._load(table, {change.id for _, change in changes})
         self._rows[table.name] = rows
+        self._room = (
+            _limit(table) - table.model._default_manager.filter(user_id=self._user_id).count()
+        )
         parents = self._load_parents(table, changes)
         dirty: Rows = {}
         for index, change in changes:
@@ -74,6 +79,10 @@ class Batch:
         content = self._validate(table, change, parents)
         if isinstance(content, Rejection):
             return content
+        if row is None:
+            if self._room <= 0:
+                return Rejection.QUOTA
+            self._room -= 1
         return self._upsert(table, change, content)
 
     def _late_end(
@@ -147,6 +156,11 @@ class Batch:
             unique_fields=["user", "id"],
             update_fields=[name for name in columns if name not in {"pk", "user", "id"}],
         )
+
+
+def _limit(table: SyncTable) -> int:
+    limits: dict[str, int] = settings.SYNC_ROW_LIMITS
+    return limits.get(table.name, settings.SYNC_ROW_LIMIT)
 
 
 def _is_running(status: object) -> bool:

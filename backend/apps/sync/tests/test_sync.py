@@ -113,6 +113,20 @@ class TestPush:
 
         assert push(anna, *changes) == ["invalid_payload", "missing_parent", "missing_parent"]
 
+    def test_an_account_has_room_for_a_limited_number_of_rows(
+        self, anna: Api, bob: Api, settings: Any
+    ) -> None:
+        settings.SYNC_ROW_LIMITS = {"plans": 2}
+        first, second, third = (upsert("plans", str(uuid.uuid4())) for _ in range(3))
+        push(anna, first)
+
+        assert push(anna, second, third) == ["ok", "quota"]
+        assert push(anna, {**first, "updated_at": NOW, "payload": payload("plans", name="B")}) == [
+            "ok"
+        ]
+        assert push(anna, upsert("sessions")) == ["ok"]
+        assert push(bob, upsert("plans")) == ["ok"]
+
     def test_a_bad_record_does_not_block_the_rest(self, anna: Api) -> None:
         changes = [
             upsert("plans"),

@@ -86,6 +86,13 @@ jobs:
         run: docker build --tag forma-api .
       - name: The image refuses to start without secrets
         run: "! docker run --rm forma-api python -c 'import config.settings.production'"
+      - name: The Caddyfile is valid with the admin allowlist
+        working-directory: deploy
+        run: >-
+          docker run --rm -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro"
+          -e DOMAIN=api.example.com -e TLS= -e ADMIN_PATH=k7Fq-2mZr9xWb4Ld/
+          -e "ADMIN_IPS=203.0.113.7/32 198.51.100.0/24"
+          caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile
 
   e2e:
     runs-on: ubuntu-latest

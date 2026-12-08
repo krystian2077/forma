@@ -99,7 +99,7 @@ function Row({ item: { supplement, at } }: { readonly item: Item }) {
     .filter(Boolean)
     .join(' · ');
   const toggle = () => {
-    if (store.toggle(id, day.date.toString())) haptics.setSaved();
+    if (store.toggle(id, day.date.toString())) haptics.press();
     else haptics.selection();
   };
   return (

@@ -26,7 +26,7 @@ export function PresetSheet() {
   const { on, off } = modules.changesOf(preset);
   const apply = () => {
     modules.applyPreset(preset);
-    haptics.setSaved();
+    haptics.success();
     router.back();
   };
   return (
@@ -62,7 +62,7 @@ export function ResetSheet() {
     modules.applyPreset('simple');
     settings.set('summary.sections', '');
     settings.set('summary.repsInfo', true);
-    haptics.setSaved();
+    haptics.success();
     router.back();
   };
   return (

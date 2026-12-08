@@ -48,12 +48,12 @@ Stan: `main` po PR 57 i poprawkach z audytu. Nic z tego nie było sprawdzone na 
 | wysoka | Wszystko z 2.12 niesprawdzone na iPhonie | scenariusz w docs/16, build EAS |
 | ~~średnia~~ | ~~Ćwiczenie w dwóch dniach planu z różnymi zakresami miesza cele propozycji~~ | **naprawione 7.12** (R-174): propozycja i cel na pozycję planu |
 | ~~średnia~~ | ~~Ciężar dodatkowy (podciąganie z obciążeniem) liczony bez masy ciała w szacunku siły~~ | **naprawione 7.12** (R-175, robocza): masa ciała z ostatniego ważenia + ciężar dodatkowy w 1RM i propozycjach |
-| średnia | Limit miejsca na konto na serwerze, admin publicznie, dokumentacja API na produkcji | przed publicznym wydaniem |
+| ~~średnia~~ | ~~Limit miejsca na konto na serwerze, admin publicznie, dokumentacja API na produkcji~~ | **naprawione 8.12** (R-179–R-182, ADR 0052), także odtwarzanie kopii bez usuniętych kont |
 | ~~niska~~ | ~~Krok ciężaru dla kettli (2,5 kg zamiast 4 kg), lżejsze hantle co 0,5 kg~~ | **naprawione 7.12** (R-176): `stepFor` według sprzętu w propozycjach, ± i „lżej po przerwie” |
 | niska | Wibracje „Zapis serii” i „Koniec treningu” użyte też przy akcjach planu | osobne zdarzenie „sukces” |
 | niska | Mieszany głos apki („przypomnę” i „usuniemy”), „PR” obok „rekord” | jedna zasada w docs/03 |
 | niska | Plan „fullbody_ab_3” jako „sprawność” z zakresem 6–8; martwy ciąg (zaawansowany) w planie średnim | przegląd planów przez trenera |
-| niska | Odświeżanie tokenu: stary token działa do pierwszego użycia nowego; wspólny limit logowania i odświeżania | okno czasowe, osobny limit |
+| ~~niska~~ | ~~Odświeżanie tokenu: stary token działa do pierwszego użycia nowego; wspólny limit logowania i odświeżania~~ | **naprawione 8.12** (R-183): 30 s łaski, osobne limity |
 
 ## 5. Czego nie da się sprawdzić bez ludzi i telefonu
 Czy ktoś pokocha apkę, czy przycisk jest pod kciukiem, płynność 120 Hz, start poniżej sekundy, widżet, Live Activity, powiadomienia, wybór pliku, „Zwiększ kontrast”, poprawność 283 opisów i 10 planów (trener), treści o suplementach (dietetyk).

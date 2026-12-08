@@ -97,7 +97,7 @@ function Preview({ snapshot }: { readonly snapshot: PlanSnapshot }) {
       haptics.error();
       return;
     }
-    haptics.setSaved();
+    haptics.success();
     setKept(done.value);
   };
 

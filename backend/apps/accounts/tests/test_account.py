@@ -1,3 +1,4 @@
+import io
 from datetime import timedelta
 from typing import Any
 
@@ -9,7 +10,14 @@ from django.utils import timezone
 
 from apps.accounts import apple, services, tokens
 from apps.accounts.crypto import decrypt, encrypt
-from apps.accounts.models import Device, PendingAppleRevocation, RefreshToken, UsedNonce, User
+from apps.accounts.models import (
+    DeletedAccount,
+    Device,
+    PendingAppleRevocation,
+    RefreshToken,
+    UsedNonce,
+    User,
+)
 from apps.common.auth import Auth
 from conftest import Api, SignIn, sign_in_body
 from tests.apple import FakeApple, identity_token
@@ -115,10 +123,17 @@ class TestSignIn:
 
     def test_guessing_is_throttled(self, anonymous: Api) -> None:
         statuses = [
-            anonymous.post("/auth/refresh", {"refresh": "x"}).status_code for _ in range(31)
+            anonymous.post("/auth/refresh", {"refresh": "x"}).status_code for _ in range(61)
         ]
 
         assert statuses[-2:] == [401, 429]
+
+    def test_signing_in_has_its_own_limit(self, anna: Api, anonymous: Api) -> None:
+        for _ in range(30):
+            anonymous.post("/auth/apple", {})
+
+        assert anonymous.post("/auth/apple", {}).status_code == 429
+        assert anonymous.post("/auth/refresh", {"refresh": anna.refresh}).status_code == 200
 
 
 class TestAccessToken:
@@ -188,6 +203,16 @@ class TestRefresh:
 
         assert second.status_code == 200
         assert self.refresh(second.json()["refresh"]).status_code == 200
+
+    def test_a_lost_response_is_forgiven_only_for_a_short_while(self, anna: Api) -> None:
+        successor = self.refresh(anna.refresh).json()
+        RefreshToken.objects.exclude(token_hash=tokens.hash_token(anna.refresh)).update(
+            created_at=timezone.now() - services.REFRESH_GRACE - timedelta(seconds=1)
+        )
+
+        assert self.refresh(anna.refresh).status_code == 401
+        assert self.refresh(successor["refresh"]).status_code == 401
+        assert Api(access=successor["access"]).get("/me").status_code == 401
 
     def test_reuse_after_the_successor_was_used_revokes_the_device(self, anna: Api) -> None:
         second = self.refresh(anna.refresh).json()["refresh"]
@@ -278,6 +303,59 @@ class TestDeleteAccount:
         anna.delete("/account")
 
         assert sign_in("apple-user-a").user_id != anna.user_id
+
+
+class TestForgetDeletedAccounts:
+    """A restored backup must not bring back accounts deleted after it was made (GDPR)."""
+
+    def deleted_list(self) -> io.StringIO:
+        rows = DeletedAccount.objects.values_list("apple_sub_hash", "deleted_at")
+        return io.StringIO("".join(f"{sub},{at.timestamp()}\n" for sub, at in rows))
+
+    def test_deleting_remembers_only_a_hash(self, anna: Api) -> None:
+        anna.delete("/account")
+
+        remembered = DeletedAccount.objects.get()
+        assert remembered.apple_sub_hash == tokens.hash_token("apple-user-a")
+        assert "apple-user-a" not in str(DeletedAccount.objects.values().get())
+
+    def test_a_restored_account_is_deleted_again(
+        self, anna: Api, bob: Api, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        backup = list(User.objects.filter(id=anna.user_id).values())
+        anna.delete("/account")
+        deleted = self.deleted_list()
+        DeletedAccount.objects.all().delete()  # the backup was made before the deletion
+        User.objects.create(**backup[0])
+        User.objects.filter(id=anna.user_id).update(created_at=backup[0]["created_at"])
+        monkeypatch.setattr("sys.stdin", deleted)
+
+        call_command("forget_deleted_accounts")
+
+        assert [str(user.id) for user in User.objects.all()] == [bob.user_id]
+        assert DeletedAccount.objects.count() == 1
+        assert PendingAppleRevocation.objects.count() == 1
+
+    def test_signing_in_again_after_deleting_is_kept(
+        self, anna: Api, sign_in: SignIn, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        anna.delete("/account")
+        again = sign_in("apple-user-a")
+        monkeypatch.setattr("sys.stdin", self.deleted_list())
+
+        call_command("forget_deleted_accounts")
+
+        assert again.get("/me").status_code == 200
+
+    def test_the_list_is_kept_as_long_as_backups(self, anna: Api) -> None:
+        anna.delete("/account")
+        DeletedAccount.objects.update(deleted_at=timezone.now() - timedelta(days=29))
+        call_command("forget_expired")
+        assert DeletedAccount.objects.exists()
+
+        DeletedAccount.objects.update(deleted_at=timezone.now() - timedelta(days=36))
+        call_command("forget_expired")
+        assert not DeletedAccount.objects.exists()
 
 
 def test_an_old_encryption_key_still_decrypts(settings: Any) -> None:
