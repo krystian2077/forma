@@ -98,10 +98,11 @@ describe('a module', () => {
       'monthSummary',
       'supplements',
       'body',
+      'healthWeight',
       'recipes',
       'planSharing',
     ]);
-    expect(values.get('modules.healthWeight')).toBeUndefined();
+    expect(values.get('modules.watch')).toBeUndefined();
   });
 
   it('that is not released does not decide which preset it is', () => {

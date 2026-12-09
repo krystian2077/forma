@@ -1,5 +1,5 @@
 import { layout, radius, spacing } from '@forma/design';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TextInput, View } from 'react-native';
@@ -23,6 +23,7 @@ import {
 
 import { OWN, recognize, type Recognized, type RecognizedDay } from '../application/pasted';
 import { useKeepPasted } from './useKeepPasted';
+import type { ReadOutcome } from './useReadPaper';
 
 const GRAMS = 1000;
 const LONGEST = 20_000;
@@ -132,7 +133,8 @@ export function PasteScreen() {
   const search = useExerciseSearch();
   const save = useKeepPasted();
   const { days: daysText, exercises } = usePlanTexts();
-  const [text, setText] = useState('');
+  const handed = useLocalSearchParams<{ text?: string; read?: ReadOutcome }>();
+  const [text, setText] = useState((handed.text ?? '').slice(0, LONGEST));
   const [choices, setChoices] = useState<ReadonlyMap<string, string>>(new Map());
   const days = useMemo(
     () => recognize(parsePlan(text), (name) => search.match(name), choices),
@@ -165,7 +167,7 @@ export function PasteScreen() {
       }
     >
       <Text variant="subhead" color="textSecondary" style={styles.lead}>
-        {t('paste.lead')}
+        {handed.read && handed.read !== 'read' ? t(`paste.read.${handed.read}`) : t('paste.lead')}
       </Text>
       <TextInput
         accessibilityLabel={t('paste.title')}

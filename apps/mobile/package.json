@@ -16,11 +16,14 @@
     "@expo/ui": "~58.1.0",
     "@forma/api": "workspace:*",
     "@forma/design": "workspace:*",
+    "@kingstinct/react-native-healthkit": "^16.2.0",
     "@react-native-community/netinfo": "12.0.1",
     "@sentry/react-native": "~8.28.1",
     "@shopify/react-native-skia": "2.14.0",
     "drizzle-orm": "^0.45.4",
     "expo": "~58.1.1",
+    "expo-alternate-app-icons": "^11.0.0",
+    "expo-app-intents": "~0.5.20",
     "expo-apple-authentication": "~58.0.3",
     "expo-blur": "~58.0.6",
     "expo-clipboard": "~58.0.4",
@@ -50,6 +53,7 @@
     "react-i18next": "^18.0.3",
     "react-native": "0.88.1",
     "react-native-gesture-handler": "~3.3.0",
+    "react-native-nitro-modules": "^0.37.2",
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",
@@ -89,7 +93,8 @@
         "@expo/ui",
         "react-native",
         "react-native-screens",
-        "@expo/metro-runtime"
+        "@expo/metro-runtime",
+        "expo-app-intents"
       ]
     }
   }

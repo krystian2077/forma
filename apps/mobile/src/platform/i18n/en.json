@@ -671,6 +671,7 @@
     "modulesFooter": "New modules appear here turned off. Nothing turns itself on.",
     "turnOn": "Turn on",
     "turnOff": "Turn off",
+    "healthNote": "Data from Apple Health stays on this iPhone. You can also change access in the Health app › Sources › Forma.",
     "moduleNote": "Switch it whenever you like. Data stays.",
     "moduleSettings": "Module settings",
     "where": "Where it appears",
@@ -686,6 +687,12 @@
     "willTurnOff": "Turns off: {{names}}.",
     "applyPreset": "Apply",
     "item": {
+      "saveWorkouts": {
+        "title": "Workouts to Health"
+      },
+      "iconFollowsAccent": {
+        "title": "Icon in the app color"
+      },
       "keepAwake": {
         "title": "Keep the screen on",
         "synonyms": "sleep, lock, display"
@@ -804,6 +811,7 @@
       }
     },
     "hint": {
+      "iconFollowsAccent": "Changes with the color",
       "keepAwake": "During a workout",
       "warmupSets": "“+ Warm-up” under the sets",
       "firstSetFromLast": "“Like last time” at the first set",
@@ -811,6 +819,7 @@
       "record": "Success",
       "restEnd": "Three times",
       "workoutEnd": "Success",
+      "saveWorkouts": "As strength training, with its duration",
       "recordEffect": "A flash in the summary",
       "crashReports": "Without names, weights and results",
       "returnAfterBreak": "A lighter “Like last time” after 2 weeks",
@@ -1035,7 +1044,13 @@
     "pasteDetail": "Fastest: from notes or a chat",
     "byHand": "Type it in",
     "byHandDetail": "Day by day",
-    "note": "One day is enough. Add the rest whenever you like."
+    "note": "One day is enough. Add the rest whenever you like.",
+    "photo": "Photo of a sheet",
+    "photoDetail": "Or a screenshot. The phone reads the text, nothing is sent.",
+    "camera": "Take a photo",
+    "library": "Choose from photos",
+    "cancel": "Cancel",
+    "reading": "Reading the text…"
   },
   "paste": {
     "title": "Paste a plan",
@@ -1048,7 +1063,12 @@
     "other": "Other",
     "noName": "Workout",
     "add": "Add to the plan ({{days}})",
-    "addNothing": "Add to the plan"
+    "addNothing": "Add to the plan",
+    "read": {
+      "empty": "I found no text in the photo. Try closer and in good light, or paste the text.",
+      "denied": "Forma has no access to the camera. You can turn it on in iPhone Settings › Forma.",
+      "failed": "The photo could not be read. Try another one or paste the text."
+    }
   },
   "quick": {
     "title": "What do you train today?",

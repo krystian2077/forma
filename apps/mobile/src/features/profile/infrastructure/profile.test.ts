@@ -126,6 +126,31 @@ describe('body weight', () => {
     expect(db.select().from(bodyMeasurements).all()).toHaveLength(2);
     expect(db.select().from(outbox).all()).toMatchObject([{ id: 'w-1' }]);
   });
+
+  it('from Apple Health fills the days without one typed, with the module on', () => {
+    const { local, db } = createLocalDatabase();
+    let isOn = false;
+    const weight = createSqliteBodyWeight({
+      local,
+      ids: { next: () => 'own' },
+      now: () => 1,
+      withHealth: () => isOn,
+    });
+    const scale = { created_at: 1, updated_at: 1, version: 0, source: 'health_local' as const };
+    db.insert(bodyMeasurements)
+      .values([
+        { ...scale, id: 'h1', date: '2026-11-29', weight_g: 60_500 },
+        { ...scale, id: 'h2', date: '2026-11-30', weight_g: 60_000 },
+      ])
+      .run();
+    weight.save('2026-11-30', 61_000);
+    expect(weight.all()).toEqual([{ date: '2026-11-30', grams: 61_000 }]);
+    isOn = true;
+    expect(weight.all()).toEqual([
+      { date: '2026-11-29', grams: 60_500 },
+      { date: '2026-11-30', grams: 61_000 },
+    ]);
+  });
 });
 
 describe('circumferences', () => {

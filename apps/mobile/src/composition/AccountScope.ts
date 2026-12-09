@@ -51,12 +51,14 @@ import { createSqliteRecipes, type RecipeRepository } from '@/features/recipes';
 import type { SupplementStore } from '@/features/supplements';
 import type { Notifier, ReminderStore } from '@/features/reminders';
 import { LocalDatabase } from '@/platform/db/LocalDatabase';
+import type { AppleHealth } from '@/features/health';
 import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
 
 import { Arrival } from './Arrival';
 import { createWeighIn } from './createWeighIn';
 import { followWorkouts } from './followWorkouts';
 import { lighterWeekNow, recoveryNow, type LighterWeekMode } from './modeNow';
+import { createHealth } from './createHealth';
 import { createHistory } from './createHistory';
 import { createPlan } from './createPlan';
 import { createPlanSharing } from './createPlanSharing';
@@ -75,6 +77,8 @@ export interface ScopeDependencies extends ConnectionDependencies {
   readonly notifier: Notifier & Alarms;
   /** Body photos stay in files of this phone (rule 7). */
   readonly photos: { readonly files: (userId: string) => PhotoFiles; readonly picker: PhotoPicker };
+  /** Apple Health of this phone; what it gives never leaves it (rule 7). */
+  readonly health?: AppleHealth;
 }
 
 /** Everything that belongs to the person signed in. Another person gets another scope. */
@@ -131,7 +135,14 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
   const updateContent = () => void content.run().catch(deps.onCrash);
   const workouts = createSqliteWorkoutRepository(local);
   const now = () => clock.now().getTime();
-  const bodyWeight = createSqliteBodyWeight({ local, ids: deps.ids, now });
+  const sessions = createSqliteSessionRepository(local);
+  const health = createHealth({ ...deps, local, settings, sessions });
+  const bodyWeight = createSqliteBodyWeight({
+    local,
+    ids: deps.ids,
+    now,
+    withHealth: health.withHealth,
+  });
   const bodyPhotos = new BodyPhotoStore({
     repository: createSqliteBodyPhotos(local),
     files: deps.photos.files(userId),
@@ -154,7 +165,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     clock,
     ids: deps.ids,
     defer: (work) => void deps.timers.after(0, work),
-    onFinished: (id) => history.onFinished(id),
+    onFinished: (id) => (history.onFinished(id), health.onFinished(id)),
     lighterBy,
     hasSupersets: () => settings.getFlag('modules.supersets') ?? false,
     restSetting: () => settings.get('training.restDefault'),
@@ -209,7 +220,6 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     isPulling: () => sync.current().last === null || sync.current().isRunning,
     sources: [person, sync, plan.store, history.store.changes, workout],
   });
-  const sessions = createSqliteSessionRepository(local);
   followWorkouts({ local, workout, sessions, timers: deps.timers });
   library.exercises.subscribe(() => workout.reload());
   let stopWatching: (() => void) | null = null;
@@ -221,6 +231,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     workout.close();
     reminders.close();
     weighIn.close();
+    health.close();
     arrival.close();
     stopWatching?.();
   };
@@ -258,6 +269,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
       const stopPhone = watch(() => {
         sync.request();
         updateContent();
+        health.refresh();
       });
       const stopEdits = local.subscribe(() => sync.edited());
       stopWatching = () => {
@@ -269,6 +281,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
       history.start();
       reminders.start();
       weighIn.start();
+      health.refresh();
     },
     close() {
       release();

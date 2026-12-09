@@ -66,12 +66,35 @@ const config: ExpoConfig = {
           'Forma rozpoznaje mowę po polsku na tym iPhonie. Nagranie nie trafia do internetu.',
       },
     ],
+    'expo-app-intents',
+    // The module healthWeight; nothing read from Health leaves the phone (ADR 0056).
+    [
+      '@kingstinct/react-native-healthkit',
+      {
+        NSHealthShareUsageDescription:
+          'Forma odczytuje wagę z Apple Zdrowie, żeby uzupełnić wykres wagi. Dane zostają na tym iPhonie.',
+        NSHealthUpdateUsageDescription:
+          'Forma zapisuje zakończone treningi w Apple Zdrowie jako trening siłowy.',
+        background: false,
+      },
+    ],
+    // One icon per accent besides blue, for "Ikona w kolorze aplikacji" (scripts/build_icons.py).
+    [
+      'expo-alternate-app-icons',
+      ['pink', 'purple', 'indigo', 'mint', 'green', 'orange', 'red'].map(
+        (accent) => `./assets/icons/${accent}.png`,
+      ),
+    ],
     [
       'expo-splash-screen',
       { backgroundColor: '#000000', image: './assets/splash.png', imageWidth: 84 },
     ],
   ],
-  experiments: { typedRoutes: true },
+  experiments: {
+    typedRoutes: true,
+    // The Swift of the shortcuts must be compiled into the app target (ADR 0055).
+    inlineModules: { watchedDirectories: ['app-intents', 'native'] },
+  },
 };
 
 export default config;

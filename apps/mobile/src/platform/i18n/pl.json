@@ -671,6 +671,7 @@
     "modulesFooter": "Nowe moduły pojawiają się tu wyłączone. Nic nie włącza się samo.",
     "turnOn": "Włącz moduł",
     "turnOff": "Wyłącz moduł",
+    "healthNote": "Dane z Apple Zdrowie zostają na tym iPhonie. Uprawnienia zmienisz też w aplikacji Zdrowie › Źródła › Forma.",
     "moduleNote": "Przełączysz w każdej chwili. Dane zostają.",
     "moduleSettings": "Ustawienia modułu",
     "where": "Gdzie się pojawi",
@@ -686,6 +687,12 @@
     "willTurnOff": "Wyłączy: {{names}}.",
     "applyPreset": "Zastosuj",
     "item": {
+      "saveWorkouts": {
+        "title": "Treningi do Zdrowia"
+      },
+      "iconFollowsAccent": {
+        "title": "Ikona w kolorze aplikacji"
+      },
       "keepAwake": {
         "title": "Ekran nie gaśnie",
         "synonyms": "wygaszanie, blokada, ekran"
@@ -804,6 +811,7 @@
       }
     },
     "hint": {
+      "iconFollowsAccent": "Zmienia się razem z kolorem",
       "keepAwake": "W trakcie treningu",
       "warmupSets": "Przycisk „+ Rozgrzewka” pod seriami",
       "firstSetFromLast": "„Jak ostatnio” przy pierwszej serii",
@@ -811,6 +819,7 @@
       "record": "Wibracja sukcesu",
       "restEnd": "Trzy wibracje",
       "workoutEnd": "Wibracja sukcesu",
+      "saveWorkouts": "Jako trening siłowy, z czasem trwania",
       "recordEffect": "Błysk w podsumowaniu",
       "crashReports": "Bez imienia, ciężarów i wyników",
       "returnAfterBreak": "Lżejsze „Jak ostatnio” po 2 tygodniach",
@@ -1035,7 +1044,13 @@
     "pasteDetail": "Najszybciej: z notatek albo z czatu",
     "byHand": "Wpiszę ręcznie",
     "byHandDetail": "Dzień po dniu",
-    "note": "Wystarczy jeden dzień. Resztę dodasz, kiedy zechcesz."
+    "note": "Wystarczy jeden dzień. Resztę dodasz, kiedy zechcesz.",
+    "photo": "Zdjęcie kartki",
+    "photoDetail": "Albo zrzut ekranu. Tekst odczytuje telefon, nic nie wysyłam.",
+    "camera": "Zrób zdjęcie",
+    "library": "Wybierz ze zdjęć",
+    "cancel": "Anuluj",
+    "reading": "Czytam tekst…"
   },
   "paste": {
     "title": "Wklej plan",
@@ -1048,7 +1063,12 @@
     "other": "Inne",
     "noName": "Trening",
     "add": "Dodaj do planu ({{days}})",
-    "addNothing": "Dodaj do planu"
+    "addNothing": "Dodaj do planu",
+    "read": {
+      "empty": "Nie znalazłem tekstu na zdjęciu. Spróbuj z bliska i w dobrym świetle albo wklej tekst.",
+      "denied": "Forma nie ma dostępu do aparatu. Włączysz go w Ustawieniach iPhone’a › Forma.",
+      "failed": "Nie udało się odczytać zdjęcia. Spróbuj innego albo wklej tekst."
+    }
   },
   "quick": {
     "title": "Co dziś trenujesz?",

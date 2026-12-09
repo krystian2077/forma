@@ -58,7 +58,7 @@ const search = (text: string) =>
 
 describe('the settings', () => {
   it.each([
-    ['Moduły, 4 z 16 włączonych', '/settings/modules'],
+    ['Moduły, 4 z 17 włączonych', '/settings/modules'],
     ['Wygląd, Niebieski · ciemny', '/settings/appearance'],
     ['Wibracje i ruch, Pełne', '/settings/motion'],
     ['Domyślna przerwa, 2–3 min', '/settings/training'],
@@ -192,13 +192,13 @@ describe('modules', () => {
 
   it('only finished ones are there', async () => {
     await show(setUp(), <ModulesScreen />);
-    expect(screen.queryByText('Waga z Apple Zdrowie')).toBeNull();
+    expect(screen.queryByText('Apple Watch i Zdrowie')).toBeNull();
   });
 
   it('ask before a preset changes anything', async () => {
     await show(setUp(), <ModulesScreen />);
     expect(screen.getByRole('button', { name: 'Prosty, 4' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Wszystko, 16' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Wszystko, 17' })).toBeTruthy();
     await tap('Na siłownię, 10');
     expect(router.push).toHaveBeenCalledWith({
       pathname: '/settings/preset',
@@ -265,7 +265,7 @@ describe('modules', () => {
   });
 
   it('one that is not finished has no screen', async () => {
-    params({ id: 'healthWeight' });
+    params({ id: 'watch' });
     await show(setUp(), <ModuleScreen />);
     expect(screen.queryByText('Włącz moduł')).toBeNull();
   });

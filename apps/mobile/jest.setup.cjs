@@ -47,6 +47,17 @@ jest.mock('react-native-gesture-handler', () => {
     GestureHandlerRootView: 'GestureHandlerRootView',
   };
 });
+jest.mock('expo-alternate-app-icons', () => ({
+  supportsAlternateIcons: true,
+  getAppIconName: jest.fn(() => null),
+  setAlternateAppIcon: jest.fn(async (name) => name),
+}));
+// Shortcuts of the iPhone: tests hand the queue to the handler themselves.
+jest.mock('expo-app-intents', () => ({
+  isAvailable: () => false,
+  useAppIntents: jest.fn(),
+  removePendingInvocationAsync: jest.fn(async () => undefined),
+}));
 jest.mock('expo-keep-awake', () => ({
   activateKeepAwakeAsync: () => Promise.resolve(),
   deactivateKeepAwake: () => Promise.resolve(),

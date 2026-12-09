@@ -1,4 +1,4 @@
-import { settingsIconColors, spacing } from '@forma/design';
+import { layout, settingsIconColors, spacing } from '@forma/design';
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -70,6 +70,18 @@ function Own({ id }: { readonly id: ModuleId }) {
       </SettingsGroup>
     );
   }
+  if (id === 'healthWeight') {
+    return (
+      <View>
+        <SettingsGroup title={t('settings.moduleSettings')}>
+          <FlagRow id="saveWorkouts" settingKey="health.saveWorkouts" />
+        </SettingsGroup>
+        <Text variant="footnote" color="textTertiary" style={styles.footnote}>
+          {t('settings.healthNote')}
+        </Text>
+      </View>
+    );
+  }
   if (id === 'quickRepeat') {
     return (
       <SettingsGroup title={t('settings.moduleSettings')}>
@@ -94,6 +106,7 @@ const PLACES: Readonly<Partial<Record<ModuleId, readonly (keyof typeof PLACE_ICO
   estimatedMax: ['history'],
   workoutNote: ['summary', 'history'],
   monthSummary: ['history'],
+  healthWeight: ['me'],
 };
 
 const PLACE_ICONS = {
@@ -171,4 +184,5 @@ const useStyles = makeStyles(() => ({
   },
   grow: { flex: 1 },
   own: { marginTop: spacing.x20 },
+  footnote: { marginTop: spacing.x8, paddingHorizontal: layout.settingsLabelInset },
 }));

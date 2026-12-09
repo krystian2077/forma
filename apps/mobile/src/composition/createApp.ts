@@ -16,6 +16,7 @@ import { API_URL, SENTRY_DSN } from '@/platform/config/config';
 import { openDatabase } from '@/platform/db/openDatabase';
 import { createPhotoFiles } from '@/platform/photos/photoFiles';
 import { imagePicker } from '@/platform/photos/pickPhoto';
+import { appleHealth } from '@/platform/health/appleHealth';
 import { createHaptics, type HapticEvent } from '@/platform/haptics/createHaptics';
 import { expoHapticEngine } from '@/platform/haptics/expoHapticEngine';
 import { uuidGenerator } from '@/platform/ids/ids';
@@ -77,6 +78,7 @@ export function createApp(): App {
       timers: phoneTimers,
       notifier: expoNotifier,
       photos: { files: createPhotoFiles, picker: imagePicker },
+      health: appleHealth,
       watch: watchPhone,
       onCrash: (error) => errors.report(error),
     }),

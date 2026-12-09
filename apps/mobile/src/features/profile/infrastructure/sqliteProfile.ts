@@ -60,6 +60,18 @@ interface WeightDependencies {
   readonly local: LocalDatabase;
   readonly ids: IdGenerator;
   readonly now: () => number;
+  /** The module healthWeight: Apple Health fills the days without a weight typed by hand. */
+  readonly withHealth?: () => boolean;
+}
+
+type Weights = ReturnType<BodyWeight['all']>;
+
+/** A day typed by hand wins over the scale of Apple Health. */
+function withHealthDays(own: Weights, health: Weights): Weights {
+  const typed = new Set(own.map(({ date }) => date));
+  return [...own, ...health.filter(({ date }) => !typed.has(date))].sort((a, b) =>
+    a.date.localeCompare(b.date),
+  );
 }
 
 /** Only what was typed by hand; what came from Apple Health is never touched or sent. */
@@ -74,11 +86,23 @@ const circumferencesOf = (row: MeasurementRow | undefined) =>
   );
 
 /** Weight and circumferences of a day share a row; Apple Health stays out of it. */
-export function createSqliteBodyWeight({ local, ids, now }: WeightDependencies): BodyWeight {
+export function createSqliteBodyWeight({
+  local,
+  ids,
+  now,
+  withHealth = () => false,
+}: WeightDependencies): BodyWeight {
   const isOwn = and(isNull(bodyMeasurements.deleted_at), eq(bodyMeasurements.source, 'manual'));
   const rows = () =>
     local.db.select().from(bodyMeasurements).where(isOwn).orderBy(asc(bodyMeasurements.date)).all();
-  let weights: ReturnType<BodyWeight['all']> | null = null;
+  const healthWeights = (): Weights =>
+    local.db
+      .select({ date: bodyMeasurements.date, grams: bodyMeasurements.weight_g })
+      .from(bodyMeasurements)
+      .where(eq(bodyMeasurements.source, 'health_local'))
+      .all()
+      .flatMap(({ date, grams }) => (grams === null ? [] : [{ date, grams }]));
+  let weights: { readonly list: Weights; readonly withHealth: boolean } | null = null;
   let tapes: ReturnType<BodyWeight['circumferences']> | null = null;
   const listeners = new Set<() => void>();
   local.subscribe((tables) => {
@@ -101,10 +125,15 @@ export function createSqliteBodyWeight({ local, ids, now }: WeightDependencies):
   };
   return {
     all() {
-      weights ??= rows().flatMap(({ date, weight_g: grams }) =>
-        grams === null ? [] : [{ date, grams }],
-      );
-      return weights;
+      const isWithHealth = withHealth();
+      if (weights?.withHealth !== isWithHealth) {
+        const own = rows().flatMap(({ date, weight_g: grams }) =>
+          grams === null ? [] : [{ date, grams }],
+        );
+        const list = isWithHealth ? withHealthDays(own, healthWeights()) : own;
+        weights = { list, withHealth: isWithHealth };
+      }
+      return weights.list;
     },
     save: (date, grams) => write(date, { weight_g: grams }),
     circumferences() {
