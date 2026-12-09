@@ -93,7 +93,8 @@
         "@expo/ui",
         "react-native",
         "react-native-screens",
-        "@expo/metro-runtime"
+        "@expo/metro-runtime",
+        "expo-app-intents"
       ]
     }
   }
