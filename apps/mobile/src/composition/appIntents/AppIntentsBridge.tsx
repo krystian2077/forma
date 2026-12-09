@@ -9,7 +9,7 @@ import { useModules } from '../modules';
 import { intentAction, type IntentAction, type IntentContext } from './intentAction';
 
 /** Reads the app at the moment a shortcut arrives, not at the last render. */
-function useContext(): () => IntentContext {
+function useIntentContext(): () => IntentContext {
   const store = useWorkoutStore();
   const modules = useModules();
   const overview = useOverview();
@@ -38,7 +38,7 @@ export function AppIntentsBridge() {
   const router = useRouter();
   const store = useWorkoutStore();
   const voice = useVoiceEntry();
-  const contextNow = useContext();
+  const contextNow = useIntentContext();
 
   const run = (action: IntentAction) => {
     switch (action.kind) {

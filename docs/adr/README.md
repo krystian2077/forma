@@ -57,3 +57,7 @@ Format: [MADR](https://adr.github.io/madr/). Product decisions stay in [docs/02]
 | 0051 | [Plan sharing: QR code, clipboard, a page that opens the app](0051-plan-sharing-qr-and-clipboard.md) | accepted |
 | 0053 | [Body photos on the phone, never on the server](0053-body-photos-on-the-phone.md) | accepted |
 | 0054 | [Voice entry on the phone, always confirmed](0054-voice-entry-on-the-phone.md) | accepted |
+| 0055 | [Shortcuts through expo-app-intents](0055-app-intents-through-expo-app-intents.md) | accepted |
+| 0056 | [Apple Health: weights in, workouts out, nothing to the server](0056-apple-health-weight-and-workouts.md) | accepted |
+| 0057 | [A plan from a photo: Vision on the phone](0057-plan-from-a-photo-with-vision.md) | accepted |
+| 0058 | [The app icon follows the accent, changed only after a tap](0058-app-icon-follows-the-accent.md) | accepted |

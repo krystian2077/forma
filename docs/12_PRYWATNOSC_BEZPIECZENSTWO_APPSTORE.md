@@ -13,8 +13,9 @@
 | Suplementy, przypomnienia, przepisy (tekst) | ✅ | ✅ | |
 | Zdjęcia przepisów | ✅ | ❌ (na start) | |
 | Waga wpisana ręcznie | ✅ | ✅ | to dane podane przez użytkownika |
-| **Dane z Apple Zdrowie** (tętno, kalorie, kroki, waga z wagi) | ✅ | ❌ **nigdy** | wymóg Apple (HealthKit) i ostrożność RODO |
+| **Dane z Apple Zdrowie** (tętno, kalorie, kroki, waga z wagi) | ✅ | ❌ **nigdy** | wymóg Apple (HealthKit) i ostrożność RODO; waga w `body_measurements` z `source = 'health_local'`, poza kolejką, kopią i eksportem (ADR 0056) |
 | **Zdjęcia sylwetki** | ✅ | ❌ **nigdy** | pliki apki: tylko w szyfrowanej kopii samego iPhone’a (ADR 0053) |
+| Zdjęcie kartki z planem | ❌ (czytane w pamięci, nie zapisywane) | ❌ | Vision na urządzeniu; do Wklej trafia sam tekst (ADR 0057) |
 | Nagrania głosu | ❌ (przetwarzane w pamięci, nie zapisywane) | ❌ | rozpoznawanie Apple na urządzeniu (`requiresOnDeviceRecognition`), bez wysyłki do Apple; ADR 0054 |
 | Zgłoszenia awarii | — | Sentry (UE, jeśli dostępne) | bez danych osobowych, wyłączalne |
 

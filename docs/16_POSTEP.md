@@ -18,7 +18,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 9 | Personalizacja i typy serii | 🟡 kod gotowy; czeka: scenariusze na iPhonie (5 wpisów) |
 | 10 | Inteligencja | 🟡 kod gotowy: generator, podpowiedzi, propozycje (na pozycję planu, kroki sprzętu, ciężar dodatkowy z masą ciała), lżejszy tydzień, postęp planu; czeka: iPhone |
 | 11 | Suplementy, przepisy, ciało, udostępnianie | 🟡 kod gotowy: suplementy, przepisy, udostępnianie planu, ekran Ciało ze zdjęciami; czeka: iPhone |
-| 12 | iOS natywnie | ⬜ |
+| 12 | iOS natywnie | 🟡 kod gotowy: skróty (App Intents), Apple Zdrowie (waga, treningi), zdjęcie kartki (Vision), ikony w kolorze; widżety i Live Activity już były; czeka: build EAS i iPhone |
 | 13 | Wpis głosem | 🟡 kod gotowy: parser, panel Glos, rozpoznawanie Apple na iPhonie, 60 zdań testowych, ekran pomiaru; czeka: build EAS i pomiar trafności na iPhonie |
 | 14 | Apple Watch | ⬜ |
 | 15 | Jakość premium | ⬜ |
@@ -57,6 +57,25 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 9.12.2026 — Etap 9: iOS natywnie (Sesja 12 bez widżetów)
+**Zrobione (gałąź `feat/ios-native`, R-201–R-204, ADR 0055–0058):**
+- **Ikony w kolorze aplikacji:** 7 dodatkowych ikon (`scripts/build_icons.py`), `expo-alternate-app-icons`, przełącznik w Wyglądzie. Zmiana tylko po stuknięciu, bo iOS pokazuje własny komunikat (R-201).
+- **Skróty:** `expo-app-intents`; trzy intencje w Swift (`app-intents/FormaIntents.swift`) tylko przekazują nazwę. O tym, co zrobić, decyduje czysta funkcja `composition/appIntents/intentAction.ts`; most `AppIntentsBridge` działa dopiero po wejściu do apki, więc skrót z zamkniętej apki czeka w kolejce iOS. Obraz EAS `latest` (Xcode 27).
+- **Apple Zdrowie:** wycinek `features/health` (port `AppleHealth`, `HealthImport`, `dailyWeights`, zapis `health_local` z pominięciem kolejki), adapter `platform/health/appleHealth.ts` na `@kingstinct/react-native-healthkit`. Wykres wagi pokazuje dni ze Zdrowia przy włączonym module (dzień ręczny wygrywa). Zakończony trening idzie do Zdrowia jako trening siłowy. Moduł wydany (17 w „Wszystko”).
+- **Zdjęcie kartki:** moduł inline w Swift `native/PlanOcrModule.swift` (Vision), składanie wierszy tabeli w `onboarding/domain/paperLines.ts`, wiersz w „Twój plan” → menu systemowe → Wklej z tekstem.
+
+**Sprawdzone:** `pnpm check` (typy, lint, architektura, testy), testy: decyzje skrótów (7), most skrótów z kolejką (2), waga dzienna, import (pojedynczy odczyt, moduł wyłączony, błąd Zdrowia), zapis bez kolejki i z zastąpieniem dni, wykres z danymi Zdrowia, skrót końca treningu (prawdziwy `WorkoutStore`), składanie wierszy, ścieżka zdjęcie → Wklej (aparat, biblioteka, brak zgody, brak tekstu, telefon bez modułu).
+**Nie sprawdzone:** cały Swift (intencje, Vision), prawdziwy HealthKit, komunikat zmiany ikony: Windows bez Xcode.
+**Sprawdź na iPhonie (po nowym buildzie EAS: dochodzą `expo-app-intents`, HealthKit, `expo-alternate-app-icons`, moduł Vision; profil musi mieć capability HealthKit, EAS ją synchronizuje):**
+1. Wygląd → kolor różowy → komunikat iOS → ikona różowa; wyłącz „Ikona w kolorze aplikacji” i zmień kolor: ikona zostaje.
+2. Aplikacja Skróty → Forma: trzy skróty. „Rozpocznij trening” przy zamkniętej apce → dzisiejszy trening; drugi raz → ten sam trening. „Zapisz serię głosem” z modułem voice → trening + panel Głos. Przypisz skrót do przycisku czynności.
+3. Moduły → „Waga z Apple Zdrowie” → prośba iOS → wykres wagi w Ja → Ciało ma dni z wagi łazienkowej. Zakończ trening → Zdrowie → Treningi: „Trening siłowy” z Formy.
+4. Plan → Ułóż własny → „Zdjęcie kartki” → zdjęcie kartki z planem → Wklej z rozpoznanym tekstem.
+
+**Zostało:** kroki do karty Aktywność (z modułem watch), kalorie treningu (z zegarkiem), usunąć `expo.install.exclude` po dniu od patchy Expo (Etap 7).
+
+**Do zrozumienia:** wszystkie cztery funkcje mają tę samą budowę: cienka natywna warstwa, która tylko przekazuje dane, a cała decyzja w TypeScripcie z testami. Skrót w Swift nic nie wie o treningu, przekazuje tylko nazwę; Vision zwraca kawałki tekstu z położeniem, a składanie wierszy jest w czystej funkcji. Na Windowsie nie da się uruchomić Swifta, więc im mniej logiki w Swifcie, tym mniej rzeczy, które sprawdzimy dopiero na telefonie. Druga lekcja to prywatność wymuszona w dwóch miejscach: dane ze Zdrowia omijają kolejkę synchronizacji z założenia (`createSqliteHealthWeights` nie używa `local.save`), a gdyby ktoś to kiedyś zmienił, baza i tak odrzuci wiersz (`sync_outbox_no_health_data`). Trzecia to „dostarczenie co najmniej raz”: iOS może podać skrót drugi raz po awarii, więc każda akcja musi być bezpieczna do powtórzenia.
 
 ### 9.12.2026 — Etap 8: wpis głosem (Sesja 13)
 **Zrobione (gałąź `feat/voice-entry`, R-195–R-200, ADR 0054, zamyka O-02 decyzją roboczą):**
