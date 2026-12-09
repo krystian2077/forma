@@ -686,6 +686,7 @@
     "willTurnOff": "Wyłączy: {{names}}.",
     "applyPreset": "Zastosuj",
     "item": {
+      "iconFollowsAccent": { "title": "Ikona w kolorze aplikacji" },
       "keepAwake": {
         "title": "Ekran nie gaśnie",
         "synonyms": "wygaszanie, blokada, ekran"
@@ -804,6 +805,7 @@
       }
     },
     "hint": {
+      "iconFollowsAccent": "Zmienia się razem z kolorem",
       "keepAwake": "W trakcie treningu",
       "warmupSets": "Przycisk „+ Rozgrzewka” pod seriami",
       "firstSetFromLast": "„Jak ostatnio” przy pierwszej serii",

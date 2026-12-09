@@ -47,6 +47,11 @@ jest.mock('react-native-gesture-handler', () => {
     GestureHandlerRootView: 'GestureHandlerRootView',
   };
 });
+jest.mock('expo-alternate-app-icons', () => ({
+  supportsAlternateIcons: true,
+  getAppIconName: jest.fn(() => null),
+  setAlternateAppIcon: jest.fn(async (name) => name),
+}));
 jest.mock('expo-keep-awake', () => ({
   activateKeepAwakeAsync: () => Promise.resolve(),
   deactivateKeepAwake: () => Promise.resolve(),

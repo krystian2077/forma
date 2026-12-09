@@ -19,6 +19,8 @@ import {
   useThemeControls,
 } from '@/ui';
 
+import { IconRow } from './SettingRows';
+
 const NONE: readonly string[] = [];
 const SWATCH = 40;
 const RING = 2;
@@ -118,7 +120,7 @@ function Figures() {
   );
 }
 
-/** D6. The icon of the app follows the color with the native modules of Session 12. */
+/** D6. The icon of the app follows the color, if the person wants it (R-201). */
 export function AppearanceScreen() {
   const { t } = useTranslation();
   const styles = useStyles();
@@ -156,6 +158,9 @@ export function AppearanceScreen() {
             />
           </>
         )}
+        <Card>
+          <IconRow />
+        </Card>
         <Figures />
       </View>
     </ScreenPush>

@@ -686,6 +686,7 @@
     "willTurnOff": "Turns off: {{names}}.",
     "applyPreset": "Apply",
     "item": {
+      "iconFollowsAccent": { "title": "Icon in the app color" },
       "keepAwake": {
         "title": "Keep the screen on",
         "synonyms": "sleep, lock, display"
@@ -804,6 +805,7 @@
       }
     },
     "hint": {
+      "iconFollowsAccent": "Changes with the color",
       "keepAwake": "During a workout",
       "warmupSets": "“+ Warm-up” under the sets",
       "firstSetFromLast": "“Like last time” at the first set",

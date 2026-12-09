@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { changeRestSetting, REST_BY_EXERCISE } from '@/core/domain/Rest';
 import { useReminderStore } from '@/features/reminders';
 import { useSetting } from '@/features/settings';
+import { followAccent } from '@/platform/icons/appIcon';
 
 import { IconSquare, ListRow, Stepper, Toggle, type SymbolName } from '@/ui';
 
@@ -34,6 +35,25 @@ interface FlagRowProps {
   readonly settingKey: FlagKey;
   readonly symbol?: SymbolName;
   readonly color?: string | null;
+}
+
+/** "Ikona w kolorze aplikacji" (Wyglad): the icon changes with the switch, after a tap only. */
+export function IconRow() {
+  const { t } = useTranslation();
+  const [isOn, setOn] = useSetting('appearance.iconFollowsAccent');
+  const [accent] = useSetting('appearance.accent');
+  const title = t('settings.item.iconFollowsAccent.title');
+  const change = (next: boolean) => {
+    setOn(next);
+    void followAccent(accent, next);
+  };
+  return (
+    <ListRow
+      title={title}
+      subtitle={t('settings.hint.iconFollowsAccent')}
+      control={<Toggle accessibilityLabel={title} isOn={isOn} onChange={change} />}
+    />
+  );
 }
 
 /** A switch that works at once, wherever it is shown. */

@@ -66,6 +66,13 @@ const config: ExpoConfig = {
           'Forma rozpoznaje mowę po polsku na tym iPhonie. Nagranie nie trafia do internetu.',
       },
     ],
+    // One icon per accent besides blue, for "Ikona w kolorze aplikacji" (scripts/build_icons.py).
+    [
+      'expo-alternate-app-icons',
+      ['pink', 'purple', 'indigo', 'mint', 'green', 'orange', 'red'].map(
+        (accent) => `./assets/icons/${accent}.png`,
+      ),
+    ],
     [
       'expo-splash-screen',
       { backgroundColor: '#000000', image: './assets/splash.png', imageWidth: 84 },

@@ -552,10 +552,7 @@
       "indexes": {
         "plan_days_by_plan": {
           "name": "plan_days_by_plan",
-          "columns": [
-            "plan_id",
-            "position"
-          ],
+          "columns": ["plan_id", "position"],
           "isUnique": false
         }
       },
@@ -705,10 +702,7 @@
       "indexes": {
         "plan_items_by_day": {
           "name": "plan_items_by_day",
-          "columns": [
-            "plan_day_id",
-            "position"
-          ],
+          "columns": ["plan_day_id", "position"],
           "isUnique": false
         }
       },
@@ -956,10 +950,7 @@
       "indexes": {
         "sync_outbox_by_record": {
           "name": "sync_outbox_by_record",
-          "columns": [
-            "table_name",
-            "id"
-          ],
+          "columns": ["table_name", "id"],
           "isUnique": true
         }
       },
@@ -999,10 +990,7 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {
         "sync_seen_table_name_id_pk": {
-          "columns": [
-            "table_name",
-            "id"
-          ],
+          "columns": ["table_name", "id"],
           "name": "sync_seen_table_name_id_pk"
         }
       },
@@ -1207,10 +1195,7 @@
       "indexes": {
         "records_by_exercise": {
           "name": "records_by_exercise",
-          "columns": [
-            "exercise_id",
-            "kind"
-          ],
+          "columns": ["exercise_id", "kind"],
           "isUnique": false
         }
       },
@@ -1318,17 +1303,12 @@
       "indexes": {
         "session_exercises_by_session": {
           "name": "session_exercises_by_session",
-          "columns": [
-            "session_id",
-            "position"
-          ],
+          "columns": ["session_id", "position"],
           "isUnique": false
         },
         "session_exercises_by_exercise": {
           "name": "session_exercises_by_exercise",
-          "columns": [
-            "exercise_id"
-          ],
+          "columns": ["exercise_id"],
           "isUnique": false
         }
       },
@@ -1464,9 +1444,7 @@
       "indexes": {
         "sessions_by_start": {
           "name": "sessions_by_start",
-          "columns": [
-            "started_at"
-          ],
+          "columns": ["started_at"],
           "isUnique": false
         }
       },
@@ -1616,10 +1594,7 @@
       "indexes": {
         "sets_by_exercise": {
           "name": "sets_by_exercise",
-          "columns": [
-            "session_exercise_id",
-            "position"
-          ],
+          "columns": ["session_exercise_id", "position"],
           "isUnique": false
         }
       },
@@ -2067,10 +2042,7 @@
       "indexes": {
         "supplement_logs_by_day": {
           "name": "supplement_logs_by_day",
-          "columns": [
-            "date",
-            "supplement_id"
-          ],
+          "columns": ["date", "supplement_id"],
           "isUnique": false
         }
       },
