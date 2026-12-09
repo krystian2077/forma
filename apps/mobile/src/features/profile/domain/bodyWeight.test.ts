@@ -1,4 +1,4 @@
-import { changeHeight, changeWeight, startingWeight, trendOf } from './bodyWeight';
+import { changeHeight, changeWeight, startingWeight, trendOf, recentChange } from './bodyWeight';
 
 it.each([
   [61_400, 1, 61_500],
@@ -47,5 +47,26 @@ describe('the average', () => {
     // Today 77,3 kg; the average is about nine days behind, which is the price of its calm.
     expect(trendOf(losing)).toBeGreaterThan(77_800);
     expect(trendOf(losing)).toBeLessThan(78_400);
+  });
+});
+
+describe('the recent change', () => {
+  const at = (date: string, kilograms: number) => ({ date, grams: kilograms * 1000 });
+
+  it('compares the last measurement with the first one of eight weeks before it', () => {
+    const measurements = [
+      at('2026-09-01', 64),
+      at('2026-10-05', 62.6),
+      at('2026-11-02', 62),
+      at('2026-11-30', 61.4),
+    ];
+
+    expect(recentChange(measurements)).toEqual({ grams: -1200, days: 56 });
+  });
+
+  it('needs two measurements in that time', () => {
+    expect(recentChange([])).toBeNull();
+    expect(recentChange([at('2026-11-30', 61.4)])).toBeNull();
+    expect(recentChange([at('2026-08-01', 63), at('2026-11-30', 61.4)])).toBeNull();
   });
 });

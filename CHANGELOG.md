@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Opaque sync cursor; per-change results of a push.
 - Production image, encrypted backups, runbooks, threat model.
 - Workout, Plan and History tabs with empty states.
+- Body module: the screen Ciało with the weight trend and photos of the figure (camera or library, pose, comparison), kept only on the phone (ADR 0053).
 
 ### Security
 

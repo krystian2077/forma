@@ -34,6 +34,8 @@ const SHORT_SHEETS = [
   'settings/preset',
   'settings/reset',
   'settings/reminder',
+  'me/add-photo',
+  'me/remove-photo',
 ];
 const PUSHED = [
   'history/[id]',
@@ -55,6 +57,9 @@ const PUSHED = [
   'start/quick',
   'start/workout',
   'me',
+  'me/body',
+  'me/compare',
+  'me/photo/[id]',
   'settings',
   'settings/training',
   'settings/appearance',

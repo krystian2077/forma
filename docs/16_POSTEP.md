@@ -58,6 +58,23 @@ _(wpisuj tutaj, z datą)_
 
 ## Wpisy
 
+### 8.12.2026 — Etap 5: zdjęcia sylwetki (moduł body, ekran Ciało)
+**Zrobione (gałąź `feat/body-photos`, R-192–R-194, ADR 0053):**
+- Ekran Ciało (C5, makieta `03_*/Pomiary`): karta wagi (ostatni pomiar, pełna data, wykres 14 pomiarów, zmiana z 8 tygodni w akcencie: `recentChange`), „Dodaj pomiar wagi”, siatka zdjęć po 3 z datą i kaflem „Dodaj”, „Porównaj”, karta „Zdjęcia zostają tylko na tym iPhonie”. Wejście: Ja → Moje → Ciało, tylko z modułem.
+- Dodawanie: arkusz z pozą (przód, bok, tył), „Zrób zdjęcie” / „Wybierz z biblioteki” (`expo-image-picker`). Brak zgody na aparat: notka i „Otwórz Ustawienia”, bez alertu; błąd zapisu: notka.
+- Zdjęcie: duży podgląd, zmiana pozy, usuwanie z potwierdzeniem. Porównanie: pierwsze i ostatnie zdjęcie pozy obok siebie, strzałki do sąsiadów tej samej pozy, „n dni między zdjęciami”.
+- Warstwy: domena `bodyPhoto.ts`, `BodyPhotoStore` z portami (`PhotoPicker`, `PhotoFiles`, `BodyPhotoRepository`), SQLite z pominięciem kolejki, `platform/photos` (aparat i pliki), fałszywki w `profile/testing/fakePhotos.ts`. Usunięcie konta i „Usuń dane” kasują folder zdjęć.
+- Moduł body wydany (`stage: 'mvp'`, R-194); preset „Wszystko” ma 15 modułów.
+- Przy okazji: `scopeConnection.ts` wydzielony z `AccountScope.ts` (limit 300 linii) z własnym typem zależności, bez cyklu importów.
+
+**Sprawdzone:** `pnpm check` (format, typy, lint, architektura, 4675 testów), `pnpm bundle:check`, symulacja (0 naruszeń). Testy: domena (para do porównania, sąsiad), magazyn (anulowanie, brak zgody, błąd pliku, usuwanie, nazwa pliku zamiast ścieżki), SQLite (nic w kolejce, nic w kopii), ekrany (siatka, licznik, „Porównaj”, arkusz dodawania, brak zgody, usuwanie, porównanie, wiersz w Ja tylko z modułem). Podgląd 402×874: karta wagi i siatka zgodne z PNG Pomiary.
+**Nie sprawdzone:** prawdziwy aparat, wybór z biblioteki i pliki na iPhonie (natywny moduł). Podgląd w przeglądarce nie pokazuje kafli ze zdjęciami.
+**Sprawdź na iPhonie (po nowym buildzie EAS: dochodzi natywny `expo-image-picker`):** Ustawienia → Moduły → włącz „Waga i zdjęcia sylwetki”; Ja → Ciało; „Dodaj” → „Zrób zdjęcie” (prośba o aparat z tekstem „…zostaje tylko na tym iPhonie”), potem „Wybierz z biblioteki” (bez prośby); dwa zdjęcia jednej pozy → „Porównaj”; zmiana pozy i usunięcie. Po aktualizacji z TestFlight zdjęcia mają zostać.
+
+**Zostało:** nakładka-obrys sylwetki przy robieniu zdjęcia (wymagałaby własnej kamery), obwody na ekranie Ciało, zdjęcia nie przechodzą na drugi telefon (świadomie, zasada 7).
+
+**Do zrozumienia:** na iOS apka nie ma stałej ścieżki do swoich plików. Folder `Documents` leży w kontenerze o identyfikatorze, który system zmienia przy aktualizacji, a pliki przenosi. Dlatego baza trzyma samą nazwę pliku, a pełną ścieżkę składa się przy odczycie (`uriOf`). Pierwsza wersja zapisywała `file:///…` i po pierwszym update z TestFlight wszystkie zdjęcia by „zniknęły”, a testy na jednym uruchomieniu by tego nie złapały. Druga lekcja to porty po stronie aplikacji: `BodyPhotoStore` nie wie, że istnieje aparat czy system plików. Dzięki temu cała logika (anulowanie, brak zgody, pełny dysk) jest testowana fałszywkami bez telefonu, a jedyny kod, którego nie da się tu uruchomić, to 60 linii w `platform/photos`.
+
 ### 8.12.2026 — Etap 4: lżejszy tydzień i postęp planu (koniec Sesji 10)
 **Zrobione (gałąź `feat/deload-progress`, R-184–R-188, zamyka R-120):**
 - Propozycja „Lżejszy tydzień?” w Plan → Propozycje (tylko tam): `features/proposals/domain/deload.ts`. Warunek z docs/09 §6.4 zaostrzony po symulacji (R-184): ≥ 28 dni treningów i ≥ 3 ćwiczenia słabsze (i ≥ połowa porównywalnych) albo dwa tygodnie z rzędu > 10% mniej powtórzeń przy tym samym ciężarze.

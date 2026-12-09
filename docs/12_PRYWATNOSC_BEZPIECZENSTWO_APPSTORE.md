@@ -14,7 +14,7 @@
 | Zdjęcia przepisów | ✅ | ❌ (na start) | |
 | Waga wpisana ręcznie | ✅ | ✅ | to dane podane przez użytkownika |
 | **Dane z Apple Zdrowie** (tętno, kalorie, kroki, waga z wagi) | ✅ | ❌ **nigdy** | wymóg Apple (HealthKit) i ostrożność RODO |
-| **Zdjęcia sylwetki** | ✅ | ❌ **nigdy** | |
+| **Zdjęcia sylwetki** | ✅ | ❌ **nigdy** | pliki apki: tylko w szyfrowanej kopii samego iPhone’a (ADR 0053) |
 | Nagrania głosu | ❌ (przetwarzane w pamięci, nie zapisywane) | ❌ | rozpoznawanie na urządzeniu |
 | Zgłoszenia awarii | — | Sentry (UE, jeśli dostępne) | bez danych osobowych, wyłączalne |
 

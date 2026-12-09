@@ -98,6 +98,12 @@ export function formatLongDate(date: LocalDate): string {
 export const formatDayMonth = (date: LocalDate): string =>
   `${date.day} ${MONTHS_GENITIVE[date.month - 1]}`;
 
+/** "23 listopada", from a date as it is stored. */
+export function formatStoredDayMonth(date: string): string {
+  const [, month, day] = date.split('-').map(Number);
+  return `${day} ${MONTHS_GENITIVE[(month ?? 1) - 1] ?? ''}`;
+}
+
 /** "Listopad 2026" */
 export const formatMonth = ({ year, month }: { year: number; month: number }): string =>
   `${MONTHS[month - 1]} ${year}`;

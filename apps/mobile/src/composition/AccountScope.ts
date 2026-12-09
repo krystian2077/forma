@@ -1,13 +1,7 @@
-import { createApi, type ApiClient } from '@forma/api';
-
 import type { Clock } from '@/core/application/Clock';
 import type { IdGenerator } from '@/core/application/IdGenerator';
-import {
-  createApiAccountRemover,
-  createAuthorizedFetch,
-  type AccountRemover,
-  type AuthSession,
-} from '@/features/account';
+import { LocalDate } from '@/core/domain/LocalDate';
+import { createApiAccountRemover, type AccountRemover } from '@/features/account';
 import {
   appBundle,
   ContentUpdater,
@@ -25,10 +19,9 @@ import {
   SettingsStore,
   type ProfileReader,
 } from '@/features/settings';
-import { createApiSyncGateway, createSqliteSyncStore, Synchronizer } from '@/features/sync';
+import type { Synchronizer } from '@/features/sync';
 import {
   createSqliteSessionRepository,
-  createTotalsAfterPull,
   createAgenda,
   createSqliteWorkoutRepository,
   CorrectionStore,
@@ -44,11 +37,15 @@ import type { PlanServices } from '@/features/plan';
 import type { PlanSharing } from '@/features/planSharing';
 import type { ProposalStore } from '@/features/proposals';
 import {
+  BodyPhotoStore,
+  createSqliteBodyPhotos,
   createSqliteBodyWeight,
   createSqliteProfile,
   ProfileStore,
   type Alarms,
   type BodyWeight,
+  type PhotoFiles,
+  type PhotoPicker,
 } from '@/features/profile';
 import { createSqliteRecipes, type RecipeRepository } from '@/features/recipes';
 import type { SupplementStore } from '@/features/supplements';
@@ -66,23 +63,18 @@ import { createPlanSharing } from './createPlanSharing';
 import { createProposals } from './createProposals';
 import { createReminders } from './createReminders';
 import { createSupplements } from './createSupplements';
+import { createScopeApi, createSynchronizer, type ConnectionDependencies } from './scopeConnection';
 
-export interface ScopeDependencies {
-  readonly session: AuthSession;
+export interface ScopeDependencies extends ConnectionDependencies {
   readonly clock: Clock;
   readonly ids: IdGenerator;
-  readonly baseUrl: string;
   readonly open: (userId: string) => OpenDatabase;
-  readonly send: (request: Request) => Promise<Response>;
-  readonly timers: {
-    after(milliseconds: number, work: () => void): () => void;
-    breathe(): Promise<void>;
-  };
   readonly watch: (onOpportunity: () => void) => () => void;
   /** The copy of the content in the app; tests bring their own. */
   readonly bundle?: typeof appBundle;
   readonly notifier: Notifier & Alarms;
-  readonly onCrash: (error: unknown) => void;
+  /** Body photos stay in files of this phone (rule 7). */
+  readonly photos: { readonly files: (userId: string) => PhotoFiles; readonly picker: PhotoPicker };
 }
 
 /** Everything that belongs to the person signed in. Another person gets another scope. */
@@ -104,6 +96,7 @@ export interface AccountScope {
   readonly ownExercises: OwnExercises;
   readonly person: ProfileStore;
   readonly bodyWeight: BodyWeight;
+  readonly bodyPhotos: BodyPhotoStore;
   readonly remover: AccountRemover;
   readonly arrival: Arrival;
   readonly reminders: ReminderStore;
@@ -118,25 +111,6 @@ export interface AccountScope {
   close(): void;
   /** Closes and removes the data of this account from the phone. */
   erase(): void;
-}
-
-function createScopeApi(userId: string, { session, baseUrl, send }: ScopeDependencies) {
-  return createApi({
-    baseUrl,
-    accessToken: () => session.accessToken(userId),
-    fetch: createAuthorizedFetch(session, userId, send),
-  });
-}
-
-function createSynchronizer(local: LocalDatabase, api: ApiClient, deps: ScopeDependencies) {
-  const { timers, onCrash } = deps;
-  return new Synchronizer({
-    store: createSqliteSyncStore(local, { onApplied: createTotalsAfterPull(local) }),
-    gateway: createApiSyncGateway(api),
-    timers,
-    random: Math.random,
-    onCrash,
-  });
 }
 
 export function openAccountScope(userId: string, deps: ScopeDependencies): AccountScope {
@@ -158,6 +132,13 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
   const workouts = createSqliteWorkoutRepository(local);
   const now = () => clock.now().getTime();
   const bodyWeight = createSqliteBodyWeight({ local, ids: deps.ids, now });
+  const bodyPhotos = new BodyPhotoStore({
+    repository: createSqliteBodyPhotos(local),
+    files: deps.photos.files(userId),
+    picker: deps.photos.picker,
+    ids: deps.ids,
+    today: () => LocalDate.fromInstant(clock.now()).toString(),
+  });
   const history = createHistory({
     local,
     userId,
@@ -262,6 +243,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     ownExercises: createOwnExercises({ local, ids: deps.ids, now }),
     person,
     bodyWeight,
+    bodyPhotos,
     remover: createApiAccountRemover(api),
     arrival,
     reminders,
@@ -295,6 +277,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
     erase() {
       release();
       database.erase();
+      bodyPhotos.erase();
     },
   };
 }

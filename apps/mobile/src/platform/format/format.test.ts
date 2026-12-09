@@ -11,6 +11,7 @@ import {
   formatLongDate,
   formatNumber,
   formatRange,
+  formatStoredDayMonth,
   formatSets,
   formatWeight,
 } from './format';
@@ -103,5 +104,10 @@ describe('the length of a workout', () => {
   it('a day and a month', () => {
     const date = LocalDate.parse('2026-11-23');
     expect(date.ok && formatDayMonth(date.value)).toBe('23 listopada');
+  });
+
+  it('names the day and the month of a stored date', () => {
+    expect(formatStoredDayMonth('2026-11-30')).toBe('30 listopada');
+    expect(formatStoredDayMonth('2026-01-05')).toBe('5 stycznia');
   });
 });

@@ -40,6 +40,8 @@ export const radius = {
   cardHero: 28,
   cardSmall: 18,
   cardTile: 20,
+  /** A body photo in the grid of Ciało (C5). */
+  photo: 16,
   setGrid: 24,
   button: 18,
   field: 14,

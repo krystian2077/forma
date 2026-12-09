@@ -6,6 +6,6 @@ export const body: ModuleManifest = {
   section: 'body',
   isOnByDefault: false,
   presets: ['all'],
-  stage: 'stage3',
+  stage: 'mvp',
   permissions: ['camera', 'photos'],
 };

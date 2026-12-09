@@ -1,6 +1,8 @@
 import { createContext, useContext, useSyncExternalStore, type ReactNode } from 'react';
 
+import type { BodyPhotoStore } from '../application/BodyPhotoStore';
 import type { BodyWeight } from '../application/BodyWeight';
+import type { BodyPhoto } from '../domain/bodyPhoto';
 import type { Profile, ProfileStore } from '../application/ProfileStore';
 import type { Measurement } from '../domain/bodyWeight';
 import type { Circumference } from '../domain/circumference';
@@ -8,6 +10,7 @@ import type { Circumference } from '../domain/circumference';
 interface Person {
   readonly person: ProfileStore;
   readonly bodyWeight: BodyWeight;
+  readonly bodyPhotos: BodyPhotoStore;
 }
 
 const PersonContext = createContext<Person | null>(null);
@@ -44,4 +47,12 @@ export function useCircumferences(): readonly Circumference[] {
 export function useBodyWeight(): readonly Measurement[] {
   const { bodyWeight } = usePerson();
   return useSyncExternalStore(bodyWeight.subscribe, bodyWeight.all);
+}
+
+export const useBodyPhotoStore = (): BodyPhotoStore => usePerson().bodyPhotos;
+
+/** The oldest first. */
+export function useBodyPhotos(): readonly BodyPhoto[] {
+  const { bodyPhotos } = usePerson();
+  return useSyncExternalStore(bodyPhotos.subscribe, bodyPhotos.all);
 }

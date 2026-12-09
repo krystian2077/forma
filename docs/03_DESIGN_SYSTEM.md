@@ -224,6 +224,7 @@ Każdy komponent ma swoją stronę w ekranie deweloperskim „Galeria komponent�
 | `ListRow` | ikona (30 kwadrat) · tytuł 16/500 · podtytuł 13 `textSecondary` · prawa strona: wartość 15 `textSecondary` + chevron 8×14 `#48484A` / `Toggle` / `Segmented` |
 | `Toggle` | 51×31, radius 16, gałka 27 biała; włączony: akcent; wyłączony `fill2`. Preferuj natywny `Switch` z `@expo/ui` (SwiftUI) z kolorem akcentu |
 | `Segmented` | tło `fill1` radius 14 padding 3; segment h 34, radius 11; wybrany `fill3` tekst biały; niewybrany `#8E8E93`; 14/600. Preferuj natywny `Picker` segmentowy z `@expo/ui` |
+| `PhotoTile` | zdjęcie sylwetki 3:4 w siatce po 3, radius `radius.photo` 16, data w pigułce `sheet` u dołu; ostatni kafel „Dodaj” `fill1` z ikoną |
 | `Chip` | h 34, padding 0 13, radius 17, 14/600; wybrany: akcent + nakładka gradientu; niewybrany: Glass |
 | `DayChip` | flex, h 44 (z podpisem 56), radius 14; wybrany akcent, niewybrany `fill1` `#8E8E93` |
 | `IconSquare` | 30/36/42/56 z radius 8/11/13/16, tło kolor lub `accentTint`, ikona SF Symbol |
