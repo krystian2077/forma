@@ -25,6 +25,8 @@ import { phoneTimers } from '@/platform/timers/phoneTimers';
 
 import { openAccountScope } from './AccountScope';
 import { ActiveAccount } from './ActiveAccount';
+import { VoiceEntry } from '@/features/voice';
+import { speechRecognizer } from '@/platform/speech/speechRecognizer';
 import type { Container } from './container';
 
 export interface App {
@@ -33,6 +35,8 @@ export interface App {
   readonly enter: Enter;
   /** Settings of nobody: the defaults, until somebody signs in. */
   readonly anonymousSettings: SettingsStore;
+  /** Wpis głosem: nothing of it is kept, so it belongs to nobody. */
+  readonly voice: VoiceEntry;
   /** What can wait until the first frame is on the screen. */
   startBackground(): void;
 }
@@ -86,6 +90,7 @@ export function createApp(): App {
     },
     active,
     anonymousSettings,
+    voice: new VoiceEntry(speechRecognizer),
     async enter() {
       const result = await signIn();
       if (!result.ok) return result.error;

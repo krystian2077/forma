@@ -18,6 +18,7 @@ import { createSqliteReminders, ReminderProvider, ReminderStore } from '@/featur
 import { AccountProvider } from '@/features/account';
 import { PersonProvider } from '@/features/profile';
 import { createTestPerson } from '@/features/profile/testing/fakePhotos';
+import { createTestVoice } from '@/features/voice/testing/fakeSpeech';
 import {
   CorrectionProvider,
   CorrectionStore,
@@ -186,6 +187,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
   );
   const account = createFakeAccount(world.local);
   const shared = sharingOf(plan, library.exercises);
+  const spoken = createTestVoice();
   const notifier = createFakeNotifier();
   const recipes = createSqliteRecipes({
     local: world.local,
@@ -230,7 +232,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
                                     scope={account.scope as unknown as AccountScope}
                                   >
                                     <CardsProvider account={{ layouts }} catalog={CARDS}>
-                                      <Appearance>{shared.wrap(page)}</Appearance>
+                                      <Appearance>{spoken.wrap(shared.wrap(page))}</Appearance>
                                     </CardsProvider>
                                   </AccountScopeProvider>
                                 </AccountProvider>
@@ -263,6 +265,7 @@ export async function show(world: World, page: ReactNode, saved: Record<string, 
     bodyWeight,
     bodyPhotos,
     photoPicker,
+    speech: spoken.speech,
     account,
     modules,
     reminders,

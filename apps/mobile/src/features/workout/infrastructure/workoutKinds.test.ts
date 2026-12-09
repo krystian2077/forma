@@ -89,7 +89,7 @@ describe('the body weight', () => {
     world.store.kinds.setLoad('band');
     world.save('15', '8');
     world.store.kinds.setLoad('none');
-    world.store.useRepeat();
+    world.store.fill();
     expect(cells(world)).toEqual({ 'both.kg': '15', 'both.reps': '8' });
     world.store.primary();
     expect(world.storedSets()).toHaveLength(2);
@@ -164,7 +164,7 @@ describe('a set measured by time', () => {
     const world = plank();
     world.type('45');
     world.store.primary();
-    world.store.useRepeat();
+    world.store.fill();
     expect(world.store.view()?.draft?.cells).toEqual({ 'both.time': '45' });
   });
 });

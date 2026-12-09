@@ -12,6 +12,7 @@ import { ModulesSection } from './ModulesSection';
 import { SurfacesSection } from './SurfacesSection';
 import { ThemePicker } from './ThemePicker';
 import { TypographySection } from './TypographySection';
+import { VoiceTestSection } from './VoiceTestSection';
 import { GallerySection } from './GallerySection';
 
 const TABS: readonly TabBarItem[] = [
@@ -44,6 +45,7 @@ export function GalleryScreen() {
     <ScreenPush title="Galeria" backLabel="Wstecz: Trening">
       <ThemePicker />
       <DevPanelSection />
+      <VoiceTestSection />
       <ModulesSection />
       <LibrarySection />
       <ControlsSection />

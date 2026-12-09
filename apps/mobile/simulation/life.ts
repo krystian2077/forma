@@ -343,7 +343,7 @@ export async function live(traits: Traits, seed: number, weeks: number): Promise
           current.draft &&
           !current.exercise.shape?.isUnilateral
         ) {
-          app.workout.useRepeat();
+          app.workout.fill();
           if (traits.habit === 'kills' && r.chance(0.1)) await restart();
           const filled = app.workout.view();
           const values = filled?.repeat?.values;

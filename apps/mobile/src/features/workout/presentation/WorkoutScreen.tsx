@@ -33,6 +33,7 @@ import { ReserveRow } from './ReserveRow';
 import { RowScroll } from './RowScroll';
 import { SetGrid } from './SetGrid';
 import { TimedSet } from './TimedSet';
+import { PrimaryActionProvider } from './PrimaryAction';
 import { usePrimary } from './usePrimary';
 import { useWorkout, useWorkoutStore } from './WorkoutContext';
 
@@ -199,18 +200,20 @@ export function WorkoutScreen() {
 
   if (!isRunning) return <View style={styles.screen} />;
   return (
-    <View style={[styles.screen, { paddingTop: top }]}>
-      <GestureDetector gesture={swipe}>
-        <View style={styles.body}>
-          <TopBar />
-          <OfflinePill isVisible={isOffline} label={t('offline')} />
-          <Progress />
-          <Exercise />
-        </View>
-      </GestureDetector>
-      {canType ? <Keypad onPrimary={primary} /> : null}
-      <Slot name="workout.overlay" />
-    </View>
+    <PrimaryActionProvider value={primary}>
+      <View style={[styles.screen, { paddingTop: top }]}>
+        <GestureDetector gesture={swipe}>
+          <View style={styles.body}>
+            <TopBar />
+            <OfflinePill isVisible={isOffline} label={t('offline')} />
+            <Progress />
+            <Exercise />
+          </View>
+        </GestureDetector>
+        {canType ? <Keypad onPrimary={primary} /> : null}
+        <Slot name="workout.overlay" />
+      </View>
+    </PrimaryActionProvider>
   );
 }
 

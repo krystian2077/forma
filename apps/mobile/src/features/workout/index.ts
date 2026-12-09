@@ -1,6 +1,8 @@
 export type { SessionRepository } from './application/SessionRepository';
 export type { WorkoutRepository } from './application/workout';
 export type { LighterWeekMode } from './application/workoutContract';
+export type { SetDraft, SetValues } from './domain/setDraft';
+export type { QuickRepeat } from './domain/setGrid';
 export { WorkoutStore } from './application/WorkoutStore';
 export type { Agenda } from './application/Agenda';
 export { createAgenda } from './infrastructure/agenda';
@@ -25,6 +27,7 @@ export {
   WorkoutProvider,
 } from './presentation/WorkoutContext';
 export { WorkoutScreen } from './presentation/WorkoutScreen';
+export { usePrimaryAction } from './presentation/PrimaryAction';
 export { DiscardSheet, FinishSheet, MenuSheet, TechniqueSheet } from './presentation/WorkoutSheets';
 export { SwapSheet } from './presentation/SwapSheet';
 export { AddToWorkoutSheet } from './presentation/AddExercise';

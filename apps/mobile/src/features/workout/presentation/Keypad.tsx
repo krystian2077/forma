@@ -1,9 +1,10 @@
 import { radius, size, spacing } from '@forma/design';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Slot } from '@/composition/modules';
+import { Slot, useContributions } from '@/composition/modules';
 import { Card, makeStyles, PrimaryButton } from '@/ui';
 
 import type { Key } from '../domain/setDraft';
@@ -70,13 +71,25 @@ function useHasKeys(): boolean {
   return !isTiming && (!isDone || hiddenFor !== exercise);
 }
 
+/** "Jak seria" and the microphone side by side; one alone keeps its old place. */
+function Shortcuts() {
+  const styles = useStyles();
+  const count = useContributions('workout.keypadShortcut');
+  if (count < 2) return <Slot name="workout.keypadShortcut" />;
+  return (
+    <View style={styles.shortcuts}>
+      <Slot name="workout.keypadShortcut" />
+    </View>
+  );
+}
+
 export function Keypad({ onPrimary }: KeypadProps) {
   const styles = useStyles();
   const { bottom } = useSafeAreaInsets();
   const hasKeys = useHasKeys();
   return (
     <Card style={[styles.sheet, { paddingBottom: Math.max(bottom, spacing.x20) }]}>
-      <Slot name="workout.keypadShortcut" />
+      <Shortcuts />
       <NudgeRow />
       {hasKeys ? <Digits /> : null}
       {/* Last, so that it stays in its place when the keys come and go. */}
@@ -94,4 +107,5 @@ const useStyles = makeStyles(() => ({
     paddingTop: spacing.x10,
     gap: spacing.x10,
   },
+  shortcuts: { flexDirection: 'row', gap: spacing.x8 },
 }));

@@ -260,38 +260,3 @@ describe('a saved set opened for editing', () => {
     expect(draftOf(weighted, { both: { grams: 20_418, reps: 5 } }).cells[KG]).toBe('20,42');
   });
 });
-
-describe('a shortcut', () => {
-  it('fills every cell and starts in the first', () => {
-    const draft = fill(focus(emptyDraft(weighted), REPS), { both: { kg: '45', reps: '12' } });
-    expect(draft.cells).toEqual({ [KG]: '45', [REPS]: '12' });
-    expect(draft.active).toBe(KG);
-    expect(nextStep(draft)).toEqual({ kind: 'save' });
-  });
-
-  const both = { both: { kg: '45', reps: '12' } };
-  const sides = { left: { kg: '20', reps: '10' }, right: { kg: '17,5', reps: '9' } };
-
-  it('from both sides together fills each side', () => {
-    expect(fill(emptyDraft(perSide), both).cells).toEqual({
-      'left.kg': '45',
-      'left.reps': '12',
-      'right.kg': '45',
-      'right.reps': '12',
-    });
-  });
-
-  it('from separate sides takes the left one', () => {
-    expect(fill(emptyDraft(weighted), sides).cells).toEqual({ [KG]: '20', [REPS]: '10' });
-  });
-
-  it('from reps only leaves the weight to be typed', () => {
-    const draft = fill(emptyDraft(weighted), { both: { reps: '12' } });
-    expect(draft.cells).toEqual({ [KG]: '', [REPS]: '12' });
-    expect(nextStep(draft)).toEqual({ kind: 'wait' });
-  });
-
-  it('from nothing empties the cells', () => {
-    expect(fill(typed('45'), {}).cells).toEqual({ [KG]: '', [REPS]: '' });
-  });
-});

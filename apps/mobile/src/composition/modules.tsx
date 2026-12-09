@@ -43,6 +43,12 @@ interface ModuleGateProps {
 export const ModuleGate = ({ id, children }: ModuleGateProps) =>
   useModule(id).isEnabled ? children : null;
 
+/** How many modules fill a place now. */
+export function useContributions(name: SlotName): number {
+  const modules = useModules();
+  return useSyncExternalStore(useSettings().subscribe, () => modules.contributions(name).length);
+}
+
 /** A place in the core that modules fill. */
 export function Slot({ name }: { readonly name: SlotName }) {
   const modules = useModules();
