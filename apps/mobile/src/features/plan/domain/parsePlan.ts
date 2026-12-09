@@ -48,12 +48,30 @@ const WEEKDAYS: Readonly<Record<string, IsoWeekday>> = {
   niedz: 7,
   niedziela: 7,
   niedziele: 7,
+  // A plan from an English-speaking coach or a translated app (docs/09 §7).
+  mon: 1,
+  monday: 1,
+  tue: 2,
+  tues: 2,
+  tuesday: 2,
+  wed: 3,
+  wednesday: 3,
+  thu: 4,
+  thur: 4,
+  thurs: 4,
+  thursday: 4,
+  fri: 5,
+  friday: 5,
+  sat: 6,
+  saturday: 6,
+  sun: 7,
+  sunday: 7,
 };
 
 const BULLET = /^\s*(?:[-•*–—▪·]\s*|\d{1,2}[.)]\s+)/;
 /** "Dzień 1", "Trening A", "Day 2 - push" */
 const NUMBERED = /^(?:dzie[nń]|trening|day|workout)\s+[a-z0-9]{1,2}(?=$|[\s:–—-])/i;
-const JOINED = /^(?:\s+i\s+|[\s,/+&]+)+/i;
+const JOINED = /^(?:\s+(?:i|and)\s+|[\s,/+&]+)+/i;
 const AFTER_WEEKDAY = /^\s*[-–—:.,]?\s*/;
 
 const plain = (text: string): string =>

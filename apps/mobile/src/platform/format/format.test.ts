@@ -9,11 +9,15 @@ import {
   formatDayMonth,
   formatDuration,
   formatLongDate,
+  formatMonth,
   formatNumber,
   formatRange,
   formatStoredDayMonth,
   formatSets,
+  formatShortDate,
+  formatSince,
   formatWeight,
+  setDateLanguage,
 } from './format';
 
 const unwrap = <T>(result: Result<T, string>): T => {
@@ -109,5 +113,25 @@ describe('the length of a workout', () => {
   it('names the day and the month of a stored date', () => {
     expect(formatStoredDayMonth('2026-11-30')).toBe('30 listopada');
     expect(formatStoredDayMonth('2026-01-05')).toBe('5 stycznia');
+  });
+});
+
+describe('dates in English', () => {
+  afterEach(() => setDateLanguage('pl'));
+
+  it('follow the order and the names of the language', () => {
+    setDateLanguage('en');
+    const date = unwrap(LocalDate.parse('2026-12-09'));
+    expect(formatLongDate(date)).toBe('Wednesday, December 9');
+    expect(formatDayMonth(date)).toBe('December 9');
+    expect(formatStoredDayMonth('2026-11-23')).toBe('November 23');
+    expect(formatShortDate('2026-10-05')).toBe('Oct\u00a05');
+    expect(formatMonth({ year: 2026, month: 7 })).toBe('July 2026');
+    expect(formatSince(new Date(2026, 6, 1).getTime())).toBe('July 2026');
+  });
+
+  it('fall back to Polish for a language without names', () => {
+    setDateLanguage('de');
+    expect(formatLongDate(unwrap(LocalDate.parse('2026-12-09')))).toBe('Środa, 9 grudnia');
   });
 });

@@ -1055,7 +1055,7 @@
   "paste": {
     "title": "Paste a plan",
     "lead": "Days, exercises, sets and weights are recognized.",
-    "example": "Pn – góra\nlat pulldown 3x10 45kg\nwiosłowanie hantlem 3x12\n\nWt – nogi\nrdl 3x8 50",
+    "example": "Mon – upper\nlat pulldown 3x10 45kg\ndumbbell row 3x12\n\nTue – legs\nrdl 3x8 50",
     "found": "Recognized",
     "from": "recognized from “{{text}}”",
     "which": "which exercise is it?",
