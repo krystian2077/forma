@@ -93,7 +93,7 @@ const config: ExpoConfig = {
   experiments: {
     typedRoutes: true,
     // The Swift of the shortcuts must be compiled into the app target (ADR 0055).
-    inlineModules: { watchedDirectories: ['app-intents'] },
+    inlineModules: { watchedDirectories: ['app-intents', 'native'] },
   },
 };
 

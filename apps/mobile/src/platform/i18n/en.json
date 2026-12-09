@@ -687,8 +687,12 @@
     "willTurnOff": "Turns off: {{names}}.",
     "applyPreset": "Apply",
     "item": {
-      "saveWorkouts": { "title": "Workouts to Health" },
-      "iconFollowsAccent": { "title": "Icon in the app color" },
+      "saveWorkouts": {
+        "title": "Workouts to Health"
+      },
+      "iconFollowsAccent": {
+        "title": "Icon in the app color"
+      },
       "keepAwake": {
         "title": "Keep the screen on",
         "synonyms": "sleep, lock, display"
@@ -1040,7 +1044,13 @@
     "pasteDetail": "Fastest: from notes or a chat",
     "byHand": "Type it in",
     "byHandDetail": "Day by day",
-    "note": "One day is enough. Add the rest whenever you like."
+    "note": "One day is enough. Add the rest whenever you like.",
+    "photo": "Photo of a sheet",
+    "photoDetail": "Or a screenshot. The phone reads the text, nothing is sent.",
+    "camera": "Take a photo",
+    "library": "Choose from photos",
+    "cancel": "Cancel",
+    "reading": "Reading the text…"
   },
   "paste": {
     "title": "Paste a plan",
@@ -1053,7 +1063,12 @@
     "other": "Other",
     "noName": "Workout",
     "add": "Add to the plan ({{days}})",
-    "addNothing": "Add to the plan"
+    "addNothing": "Add to the plan",
+    "read": {
+      "empty": "I found no text in the photo. Try closer and in good light, or paste the text.",
+      "denied": "Forma has no access to the camera. You can turn it on in iPhone Settings › Forma.",
+      "failed": "The photo could not be read. Try another one or paste the text."
+    }
   },
   "quick": {
     "title": "What do you train today?",
