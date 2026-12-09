@@ -17,9 +17,9 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 8 | Onboarding, Ustawienia, Moduły, Konto → TestFlight | 🟡 kod gotowy; czeka: konto Apple Developer, TestFlight, scenariusze na iPhonie, polityka prywatności |
 | 9 | Personalizacja i typy serii | 🟡 kod gotowy; czeka: scenariusze na iPhonie (5 wpisów) |
 | 10 | Inteligencja | 🟡 kod gotowy: generator, podpowiedzi, propozycje (na pozycję planu, kroki sprzętu, ciężar dodatkowy z masą ciała), lżejszy tydzień, postęp planu; czeka: iPhone |
-| 11 | Suplementy, przepisy, ciało, udostępnianie | 🟡 suplementy, przepisy i udostępnianie planu gotowe; brak: zdjęcia i pomiary; czeka: iPhone |
+| 11 | Suplementy, przepisy, ciało, udostępnianie | 🟡 kod gotowy: suplementy, przepisy, udostępnianie planu, ekran Ciało ze zdjęciami; czeka: iPhone |
 | 12 | iOS natywnie | ⬜ |
-| 13 | Wpis głosem | ⬜ |
+| 13 | Wpis głosem | 🟡 kod gotowy: parser, panel Glos, rozpoznawanie Apple na iPhonie, 60 zdań testowych, ekran pomiaru; czeka: build EAS i pomiar trafności na iPhonie |
 | 14 | Apple Watch | ⬜ |
 | 15 | Jakość premium | ⬜ |
 | 16 | Panel w przeglądarce | ⬜ |
@@ -57,6 +57,24 @@ _(wpisuj tutaj, z datą)_
 ---
 
 ## Wpisy
+
+### 9.12.2026 — Etap 8: wpis głosem (Sesja 13)
+**Zrobione (gałąź `feat/voice-entry`, R-195–R-200, ADR 0054, zamyka O-02 decyzją roboczą):**
+- Domena `features/voice/domain`: `polishNumbers.ts` (liczebniki do setek, „i pół”, „i ćwierć”, „przecinek”, „półtora”, cyfry z rozpoznawania), `parseSetUtterance.ts` (ciężar, powtórzenia, „na”/„razy”/„x”, strona, rozgrzewka, „tak samo”, „pomiń”, pewność), `fitSet.ts` (co pasuje do pól tej serii). Ponad 140 testów, plus 60 zdań z `content/voice-test/phrases.json`.
+- Przypadek użycia `VoiceEntry` (zamknięty → słucha → usłyszał | problem) z portem `SpeechRecognizer`; adapter `platform/speech/speechRecognizer.ts` na `expo-speech-recognition` (pl-PL, tylko na urządzeniu, muzyka ściszona zamiast zatrzymania, głośność co 50 ms).
+- Panel Glos (`VoicePanel` w slocie `workout.overlay`): fala z głośności na wątku UI (Reanimated, bez przerysowań Reacta), „SŁUCHAM…”, zdanie na żywo, chipy „60 kg × 10”, „Zapisz serię N” tą samą drogą co główny przycisk, „Anuluj”. Stany: brak ciężaru/powtórzeń, niezrozumiane, cisza, brak zgody („Otwórz Ustawienia”), brak polskiego offline, przerwane. Wjazd sprężyną, zmiana wysokości sprężyną, z „Ogranicz ruch” bez animacji.
+- Mikrofon obok „Jak seria” (makieta SeriaPelna), rząd skrótów tylko przy dwóch skrótach (`useContributions`). Brak mikrofonu dla czasu i dystansu.
+- `WorkoutStore.useRepeat()` → `fill(values?)`: ten sam wpis dla „Jak seria” i głosu. `fill` w `setDraft` przy jednej stronie zostawia drugą stronę. `PrimaryActionProvider` udostępnia główną akcję ekranu modułom.
+- Moduł voice wydany (`stage: 'mvp'`, domyślnie wyłączony); preset „Wszystko” ma 16 modułów. Teksty zgód (mikrofon, rozpoznawanie mowy) po polsku w `app.config.ts`.
+- Galeria deweloperska: sekcja „Głos: trafność (60 zdań)”: czytasz zdanie, ekran liczy trafione i medianę opóźnienia, pokazuje, czy iPhone ma polski offline.
+
+**Sprawdzone:** `pnpm check` (4934 testy), `pnpm bundle:check` (galeria i zdania nie trafiają do paczki), symulacja (0 naruszeń). Testy ekranu (12): zapis po potwierdzeniu, „Anuluj”, brak ciężaru → „Powtórz”, niezrozumiane i cisza, „tak samo”, „pomiń” z pytaniem, strona po stronie, rozgrzewka, same powtórzenia, brak mikrofonu dla czasu i bez modułu, brak zgody → Ustawienia. Podgląd 402×874 z udawanym rozpoznawaniem: panel zgodny z PNG Glos (poza wartościami w siatce, R-199).
+**Nie sprawdzone:** prawdziwe rozpoznawanie, zgody, ściszanie muzyki i AirPods (natywny moduł, tylko na iPhonie).
+**Sprawdź na iPhonie (po nowym buildzie EAS: dochodzi natywny `expo-speech-recognition`):** Ustawienia → Moduły → „Wpis głosem”; trening → mikrofon → „sześćdziesiąt na dziesięć” → „Zapisz serię 1”; „tak samo”; „lewa dwadzieścia na osiem” przy ćwiczeniu na strony; z muzyką w AirPods. Potem galeria deweloperska → „Głos: trafność”: przeczytaj 60 zdań, najlepiej na siłowni, i zapisz wynik w docs/02 (cel ≥ 95%, ≤ 1,5 s). Jeśli „pl-PL: nie”: Ustawienia → Ogólne → Klawiatura → dodaj polską klawiaturę i włącz dyktowanie.
+
+**Zostało:** pomiar trafności na iPhonie (z Krystianem); App Intent „Zapisz serię głosem” (Etap 9); czas i dystans głosem (świadomie później).
+
+**Do zrozumienia:** głos to dwa różne problemy. Pierwszy to zamiana dźwięku na tekst, której nie umiemy zrobić lepiej niż Apple. Dlatego jest za portem `SpeechRecognizer` i zamiana na Whisper to nowy adapter, a nie przepisywanie funkcji. Drugi to zamiana tekstu na serię, czyli zwykła, deterministyczna logika, którą da się przetestować bez telefonu: ponad 200 testów i 60 zdań. Zasada „nigdy nie zgaduj” jest ważniejsza niż wygoda: jedna źle usłyszana liczba zapisana bez pytania to zły rekord i zła propozycja za tydzień. Stąd potwierdzenie zawsze i „Nie zrozumiałem” zamiast najlepszego strzału. Trzecia rzecz to wydajność: głośność przychodzi 20 razy na sekundę, więc nie idzie przez stan Reacta, tylko przez osobny słuchacz do wartości współdzielonej Reanimated. Fala rusza się na wątku UI, a ekran się nie przerysowuje.
 
 ### 8.12.2026 — Etap 5: zdjęcia sylwetki (moduł body, ekran Ciało)
 **Zrobione (gałąź `feat/body-photos`, R-192–R-194, ADR 0053):**

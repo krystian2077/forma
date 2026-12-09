@@ -121,7 +121,11 @@ Wejście: dni (2–6), czas (45/60/90), cel (siła/sylwetka/sprawność), priory
 Kandydaci w kolejności: (1) `SFSpeechRecognizer` z `pl-PL` i `requiresOnDeviceRecognition = true` (przez `expo-speech-recognition`) — jeśli rozpoznawanie na urządzeniu jest dostępne dla polskiego na iOS 26/27; (2) Whisper na urządzeniu (`whisper.rn` z modelem `small`/`base` pobieranym przy włączeniu modułu, albo WhisperKit przez `whisper-kit-expo`); (3) DictationTranscriber, jeśli dostępny po polsku.
 Kryteria wyboru: zestaw 60 nagranych fraz (różne głosy, hałas siłowni) — poprawność liczb ≥ 95%, opóźnienie od końca mowy ≤ 1,5 s na iPhonie 16 Pro, działa bez internetu. Wyniki spike'u zapisz w docs/02.
 
-### Parser (`domain/voice/parseSetUtterance.ts`)
+**Stan (9.12.2026, R-195, ADR 0054):** wybrany (1) jako decyzja robocza. Zdania testowe są w `content/voice-test/phrases.json` (60, z oczekiwanym wynikiem); test parsera przechodzi przez wszystkie, a ekran w galerii deweloperskiej („Głos: trafność”) pozwala przeczytać je na iPhonie i liczy trafność oraz medianę opóźnienia. Pomiar na iPhonie czeka na build.
+
+### Parser (`features/voice/domain/parseSetUtterance.ts`, liczebniki: `polishNumbers.ts`, dopasowanie do serii: `fitSet.ts`)
+Wdrożone reguły (R-197): cyfry z rozpoznawania („60 na 10”, „62,5”, „60x10”) traktowane jak słowa; „półtora”, „i ćwierć”; „razy” przed liczbą łączy (50 razy 10), po liczbie znaczy powtórzenia; więcej niż dwie liczby, polecenie z liczbami albo „lewa i prawa” → niezrozumiane. Sama liczba bez jednostki: powtórzenia, gdy seria nie ma ciężaru; inaczej niezrozumiana.
+
 - Normalizacja: małe litery, bez interpunkcji, „kilo/kilogramów/kg” → `kg`, „razy/powtórzeń/powtórzenia” → `reps`.
 - Liczby słownie PL → cyfry: zero–dziewiętnaście, dziesiątki (dwadzieścia… dziewięćdziesiąt), setki (sto… dziewięćset), „i pół” → ,5, „przecinek pięć/pięćdziesiąt” → ,5/,50, „dwa i pół” → 2,5, „dwadzieścia dwa i pół” → 22,5. Odmiany: „dwie”, „dwóch”, „pięciu”, „dziesięciu”.
 - Wzorce (pierwszy pasujący):
