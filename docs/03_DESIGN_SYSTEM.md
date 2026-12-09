@@ -61,7 +61,7 @@ W React Native gradient kart: `expo-linear-gradient` w komponencie `Card`. Kraw�
 |---|---|---|
 | `text` | `#FFFFFF` | tytuły, wartości |
 | `textSecondary` | `#8E8E93` | podtytuły, opisy, etykiety |
-| `textTertiary` | `#636366` | nagłówki sekcji (WIELKIE LITERY), stopki |
+| `textTertiary` | `#707075` (R-205; makieta `#636366` miała 2,8:1 na kartach grafitu) | nagłówki sekcji (WIELKIE LITERY), stopki |
 | `textQuaternary` | `#48484A` | chevrony, nieaktywne cyfry, placeholder |
 | `textOnCardDim` | `#C7C7CC` | tekst chipów, ikony na szkle |
 | `textBody2` | `#E5E5EA` | dłuższe teksty w notatkach/podpowiedziach |
@@ -86,9 +86,9 @@ Wygląd `accent`, Moduły `#5E5CE6`, Wibracje `#FF6482`, Język `#22C3E6`, Start
 |---|---|
 | `bg` | `#F2F2F7` |
 | `card` | `#FFFFFF`, krawędź `rgba(0,0,0,0.06)`, cień `0 1 2 rgba(0,0,0,0.04)` |
-| `fill1/2/3` | `#EDEDF0` / `#E5E5EA` / `#D1D1D6` |
+| `fill1/2/3` | `#E5E5EA` / `#DCDCE1` / `#C7C7CC` (R-205: `#EDEDF0` miał 1,05:1 z tłem, pola znikały) |
 | `separator` | `#E5E5EA` |
-| `text` | `#000000`, `textSecondary` `#8E8E93`, `textOnCardDim` `#3A3A3C` |
+| `text` | `#000000`, `textSecondary` `#636366`, `textTertiary` `#7E7E83`, `textOnCardDim` `#3A3A3C` (R-205: `#8E8E93` miał 2,9:1) |
 | pasek zakładek | `rgba(255,255,255,0.72)` + blur |
 | Dynamic Island | zawsze czarna (systemowa) |
 

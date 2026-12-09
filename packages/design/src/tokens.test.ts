@@ -11,6 +11,7 @@ import {
   withAlpha,
   type AccentName,
   type Hex,
+  type ThemeColors,
 } from './index';
 
 const BACKGROUNDS = ['black', 'graphite', 'light'] as const;
@@ -54,6 +55,32 @@ describe('themes', () => {
   it('keeps records distinguishable from a pink accent', () => {
     expect(recordColor('pink')).toBe('#FF9F0A');
     expect(recordColor('blue')).toBe('#FF4F8B');
+  });
+});
+
+describe('contrast of text', () => {
+  // Cards of every palette are solid colors, as the accent check above reads them.
+  const surfaces = ({ bg, card }: ThemeColors): Hex[] => [bg, ...(card as readonly Hex[])];
+
+  it.each(BACKGROUNDS)('secondary text reads at 4.5:1, tertiary at 3:1, on %s', (background) => {
+    const { colors } = createTheme({ accent: 'blue', background });
+    for (const surface of surfaces(colors)) {
+      expect(contrast(colors.textSecondary, surface)).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+      expect(contrast(colors.textTertiary, surface)).toBeGreaterThanOrEqual(GRAPHIC_CONTRAST);
+    }
+  });
+
+  it.each(BACKGROUNDS)('with "Increase Contrast" every text reads at 4.5:1 on %s', (background) => {
+    const { colors } = createTheme({ accent: 'blue', background }, true);
+    for (const surface of surfaces(colors))
+      for (const text of [colors.text, colors.textSecondary, colors.textTertiary])
+        expect(contrast(text, surface)).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+  });
+
+  it('keeps fields of the light theme visible on the background and on cards', () => {
+    const { fill1, bg, card } = palettes.light;
+    expect(contrast(fill1, bg)).toBeGreaterThanOrEqual(1.1);
+    expect(contrast(fill1, card[0])).toBeGreaterThanOrEqual(1.2);
   });
 });
 

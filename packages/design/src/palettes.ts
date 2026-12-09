@@ -61,7 +61,8 @@ const DARK_SHARED = {
   exerciseThumbBorder: 'rgba(255,255,255,0.08)',
   text: '#FFFFFF',
   textSecondary: '#8E8E93',
-  textTertiary: '#636366',
+  // 3:1 on every dark surface (#636366 of the mock-up fell to 2.8 on graphite cards).
+  textTertiary: '#707075',
   textQuaternary: '#48484A',
   textOnCardDim: '#C7C7CC',
   textBody2: '#E5E5EA',
@@ -101,9 +102,10 @@ export const palettes = {
     cardBorder: 'rgba(0,0,0,0.06)',
     cardBorderHighContrast: 'rgba(0,0,0,0.3)',
     cardHighlight: 'transparent',
-    fill1: '#EDEDF0',
-    fill2: '#E5E5EA',
-    fill3: '#D1D1D6',
+    // #EDEDF0 of docs/03 was 1.05:1 against the background: fields and keys disappeared.
+    fill1: '#E5E5EA',
+    fill2: '#DCDCE1',
+    fill3: '#C7C7CC',
     keyPressed: '#D1D1D6',
     separator: '#E5E5EA',
     sheet: '#F2F2F7',
@@ -122,8 +124,9 @@ export const palettes = {
     exerciseThumb: ['#F7F7FA', '#EDEDF0'],
     exerciseThumbBorder: 'rgba(0,0,0,0.06)',
     text: '#000000',
-    textSecondary: '#8E8E93',
-    textTertiary: '#636366',
+    // 4.5:1 and 3:1 on the background and cards; the dark grey of iOS reads at 2.9:1 here.
+    textSecondary: '#636366',
+    textTertiary: '#7E7E83',
     textQuaternary: '#C7C7CC',
     textOnCardDim: '#3A3A3C',
     textBody2: '#1C1C1E',
@@ -131,6 +134,12 @@ export const palettes = {
 } as const satisfies Record<string, Palette>;
 
 export type BackgroundName = keyof typeof palettes;
+
+/** iOS "Increase Contrast": the quieter texts read at 4.5:1 on every surface too. */
+export const legibleText = {
+  dark: { textSecondary: '#AEAEB2', textTertiary: '#98989D' },
+  light: { textSecondary: '#48484D', textTertiary: '#5C5C61' },
+} as const satisfies Record<'dark' | 'light', Pick<Palette, 'textSecondary' | 'textTertiary'>>;
 
 /** Icon tiles in Settings (docs/03 §2.5). `null` follows the chosen accent. */
 export const settingsIconColors = {
