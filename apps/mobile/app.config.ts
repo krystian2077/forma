@@ -67,6 +67,17 @@ const config: ExpoConfig = {
       },
     ],
     'expo-app-intents',
+    // The module healthWeight; nothing read from Health leaves the phone (ADR 0056).
+    [
+      '@kingstinct/react-native-healthkit',
+      {
+        NSHealthShareUsageDescription:
+          'Forma odczytuje wagę z Apple Zdrowie, żeby uzupełnić wykres wagi. Dane zostają na tym iPhonie.',
+        NSHealthUpdateUsageDescription:
+          'Forma zapisuje zakończone treningi w Apple Zdrowie jako trening siłowy.',
+        background: false,
+      },
+    ],
     // One icon per accent besides blue, for "Ikona w kolorze aplikacji" (scripts/build_icons.py).
     [
       'expo-alternate-app-icons',

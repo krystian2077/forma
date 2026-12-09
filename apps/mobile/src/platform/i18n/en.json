@@ -671,6 +671,7 @@
     "modulesFooter": "New modules appear here turned off. Nothing turns itself on.",
     "turnOn": "Turn on",
     "turnOff": "Turn off",
+    "healthNote": "Data from Apple Health stays on this iPhone. You can also change access in the Health app › Sources › Forma.",
     "moduleNote": "Switch it whenever you like. Data stays.",
     "moduleSettings": "Module settings",
     "where": "Where it appears",
@@ -686,6 +687,7 @@
     "willTurnOff": "Turns off: {{names}}.",
     "applyPreset": "Apply",
     "item": {
+      "saveWorkouts": { "title": "Workouts to Health" },
       "iconFollowsAccent": { "title": "Icon in the app color" },
       "keepAwake": {
         "title": "Keep the screen on",
@@ -813,6 +815,7 @@
       "record": "Success",
       "restEnd": "Three times",
       "workoutEnd": "Success",
+      "saveWorkouts": "As strength training, with its duration",
       "recordEffect": "A flash in the summary",
       "crashReports": "Without names, weights and results",
       "returnAfterBreak": "A lighter “Like last time” after 2 weeks",

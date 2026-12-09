@@ -28,6 +28,7 @@ type FlagId =
   | 'restEnd'
   | 'workoutEnd'
   | 'recordEffect'
+  | 'saveWorkouts'
   | 'crashReports';
 
 interface FlagRowProps {

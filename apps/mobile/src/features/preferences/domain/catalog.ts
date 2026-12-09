@@ -18,6 +18,7 @@ export type FlagKey =
   | 'haptics.restEnd'
   | 'haptics.workoutEnd'
   | 'motion.recordEffect'
+  | 'health.saveWorkouts'
   | 'privacy.crashReports';
 
 /** Where a setting lives; the search leads there. */

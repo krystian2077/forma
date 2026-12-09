@@ -11,7 +11,7 @@ export const ADA = '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b21';
 export const BOB = '8f0e3a52-6f0c-5d0a-9c58-5d6a3c1f7b22';
 
 /** Accounts on one phone, with everything outside of it replaced. */
-export function setUpScopes() {
+export function setUpScopes(extra: Partial<Pick<ScopeDependencies, 'health'>> = {}) {
   const { store } = createFakeStore();
   const { gateway } = createFakeGateway();
   const session = new AuthSession(store, gateway);
@@ -79,6 +79,7 @@ export function setUpScopes() {
     photos: { files: () => createFakePhotoFiles(), picker: createFakePicker() },
     bundle: () => ({ hash: 'none', items: () => [{ id: 'x', data: { version: 1 } }] }),
     onCrash: (error) => events.push(String(error)),
+    ...extra,
   };
   const createActive = () => new ActiveAccount(session, (userId) => openAccountScope(userId, deps));
   const refuse = (token: string) => {
