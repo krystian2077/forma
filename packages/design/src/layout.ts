@@ -51,6 +51,8 @@ export const radius = {
   segmentSmall: 12,
   segmentSmallInner: 9,
   chip: 17,
+  /** "60 kg" heard aloud (Glos). */
+  valueChip: 12,
   dayChip: 14,
   icon26: 8,
   icon30: 8,

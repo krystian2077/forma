@@ -234,17 +234,25 @@ export function valuesOf(draft: SetDraft): SetValues | null {
   );
 }
 
-/** Puts values in as if they were typed; the first digit will replace them. */
+/**
+ * Puts values in as if they were typed; the first digit will replace them. Values of one side only
+ * (said aloud: "lewa…") leave the other side as it was typed.
+ */
 export function fill(draft: SetDraft, texts: SetTexts): SetDraft {
   const cells = orderOf(draft);
-  const filled = cells.map((cell) => {
-    const side = texts[sideOf(cell)] ?? texts.both ?? texts.left;
-    return [cell, side?.[fieldOf(cell)] ?? ''] as const;
+  const isOneSide =
+    texts.both === undefined && (texts.left === undefined) !== (texts.right === undefined);
+  const filled = cells.map((cell): [CellKey, string] => {
+    const side = sideOf(cell);
+    const isKept = isOneSide && side !== 'both' && texts[side] === undefined;
+    if (isKept) return [cell, textOf(draft, cell)];
+    return [cell, (texts[side] ?? texts.both ?? texts.left)?.[fieldOf(cell)] ?? ''];
   });
+  const empty = filled.find(([, text]) => text === '')?.[0];
   return {
     ...draft,
     cells: Object.fromEntries(filled),
-    active: cells[0] ?? draft.active,
+    active: (isOneSide ? empty : undefined) ?? cells[0] ?? draft.active,
     isFresh: true,
   };
 }

@@ -1,6 +1,8 @@
 /* eslint-disable no-console -- the console is the only voice of the preview */
 import { openAccountScope } from '@/composition/AccountScope';
 import { ActiveAccount } from '@/composition/ActiveAccount';
+import { VoiceEntry } from '@/features/voice';
+import { createScriptedSpeech } from '@/features/voice/testing/scriptedSpeech';
 import type { App } from '@/composition/createApp';
 import type { Haptics } from '@/core/application/Haptics';
 import { AuthSession, createApiAccountGateway, type StoredSession } from '@/features/account';
@@ -124,6 +126,7 @@ export function createApp(): App {
   return {
     container: { clock, haptics, errors: { report: (error) => console.error(error) } },
     active,
+    voice: new VoiceEntry(createScriptedSpeech()),
     anonymousSettings: new SettingsStore(createMemorySettingsRepository()),
     enter: () => {
       session.start({

@@ -107,6 +107,7 @@ Letter-spacing w makiecie jest w `em`; w RN podawaj w pt: `letterSpacing = em ×
 | `title2` | 26–28 / 700 | −0.02em | duże liczby w kartach (61,4 kg), tytuły modali |
 | `title3` | 22 / 700 | −0.02em | tytuł arkusza („Dodaj kartę”), liczby w kartach statystyk |
 | `headline` | 18 / 700 | −0.02em | nagłówki sekcji („Ten tydzień”, „Plan”, „Składniki”) |
+| `quote` | 20 / 600 | −0.02em | rozpoznane zdanie w cudzysłowie („sześćdziesiąt na dziesięć”, Glos) |
 | `body` | 17 / 600 | 0 | tekst przycisków głównych |
 | `bodyRow` | 16 / 500–600 | 0 | tytuły wierszy list |
 | `subhead` | 15 / 400–500 | 0 | podtytuły ekranów (kolor `textSecondary`), opisy |
@@ -224,6 +225,7 @@ Każdy komponent ma swoją stronę w ekranie deweloperskim „Galeria komponent�
 | `ListRow` | ikona (30 kwadrat) · tytuł 16/500 · podtytuł 13 `textSecondary` · prawa strona: wartość 15 `textSecondary` + chevron 8×14 `#48484A` / `Toggle` / `Segmented` |
 | `Toggle` | 51×31, radius 16, gałka 27 biała; włączony: akcent; wyłączony `fill2`. Preferuj natywny `Switch` z `@expo/ui` (SwiftUI) z kolorem akcentu |
 | `Segmented` | tło `fill1` radius 14 padding 3; segment h 34, radius 11; wybrany `fill3` tekst biały; niewybrany `#8E8E93`; 14/600. Preferuj natywny `Picker` segmentowy z `@expo/ui` |
+| `VoicePanel` | Glos: karta od dołu, radius `radius.keypadSheet` 30 u góry, padding 22/20/30, odstęp 14, poświata `effects.glow.soft`; „SŁUCHAM…” `captionCaps`, fala 15 słupków 5 pt co 4 pt (wysokość 50, kolor akcentu, krycie 0,55–1), zdanie `quote`, chipy wartości `fill1` radius `radius.valueChip` 12 z „×” między nimi, „Anuluj” + Primary 54 pt |
 | `PhotoTile` | zdjęcie sylwetki 3:4 w siatce po 3, radius `radius.photo` 16, data w pigułce `sheet` u dołu; ostatni kafel „Dodaj” `fill1` z ikoną |
 | `Chip` | h 34, padding 0 13, radius 17, 14/600; wybrany: akcent + nakładka gradientu; niewybrany: Glass |
 | `DayChip` | flex, h 44 (z podpisem 56), radius 14; wybrany akcent, niewybrany `fill1` `#8E8E93` |

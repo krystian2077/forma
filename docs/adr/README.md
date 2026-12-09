@@ -56,3 +56,4 @@ Format: [MADR](https://adr.github.io/madr/). Product decisions stay in [docs/02]
 | 0052 | [The server before a public release](0052-backend-before-public-release.md) | accepted |
 | 0051 | [Plan sharing: QR code, clipboard, a page that opens the app](0051-plan-sharing-qr-and-clipboard.md) | accepted |
 | 0053 | [Body photos on the phone, never on the server](0053-body-photos-on-the-phone.md) | accepted |
+| 0054 | [Voice entry on the phone, always confirmed](0054-voice-entry-on-the-phone.md) | accepted |

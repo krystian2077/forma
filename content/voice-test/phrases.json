@@ -1,0 +1,524 @@
+{
+  "$comment": "Test sentences of Wpis głosem (docs/09 §8). The parser test reads them all; the developer screen reads them aloud on the iPhone to measure the recognizer. takes: what the set has fields for.",
+  "version": 1,
+  "phrases": [
+    {
+      "text": "sześćdziesiąt na dziesięć",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 60,
+        "reps": 10
+      }
+    },
+    {
+      "text": "sto na pięć",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 100,
+        "reps": 5
+      }
+    },
+    {
+      "text": "czterdzieści pięć na dwanaście",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 45,
+        "reps": 12
+      }
+    },
+    {
+      "text": "dwadzieścia dwa i pół na osiem",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 22.5,
+        "reps": 8
+      }
+    },
+    {
+      "text": "sto dwadzieścia na trzy",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 120,
+        "reps": 3
+      }
+    },
+    {
+      "text": "osiemdziesiąt kilo na sześć",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 80,
+        "reps": 6
+      }
+    },
+    {
+      "text": "siedemdziesiąt pięć kilogramów dziesięć powtórzeń",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 75,
+        "reps": 10
+      }
+    },
+    {
+      "text": "trzydzieści dwa kilo osiem razy",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 32,
+        "reps": 8
+      }
+    },
+    {
+      "text": "pięćdziesiąt razy dziesięć",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 50,
+        "reps": 10
+      }
+    },
+    {
+      "text": "dziesięć powtórzeń sześćdziesiąt kilo",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 60,
+        "reps": 10
+      }
+    },
+    {
+      "text": "osiem razy sześćdziesiąt kilo",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 60,
+        "reps": 8
+      }
+    },
+    {
+      "text": "sto czterdzieści na jeden",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 140,
+        "reps": 1
+      }
+    },
+    {
+      "text": "dwieście na dwa",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 200,
+        "reps": 2
+      }
+    },
+    {
+      "text": "dwanaście i pół na piętnaście",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 12.5,
+        "reps": 15
+      }
+    },
+    {
+      "text": "siedem i pół na dwadzieścia",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 7.5,
+        "reps": 20
+      }
+    },
+    {
+      "text": "półtora na dwadzieścia",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 1.5,
+        "reps": 20
+      }
+    },
+    {
+      "text": "sześćdziesiąt dwa przecinek pięć na pięć",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 62.5,
+        "reps": 5
+      }
+    },
+    {
+      "text": "sześćdziesiąt jeden i ćwierć na cztery",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 61.25,
+        "reps": 4
+      }
+    },
+    {
+      "text": "dziewięćdziesiąt na jedenaście",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 90,
+        "reps": 11
+      }
+    },
+    {
+      "text": "trzysta na jeden",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 300,
+        "reps": 1
+      }
+    },
+    {
+      "text": "60 na 10",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 60,
+        "reps": 10
+      }
+    },
+    {
+      "text": "60 kg na 10",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 60,
+        "reps": 10
+      }
+    },
+    {
+      "text": "60 kg 10 razy",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 60,
+        "reps": 10
+      }
+    },
+    {
+      "text": "60x10",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 60,
+        "reps": 10
+      }
+    },
+    {
+      "text": "60 × 10",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 60,
+        "reps": 10
+      }
+    },
+    {
+      "text": "62,5 na 5",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 62.5,
+        "reps": 5
+      }
+    },
+    {
+      "text": "62.5 na 5",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 62.5,
+        "reps": 5
+      }
+    },
+    {
+      "text": "100 kilo na 3 powtórzenia",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 100,
+        "reps": 3
+      }
+    },
+    {
+      "text": "Sześćdziesiąt na 10.",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 60,
+        "reps": 10
+      }
+    },
+    {
+      "text": "22 i pół na 8",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 22.5,
+        "reps": 8
+      }
+    },
+    {
+      "text": "lewa dwadzieścia na osiem",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 20,
+        "reps": 8,
+        "side": "left"
+      }
+    },
+    {
+      "text": "prawa dwadzieścia na siedem",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 20,
+        "reps": 7,
+        "side": "right"
+      }
+    },
+    {
+      "text": "dwadzieścia na osiem lewa",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 20,
+        "reps": 8,
+        "side": "left"
+      }
+    },
+    {
+      "text": "na lewą dwadzieścia na osiem",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 20,
+        "reps": 8,
+        "side": "left"
+      }
+    },
+    {
+      "text": "prawa noga czterdzieści na dziesięć",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 40,
+        "reps": 10,
+        "side": "right"
+      }
+    },
+    {
+      "text": "rozgrzewka czterdzieści na dziesięć",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 40,
+        "reps": 10,
+        "warmup": true
+      }
+    },
+    {
+      "text": "rozgrzewkowa dwadzieścia na piętnaście",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 20,
+        "reps": 15,
+        "warmup": true
+      }
+    },
+    {
+      "text": "czterdzieści na dziesięć rozgrzewka",
+      "takes": "weight",
+      "expected": {
+        "kind": "ready",
+        "kg": 40,
+        "reps": 10,
+        "warmup": true
+      }
+    },
+    {
+      "text": "piętnaście",
+      "takes": "reps",
+      "expected": {
+        "kind": "ready",
+        "kg": null,
+        "reps": 15
+      }
+    },
+    {
+      "text": "dwanaście powtórzeń",
+      "takes": "reps",
+      "expected": {
+        "kind": "ready",
+        "kg": null,
+        "reps": 12
+      }
+    },
+    {
+      "text": "dwadzieścia razy",
+      "takes": "reps",
+      "expected": {
+        "kind": "ready",
+        "kg": null,
+        "reps": 20
+      }
+    },
+    {
+      "text": "8",
+      "takes": "reps",
+      "expected": {
+        "kind": "ready",
+        "kg": null,
+        "reps": 8
+      }
+    },
+    {
+      "text": "lewa dwanaście",
+      "takes": "reps",
+      "expected": {
+        "kind": "ready",
+        "kg": null,
+        "reps": 12,
+        "side": "left"
+      }
+    },
+    {
+      "text": "tak samo",
+      "takes": "weight",
+      "expected": {
+        "kind": "repeat"
+      }
+    },
+    {
+      "text": "jak poprzednio",
+      "takes": "weight",
+      "expected": {
+        "kind": "repeat"
+      }
+    },
+    {
+      "text": "to samo",
+      "takes": "weight",
+      "expected": {
+        "kind": "repeat"
+      }
+    },
+    {
+      "text": "Tak samo.",
+      "takes": "reps",
+      "expected": {
+        "kind": "repeat"
+      }
+    },
+    {
+      "text": "pomiń",
+      "takes": "weight",
+      "expected": {
+        "kind": "skip"
+      }
+    },
+    {
+      "text": "pomiń ćwiczenie",
+      "takes": "weight",
+      "expected": {
+        "kind": "skip"
+      }
+    },
+    {
+      "text": "dziesięć powtórzeń",
+      "takes": "weight",
+      "expected": {
+        "kind": "missing",
+        "field": "kg"
+      }
+    },
+    {
+      "text": "sześćdziesiąt kilo",
+      "takes": "weight",
+      "expected": {
+        "kind": "missing",
+        "field": "reps"
+      }
+    },
+    {
+      "text": "osiem razy",
+      "takes": "weight",
+      "expected": {
+        "kind": "missing",
+        "field": "kg"
+      }
+    },
+    {
+      "text": "sześćdziesiąt",
+      "takes": "weight",
+      "expected": {
+        "kind": "unclear"
+      }
+    },
+    {
+      "text": "dzień dobry",
+      "takes": "weight",
+      "expected": {
+        "kind": "unclear"
+      }
+    },
+    {
+      "text": "",
+      "takes": "weight",
+      "expected": {
+        "kind": "unclear"
+      }
+    },
+    {
+      "text": "sześćdziesiąt na dziesięć na osiem",
+      "takes": "weight",
+      "expected": {
+        "kind": "unclear"
+      }
+    },
+    {
+      "text": "tysiąc na dziesięć",
+      "takes": "weight",
+      "expected": {
+        "kind": "unclear"
+      }
+    },
+    {
+      "text": "lewa i prawa dwadzieścia na osiem",
+      "takes": "weight",
+      "expected": {
+        "kind": "unclear"
+      }
+    },
+    {
+      "text": "tak samo sześćdziesiąt na dziesięć",
+      "takes": "weight",
+      "expected": {
+        "kind": "unclear"
+      }
+    },
+    {
+      "text": "sześćdziesiąt kilo na dziesięć",
+      "takes": "reps",
+      "expected": {
+        "kind": "unclear"
+      }
+    }
+  ]
+}

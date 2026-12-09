@@ -55,6 +55,8 @@ export const typography = {
   title2Small: style({ size: 24, family: f.displayBold, em: -0.02 }),
   title3: style({ size: 22, family: f.displayBold, em: -0.02 }),
   headline: style({ size: 18, family: f.bold, em: -0.02 }),
+  /** What was said aloud, in quotes (Glos). */
+  quote: style({ size: 20, family: f.semiBold, em: -0.02 }),
   body: style({ size: 17, family: f.semiBold }),
   lead: style({ size: 17, family: f.regular }),
   bodyRow: style({ size: 16, family: f.medium }),

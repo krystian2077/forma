@@ -15,7 +15,7 @@
 | Waga wpisana ręcznie | ✅ | ✅ | to dane podane przez użytkownika |
 | **Dane z Apple Zdrowie** (tętno, kalorie, kroki, waga z wagi) | ✅ | ❌ **nigdy** | wymóg Apple (HealthKit) i ostrożność RODO |
 | **Zdjęcia sylwetki** | ✅ | ❌ **nigdy** | pliki apki: tylko w szyfrowanej kopii samego iPhone’a (ADR 0053) |
-| Nagrania głosu | ❌ (przetwarzane w pamięci, nie zapisywane) | ❌ | rozpoznawanie na urządzeniu |
+| Nagrania głosu | ❌ (przetwarzane w pamięci, nie zapisywane) | ❌ | rozpoznawanie Apple na urządzeniu (`requiresOnDeviceRecognition`), bez wysyłki do Apple; ADR 0054 |
 | Zgłoszenia awarii | — | Sentry (UE, jeśli dostępne) | bez danych osobowych, wyłączalne |
 
 ## 2. RODO

@@ -1,5 +1,7 @@
 import type { ExpoConfig } from 'expo/config';
 
+const MICROPHONE = 'Forma słucha serii, którą mówisz, np. „sześćdziesiąt na dziesięć”.';
+
 const config: ExpoConfig = {
   name: 'Forma',
   slug: 'forma',
@@ -52,7 +54,16 @@ const config: ExpoConfig = {
         cameraPermission: 'Forma robi zdjęcie sylwetki, które zostaje tylko na tym iPhonie.',
         photosPermission:
           'Forma bierze wybrane zdjęcie sylwetki, które zostaje tylko na tym iPhonie.',
-        microphonePermission: false,
+        // One microphone text for the whole app: false here would remove the one of the voice.
+        microphonePermission: MICROPHONE,
+      },
+    ],
+    [
+      'expo-speech-recognition',
+      {
+        microphonePermission: MICROPHONE,
+        speechRecognitionPermission:
+          'Forma rozpoznaje mowę po polsku na tym iPhonie. Nagranie nie trafia do internetu.',
       },
     ],
     [

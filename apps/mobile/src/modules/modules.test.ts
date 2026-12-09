@@ -89,6 +89,7 @@ describe('a module', () => {
       'restTimer',
       'supersets',
       'plates',
+      'voice',
       'records',
       'estimatedMax',
       'balance',
@@ -100,7 +101,7 @@ describe('a module', () => {
       'recipes',
       'planSharing',
     ]);
-    expect(values.get('modules.voice')).toBeUndefined();
+    expect(values.get('modules.healthWeight')).toBeUndefined();
   });
 
   it('that is not released does not decide which preset it is', () => {

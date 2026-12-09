@@ -87,7 +87,7 @@ describe('the shortcut', () => {
     const { store, save, storedSets } = started();
     save('45', '12');
     expect(store.view()?.repeat).toMatchObject({ kind: 'set', number: 1 });
-    store.useRepeat();
+    store.fill();
     expect(store.view()?.draft?.cells).toEqual({ 'both.kg': '45', 'both.reps': '12' });
     store.primary();
     expect(storedSets()).toHaveLength(2);
@@ -136,7 +136,7 @@ describe('the shortcut', () => {
     advance(MINUTE);
     store.start('day');
     store.go(1);
-    store.useRepeat();
+    store.fill();
     expect(store.view()?.draft?.cells).toEqual({
       'left.kg': '20',
       'left.reps': '10',
@@ -147,7 +147,7 @@ describe('the shortcut', () => {
 
   it('does nothing when there is nothing to repeat', () => {
     const { store } = started();
-    store.useRepeat();
+    store.fill();
     expect(store.view()?.draft?.cells).toEqual({ 'both.kg': '', 'both.reps': '' });
   });
 });

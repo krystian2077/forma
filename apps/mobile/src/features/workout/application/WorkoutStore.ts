@@ -110,8 +110,8 @@ export class WorkoutStore {
     return this.save(state);
   }
 
-  useRepeat(): void {
-    const values = this.cached?.repeat?.values;
+  /** "Jak seria 1", or values said aloud. */
+  fill(values: Parameters<typeof loadOf>[0] | undefined = this.cached?.repeat?.values): void {
     if (values) this.update((state) => edits.fill(changeLoad(state, loadOf(values)), values));
   }
 

@@ -16,6 +16,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Production image, encrypted backups, runbooks, threat model.
 - Workout, Plan and History tabs with empty states.
 - Body module: the screen Ciało with the weight trend and photos of the figure (camera or library, pose, comparison), kept only on the phone (ADR 0053).
+- Voice entry: say a set in Polish ("sześćdziesiąt na dziesięć"), recognized on the iPhone and always confirmed before it is saved; 60 test sentences and an accuracy screen for developers (ADR 0054).
 
 ### Security
 

@@ -1,3 +1,5 @@
+import { MicButton, VoicePanel } from '@/features/voice';
+
 import type { ModuleManifest } from '../contract/ModuleManifest';
 
 export const voice: ModuleManifest = {
@@ -6,6 +8,7 @@ export const voice: ModuleManifest = {
   section: 'during',
   isOnByDefault: false,
   presets: ['all'],
-  stage: 'stage2',
+  stage: 'mvp',
   permissions: ['microphone', 'speech'],
+  slots: { 'workout.keypadShortcut': MicButton, 'workout.overlay': VoicePanel },
 };

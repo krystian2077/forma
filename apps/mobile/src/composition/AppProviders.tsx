@@ -24,6 +24,7 @@ import { PersonProvider } from '@/features/profile';
 import { ReminderProvider } from '@/features/reminders';
 import { languageFor, SettingsProvider } from '@/features/settings';
 import { CorrectionProvider, WorkoutProvider } from '@/features/workout';
+import { VoiceProvider } from '@/features/voice';
 import { Modules } from '@/modules/contract/Modules';
 import { MANIFESTS, RELEASED_STAGES } from '@/modules/registry';
 import { i18n } from '@/platform/i18n/i18n';
@@ -87,36 +88,38 @@ export function AppProviders({ children }: AppProvidersProps) {
           <SettingsProvider store={settings}>
             <ModulesProvider modules={modules}>
               <HapticsProvider haptics={app.container.haptics}>
-                <AccountProvider enter={app.enter}>
-                  <AccountScopeProvider active={app.active} scope={scope}>
-                    <LibraryProvider library={scope}>
-                      <HistoryProvider history={scope?.history ?? null}>
-                        <WorkoutProvider services={scope}>
-                          <CorrectionProvider store={scope?.correction ?? null}>
-                            <PlanProvider services={scope?.plan ?? null}>
-                              <ReminderProvider account={scope}>
-                                <ProposalProvider account={scope}>
-                                  <SupplementProvider account={scope}>
-                                    <RecipeProvider account={scope}>
-                                      <PersonProvider person={scope}>
-                                        <CardsProvider account={scope} catalog={CARDS}>
-                                          {scope ? <NativeSurfaces /> : null}
-                                          <PlanSharingProvider account={scope}>
-                                            <Appearance>{children(stage)}</Appearance>
-                                          </PlanSharingProvider>
-                                        </CardsProvider>
-                                      </PersonProvider>
-                                    </RecipeProvider>
-                                  </SupplementProvider>
-                                </ProposalProvider>
-                              </ReminderProvider>
-                            </PlanProvider>
-                          </CorrectionProvider>
-                        </WorkoutProvider>
-                      </HistoryProvider>
-                    </LibraryProvider>
-                  </AccountScopeProvider>
-                </AccountProvider>
+                <VoiceProvider voice={app.voice}>
+                  <AccountProvider enter={app.enter}>
+                    <AccountScopeProvider active={app.active} scope={scope}>
+                      <LibraryProvider library={scope}>
+                        <HistoryProvider history={scope?.history ?? null}>
+                          <WorkoutProvider services={scope}>
+                            <CorrectionProvider store={scope?.correction ?? null}>
+                              <PlanProvider services={scope?.plan ?? null}>
+                                <ReminderProvider account={scope}>
+                                  <ProposalProvider account={scope}>
+                                    <SupplementProvider account={scope}>
+                                      <RecipeProvider account={scope}>
+                                        <PersonProvider person={scope}>
+                                          <CardsProvider account={scope} catalog={CARDS}>
+                                            {scope ? <NativeSurfaces /> : null}
+                                            <PlanSharingProvider account={scope}>
+                                              <Appearance>{children(stage)}</Appearance>
+                                            </PlanSharingProvider>
+                                          </CardsProvider>
+                                        </PersonProvider>
+                                      </RecipeProvider>
+                                    </SupplementProvider>
+                                  </ProposalProvider>
+                                </ReminderProvider>
+                              </PlanProvider>
+                            </CorrectionProvider>
+                          </WorkoutProvider>
+                        </HistoryProvider>
+                      </LibraryProvider>
+                    </AccountScopeProvider>
+                  </AccountProvider>
+                </VoiceProvider>
               </HapticsProvider>
             </ModulesProvider>
           </SettingsProvider>

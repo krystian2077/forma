@@ -25,7 +25,7 @@ export function QuickRepeatButton() {
   });
   if (!label) return null;
   const use = () => {
-    store.useRepeat();
+    store.fill();
     haptics.selection();
   };
   return (
@@ -40,6 +40,7 @@ export function QuickRepeatButton() {
 
 const useStyles = makeStyles(({ colors }) => ({
   button: {
+    flexGrow: 1,
     minHeight: size.shortcutButton,
     borderRadius: radius.field,
     borderCurve: 'continuous',
