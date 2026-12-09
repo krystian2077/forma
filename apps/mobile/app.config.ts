@@ -66,6 +66,7 @@ const config: ExpoConfig = {
           'Forma rozpoznaje mowę po polsku na tym iPhonie. Nagranie nie trafia do internetu.',
       },
     ],
+    'expo-app-intents',
     // One icon per accent besides blue, for "Ikona w kolorze aplikacji" (scripts/build_icons.py).
     [
       'expo-alternate-app-icons',
@@ -78,7 +79,11 @@ const config: ExpoConfig = {
       { backgroundColor: '#000000', image: './assets/splash.png', imageWidth: 84 },
     ],
   ],
-  experiments: { typedRoutes: true },
+  experiments: {
+    typedRoutes: true,
+    // The Swift of the shortcuts must be compiled into the app target (ADR 0055).
+    inlineModules: { watchedDirectories: ['app-intents'] },
+  },
 };
 
 export default config;
