@@ -33,6 +33,18 @@
       "Pchanie z palców stóp"
     ]
   },
+  "technique_en": {
+    "start": "Rest your shoulder blades on the bench and set a padded barbell on your hips.",
+    "steps": [
+      "Tuck your chin and brace your core.",
+      "Drive your hips up until they are in line with your torso.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Overarching the lower back",
+      "Pushing through the toes"
+    ]
+  },
   "substitutes": [
     "machine_hip_thrust",
     "smith_hip_thrust",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 3
+  "version": 4
 }

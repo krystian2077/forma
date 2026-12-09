@@ -34,6 +34,18 @@
       "Odbijanie"
     ]
   },
+  "technique_en": {
+    "start": "Set the bench to about 30 degrees, lie back and grab the bar.",
+    "steps": [
+      "Lower the bar to your upper chest.",
+      "Pause briefly.",
+      "Press it up over your shoulders."
+    ],
+    "mistakes": [
+      "Using a bench that is too steep",
+      "Bouncing"
+    ]
+  },
   "substitutes": [
     "bench_press",
     "push_up",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

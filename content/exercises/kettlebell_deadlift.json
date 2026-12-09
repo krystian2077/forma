@@ -34,6 +34,18 @@
       "Przysiadanie zamiast cofania bioder"
     ]
   },
+  "technique_en": {
+    "start": "Stand over the kettlebell with your feet hip-width apart and the kettlebell between your feet.",
+    "steps": [
+      "Push your hips back and grab the kettlebell with a straight back.",
+      "Stand up, driving your hips forward and squeezing your glutes.",
+      "Set the kettlebell down with the same hip movement."
+    ],
+    "mistakes": [
+      "Rounding your back",
+      "Squatting instead of pushing your hips back"
+    ]
+  },
   "substitutes": [
     "kettlebell_swing",
     "dumbbell_rdl",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

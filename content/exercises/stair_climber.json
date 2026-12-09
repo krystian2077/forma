@@ -33,6 +33,18 @@
       "Krótkie kroki"
     ]
   },
+  "technique_en": {
+    "start": "Step onto the stairs and rest your hands lightly on the handrails.",
+    "steps": [
+      "Step with your whole foot.",
+      "Keep your torso upright.",
+      "Slow down gradually."
+    ],
+    "mistakes": [
+      "Hanging on the handrails",
+      "Taking short steps"
+    ]
+  },
   "substitutes": [
     "treadmill",
     "stationary_bike",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

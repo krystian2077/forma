@@ -38,6 +38,19 @@
       "Zaokrąglanie lędźwi"
     ]
   },
+  "technique_en": {
+    "start": "Place the barbell on your upper back and set your feet slightly wider than your hips.",
+    "steps": [
+      "Brace your core and descend, tracking your knees over your toes.",
+      "Go as deep as you can while keeping your back straight.",
+      "Stand up, pushing through the floor with your whole foot."
+    ],
+    "mistakes": [
+      "Knees caving in",
+      "Heels lifting off the floor",
+      "Rounding the lower back"
+    ]
+  },
   "substitutes": [
     "front_squat",
     "trap_bar_deadlift",
@@ -48,5 +61,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

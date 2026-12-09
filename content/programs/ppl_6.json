@@ -1,11 +1,14 @@
 {
   "key": "ppl_6",
-  "version": 1,
+  "version": 2,
   "name_pl": "Push / Pull / Legs 6×",
   "name_en": "Push / Pull / Legs 6×",
   "subtitle_pl": "6× w tygodniu · dużo objętości",
+  "subtitle_en": "6× a week · lots of volume",
   "description_pl": "Wypychanie, przyciąganie i nogi po dwa razy w tygodniu. Dla osób z dużym stażem i dobrą regeneracją.",
+  "description_en": "Push, pull and legs twice a week each. For people with plenty of training experience and good recovery.",
   "why_pl": "Sześć krótszych treningów pozwala zrobić dużo serii na partię, a każda i tak ma czas na odpoczynek.",
+  "why_en": "Six shorter workouts let you do lots of sets per muscle group, and each one still gets time to rest.",
   "level": "advanced",
   "goal": "physique",
   "days_per_week": 6,
@@ -30,6 +33,7 @@
     {
       "key": "push_a",
       "name_pl": "Push A",
+      "name_en": "Push A",
       "items": [
         {
           "exercise": "bench_press",
@@ -81,6 +85,7 @@
     {
       "key": "pull_a",
       "name_pl": "Pull A",
+      "name_en": "Pull A",
       "items": [
         {
           "exercise": "pull_up",
@@ -132,6 +137,7 @@
     {
       "key": "legs_a",
       "name_pl": "Legs A",
+      "name_en": "Legs A",
       "items": [
         {
           "exercise": "back_squat",
@@ -183,6 +189,7 @@
     {
       "key": "push_b",
       "name_pl": "Push B",
+      "name_en": "Push B",
       "items": [
         {
           "exercise": "overhead_press",
@@ -234,6 +241,7 @@
     {
       "key": "pull_b",
       "name_pl": "Pull B",
+      "name_en": "Pull B",
       "items": [
         {
           "exercise": "lat_pulldown",
@@ -285,6 +293,7 @@
     {
       "key": "legs_b",
       "name_pl": "Legs B",
+      "name_en": "Legs B",
       "items": [
         {
           "exercise": "leg_press",
@@ -352,5 +361,6 @@
     }
   },
   "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "safety_en": "If you have an illness or injury, check the plan with a doctor or physiotherapist. If an exercise hurts, stop it.",
   "tags": []
 }

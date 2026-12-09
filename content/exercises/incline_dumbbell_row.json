@@ -34,6 +34,18 @@
       "Szarpanie ciężarem"
     ]
   },
+  "technique_en": {
+    "start": "Lie chest down on an incline bench with the dumbbells hanging in your hands.",
+    "steps": [
+      "Pull the dumbbells toward your hips, squeezing your shoulder blades together.",
+      "Pause briefly with your back tight.",
+      "Lower slowly to full arm extension."
+    ],
+    "mistakes": [
+      "Lifting your chest off the bench",
+      "Jerking the weight"
+    ]
+  },
   "substitutes": [
     "chest_supported_row",
     "dumbbell_row",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

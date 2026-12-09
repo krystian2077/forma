@@ -34,6 +34,18 @@
       "Wyginanie lędźwi"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall and hold a dumbbell in one hand at shoulder height.",
+    "steps": [
+      "Brace your core so your torso does not lean.",
+      "Press the dumbbell overhead until your arm is straight.",
+      "Lower slowly to shoulder height."
+    ],
+    "mistakes": [
+      "Leaning the torso to the side",
+      "Arching the lower back"
+    ]
+  },
   "substitutes": [
     "dumbbell_shoulder_press",
     "landmine_press",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

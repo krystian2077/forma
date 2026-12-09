@@ -30,6 +30,18 @@
       "Unoszenie barków do uszu"
     ]
   },
+  "technique_en": {
+    "start": "Stand with your back to the low cable, run the cable between your legs and grab the handle in front of your thighs.",
+    "steps": [
+      "Raise your straight arms in front of you to shoulder height.",
+      "Pause briefly at the top.",
+      "Lower slowly to your thighs."
+    ],
+    "mistakes": [
+      "Swinging the torso",
+      "Shrugging the shoulders toward the ears"
+    ]
+  },
   "substitutes": [
     "front_raise",
     "landmine_press",
@@ -40,5 +52,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

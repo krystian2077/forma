@@ -32,6 +32,18 @@
       "Unoszenie łokci ponad barki"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall and grip the barbell shoulder-width apart.",
+    "steps": [
+      "Lead with your elbows, up and out to the sides.",
+      "Stop at chest height.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Grip too narrow",
+      "Raising the elbows above the shoulders"
+    ]
+  },
   "substitutes": [
     "lateral_raise",
     "cable_lateral_raise",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

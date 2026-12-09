@@ -33,6 +33,18 @@
       "Mocne pochylanie się do przodu"
     ]
   },
+  "technique_en": {
+    "start": "Set the cables high, grab the handles and stand in a slight split stance.",
+    "steps": [
+      "Bring the handles down and in front of your hips in an arc.",
+      "Keep your elbows slightly bent throughout the movement.",
+      "Return slowly to a stretch in your chest."
+    ],
+    "mistakes": [
+      "Bending your elbows like in a press",
+      "Leaning too far forward"
+    ]
+  },
   "substitutes": [
     "cable_fly",
     "pec_deck",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

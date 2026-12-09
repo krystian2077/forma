@@ -34,6 +34,18 @@
       "Zbyt szerokie łokcie"
     ]
   },
+  "technique_en": {
+    "start": "Lie on a bench with the dumbbells above your chest and your shoulder blades pulled together.",
+    "steps": [
+      "Lower the dumbbells to the sides of your chest.",
+      "Pause briefly.",
+      "Press them up over your shoulders."
+    ],
+    "mistakes": [
+      "Clanging the dumbbells together",
+      "Flaring your elbows too wide"
+    ]
+  },
   "substitutes": [
     "incline_dumbbell_press",
     "dumbbell_floor_press",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

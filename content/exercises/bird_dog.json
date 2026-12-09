@@ -32,6 +32,18 @@
       "Skręcanie bioder"
     ]
   },
+  "technique_en": {
+    "start": "Get into a tabletop position on hands and knees.",
+    "steps": [
+      "Extend the opposite arm and leg.",
+      "Keep your hips level.",
+      "Return and switch sides."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Twisting the hips"
+    ]
+  },
   "substitutes": [
     "back_extension",
     "superman",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

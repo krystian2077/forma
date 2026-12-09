@@ -34,6 +34,18 @@
       "Schodzenie kolan do środka"
     ]
   },
+  "technique_en": {
+    "start": "Stand in a wide stance with your toes out and hold a dumbbell with both hands between your legs.",
+    "steps": [
+      "Push your hips back and bend your knees, lowering the dumbbell with a straight back.",
+      "Drive your knees out over your toes.",
+      "Stand up, driving your hips forward."
+    ],
+    "mistakes": [
+      "Rounding your back",
+      "Letting your knees cave in"
+    ]
+  },
   "substitutes": [
     "sumo_deadlift",
     "sumo_squat",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

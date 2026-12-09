@@ -11,7 +11,7 @@ import {
   type PlanServices,
 } from '@/features/plan';
 import type { LocalDatabase } from '@/platform/db/LocalDatabase';
-import { i18n } from '@/platform/i18n/i18n';
+import { contentLanguage, i18n } from '@/platform/i18n/i18n';
 
 interface Dependencies {
   readonly local: LocalDatabase;
@@ -47,6 +47,7 @@ export function createPlan({ local, catalog, ids, clock }: Dependencies): PlanSe
     ids,
     now: () => clock.now().getTime(),
     ownName: i18n.t('plan.ownName'),
+    language: contentLanguage,
   });
   const store = new PlanStore({ repository, exercises, ids, clock });
   local.subscribe((tables) => {

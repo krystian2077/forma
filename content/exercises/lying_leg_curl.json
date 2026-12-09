@@ -33,6 +33,18 @@
       "Szarpanie"
     ]
   },
+  "technique_en": {
+    "start": "Lie face down with the pad just above your heels.",
+    "steps": [
+      "Bend your knees toward your glutes.",
+      "Press your hips into the bench.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Lifting your hips",
+      "Jerking the weight"
+    ]
+  },
   "substitutes": [
     "leg_curl",
     "swiss_ball_leg_curl",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

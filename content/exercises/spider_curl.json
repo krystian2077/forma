@@ -33,6 +33,18 @@
       "Skracanie ruchu na dole"
     ]
   },
+  "technique_en": {
+    "start": "Lie chest-down on an incline bench with your arms hanging straight down holding dumbbells.",
+    "steps": [
+      "Curl the weights without moving your elbows.",
+      "Pause briefly at the top.",
+      "Lower slowly until your arms are straight."
+    ],
+    "mistakes": [
+      "Moving the elbows forward",
+      "Cutting the range of motion short at the bottom"
+    ]
+  },
   "substitutes": [
     "preacher_curl",
     "concentration_curl",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

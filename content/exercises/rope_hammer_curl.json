@@ -32,6 +32,18 @@
       "Bujanie tułowiem"
     ]
   },
+  "technique_en": {
+    "start": "Stand facing the low cable and grab the rope with a neutral grip.",
+    "steps": [
+      "Bend your arms, keeping your elbows at your sides.",
+      "Pause briefly at the top.",
+      "Lower slowly to straight arms."
+    ],
+    "mistakes": [
+      "Letting your elbows drift away from your torso",
+      "Swinging your torso"
+    ]
+  },
   "substitutes": [
     "hammer_curl",
     "cable_curl",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

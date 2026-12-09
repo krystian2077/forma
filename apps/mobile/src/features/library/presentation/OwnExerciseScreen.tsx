@@ -100,12 +100,12 @@ function Similar({ name, onUse }: SimilarProps) {
   if (!found) return null;
   return (
     <Touchable
-      accessibilityLabel={`${t('library.similar', { name: found.namePl })}, ${t('library.use')}`}
+      accessibilityLabel={`${t('library.similar', { name: found.name })}, ${t('library.use')}`}
       hitSlop={10}
       onPress={() => onUse(found)}
     >
       <Text variant="footnote" color="textSecondary">
-        {`${t('library.similar', { name: found.namePl })} · `}
+        {`${t('library.similar', { name: found.name })} · `}
         <Text variant="footnoteStrong" color="accent">
           {t('library.use')}
         </Text>

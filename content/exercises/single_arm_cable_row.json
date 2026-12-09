@@ -33,6 +33,18 @@
       "Unoszenie barku"
     ]
   },
+  "technique_en": {
+    "start": "Sit at a low cable station and take the handle with one hand.",
+    "steps": [
+      "Pull the handle to your hip, keeping your elbow close to your torso.",
+      "Keep your torso steady, without twisting.",
+      "Return slowly until your arm is straight."
+    ],
+    "mistakes": [
+      "Twisting the torso",
+      "Shrugging the shoulder"
+    ]
+  },
   "substitutes": [
     "single_arm_lat_pulldown",
     "seated_cable_row_v",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

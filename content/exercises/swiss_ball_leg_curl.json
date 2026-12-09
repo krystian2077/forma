@@ -31,6 +31,18 @@
       "Uciekanie piłki"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your back with your heels on the ball and lift your hips.",
+    "steps": [
+      "Pull the ball toward your glutes.",
+      "Keep your hips high.",
+      "Roll the ball back out slowly."
+    ],
+    "mistakes": [
+      "Sagging hips",
+      "Letting the ball drift away"
+    ]
+  },
   "substitutes": [
     "leg_curl",
     "lying_leg_curl",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

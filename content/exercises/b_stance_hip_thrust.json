@@ -32,6 +32,18 @@
       "Przeprost w lędźwiach"
     ]
   },
+  "technique_en": {
+    "start": "Rest your shoulder blades on the bench, place the barbell on your hips and step one foot back onto its toes, closer to the bench.",
+    "steps": [
+      "Lift your hips, pushing mainly through the heel of the front leg.",
+      "Pause when your torso and front thigh form a straight line.",
+      "Lower your hips slowly, and switch legs after the set."
+    ],
+    "mistakes": [
+      "Shifting weight onto the back leg",
+      "Overarching the lower back"
+    ]
+  },
   "substitutes": [
     "barbell_hip_thrust",
     "dumbbell_hip_thrust",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

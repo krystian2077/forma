@@ -62,6 +62,8 @@ class ProgramItem(StrictSchema):
 class ProgramDay(StrictSchema):
     key: ContentKey
     name_pl: f.ShortText
+    # English texts are drafts until reviewed; without one the Polish text is shown.
+    name_en: f.ShortText | None = None
     items: Annotated[list[ProgramItem], Field(min_length=1)]
 
 
@@ -75,6 +77,7 @@ class WeeklyChange(StrictSchema):
     from_week: f.Positive
     change: f.ShortText
     text_pl: f.ShortText
+    text_en: f.ShortText | None = None
 
 
 class ProgramFile(StrictSchema):
@@ -83,8 +86,11 @@ class ProgramFile(StrictSchema):
     name_pl: f.ShortText
     name_en: f.ShortText | None = None
     subtitle_pl: f.ShortText
+    subtitle_en: f.ShortText | None = None
     description_pl: f.LongText
+    description_en: f.LongText | None = None
     why_pl: f.LongText
+    why_en: f.LongText | None = None
     level: c.Level
     goal: c.Goal
     days_per_week: f.Weekday
@@ -96,6 +102,7 @@ class ProgramFile(StrictSchema):
     weekly_changes: list[WeeklyChange] = []
     variants: dict[str, Any] = {}
     safety_pl: f.LongText
+    safety_en: f.LongText | None = None
     tags: Keys = []
 
     @model_validator(mode="after")

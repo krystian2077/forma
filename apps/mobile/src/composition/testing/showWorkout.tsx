@@ -64,6 +64,7 @@ const other = {
   isUnilateral: false,
   isOwn: false,
   namePl: 'Przysiad ze sztangą',
+  name: 'Przysiad ze sztangą',
   nameEn: 'Squat',
   aliases: [],
   popularity: 1,

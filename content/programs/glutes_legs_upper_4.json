@@ -1,11 +1,14 @@
 {
   "key": "glutes_legs_upper_4",
-  "version": 1,
+  "version": 2,
   "name_pl": "Pośladki i nogi + góra",
   "name_en": "Glutes and legs + upper",
   "subtitle_pl": "4× w tygodniu · nacisk na dół ciała",
+  "subtitle_en": "4× a week · focus on the lower body",
   "description_pl": "Dwa dni pośladków i nóg oraz dwa dni góry.",
+  "description_en": "Two glutes and legs days and two upper body days.",
   "why_pl": "Pośladki dostają najwięcej serii, a góra tyle, ile potrzeba do wzrostu. Każda partia dwa razy w tygodniu.",
+  "why_en": "Glutes get the most sets, and the upper body gets as many as it needs to grow. Every muscle group is trained twice a week.",
   "level": "intermediate",
   "goal": "physique",
   "days_per_week": 4,
@@ -28,6 +31,7 @@
     {
       "key": "glutes_a",
       "name_pl": "Pośladki + nogi A",
+      "name_en": "Glutes + legs A",
       "items": [
         {
           "exercise": "machine_hip_thrust",
@@ -88,6 +92,7 @@
     {
       "key": "upper_a",
       "name_pl": "Góra A",
+      "name_en": "Upper A",
       "items": [
         {
           "exercise": "lat_pulldown",
@@ -148,6 +153,7 @@
     {
       "key": "glutes_b",
       "name_pl": "Pośladki + nogi B",
+      "name_en": "Glutes + legs B",
       "items": [
         {
           "exercise": "barbell_hip_thrust",
@@ -208,6 +214,7 @@
     {
       "key": "upper_b",
       "name_pl": "Góra B",
+      "name_en": "Upper B",
       "items": [
         {
           "exercise": "incline_dumbbell_press",
@@ -282,7 +289,8 @@
     {
       "from_week": 5,
       "change": "+1 set on main lifts",
-      "text_pl": "Od 5. tygodnia +1 seria w głównych ćwiczeniach"
+      "text_pl": "Od 5. tygodnia +1 seria w głównych ćwiczeniach",
+      "text_en": "From week 5, +1 set on the main exercises"
     }
   ],
   "variants": {
@@ -291,6 +299,7 @@
     }
   },
   "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "safety_en": "If you have an illness or injury, check the plan with a doctor or physiotherapist. If an exercise hurts, stop it.",
   "tags": [
     "popular"
   ]

@@ -10,8 +10,11 @@ export interface Technique {
 export interface Exercise {
   readonly id: Id<'Exercise'>;
   readonly key: string;
+  /** Searched, sorted and shared by; the name shown is `name`. */
   readonly namePl: string;
-  /** For headings and chips. */
+  /** In the language of the app. */
+  readonly name: string;
+  /** For headings and chips, in the language of the app. */
   readonly shortName: string;
   readonly nameEn: string;
   readonly aliases: readonly string[];

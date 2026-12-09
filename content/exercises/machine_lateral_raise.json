@@ -32,6 +32,18 @@
       "Zbyt duży ciężar"
     ]
   },
+  "technique_en": {
+    "start": "Sit down and rest your elbows against the pads at your sides.",
+    "steps": [
+      "Raise your elbows to shoulder height.",
+      "Pause.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Shrugging your shoulders",
+      "Using too much weight"
+    ]
+  },
   "substitutes": [
     "lateral_raise",
     "cable_lateral_raise",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

@@ -34,6 +34,18 @@
       "Zbyt wysoko ustawiona podkładka"
     ]
   },
+  "technique_en": {
+    "start": "Set the pad just below your hips and lock your feet under the roller.",
+    "steps": [
+      "Lower your torso by bending at the hips.",
+      "Return to a straight line by squeezing your glutes.",
+      "Stop at a straight line, without overextending."
+    ],
+    "mistakes": [
+      "Overextending your lower back",
+      "Setting the pad too high"
+    ]
+  },
   "substitutes": [
     "back_extension",
     "glute_bridge",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

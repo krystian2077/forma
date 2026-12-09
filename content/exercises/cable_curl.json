@@ -32,6 +32,18 @@
       "Odchylanie tułowia"
     ]
   },
+  "technique_en": {
+    "start": "Stand facing the cable and grab the bar with an underhand grip.",
+    "steps": [
+      "Bend your elbows, keeping them at your sides.",
+      "Squeeze your biceps.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Letting the elbows drift back",
+      "Leaning the torso back"
+    ]
+  },
   "substitutes": [
     "ez_bar_curl",
     "dumbbell_curl",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

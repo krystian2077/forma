@@ -33,6 +33,18 @@
       "Unoszenie pięt"
     ]
   },
+  "technique_en": {
+    "start": "Step onto the platforms and grab the moving handles.",
+    "steps": [
+      "Start a smooth motion.",
+      "Work with both your arms and legs.",
+      "Slow down gradually."
+    ],
+    "mistakes": [
+      "Hanging on the handles",
+      "Lifting your heels"
+    ]
+  },
   "substitutes": [
     "treadmill",
     "stationary_bike",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

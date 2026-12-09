@@ -34,6 +34,18 @@
       "Zbyt duży zakres w tył"
     ]
   },
+  "technique_en": {
+    "start": "Sit with your back against the pad and your elbows at chest height.",
+    "steps": [
+      "Bring your arms together in front of you.",
+      "Squeeze your chest.",
+      "Slowly return to a stretch."
+    ],
+    "mistakes": [
+      "Shrugging your shoulders",
+      "Going too far back"
+    ]
+  },
   "substitutes": [
     "cable_fly",
     "dumbbell_fly",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

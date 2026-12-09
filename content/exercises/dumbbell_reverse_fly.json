@@ -31,6 +31,18 @@
       "Garbienie się"
     ]
   },
+  "technique_en": {
+    "start": "Hinge forward with a straight back and hold the dumbbells below your chest.",
+    "steps": [
+      "Raise your arms out to the sides to shoulder level.",
+      "Pause.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Swinging",
+      "Hunching your back"
+    ]
+  },
   "substitutes": [
     "face_pull",
     "reverse_pec_deck",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

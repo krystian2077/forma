@@ -34,6 +34,18 @@
       "Szarpanie ciężarem"
     ]
   },
+  "technique_en": {
+    "start": "Sit so your shoulders are level with the machine's pivot and rest your elbows on the pads.",
+    "steps": [
+      "Swing your arms down in an arc until they reach your torso.",
+      "Pause briefly with your back tight.",
+      "Slowly return to the overhead position."
+    ],
+    "mistakes": [
+      "Arching your lower back",
+      "Jerking the weight"
+    ]
+  },
   "substitutes": [
     "straight_arm_pulldown",
     "dumbbell_pullover",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

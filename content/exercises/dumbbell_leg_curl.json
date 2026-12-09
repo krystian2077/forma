@@ -30,6 +30,18 @@
       "Unoszenie bioder"
     ]
   },
+  "technique_en": {
+    "start": "Lie face down and hold a dumbbell between your feet.",
+    "steps": [
+      "Bend your knees.",
+      "Keep your hips pressed down.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Dropping the dumbbell",
+      "Lifting your hips"
+    ]
+  },
   "substitutes": [
     "leg_curl",
     "lying_leg_curl",
@@ -40,5 +52,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

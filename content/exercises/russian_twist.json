@@ -32,6 +32,18 @@
       "Garbienie się"
     ]
   },
+  "technique_en": {
+    "start": "Sit with your chest lifted and your torso leaned back slightly.",
+    "steps": [
+      "Rotate your torso to the side.",
+      "Keep your core braced.",
+      "Return and rotate to the other side."
+    ],
+    "mistakes": [
+      "Moving only your arms",
+      "Hunching over"
+    ]
+  },
   "substitutes": [
     "side_plank",
     "pallof_press",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

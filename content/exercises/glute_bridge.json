@@ -34,6 +34,18 @@
       "Pchanie z palców"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your back with your knees bent and your heels close to your glutes.",
+    "steps": [
+      "Press through your heels.",
+      "Lift your hips until they are in line with your torso.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Arching your lower back",
+      "Pushing through your toes"
+    ]
+  },
   "substitutes": [
     "single_leg_glute_bridge",
     "quadruped_kickback",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

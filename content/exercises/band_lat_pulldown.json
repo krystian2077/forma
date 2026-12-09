@@ -32,6 +32,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Anchor the band high, kneel and grab the ends.",
+    "steps": [
+      "Pull your elbows down.",
+      "Squeeze your back.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Leaning back",
+      "Shrugging your shoulders"
+    ]
+  },
   "substitutes": [
     "lat_pulldown",
     "pull_up",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

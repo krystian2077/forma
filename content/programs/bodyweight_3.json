@@ -1,11 +1,14 @@
 {
   "key": "bodyweight_3",
-  "version": 1,
+  "version": 2,
   "name_pl": "Bez sprzętu",
   "name_en": "No equipment",
   "subtitle_pl": "3× w tygodniu · dom i podróż",
+  "subtitle_en": "3× a week · home and travel",
   "description_pl": "Całe ciało bez żadnego sprzętu. Przydadzą się krzesło, ręcznik i kawałek podłogi.",
+  "description_en": "Full body with no equipment. A chair, a towel and a bit of floor are all you need.",
   "why_pl": "Gdy nie ma ciężarów, o efekcie decydują liczba powtórzeń i dokładność. Trzymaj 1–3 powtórzenia w zapasie.",
+  "why_en": "Without weights, results come down to reps and precision. Keep 1–3 reps in reserve.",
   "level": "beginner",
   "goal": "fitness",
   "days_per_week": 3,
@@ -22,6 +25,7 @@
     {
       "key": "body_a",
       "name_pl": "Bez sprzętu A",
+      "name_en": "No equipment A",
       "items": [
         {
           "exercise": "bodyweight_squat",
@@ -70,6 +74,7 @@
     {
       "key": "body_b",
       "name_pl": "Bez sprzętu B",
+      "name_en": "No equipment B",
       "items": [
         {
           "exercise": "bodyweight_reverse_lunge",
@@ -127,6 +132,7 @@
   "weekly_changes": [],
   "variants": {},
   "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "safety_en": "If you have an illness or injury, check the plan with a doctor or physiotherapist. If an exercise hurts, stop it.",
   "tags": [
     "popular"
   ]

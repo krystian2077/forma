@@ -31,6 +31,18 @@
       "Bujanie"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall and grab the barbell with an overhand grip.",
+    "steps": [
+      "Bend your elbows.",
+      "Keep your wrists straight.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Bending your wrists",
+      "Swinging"
+    ]
+  },
   "substitutes": [
     "wrist_curl",
     "farmers_walk"
@@ -40,5 +52,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

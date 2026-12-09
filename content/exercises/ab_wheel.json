@@ -33,6 +33,18 @@
       "Zbyt daleki zasięg"
     ]
   },
+  "technique_en": {
+    "start": "Kneel and hold the wheel with both hands under your shoulders.",
+    "steps": [
+      "Brace your core.",
+      "Roll the wheel forward.",
+      "Roll back without arching your back."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Reaching too far"
+    ]
+  },
   "substitutes": [
     "plank",
     "machine_crunch",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

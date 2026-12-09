@@ -33,6 +33,18 @@
       "Uciekanie kolana do środka"
     ]
   },
+  "technique_en": {
+    "start": "Stand on one leg on a step, with your other leg hanging off the edge.",
+    "steps": [
+      "Bend your leg on the step and slowly lower the other heel toward the floor.",
+      "Keep your knee over your foot and your hips level.",
+      "Tap the floor lightly with your heel and return, straightening your leg."
+    ],
+    "mistakes": [
+      "Dropping down without control",
+      "Letting the knee cave inward"
+    ]
+  },
   "substitutes": [
     "step_up",
     "pistol_squat_box",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

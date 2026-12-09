@@ -32,6 +32,18 @@
       "Kołysanie ciężarami"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall with the weights at your sides.",
+    "steps": [
+      "Pull your shoulder blades together.",
+      "Walk with short, even steps.",
+      "Keep your torso upright until time is up."
+    ],
+    "mistakes": [
+      "Hunching over",
+      "Letting the weights swing"
+    ]
+  },
   "substitutes": [
     "wrist_curl",
     "reverse_curl"
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

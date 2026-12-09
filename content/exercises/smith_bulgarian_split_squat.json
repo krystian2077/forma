@@ -38,6 +38,20 @@
       "Zbyt krótki krok"
     ]
   },
+  "technique_en": {
+    "start": "Set a bench behind you, rest the foot of your back leg on it and place the bar on your upper traps.",
+    "steps": [
+      "Step your front foot out so your heel stays on the floor.",
+      "Lower down, guiding your knee toward your toes.",
+      "Press up through your front leg.",
+      "Finish all reps, then switch legs."
+    ],
+    "mistakes": [
+      "Pushing off the back leg",
+      "Letting the knee cave inward",
+      "Taking too short a step"
+    ]
+  },
   "substitutes": [
     "dumbbell_bulgarian_split_squat",
     "reverse_lunge",
@@ -48,5 +62,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

@@ -1,11 +1,14 @@
 {
   "key": "fullbody_ab_3",
-  "version": 1,
+  "version": 2,
   "name_pl": "Full Body A/B",
   "name_en": "Full body A/B",
   "subtitle_pl": "3× w tygodniu · solidne podstawy",
+  "subtitle_en": "3× a week · solid foundations",
   "description_pl": "Dwa treningi całego ciała na zmianę: A, B, A, a w kolejnym tygodniu B, A, B.",
+  "description_en": "Two full-body workouts in rotation: A, B, A, then B, A, B the following week.",
   "why_pl": "Każdą partię ćwiczysz kilka razy w tygodniu, ale krótko. To dobry układ, żeby szybko opanować technikę.",
+  "why_en": "You train each muscle group several times a week, but briefly. It is a good setup for learning technique quickly.",
   "level": "beginner",
   "goal": "fitness",
   "days_per_week": 3,
@@ -26,6 +29,7 @@
     {
       "key": "full_a",
       "name_pl": "Full Body A",
+      "name_en": "Full Body A",
       "items": [
         {
           "exercise": "back_squat",
@@ -74,6 +78,7 @@
     {
       "key": "full_b",
       "name_pl": "Full Body B",
+      "name_en": "Full Body B",
       "items": [
         {
           "exercise": "romanian_deadlift",
@@ -146,11 +151,13 @@
     {
       "from_week": 5,
       "change": "+1 set on main lifts",
-      "text_pl": "Od 5. tygodnia +1 seria w głównych ćwiczeniach"
+      "text_pl": "Od 5. tygodnia +1 seria w głównych ćwiczeniach",
+      "text_en": "From week 5, +1 set on the main exercises"
     }
   ],
   "variants": {},
   "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "safety_en": "If you have an illness or injury, check the plan with a doctor or physiotherapist. If an exercise hurts, stop it.",
   "tags": [
     "popular"
   ]

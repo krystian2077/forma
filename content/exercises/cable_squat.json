@@ -33,6 +33,18 @@
       "Odrywanie pięt"
     ]
   },
+  "technique_en": {
+    "start": "Stand facing the low cable, hold the handle with both hands at your chest and step back.",
+    "steps": [
+      "Squat down, tracking your knees over your toes.",
+      "Keep your torso upright, leaning lightly against the tension of the cable.",
+      "Stand up, pushing through your whole foot."
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Heels lifting off the floor"
+    ]
+  },
   "substitutes": [
     "goblet_squat",
     "leg_press",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

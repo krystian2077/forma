@@ -34,6 +34,18 @@
       "Opadanie bez kontroli"
     ]
   },
+  "technique_en": {
+    "start": "Set your feet under the rollers, your knees on the pad and your torso in line with your thighs.",
+    "steps": [
+      "Lower your torso slowly forward, keeping your hips straight.",
+      "Go down only as low as you can control.",
+      "Come back up by bending your knees and engaging your hamstrings."
+    ],
+    "mistakes": [
+      "Bending at the hips",
+      "Dropping without control"
+    ]
+  },
   "substitutes": [
     "nordic_curl",
     "leg_curl",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

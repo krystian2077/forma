@@ -34,6 +34,18 @@
       "Bujanie tułowiem"
     ]
   },
+  "technique_en": {
+    "start": "Stand between the low cables and grab the opposite cables, crossed in front of you.",
+    "steps": [
+      "Raise your arms diagonally upward, forming a Y.",
+      "Stop overhead without shrugging your shoulders toward your ears.",
+      "Lower slowly to the starting position."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Swinging the torso"
+    ]
+  },
   "substitutes": [
     "prone_y_raise",
     "face_pull",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

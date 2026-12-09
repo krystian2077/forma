@@ -24,12 +24,24 @@
     "start": "Stań przednią częścią stóp na podeście, barki pod poduszkami.",
     "steps": [
       "Opuść pięty do rozciągnięcia.",
-      "Wspnij się wysoko na palce.",
+      "Wespnij się wysoko na palce.",
       "Zatrzymaj i opuść."
     ],
     "mistakes": [
       "Odbijanie",
       "Uginanie kolan"
+    ]
+  },
+  "technique_en": {
+    "start": "Stand with the balls of your feet on the platform and your shoulders under the pads.",
+    "steps": [
+      "Lower your heels to a stretch.",
+      "Rise high onto your toes.",
+      "Pause, then lower."
+    ],
+    "mistakes": [
+      "Bouncing",
+      "Bending the knees"
     ]
   },
   "substitutes": [
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

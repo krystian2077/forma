@@ -33,6 +33,18 @@
       "Uginanie łokci jak przy wyciskaniu"
     ]
   },
+  "technique_en": {
+    "start": "Set an incline bench between the low pulleys, sit down and grab the handles.",
+    "steps": [
+      "Open your arms out to the sides in an arc with slightly bent elbows.",
+      "Lower to a comfortable stretch in your chest.",
+      "Bring the handles together in an arc above your upper chest."
+    ],
+    "mistakes": [
+      "Lowering your arms too deep",
+      "Bending your elbows like in a press"
+    ]
+  },
   "substitutes": [
     "low_cable_fly",
     "cable_fly",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -23,6 +23,8 @@ interface Dependencies {
   readonly now: () => number;
   /** Of a plan that somebody makes themselves. */
   readonly ownName: string;
+  /** Of the texts of ready plans. */
+  readonly language?: () => 'pl' | 'en';
 }
 
 const toItem = (row: ItemRow): PlanItem => ({
@@ -186,7 +188,9 @@ class SqlitePlan implements PlanRepository {
       .from(contentItems)
       .where(and(eq(contentItems.kind, 'programs'), eq(contentItems.is_retired, false)))
       .all()
-      .map(({ id, data }) => toProgram(id, data as unknown as Schemas['ProgramFile']))
+      .map(({ id, data }) =>
+        toProgram(id, data as unknown as Schemas['ProgramFile'], this.deps.language?.() ?? 'pl'),
+      )
       .sort((a, b) => a.daysPerWeek - b.daysPerWeek || a.name.localeCompare(b.name));
   }
 

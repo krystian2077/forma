@@ -33,6 +33,18 @@
       "Zbyt szybkie tempo"
     ]
   },
+  "technique_en": {
+    "start": "Put your feet on a bench and place your hands wider than your shoulders.",
+    "steps": [
+      "Brace your core.",
+      "Lower your chest toward the floor.",
+      "Push up to full extension."
+    ],
+    "mistakes": [
+      "Sagging lower back",
+      "Going too fast"
+    ]
+  },
   "substitutes": [
     "push_up",
     "dip",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

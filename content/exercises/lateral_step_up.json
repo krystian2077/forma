@@ -34,6 +34,18 @@
       "Uciekanie kolana do środka"
     ]
   },
+  "technique_en": {
+    "start": "Stand sideways to the box holding dumbbells and place your nearer foot on the box.",
+    "steps": [
+      "Step up onto the box, pushing through the leg that is on it.",
+      "Stand tall at the top without pushing off the floor with the other leg.",
+      "Slowly step back down the same way."
+    ],
+    "mistakes": [
+      "Pushing off the floor with the other leg",
+      "Letting your knee cave inward"
+    ]
+  },
   "substitutes": [
     "step_up",
     "goblet_squat",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

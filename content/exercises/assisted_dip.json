@@ -32,6 +32,18 @@
       "Odbijanie"
     ]
   },
+  "technique_en": {
+    "start": "Set the assistance, kneel on the platform and hold the handles.",
+    "steps": [
+      "Lower yourself slowly.",
+      "Pause at a right angle in your elbows.",
+      "Push yourself up."
+    ],
+    "mistakes": [
+      "Shrugging your shoulders",
+      "Bouncing"
+    ]
+  },
   "substitutes": [
     "machine_chest_press",
     "bench_press",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

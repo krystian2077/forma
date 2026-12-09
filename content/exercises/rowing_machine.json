@@ -34,6 +34,18 @@
       "Garbienie się"
     ]
   },
+  "technique_en": {
+    "start": "Sit down, strap in your feet and grab the handle.",
+    "steps": [
+      "Push off with your legs.",
+      "Lean back and pull the handle in.",
+      "Return in reverse order."
+    ],
+    "mistakes": [
+      "Pulling with just your arms",
+      "Hunching over"
+    ]
+  },
   "substitutes": [
     "treadmill",
     "stationary_bike",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

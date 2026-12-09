@@ -31,6 +31,18 @@
       "Zbyt wysoka pozycja"
     ]
   },
+  "technique_en": {
+    "start": "Lean your back against a wall and slide down until your knees are at a right angle.",
+    "steps": [
+      "Press your back into the wall.",
+      "Breathe calmly.",
+      "Hold until the time is up."
+    ],
+    "mistakes": [
+      "Resting your hands on your thighs",
+      "Sitting too high"
+    ]
+  },
   "substitutes": [
     "sissy_squat",
     "leg_extension",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -35,6 +35,18 @@
       "Ciągnięcie samym bicepsem"
     ]
   },
+  "technique_en": {
+    "start": "Rest one knee and hand on a bench, hold a dumbbell in the other hand and keep your back parallel to the floor.",
+    "steps": [
+      "Pull the dumbbell toward your hip.",
+      "Pause with your elbow just above your back.",
+      "Lower the dumbbell to a straight arm."
+    ],
+    "mistakes": [
+      "Twisting your torso",
+      "Pulling with just your biceps"
+    ]
+  },
   "substitutes": [
     "dumbbell_row",
     "seated_cable_row_v",
@@ -45,5 +57,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

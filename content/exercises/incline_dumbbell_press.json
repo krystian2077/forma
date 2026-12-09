@@ -34,6 +34,18 @@
       "Zbyt stroma ławka"
     ]
   },
+  "technique_en": {
+    "start": "Set the bench to about 30 degrees and hold the dumbbells above your shoulders.",
+    "steps": [
+      "Lower the dumbbells to your upper chest.",
+      "Stretch your chest.",
+      "Press up."
+    ],
+    "mistakes": [
+      "Arching your back",
+      "Using a bench that is too steep"
+    ]
+  },
   "substitutes": [
     "dumbbell_bench_press",
     "dumbbell_floor_press",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

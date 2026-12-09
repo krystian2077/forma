@@ -34,6 +34,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Adjust the seat so the handles are at mid-chest height.",
+    "steps": [
+      "Press your shoulder blades into the backrest.",
+      "Push the handles away.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Lifting your back off the pad",
+      "Shrugging your shoulders"
+    ]
+  },
   "substitutes": [
     "assisted_dip",
     "bench_press",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

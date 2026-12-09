@@ -32,6 +32,18 @@
       "Odbijanie"
     ]
   },
+  "technique_en": {
+    "start": "Rest your torso against the pad and place your foot on the platform.",
+    "steps": [
+      "Push your leg back.",
+      "Squeeze your glute.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Arching your lower back",
+      "Bouncing"
+    ]
+  },
   "substitutes": [
     "cable_kickback",
     "glute_bridge",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

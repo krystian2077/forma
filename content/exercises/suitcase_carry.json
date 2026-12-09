@@ -33,6 +33,18 @@
       "Unoszenie barku"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall holding a heavy dumbbell in one hand at your side.",
+    "steps": [
+      "Walk at a steady pace, keeping your torso upright.",
+      "Do not lean toward the weight.",
+      "Put the dumbbell down by bending your legs, then switch hands."
+    ],
+    "mistakes": [
+      "Leaning the torso to the side",
+      "Shrugging the shoulder"
+    ]
+  },
   "substitutes": [
     "farmers_walk",
     "side_plank",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

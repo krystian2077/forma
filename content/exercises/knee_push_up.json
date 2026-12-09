@@ -32,6 +32,18 @@
       "Wysuwanie głowy"
     ]
   },
+  "technique_en": {
+    "start": "Support yourself on your hands and knees, with your torso in line with your thighs.",
+    "steps": [
+      "Lower your chest to just above the floor.",
+      "Keep your core braced.",
+      "Push back up."
+    ],
+    "mistakes": [
+      "Bending at the hips",
+      "Poking your head forward"
+    ]
+  },
   "substitutes": [
     "push_up",
     "dip",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

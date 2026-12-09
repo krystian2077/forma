@@ -20,12 +20,24 @@
     "start": "Stań przednią częścią stóp na stopniu.",
     "steps": [
       "Opuść pięty.",
-      "Wspnij się wysoko.",
+      "Wespnij się wysoko.",
       "Opuść powoli."
     ],
     "mistakes": [
       "Odbijanie",
       "Skracanie ruchu"
+    ]
+  },
+  "technique_en": {
+    "start": "Stand with the balls of your feet on a step.",
+    "steps": [
+      "Lower your heels.",
+      "Rise up high on your toes.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Bouncing",
+      "Cutting the range of motion short"
     ]
   },
   "substitutes": [
@@ -38,5 +50,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

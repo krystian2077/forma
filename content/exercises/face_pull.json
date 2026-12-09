@@ -33,6 +33,18 @@
       "Odchylanie tułowia"
     ]
   },
+  "technique_en": {
+    "start": "Set the cable at face height, grab the ends of the rope and step back.",
+    "steps": [
+      "Pull the rope toward your forehead, spreading your hands apart.",
+      "Pull your elbows back and squeeze your shoulder blades together.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Using too much weight",
+      "Leaning back"
+    ]
+  },
   "substitutes": [
     "reverse_pec_deck",
     "dumbbell_reverse_fly",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

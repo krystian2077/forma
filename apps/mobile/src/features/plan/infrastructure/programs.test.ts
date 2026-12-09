@@ -51,7 +51,7 @@ describe('ready-made plans', () => {
     expect(alive.plans()[1]).toMatchObject({
       source: 'program',
       program_id: program(/Full Body/).id,
-      program_version: 1,
+      program_version: program(/Full Body/).version,
       length_weeks: 8,
       start_date: '2026-11-30',
     });

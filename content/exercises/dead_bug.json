@@ -31,6 +31,18 @@
       "Wstrzymywanie oddechu"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your back with your arms and bent legs raised.",
+    "steps": [
+      "Press your lower back into the floor.",
+      "Lower the opposite arm and leg.",
+      "Return and switch sides."
+    ],
+    "mistakes": [
+      "Lifting your lower back off the floor",
+      "Holding your breath"
+    ]
+  },
   "substitutes": [
     "plank",
     "crunch",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

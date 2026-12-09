@@ -35,6 +35,18 @@
       "Odrywanie bioder od ławki"
     ]
   },
+  "technique_en": {
+    "start": "Lie on a bench with one dumbbell above your chest and rest your other hand on your stomach or the bench.",
+    "steps": [
+      "Lower the dumbbell to the side of your chest.",
+      "Keep your torso steady, without leaning to the side.",
+      "Press the dumbbell up until your arm is straight."
+    ],
+    "mistakes": [
+      "Leaning the torso",
+      "Lifting your hips off the bench"
+    ]
+  },
   "substitutes": [
     "dumbbell_bench_press",
     "dumbbell_floor_press",
@@ -45,5 +57,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

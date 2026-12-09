@@ -34,6 +34,18 @@
       "Uginanie łokci w trakcie ruchu"
     ]
   },
+  "technique_en": {
+    "start": "Sit facing the pad and grab the handles at shoulder height.",
+    "steps": [
+      "Spread your arms out to the sides.",
+      "Stop when your arms are in line with your shoulders.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Shrugging your shoulders",
+      "Bending your elbows during the movement"
+    ]
+  },
   "substitutes": [
     "face_pull",
     "dumbbell_reverse_fly",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

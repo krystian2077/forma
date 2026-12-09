@@ -34,6 +34,18 @@
       "Ćwiczenie bez asekuracji"
     ]
   },
+  "technique_en": {
+    "start": "Lie on a decline bench, lock your legs in place and grab the bar slightly wider than your shoulders.",
+    "steps": [
+      "Pull your shoulder blades together and unrack the bar.",
+      "Lower the bar slowly to your lower chest.",
+      "Press the bar up to full arm extension."
+    ],
+    "mistakes": [
+      "Bouncing the bar off your chest",
+      "Training without a spotter"
+    ]
+  },
   "substitutes": [
     "bench_press",
     "dip",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -33,6 +33,18 @@
       "Zaokrąglanie pleców"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall with your feet together, holding a dumbbell at your chest.",
+    "steps": [
+      "Take a wide step to the side and sit your hips back over the bent leg.",
+      "Keep the other leg straight, with both feet flat on the floor.",
+      "Push off with the bent leg and return to the starting position."
+    ],
+    "mistakes": [
+      "Lifting the heel of the bent leg",
+      "Rounding your back"
+    ]
+  },
   "substitutes": [
     "goblet_squat",
     "curtsy_lunge",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

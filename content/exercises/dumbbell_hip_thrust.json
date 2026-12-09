@@ -31,6 +31,18 @@
       "Odrywanie pięt"
     ]
   },
+  "technique_en": {
+    "start": "Rest your upper back on a bench and place a dumbbell on your hips.",
+    "steps": [
+      "Brace your core.",
+      "Drive your hips up.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Overarching your lower back",
+      "Lifting your heels"
+    ]
+  },
   "substitutes": [
     "glute_bridge",
     "single_leg_hip_thrust",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 3
+  "version": 4
 }

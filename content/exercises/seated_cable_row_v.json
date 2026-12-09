@@ -39,6 +39,20 @@
       "Zaokrąglanie dolnych pleców"
     ]
   },
+  "technique_en": {
+    "start": "Sit with your knees slightly bent, your feet on the platform, grab the V-handle and straighten your back.",
+    "steps": [
+      "Push your chest forward and pull your shoulders back.",
+      "Pull the handle to your lower stomach, keeping your elbows close to your body.",
+      "Squeeze your shoulder blades together and pause briefly.",
+      "Slowly straighten your arms without rounding your back."
+    ],
+    "mistakes": [
+      "Rocking your torso for momentum",
+      "Shrugging your shoulders to your ears",
+      "Rounding your lower back"
+    ]
+  },
   "substitutes": [
     "chest_supported_row",
     "one_arm_dumbbell_row",
@@ -49,5 +63,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

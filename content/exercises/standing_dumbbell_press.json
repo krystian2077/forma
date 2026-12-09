@@ -33,6 +33,18 @@
       "Odchylanie tułowia do tyłu"
     ]
   },
+  "technique_en": {
+    "start": "Stand with your feet hip-width apart and hold the dumbbells at shoulder height.",
+    "steps": [
+      "Brace your core and squeeze your glutes.",
+      "Press the dumbbells overhead until your arms are straight.",
+      "Lower slowly to shoulder height."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Leaning your torso back"
+    ]
+  },
   "substitutes": [
     "dumbbell_shoulder_press",
     "overhead_press",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -31,6 +31,18 @@
       "Odrywanie pleców"
     ]
   },
+  "technique_en": {
+    "start": "Lean back on an incline bench with the dumbbells hanging at your sides.",
+    "steps": [
+      "Bend your elbows without moving your upper arms.",
+      "Squeeze your biceps.",
+      "Lower to a full stretch."
+    ],
+    "mistakes": [
+      "Pushing your elbows forward",
+      "Lifting your back off the bench"
+    ]
+  },
   "substitutes": [
     "dumbbell_curl",
     "hammer_curl",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

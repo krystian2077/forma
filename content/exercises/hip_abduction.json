@@ -35,6 +35,19 @@
       "Zbyt szybki powrót"
     ]
   },
+  "technique_en": {
+    "start": "Sit with your back against the pad and place the pads on the outside of your knees.",
+    "steps": [
+      "Push your legs apart in a smooth motion, as wide as your hips allow.",
+      "Pause briefly.",
+      "Bring your legs together slowly, without letting the weight drop."
+    ],
+    "mistakes": [
+      "Bouncing the weight",
+      "Swinging your torso",
+      "Returning too fast"
+    ]
+  },
   "substitutes": [
     "band_lateral_walk",
     "cable_hip_abduction",
@@ -45,5 +58,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

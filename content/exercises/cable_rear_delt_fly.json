@@ -32,6 +32,18 @@
       "Bujanie tułowiem"
     ]
   },
+  "technique_en": {
+    "start": "Set the cables at shoulder height and grab the opposite cables, crossed in front of you.",
+    "steps": [
+      "Open your arms out to the sides in an arc with slightly bent elbows.",
+      "Stop when your arms are in line with your shoulders.",
+      "Return slowly to the crossed position."
+    ],
+    "mistakes": [
+      "Shrugging the shoulders",
+      "Swinging the torso"
+    ]
+  },
   "substitutes": [
     "reverse_pec_deck",
     "face_pull",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -32,6 +32,18 @@
       "Skracanie ruchu"
     ]
   },
+  "technique_en": {
+    "start": "Place your hands on a bench and keep your body in one line.",
+    "steps": [
+      "Lower your chest to the edge.",
+      "Pause briefly.",
+      "Push back up."
+    ],
+    "mistakes": [
+      "Sticking your hips out",
+      "Cutting the range of motion short"
+    ]
+  },
   "substitutes": [
     "push_up",
     "dip",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

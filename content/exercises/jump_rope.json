@@ -32,6 +32,18 @@
       "Kręcenie całymi ramionami"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall with your elbows close to your body and the rope behind your heels.",
+    "steps": [
+      "Turn the rope with your wrists.",
+      "Jump low on the balls of your feet.",
+      "Land softly."
+    ],
+    "mistakes": [
+      "Jumping too high",
+      "Turning the rope with your whole arms"
+    ]
+  },
   "substitutes": [
     "standing_calf_raise",
     "seated_calf_raise",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

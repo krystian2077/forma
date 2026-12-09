@@ -29,6 +29,18 @@
       "Skręcanie tułowia"
     ]
   },
+  "technique_en": {
+    "start": "Sit and rest your elbow on the inside of your thigh.",
+    "steps": [
+      "Bend your elbow.",
+      "Squeeze your biceps.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Lifting the elbow off the thigh",
+      "Twisting the torso"
+    ]
+  },
   "substitutes": [
     "dumbbell_curl",
     "hammer_curl",
@@ -39,5 +51,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -32,6 +32,18 @@
       "Bujanie tułowiem"
     ]
   },
+  "technique_en": {
+    "start": "Hold a stable post with one hand and lean away from it, with a dumbbell in your other hand.",
+    "steps": [
+      "Raise your arm out to the side to shoulder height with a slightly bent elbow.",
+      "Pause briefly at the top.",
+      "Lower slowly, keeping your torso leaned away."
+    ],
+    "mistakes": [
+      "Shrugging your shoulder toward your ear",
+      "Swinging your torso"
+    ]
+  },
   "substitutes": [
     "lateral_raise",
     "cable_lateral_raise",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

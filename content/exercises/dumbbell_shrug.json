@@ -31,6 +31,18 @@
       "Szarpanie"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall with the dumbbells at your sides.",
+    "steps": [
+      "Lift your shoulders toward your ears.",
+      "Pause.",
+      "Lower with control."
+    ],
+    "mistakes": [
+      "Tilting your head forward",
+      "Jerking the weight"
+    ]
+  },
   "substitutes": [
     "barbell_shrug"
   ],
@@ -39,5 +51,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

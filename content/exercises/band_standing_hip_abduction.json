@@ -32,6 +32,18 @@
       "Rotowanie stopy na zewnątrz"
     ]
   },
+  "technique_en": {
+    "start": "Place a mini band around your ankles, stand tall and hold on to a stable support.",
+    "steps": [
+      "Move one leg out to the side, keeping your torso upright.",
+      "Pause briefly at the furthest point.",
+      "Return slowly, keeping tension in the band."
+    ],
+    "mistakes": [
+      "Leaning the torso",
+      "Rotating the foot outward"
+    ]
+  },
   "substitutes": [
     "band_lateral_walk",
     "cable_hip_abduction",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

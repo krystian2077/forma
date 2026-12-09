@@ -32,6 +32,18 @@
       "Gwałtowny wyprost"
     ]
   },
+  "technique_en": {
+    "start": "Rest your arms on the preacher bench and grab the barbell with an underhand grip.",
+    "steps": [
+      "Bend your elbows.",
+      "Stop before the bar is vertical over your elbows.",
+      "Lower to almost straight arms."
+    ],
+    "mistakes": [
+      "Lifting your elbows",
+      "Dropping into the bottom sharply"
+    ]
+  },
   "substitutes": [
     "ez_bar_curl",
     "dumbbell_curl",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

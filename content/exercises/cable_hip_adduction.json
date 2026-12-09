@@ -28,6 +28,18 @@
       "Wymach"
     ]
   },
+  "technique_en": {
+    "start": "Stand sideways to the cable with the ankle strap on your near leg.",
+    "steps": [
+      "Pull your leg across in front of the standing leg.",
+      "Pause.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Twisting the hips",
+      "Swinging the leg"
+    ]
+  },
   "substitutes": [
     "hip_adduction",
     "copenhagen_plank"
@@ -37,5 +49,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -33,6 +33,18 @@
       "Ciągnięcie rękami"
     ]
   },
+  "technique_en": {
+    "start": "Kneel facing the cable and hold the rope by your head.",
+    "steps": [
+      "Curl your torso, bringing your ribs toward your pelvis.",
+      "Pause.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Moving from the hips",
+      "Pulling with the arms"
+    ]
+  },
   "substitutes": [
     "plank",
     "machine_crunch",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

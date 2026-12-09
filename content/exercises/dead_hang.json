@@ -32,6 +32,18 @@
       "Zeskakiwanie bez kontroli"
     ]
   },
+  "technique_en": {
+    "start": "Grab the bar with an overhand grip, slightly wider than your shoulders.",
+    "steps": [
+      "Hang on straight arms with your feet off the floor.",
+      "Keep light tension in your shoulders and abs.",
+      "Step down calmly to the floor when your grip fades."
+    ],
+    "mistakes": [
+      "Swinging your body",
+      "Dropping off without control"
+    ]
+  },
   "substitutes": [
     "farmers_walk",
     "wrist_curl"
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -32,6 +32,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Rest your hands on a bench behind you and extend your legs out in front.",
+    "steps": [
+      "Lower your hips close to the bench.",
+      "Bend your elbows to a right angle.",
+      "Straighten your arms."
+    ],
+    "mistakes": [
+      "Letting your hips drift away from the bench",
+      "Shrugging your shoulders"
+    ]
+  },
   "substitutes": [
     "diamond_push_up",
     "close_grip_bench_press",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

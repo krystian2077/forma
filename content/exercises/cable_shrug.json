@@ -32,6 +32,18 @@
       "Uginanie łokci"
     ]
   },
+  "technique_en": {
+    "start": "Stand facing the low cable and grab the bar in front of your thighs.",
+    "steps": [
+      "Lift your shoulders straight up toward your ears.",
+      "Pause briefly at the top.",
+      "Lower your shoulders slowly."
+    ],
+    "mistakes": [
+      "Rolling the shoulders",
+      "Bending the elbows"
+    ]
+  },
   "substitutes": [
     "barbell_shrug",
     "dumbbell_shrug",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

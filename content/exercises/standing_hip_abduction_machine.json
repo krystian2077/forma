@@ -33,6 +33,18 @@
       "Zbyt szybki powrót"
     ]
   },
+  "technique_en": {
+    "start": "Stand sideways to the machine, rest the pad against the outside of your thigh and grip the handle.",
+    "steps": [
+      "Move your leg out to the side, keeping your torso upright.",
+      "Pause briefly at the furthest point.",
+      "Return slowly without setting the weight down."
+    ],
+    "mistakes": [
+      "Leaning the torso",
+      "Returning too fast"
+    ]
+  },
   "substitutes": [
     "hip_abduction",
     "cable_hip_abduction"
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

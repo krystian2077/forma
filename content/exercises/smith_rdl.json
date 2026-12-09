@@ -34,6 +34,18 @@
       "Uginanie kolan jak w przysiadzie"
     ]
   },
+  "technique_en": {
+    "start": "Stand at the Smith machine bar and grip it overhand, shoulder-width apart.",
+    "steps": [
+      "Push your hips back, guiding the bar close to your thighs, with your knees slightly bent.",
+      "Lower until you feel a stretch in your hamstrings, keeping your back straight.",
+      "Return to standing, driving your hips forward."
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Bending the knees like in a squat"
+    ]
+  },
   "substitutes": [
     "romanian_deadlift",
     "dumbbell_rdl",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

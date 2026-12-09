@@ -34,6 +34,18 @@
       "Zamiana w przysiad"
     ]
   },
+  "technique_en": {
+    "start": "Stand with your feet wide, place the kettlebell in front of you and grab it with both hands.",
+    "steps": [
+      "Push your hips back and swing the kettlebell between your legs.",
+      "Drive your hips forward explosively.",
+      "Let the kettlebell fall back down and repeat."
+    ],
+    "mistakes": [
+      "Lifting with your arms",
+      "Turning it into a squat"
+    ]
+  },
   "substitutes": [
     "machine_hip_thrust",
     "barbell_hip_thrust",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

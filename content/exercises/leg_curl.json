@@ -35,6 +35,19 @@
       "Zbyt mały zakres ruchu"
     ]
   },
+  "technique_en": {
+    "start": "Sit with your knees in line with the machine's pivot, the lower pad under your calves and the upper pad pressed against your thighs.",
+    "steps": [
+      "Brace your core and press your back into the backrest.",
+      "Bend your knees, pulling the pad down and under the seat.",
+      "Pause briefly and return slowly."
+    ],
+    "mistakes": [
+      "Lifting your hips",
+      "Returning too fast",
+      "Using too short a range of motion"
+    ]
+  },
   "substitutes": [
     "lying_leg_curl",
     "nordic_curl",
@@ -45,5 +58,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

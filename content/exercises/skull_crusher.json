@@ -31,6 +31,18 @@
       "Ruch ramion"
     ]
   },
+  "technique_en": {
+    "start": "Lie down with a barbell above your shoulders on straight arms.",
+    "steps": [
+      "Bend your elbows, lowering the bar toward your forehead.",
+      "Keep your upper arms still.",
+      "Straighten your elbows."
+    ],
+    "mistakes": [
+      "Flaring the elbows",
+      "Moving the upper arms"
+    ]
+  },
   "substitutes": [
     "triceps_pushdown",
     "rope_pushdown",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

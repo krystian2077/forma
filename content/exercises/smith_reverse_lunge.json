@@ -34,6 +34,18 @@
       "Uciekanie przedniego kolana do środka"
     ]
   },
+  "technique_en": {
+    "start": "Rest the Smith machine bar on your upper back and set your feet hip-width apart.",
+    "steps": [
+      "Step one leg back and lower until your back knee is close to the floor.",
+      "Keep your weight on the front foot and your torso upright.",
+      "Return to the start, pushing off your front leg."
+    ],
+    "mistakes": [
+      "Taking too short a step",
+      "Letting the front knee cave inward"
+    ]
+  },
   "substitutes": [
     "reverse_lunge",
     "smith_bulgarian_split_squat",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

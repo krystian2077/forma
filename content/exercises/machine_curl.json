@@ -31,6 +31,18 @@
       "Odbijanie ciężaru"
     ]
   },
+  "technique_en": {
+    "start": "Sit down, rest your arms on the pad and grab the handles.",
+    "steps": [
+      "Bend your elbows.",
+      "Squeeze your biceps.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Lifting your elbows",
+      "Bouncing the weight"
+    ]
+  },
   "substitutes": [
     "ez_bar_curl",
     "dumbbell_curl",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

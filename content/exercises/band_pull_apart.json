@@ -32,6 +32,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall and hold the band in front of you with straight arms.",
+    "steps": [
+      "Stretch the band out to the sides.",
+      "Squeeze your shoulder blades together.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Bending the elbows",
+      "Shrugging your shoulders"
+    ]
+  },
   "substitutes": [
     "face_pull",
     "reverse_pec_deck",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

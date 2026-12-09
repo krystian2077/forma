@@ -33,6 +33,18 @@
       "Rotowanie tułowia"
     ]
   },
+  "technique_en": {
+    "start": "Attach the cuff to your ankle, face the cable and hold on to the frame.",
+    "steps": [
+      "Move your leg back and slightly outward, on a diagonal.",
+      "Stop when your glute is fully contracted, without arching your lower back.",
+      "Return slowly to the starting position."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Rotating the torso"
+    ]
+  },
   "substitutes": [
     "cable_kickback",
     "cable_hip_abduction",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

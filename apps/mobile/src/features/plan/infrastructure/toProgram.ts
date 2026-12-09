@@ -20,18 +20,27 @@ const toItem = (item: Data['days'][number]['items'][number]): ProgramItem => ({
   isUnilateral: item.unilateral ?? null,
 });
 
-export const toProgram = (id: string, data: Data): Program => ({
-  id,
-  version: data.version,
-  name: data.name_pl,
-  subtitle: data.subtitle_pl,
-  why: data.why_pl,
-  safety: data.safety_pl,
-  level: data.level,
-  goal: data.goal,
-  daysPerWeek: data.days_per_week,
-  weeks: data.length_weeks,
-  equipment: data.equipment,
-  weekdays: data.suggested_weekdays as IsoWeekday[],
-  days: data.days.map(({ key, name_pl: name, items }) => ({ key, name, items: items.map(toItem) })),
-});
+/** English texts are drafts shown only in English; a missing one stays Polish. */
+export const toProgram = (id: string, data: Data, language: 'pl' | 'en' = 'pl'): Program => {
+  const text = (pl: string, en: string | null | undefined): string =>
+    (language === 'en' ? en : null) ?? pl;
+  return {
+    id,
+    version: data.version,
+    name: text(data.name_pl, data.name_en),
+    subtitle: text(data.subtitle_pl, data.subtitle_en),
+    why: text(data.why_pl, data.why_en),
+    safety: text(data.safety_pl, data.safety_en),
+    level: data.level,
+    goal: data.goal,
+    daysPerWeek: data.days_per_week,
+    weeks: data.length_weeks,
+    equipment: data.equipment,
+    weekdays: data.suggested_weekdays as IsoWeekday[],
+    days: data.days.map((day) => ({
+      key: day.key,
+      name: text(day.name_pl, day.name_en),
+      items: day.items.map(toItem),
+    })),
+  };
+};

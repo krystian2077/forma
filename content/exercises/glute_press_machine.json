@@ -34,6 +34,18 @@
       "Szarpanie ciężarem"
     ]
   },
+  "technique_en": {
+    "start": "Rest your torso against the pad, grab the handles and place one foot on the plate.",
+    "steps": [
+      "Press the plate back, extending your hip and knee.",
+      "Pause when your glute is tight, without arching your lower back.",
+      "Return slowly to the starting position."
+    ],
+    "mistakes": [
+      "Arching your lower back",
+      "Jerking the weight"
+    ]
+  },
   "substitutes": [
     "machine_kickback",
     "cable_kickback",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

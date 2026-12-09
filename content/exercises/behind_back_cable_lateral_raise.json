@@ -33,6 +33,18 @@
       "Bujanie tułowiem"
     ]
   },
+  "technique_en": {
+    "start": "Stand sideways to the low cable, run the cable behind your back and grab the handle with your far hand.",
+    "steps": [
+      "Raise your arm out to the side to shoulder height with a slightly bent elbow.",
+      "Pause briefly at the top.",
+      "Lower slowly, keeping tension."
+    ],
+    "mistakes": [
+      "Shrugging the shoulder toward the ear",
+      "Swinging the torso"
+    ]
+  },
   "substitutes": [
     "cable_lateral_raise",
     "lateral_raise",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

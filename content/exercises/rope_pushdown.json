@@ -31,6 +31,18 @@
       "Odrywanie łokci"
     ]
   },
+  "technique_en": {
+    "start": "Stand facing the cable and grab the ends of the rope.",
+    "steps": [
+      "Straighten your elbows, spreading the rope apart at the bottom.",
+      "Squeeze your triceps.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Leaning over the weight",
+      "Lifting your elbows"
+    ]
+  },
   "substitutes": [
     "triceps_pushdown",
     "overhead_triceps_extension",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

@@ -33,6 +33,18 @@
       "Pochylanie się"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall holding a dumbbell at your chest.",
+    "steps": [
+      "Step one leg back diagonally behind the other.",
+      "Lower with an upright torso.",
+      "Return to standing."
+    ],
+    "mistakes": [
+      "Twisting your knee",
+      "Leaning forward"
+    ]
+  },
   "substitutes": [
     "reverse_lunge",
     "sumo_squat",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

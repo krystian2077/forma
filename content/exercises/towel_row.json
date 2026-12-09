@@ -32,6 +32,18 @@
       "Garbienie się"
     ]
   },
+  "technique_en": {
+    "start": "Loop a towel around a sturdy door handle, hold both ends and lean back with straight arms.",
+    "steps": [
+      "Pull your chest to your hands.",
+      "Squeeze your shoulder blades together.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "An unstable anchor",
+      "Hunching over"
+    ]
+  },
   "substitutes": [
     "inverted_row",
     "seated_cable_row_v",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

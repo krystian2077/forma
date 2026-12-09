@@ -32,6 +32,18 @@
       "Wyginanie lędźwi"
     ]
   },
+  "technique_en": {
+    "start": "Lie on a bench and hold a dumbbell with both hands above your chest.",
+    "steps": [
+      "Lower the dumbbell in an arc behind your head.",
+      "Feel the stretch in your back.",
+      "Return above your chest."
+    ],
+    "mistakes": [
+      "Bending your elbows",
+      "Arching your lower back"
+    ]
+  },
   "substitutes": [
     "straight_arm_pulldown",
     "lat_pulldown",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

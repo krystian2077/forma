@@ -31,6 +31,18 @@
       "Zbyt duży ciężar"
     ]
   },
+  "technique_en": {
+    "start": "Stand sideways to the cable with the handle held at your sternum.",
+    "steps": [
+      "Press the handle straight out in front of you.",
+      "Do not let yourself rotate.",
+      "Return to your sternum."
+    ],
+    "mistakes": [
+      "Twisting your torso",
+      "Using too much weight"
+    ]
+  },
   "substitutes": [
     "woodchopper",
     "side_plank",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

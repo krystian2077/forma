@@ -33,6 +33,18 @@
       "Schodzenie kolan do środka"
     ]
   },
+  "technique_en": {
+    "start": "Place your heels on a wedge or a plate and hold the dumbbell vertically at your chest.",
+    "steps": [
+      "Sit straight down, driving your knees over your toes.",
+      "Keep your torso upright and your abs braced.",
+      "Stand up by pushing through your whole foot."
+    ],
+    "mistakes": [
+      "Rounding your back",
+      "Letting your knees cave in"
+    ]
+  },
   "substitutes": [
     "goblet_squat",
     "front_squat",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

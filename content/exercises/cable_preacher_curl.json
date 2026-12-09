@@ -32,6 +32,18 @@
       "Skracanie ruchu na dole"
     ]
   },
+  "technique_en": {
+    "start": "Set the preacher bench in front of the low cable, rest your arms on the pad and grab the bar with an underhand grip.",
+    "steps": [
+      "Bend your arms, pulling the bar toward your shoulders.",
+      "Pause briefly at the top.",
+      "Lower slowly to almost full extension."
+    ],
+    "mistakes": [
+      "Lifting the arms off the pad",
+      "Cutting the range short at the bottom"
+    ]
+  },
   "substitutes": [
     "preacher_curl",
     "cable_curl",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

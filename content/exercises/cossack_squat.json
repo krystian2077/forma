@@ -33,6 +33,18 @@
       "Zaokrąglanie pleców"
     ]
   },
+  "technique_en": {
+    "start": "Stand in a very wide stance with your toes turned slightly out.",
+    "steps": [
+      "Shift your weight onto one leg and sit low, pushing your hips back.",
+      "Keep the other leg straight with your toes pointing up.",
+      "Return through the middle and sink to the other side."
+    ],
+    "mistakes": [
+      "Lifting the heel of the bent leg",
+      "Rounding your back"
+    ]
+  },
   "substitutes": [
     "bodyweight_squat",
     "bodyweight_reverse_lunge",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

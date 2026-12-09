@@ -33,6 +33,18 @@
       "Opuszczanie sztangi za głowę"
     ]
   },
+  "technique_en": {
+    "start": "Sit on a bench with a backrest under the rack and grab the barbell slightly wider than your shoulders.",
+    "steps": [
+      "Take the barbell off the rack and hold it at upper chest height.",
+      "Press the barbell overhead, moving your head back slightly.",
+      "Lower slowly to your upper chest."
+    ],
+    "mistakes": [
+      "Arching your lower back",
+      "Lowering the barbell behind your head"
+    ]
+  },
   "substitutes": [
     "overhead_press",
     "dumbbell_shoulder_press",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

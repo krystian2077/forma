@@ -30,6 +30,18 @@
       "Skracanie ruchu"
     ]
   },
+  "technique_en": {
+    "start": "Stand on one foot on the edge of a step, hold a dumbbell in the hand on the same side and hold on to something with your other hand.",
+    "steps": [
+      "Lower your heel below the step in a controlled way.",
+      "Rise high onto your toes.",
+      "Pause briefly at the top."
+    ],
+    "mistakes": [
+      "Bouncing out of the bottom",
+      "Cutting the range of motion short"
+    ]
+  },
   "substitutes": [
     "dumbbell_calf_raise",
     "standing_calf_raise",
@@ -40,5 +52,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -1,11 +1,14 @@
 {
   "key": "upper_lower_4",
-  "version": 1,
+  "version": 2,
   "name_pl": "Góra / Dół",
   "name_en": "Upper / Lower",
   "subtitle_pl": "4× w tygodniu · siła i sylwetka",
+  "subtitle_en": "4× a week · strength and physique",
   "description_pl": "Każda partia 2× w tygodniu. Dla osób trenujących od kilku miesięcy.",
+  "description_en": "Every muscle group 2× a week. For people who have been training for a few months.",
   "why_pl": "Dzielimy ciało na górę i dół, żeby każdą partię trenować dwa razy w tygodniu przy rozsądnej długości treningu.",
+  "why_en": "We split the body into upper and lower so you can train each muscle group twice a week with a reasonable workout length.",
   "level": "intermediate",
   "goal": "physique",
   "days_per_week": 4,
@@ -27,6 +30,7 @@
     {
       "key": "upper_a",
       "name_pl": "Góra A",
+      "name_en": "Upper A",
       "items": [
         {
           "exercise": "bench_press",
@@ -87,6 +91,7 @@
     {
       "key": "lower_a",
       "name_pl": "Dół A",
+      "name_en": "Lower A",
       "items": [
         {
           "exercise": "back_squat",
@@ -147,6 +152,7 @@
     {
       "key": "upper_b",
       "name_pl": "Góra B",
+      "name_en": "Upper B",
       "items": [
         {
           "exercise": "incline_dumbbell_press",
@@ -207,6 +213,7 @@
     {
       "key": "lower_b",
       "name_pl": "Dół B",
+      "name_en": "Lower B",
       "items": [
         {
           "exercise": "leg_press",
@@ -280,7 +287,8 @@
     {
       "from_week": 5,
       "change": "+1 set on main lifts",
-      "text_pl": "Od 5. tygodnia +1 seria w głównych ćwiczeniach"
+      "text_pl": "Od 5. tygodnia +1 seria w głównych ćwiczeniach",
+      "text_en": "From week 5, +1 set on the main exercises"
     }
   ],
   "variants": {
@@ -289,6 +297,7 @@
     }
   },
   "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "safety_en": "If you have an illness or injury, check the plan with a doctor or physiotherapist. If an exercise hurts, stop it.",
   "tags": [
     "popular"
   ]

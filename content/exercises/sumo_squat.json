@@ -33,6 +33,18 @@
       "Pochylanie się"
     ]
   },
+  "technique_en": {
+    "start": "Stand wide with your toes pointing out and hold a dumbbell between your legs.",
+    "steps": [
+      "Lower down, pushing your knees out.",
+      "Keep your torso upright.",
+      "Stand up, squeezing your glutes."
+    ],
+    "mistakes": [
+      "Knees caving inward",
+      "Leaning forward"
+    ]
+  },
   "substitutes": [
     "reverse_lunge",
     "dumbbell_hip_thrust",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

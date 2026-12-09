@@ -32,6 +32,18 @@
       "Odrywanie klatki od ławki"
     ]
   },
+  "technique_en": {
+    "start": "Lie chest down on an incline bench with the dumbbells hanging below you.",
+    "steps": [
+      "Raise your arms out to the sides in an arc with slightly bent elbows.",
+      "Stop when your arms are in line with your shoulders.",
+      "Lower slowly to the starting position."
+    ],
+    "mistakes": [
+      "Shrugging your shoulders toward your ears",
+      "Lifting your chest off the bench"
+    ]
+  },
   "substitutes": [
     "dumbbell_reverse_fly",
     "reverse_pec_deck",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

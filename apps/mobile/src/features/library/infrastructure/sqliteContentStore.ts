@@ -16,10 +16,17 @@ export interface SqliteLibrary {
 }
 
 /** One object behind both ports, so the catalog hears about every write of the store. */
-export function createSqliteLibrary(local: LocalDatabase): SqliteLibrary {
+export function createSqliteLibrary(
+  local: LocalDatabase,
+  language: () => 'pl' | 'en' = () => 'pl',
+): SqliteLibrary {
   const { db } = local;
   const listeners = new Set<() => void>();
-  let cached: { all: readonly Exercise[]; byId: ReadonlyMap<string, Exercise> } | null = null;
+  let cached: {
+    all: readonly Exercise[];
+    byId: ReadonlyMap<string, Exercise>;
+    language: 'pl' | 'en';
+  } | null = null;
 
   const announce = () => {
     cached = null;
@@ -43,11 +50,14 @@ export function createSqliteLibrary(local: LocalDatabase): SqliteLibrary {
       .onConflictDoUpdate({ target: contentItems.id, set: { data, is_retired: isRetired } })
       .run();
 
+  // A change of language reads the catalog again, in the other language.
+  const current = () => (cached?.language === language() ? cached : load());
+
   const load = () => {
     const rows = db.select().from(contentItems).where(eq(contentItems.kind, 'exercises')).all();
     const shared = rows.map(({ id, data, is_retired: isRetired }) => ({
       isRetired,
-      exercise: toExercise(id, data as unknown as ExerciseData),
+      exercise: toExercise(id, data as unknown as ExerciseData, language()),
     }));
     const own = db
       .select()
@@ -58,6 +68,7 @@ export function createSqliteLibrary(local: LocalDatabase): SqliteLibrary {
     cached = {
       all: read.filter(({ isRetired }) => !isRetired).map(({ exercise }) => exercise),
       byId: new Map(read.map(({ exercise }) => [exercise.id, exercise])),
+      language: language(),
     };
     return cached;
   };
@@ -92,10 +103,10 @@ export function createSqliteLibrary(local: LocalDatabase): SqliteLibrary {
   };
 
   const exercises: ExerciseCatalog = {
-    all: () => (cached ?? load()).all,
-    find: (id) => (cached ?? load()).byId.get(id) ?? null,
+    all: () => current().all,
+    find: (id) => current().byId.get(id) ?? null,
     substitutesOf(id) {
-      const { all, byId } = cached ?? load();
+      const { all, byId } = current();
       const keys = byId.get(id)?.substitutes ?? [];
       return keys.flatMap((key) => all.filter((exercise) => exercise.key === key));
     },

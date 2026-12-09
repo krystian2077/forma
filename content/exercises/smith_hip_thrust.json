@@ -32,6 +32,18 @@
       "Zła odległość stóp"
     ]
   },
+  "technique_en": {
+    "start": "Rest your shoulder blades on a bench under the bar and place the bar, with a pad, across your hips.",
+    "steps": [
+      "Unrack the bar.",
+      "Drive your hips up.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Overarching the lower back",
+      "Wrong foot distance"
+    ]
+  },
   "substitutes": [
     "machine_hip_thrust",
     "barbell_hip_thrust",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

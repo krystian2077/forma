@@ -32,6 +32,18 @@
       "Krótki krok"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall with your hands on your hips.",
+    "steps": [
+      "Step one leg back and lower your knee.",
+      "Keep your torso upright.",
+      "Return, pushing through your front leg."
+    ],
+    "mistakes": [
+      "Losing balance",
+      "Short step"
+    ]
+  },
   "substitutes": [
     "glute_bridge",
     "single_leg_glute_bridge",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

@@ -31,6 +31,18 @@
       "Wyginanie lędźwi"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your back with your knees raised above your hips.",
+    "steps": [
+      "Lift your pelvis, bringing your knees toward your chest.",
+      "Pause.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Swinging your legs",
+      "Arching your lower back"
+    ]
+  },
   "substitutes": [
     "plank",
     "crunch",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

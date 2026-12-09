@@ -30,6 +30,18 @@
       "Zbyt duży ciężar"
     ]
   },
+  "technique_en": {
+    "start": "Sit down, rest your forearms on your thighs or a bench and hold dumbbells with an overhand grip.",
+    "steps": [
+      "Raise your hands, extending your wrists.",
+      "Pause briefly at the top.",
+      "Lower slowly to the starting position."
+    ],
+    "mistakes": [
+      "Lifting your forearms",
+      "Using too much weight"
+    ]
+  },
   "substitutes": [
     "wrist_curl",
     "reverse_curl"
@@ -39,5 +51,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

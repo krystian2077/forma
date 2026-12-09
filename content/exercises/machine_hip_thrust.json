@@ -36,6 +36,19 @@
       "Niepełny wyprost bioder"
     ]
   },
+  "technique_en": {
+    "start": "Rest your upper back against the pad, with the belt or pad across your hips and your feet hip-width apart.",
+    "steps": [
+      "Tuck your chin slightly and brace your core.",
+      "Drive your hips up until your torso and thighs form a line.",
+      "Squeeze your glutes at the top and lower slowly."
+    ],
+    "mistakes": [
+      "Overarching your lower back",
+      "Lifting your heels",
+      "Not fully extending your hips"
+    ]
+  },
   "substitutes": [
     "barbell_hip_thrust",
     "glute_bridge",
@@ -46,5 +59,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

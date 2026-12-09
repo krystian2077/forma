@@ -32,6 +32,18 @@
       "Wyginanie lędźwi"
     ]
   },
+  "technique_en": {
+    "start": "Attach the cuff to your ankle, face the cable and hold on to the frame.",
+    "steps": [
+      "Bend your knee, pulling your heel toward your glute.",
+      "Keep your thigh still and your hips square.",
+      "Return slowly to full extension."
+    ],
+    "mistakes": [
+      "Letting the thigh drift forward",
+      "Arching the lower back"
+    ]
+  },
   "substitutes": [
     "leg_curl",
     "lying_leg_curl",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

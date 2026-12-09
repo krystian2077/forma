@@ -32,6 +32,18 @@
       "Łokcie na boki"
     ]
   },
+  "technique_en": {
+    "start": "Lie on the floor with the dumbbells above your chest.",
+    "steps": [
+      "Lower your arms until your elbows touch the floor.",
+      "Pause.",
+      "Press up."
+    ],
+    "mistakes": [
+      "Crashing your elbows into the floor",
+      "Flaring your elbows out to the sides"
+    ]
+  },
   "substitutes": [
     "dumbbell_bench_press",
     "incline_dumbbell_press",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

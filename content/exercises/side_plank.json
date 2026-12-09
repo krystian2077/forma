@@ -32,6 +32,18 @@
       "Skręcanie tułowia"
     ]
   },
+  "technique_en": {
+    "start": "Prop yourself up on one forearm, sideways, with your legs straight.",
+    "steps": [
+      "Lift your hips into a straight line with your body.",
+      "Keep your shoulder directly over your elbow.",
+      "Keep breathing until the time is up."
+    ],
+    "mistakes": [
+      "Sagging hips",
+      "Twisting the torso"
+    ]
+  },
   "substitutes": [
     "russian_twist",
     "pallof_press",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

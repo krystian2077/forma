@@ -33,6 +33,18 @@
       "Szarpanie ciężarem"
     ]
   },
+  "technique_en": {
+    "start": "Sit on the machine, rest your back against the pad and lock your feet in.",
+    "steps": [
+      "Lean back, extending at the hips.",
+      "Stop in a straight line, without overextending.",
+      "Return slowly to the starting position."
+    ],
+    "mistakes": [
+      "Overarching the lower back",
+      "Jerking the weight"
+    ]
+  },
   "substitutes": [
     "back_extension",
     "superman",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

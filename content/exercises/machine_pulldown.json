@@ -34,6 +34,18 @@
       "Skracanie ruchu na górze"
     ]
   },
+  "technique_en": {
+    "start": "Sit down, lock your thighs under the pad and grab the handles overhead.",
+    "steps": [
+      "Pull your shoulder blades down.",
+      "Pull the handles to your upper chest, driving your elbows down.",
+      "Slowly return to straight arms."
+    ],
+    "mistakes": [
+      "Swinging your torso",
+      "Cutting the movement short at the top"
+    ]
+  },
   "substitutes": [
     "lat_pulldown",
     "single_arm_lat_pulldown",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

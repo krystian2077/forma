@@ -36,6 +36,18 @@
       "Odrywanie pięt"
     ]
   },
+  "technique_en": {
+    "start": "Stand in the middle of the bar, bend your legs and grip the handles.",
+    "steps": [
+      "Straighten your back and brace your core.",
+      "Stand up, pushing through the floor.",
+      "Lower the weight under control."
+    ],
+    "mistakes": [
+      "Hunching over",
+      "Lifting the heels"
+    ]
+  },
   "substitutes": [
     "back_squat",
     "front_squat",
@@ -46,5 +58,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

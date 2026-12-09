@@ -35,6 +35,18 @@
       "Połowiczny zakres ruchu"
     ]
   },
+  "technique_en": {
+    "start": "Grab the bar with an overhand grip slightly wider than your shoulders and hang with straight arms.",
+    "steps": [
+      "Pull your shoulder blades down.",
+      "Pull yourself up until your chin clears the bar.",
+      "Lower slowly to a hang."
+    ],
+    "mistakes": [
+      "Kicking your legs",
+      "Using only half the range of motion"
+    ]
+  },
   "substitutes": [
     "chin_up",
     "lat_pulldown",
@@ -45,5 +57,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

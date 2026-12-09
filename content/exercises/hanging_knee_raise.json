@@ -33,6 +33,18 @@
       "Ruch samych bioder"
     ]
   },
+  "technique_en": {
+    "start": "Hang from the bar with straight arms.",
+    "steps": [
+      "Raise your knees to your chest.",
+      "Tuck your pelvis.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Swinging",
+      "Moving only from the hips"
+    ]
+  },
   "substitutes": [
     "plank",
     "crunch",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

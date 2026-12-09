@@ -33,6 +33,18 @@
       "Odbijanie ciężaru"
     ]
   },
+  "technique_en": {
+    "start": "Sit on the abduction machine and lean your torso forward with a straight back.",
+    "steps": [
+      "Spread your legs out to the sides, keeping your forward lean.",
+      "Pause briefly at full spread.",
+      "Return slowly without letting the pads touch."
+    ],
+    "mistakes": [
+      "Rounding your back",
+      "Bouncing the weight"
+    ]
+  },
   "substitutes": [
     "hip_abduction",
     "cable_hip_abduction"
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

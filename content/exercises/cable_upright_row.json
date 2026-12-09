@@ -34,6 +34,18 @@
       "Bujanie tułowiem"
     ]
   },
+  "technique_en": {
+    "start": "Stand facing the low cable and grab the bar with an overhand grip, shoulder-width apart.",
+    "steps": [
+      "Pull the bar up along your torso, driving your elbows out to the sides.",
+      "Stop when your elbows reach shoulder height.",
+      "Lower slowly to full arm extension."
+    ],
+    "mistakes": [
+      "Raising the elbows above the shoulders",
+      "Swinging the torso"
+    ]
+  },
   "substitutes": [
     "upright_row",
     "cable_lateral_raise",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

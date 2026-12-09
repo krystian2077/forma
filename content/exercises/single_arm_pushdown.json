@@ -31,6 +31,18 @@
       "Pochylanie się nad uchwytem"
     ]
   },
+  "technique_en": {
+    "start": "Stand facing a high cable and take the handle with one hand, with your elbow at your side.",
+    "steps": [
+      "Straighten your arm downward to full lockout.",
+      "Keep your elbow still against your torso.",
+      "Return slowly to a right angle at the elbow."
+    ],
+    "mistakes": [
+      "Moving the elbow away from your torso",
+      "Leaning over the handle"
+    ]
+  },
   "substitutes": [
     "triceps_pushdown",
     "rope_pushdown",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

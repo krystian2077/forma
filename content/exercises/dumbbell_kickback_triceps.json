@@ -29,6 +29,18 @@
       "Wymach"
     ]
   },
+  "technique_en": {
+    "start": "Hinge forward and keep your elbow at your side, bent at a right angle.",
+    "steps": [
+      "Straighten your elbow backward.",
+      "Squeeze your triceps.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Dropping your elbow",
+      "Swinging the weight"
+    ]
+  },
   "substitutes": [
     "dumbbell_overhead_extension",
     "triceps_pushdown",
@@ -39,5 +51,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

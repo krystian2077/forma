@@ -34,6 +34,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Set an incline bench under the bar so it comes down to your upper chest.",
+    "steps": [
+      "Pull your shoulder blades back and unrack the bar.",
+      "Lower the bar slowly to your upper chest.",
+      "Press the bar up until your arms are straight."
+    ],
+    "mistakes": [
+      "Bouncing the bar off your chest",
+      "Shrugging your shoulders"
+    ]
+  },
   "substitutes": [
     "incline_bench_press",
     "smith_bench_press",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

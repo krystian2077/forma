@@ -34,6 +34,18 @@
       "Zaokrąglanie pleców"
     ]
   },
+  "technique_en": {
+    "start": "Set the pad under your hips, lock your feet in and cross your arms over your chest.",
+    "steps": [
+      "Lower your torso with a straight back.",
+      "Raise it until it is in line with your legs.",
+      "Squeeze your glutes at the top."
+    ],
+    "mistakes": [
+      "Overextending at the top",
+      "Rounding the back"
+    ]
+  },
   "substitutes": [
     "bird_dog",
     "superman",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

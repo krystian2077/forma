@@ -35,6 +35,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Sit at a low cable station, brace your feet and grip the wide bar overhand.",
+    "steps": [
+      "Pull the bar to your lower chest, driving your elbows out to the sides.",
+      "Squeeze your shoulder blades together briefly at the end position.",
+      "Return slowly until your arms are straight."
+    ],
+    "mistakes": [
+      "Swinging the torso",
+      "Shrugging the shoulders"
+    ]
+  },
   "substitutes": [
     "seated_cable_row_v",
     "machine_row",
@@ -45,5 +57,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

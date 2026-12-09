@@ -33,6 +33,18 @@
       "Odrywanie pięt"
     ]
   },
+  "technique_en": {
+    "start": "Rest the bar on your front shoulders with your elbows high.",
+    "steps": [
+      "Lower down with an upright torso.",
+      "Drive your knees over your toes.",
+      "Stand up, keeping your elbows high."
+    ],
+    "mistakes": [
+      "Dropping your elbows",
+      "Lifting your heels"
+    ]
+  },
   "substitutes": [
     "back_squat",
     "trap_bar_deadlift",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

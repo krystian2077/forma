@@ -34,6 +34,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Adjust the seat so the handles are at upper chest height.",
+    "steps": [
+      "Pull your shoulder blades together and press your back into the pad.",
+      "Press the handles to full arm extension.",
+      "Return slowly until you feel a stretch in your chest."
+    ],
+    "mistakes": [
+      "Lifting your back off the pad",
+      "Shrugging your shoulders"
+    ]
+  },
   "substitutes": [
     "machine_chest_press",
     "incline_dumbbell_press",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

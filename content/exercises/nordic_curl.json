@@ -31,6 +31,18 @@
       "Zbyt szybkie opadanie"
     ]
   },
+  "technique_en": {
+    "start": "Kneel with your ankles anchored and your torso upright.",
+    "steps": [
+      "Lower your torso forward as slowly as you can.",
+      "Catch yourself with your palms at the bottom.",
+      "Return, helping yourself with a push-off."
+    ],
+    "mistakes": [
+      "Bending at the hips",
+      "Dropping too fast"
+    ]
+  },
   "substitutes": [
     "sliding_leg_curl",
     "leg_curl",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

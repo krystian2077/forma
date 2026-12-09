@@ -33,6 +33,18 @@
       "Garbienie się"
     ]
   },
+  "technique_en": {
+    "start": "Stand on one leg with a dumbbell in your hand and your knee slightly bent.",
+    "steps": [
+      "Hinge forward, lifting your free leg behind you.",
+      "Stop when you feel your hamstring stretch.",
+      "Return to standing."
+    ],
+    "mistakes": [
+      "Opening the hips to the side",
+      "Rounding the back"
+    ]
+  },
   "substitutes": [
     "dumbbell_rdl",
     "romanian_deadlift",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

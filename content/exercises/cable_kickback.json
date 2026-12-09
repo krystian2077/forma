@@ -36,6 +36,20 @@
       "Skręcanie bioder na bok"
     ]
   },
+  "technique_en": {
+    "start": "Attach the strap to your ankle, face the cable, lean forward slightly and hold on to the frame.",
+    "steps": [
+      "Brace your core and shift your weight onto the standing leg.",
+      "Move your leg back, squeezing your glute.",
+      "Stop before your back starts to arch.",
+      "Return slowly, and switch legs after the set."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Swinging the leg",
+      "Twisting the hips to the side"
+    ]
+  },
   "substitutes": [
     "machine_kickback",
     "quadruped_kickback",
@@ -46,5 +60,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

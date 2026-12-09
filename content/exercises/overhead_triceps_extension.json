@@ -30,6 +30,18 @@
       "Wyginanie pleców"
     ]
   },
+  "technique_en": {
+    "start": "Stand with your back to the cable, the rope behind your head and your elbows pointing forward.",
+    "steps": [
+      "Straighten your elbows.",
+      "Squeeze your triceps.",
+      "Return to a full stretch."
+    ],
+    "mistakes": [
+      "Flaring your elbows out",
+      "Arching your back"
+    ]
+  },
   "substitutes": [
     "triceps_pushdown",
     "rope_pushdown",
@@ -40,5 +52,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

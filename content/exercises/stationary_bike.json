@@ -34,6 +34,18 @@
       "Garbienie się"
     ]
   },
+  "technique_en": {
+    "start": "Set the saddle at hip height.",
+    "steps": [
+      "Start easy.",
+      "Keep a steady rhythm.",
+      "Slow down gradually."
+    ],
+    "mistakes": [
+      "Saddle too low",
+      "Hunching over"
+    ]
+  },
   "substitutes": [
     "treadmill",
     "elliptical",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

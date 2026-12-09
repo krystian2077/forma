@@ -31,6 +31,18 @@
       "Opuszczanie hantli bez kontroli"
     ]
   },
+  "technique_en": {
+    "start": "Lie on a bench with the dumbbells above your chest, palms facing each other.",
+    "steps": [
+      "Bend your elbows, lowering the dumbbells beside your head.",
+      "Keep your upper arms still throughout the movement.",
+      "Straighten your arms back to the starting position."
+    ],
+    "mistakes": [
+      "Letting your elbows flare out",
+      "Lowering the dumbbells without control"
+    ]
+  },
   "substitutes": [
     "skull_crusher",
     "dumbbell_overhead_extension",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

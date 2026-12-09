@@ -28,6 +28,18 @@
       "Odbijanie"
     ]
   },
+  "technique_en": {
+    "start": "Sit down, rest your elbows on the pad and grab the handles.",
+    "steps": [
+      "Straighten your elbows.",
+      "Squeeze your triceps.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Lifting your elbows",
+      "Bouncing"
+    ]
+  },
   "substitutes": [
     "triceps_pushdown",
     "rope_pushdown",
@@ -38,5 +50,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -34,6 +34,18 @@
       "Prostowanie tułowia przy każdym powtórzeniu"
     ]
   },
+  "technique_en": {
+    "start": "Stand at the bar, grip it overhand and hinge forward with a straight back.",
+    "steps": [
+      "Pull the bar to your stomach, squeezing your shoulder blades together.",
+      "Keep a constant torso angle.",
+      "Lower the bar slowly until your arms are straight."
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Straightening up on every rep"
+    ]
+  },
   "substitutes": [
     "barbell_row",
     "t_bar_row",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

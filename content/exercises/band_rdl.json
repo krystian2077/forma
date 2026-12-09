@@ -32,6 +32,18 @@
       "Uginanie kolan jak w przysiadzie"
     ]
   },
+  "technique_en": {
+    "start": "Stand on the middle of the band with feet hip-width apart and hold its ends in your hands.",
+    "steps": [
+      "Push your hips back, knees slightly bent, back straight.",
+      "Lower until you feel a stretch in your hamstrings.",
+      "Return to standing, squeezing your glutes."
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Bending the knees like in a squat"
+    ]
+  },
   "substitutes": [
     "dumbbell_rdl",
     "romanian_deadlift",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

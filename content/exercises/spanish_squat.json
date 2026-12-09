@@ -33,6 +33,18 @@
       "Zbyt luźna guma"
     ]
   },
+  "technique_en": {
+    "start": "Anchor a thick resistance band to a stable point, loop it behind your knees and step back until it is taut.",
+    "steps": [
+      "Lower down, keeping your shins vertical and your torso upright.",
+      "Go down to a comfortable depth, keeping the band tight.",
+      "Stand up, straightening your knees."
+    ],
+    "mistakes": [
+      "Pushing the knees forward",
+      "Too much slack in the band"
+    ]
+  },
   "substitutes": [
     "wall_sit",
     "bodyweight_squat",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

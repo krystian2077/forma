@@ -34,6 +34,18 @@
       "Garbienie się"
     ]
   },
+  "technique_en": {
+    "start": "Stand between the cables, grab the handles and take a step forward.",
+    "steps": [
+      "Bring your hands together in an arc in front of your chest.",
+      "Squeeze your chest.",
+      "Open your arms slowly."
+    ],
+    "mistakes": [
+      "Turning it into a press",
+      "Hunching over"
+    ]
+  },
   "substitutes": [
     "low_cable_fly",
     "pec_deck",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

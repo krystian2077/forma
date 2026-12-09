@@ -34,6 +34,18 @@
       "Zbyt krótki rozstaw nóg"
     ]
   },
+  "technique_en": {
+    "start": "Place your front foot on a low step, step the other foot back and hold the dumbbells at your sides.",
+    "steps": [
+      "Lower down until the back knee is close to the floor.",
+      "Keep your front knee over your foot and your torso stable.",
+      "Stand up by pushing through the front foot."
+    ],
+    "mistakes": [
+      "Lifting the front heel",
+      "Using a stance that is too short"
+    ]
+  },
   "substitutes": [
     "split_squat",
     "dumbbell_bulgarian_split_squat",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

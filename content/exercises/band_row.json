@@ -32,6 +32,18 @@
       "Szarpanie"
     ]
   },
+  "technique_en": {
+    "start": "Anchor the band in front of you and grab its ends.",
+    "steps": [
+      "Pull your elbows back.",
+      "Squeeze your shoulder blades together.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Hunching over",
+      "Jerking"
+    ]
+  },
   "substitutes": [
     "seated_cable_row_v",
     "barbell_row",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }
