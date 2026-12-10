@@ -8,6 +8,7 @@ import {
   createSignIn,
   expoAppleSignIn,
   type Enter,
+  type SignIn,
 } from '@/features/account';
 import { createMemorySettingsRepository, SettingsStore } from '@/features/settings';
 import { watchPhone } from '@/features/sync';
@@ -55,12 +56,21 @@ const createSettingsAwareHaptics = (settings: () => SettingsStore): Haptics =>
     return name ? settings().get(`haptics.${name}`) : true;
   });
 
+interface Entrance {
+  readonly baseUrl: string;
+  /** Apple and the server; the build for automated tests enters without them. */
+  readonly signIn?: SignIn;
+}
+
 /** The only place where ports meet their adapters (docs/17 §2.3). */
 export function createApp(): App {
-  const baseUrl = API_URL ?? '';
+  return composeApp({ baseUrl: API_URL ?? '' });
+}
+
+export function composeApp({ baseUrl, signIn: given }: Entrance): App {
   const gateway = createApiAccountGateway(createApi({ baseUrl, accessToken: () => undefined }));
   const session = new AuthSession(createPhoneSessionStore(), gateway);
-  const signIn = createSignIn({ apple: expoAppleSignIn, gateway });
+  const signIn = given ?? createSignIn({ apple: expoAppleSignIn, gateway });
   const anonymousSettings = new SettingsStore(createMemorySettingsRepository());
   const settings = (): SettingsStore => active.current()?.settings ?? anonymousSettings;
   const errors = createSentryReporter({

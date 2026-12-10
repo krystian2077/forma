@@ -42,4 +42,18 @@ if (process.env.FORMA_PREVIEW === '1') {
   };
 }
 
+/** The build for Maestro (ADR 0059): only the composition root differs, so it enters without Apple. */
+if (process.env.FORMA_E2E === '1') {
+  const root = path.join(__dirname, 'e2e', 'app', 'createApp.ts');
+  const resolve = config.resolver.resolveRequest;
+  config.resolver.resolveRequest = (context, name, platform) => {
+    const isOurs = !/[\\/]node_modules[\\/]/.test(context.originModulePath);
+    const isRoot = name === '@/composition/createApp' || name === './createApp';
+    if (isOurs && isRoot && !context.originModulePath.startsWith(path.dirname(root))) {
+      return { type: 'sourceFile', filePath: root };
+    }
+    return (resolve ?? context.resolveRequest)(context, name, platform);
+  };
+}
+
 module.exports = config;

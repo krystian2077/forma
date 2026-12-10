@@ -1,0 +1,25 @@
+# The five Maestro flows on an iOS simulator in the cloud: Windows has no simulator (ADR 0059).
+# Run by hand, before a TestFlight build: each run uses EAS build minutes.
+#   cd apps/mobile && eas workflow:run .eas/workflows/e2e-ios.yml
+name: e2e-ios
+
+jobs:
+  build_ios_simulator:
+    name: Build for the simulator
+    type: build
+    params:
+      platform: ios
+      profile: e2e-test
+
+  maestro:
+    name: Maestro flows
+    needs: [build_ios_simulator]
+    type: maestro
+    params:
+      build_id: ${{ needs.build_ios_simulator.outputs.build_id }}
+      flow_path:
+        - '.maestro/onboarding.yaml'
+        - '.maestro/workout.yaml'
+        - '.maestro/plan.yaml'
+        - '.maestro/history.yaml'
+        - '.maestro/settings.yaml'

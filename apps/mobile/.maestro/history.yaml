@@ -1,0 +1,12 @@
+# Empty History at first; after one workout it shows what was done.
+appId: pl.krystianpotaczek.forma
+tags: [core]
+---
+- runFlow: subflows/enter.yaml
+- tapOn: 'History'
+- assertVisible: 'Your progress will appear here'
+- tapOn: 'Workout'
+- runFlow: subflows/oneSet.yaml
+- tapOn: 'Done'
+- tapOn: 'History'
+- assertNotVisible: 'Your progress will appear here'

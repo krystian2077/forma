@@ -1,0 +1,14 @@
+# First launch: in, an empty Workout tab, a ready plan taken as a whole.
+appId: pl.krystianpotaczek.forma
+tags: [core]
+---
+- runFlow: subflows/enter.yaml
+- assertVisible: 'Workout'
+- tapOn: 'Choose a ready plan'
+- assertVisible: 'Programs'
+- tapOn: 'Full Body A/B.*'
+- assertVisible: 'Training days'
+- scrollUntilVisible:
+    element: 'Use the whole plan'
+- tapOn: 'Use the whole plan'
+- assertNotVisible: 'Let’s start with a plan'

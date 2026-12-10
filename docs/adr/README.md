@@ -61,3 +61,4 @@ Format: [MADR](https://adr.github.io/madr/). Product decisions stay in [docs/02]
 | 0056 | [Apple Health: weights in, workouts out, nothing to the server](0056-apple-health-weight-and-workouts.md) | accepted |
 | 0057 | [A plan from a photo: Vision on the phone](0057-plan-from-a-photo-with-vision.md) | accepted |
 | 0058 | [The app icon follows the accent, changed only after a tap](0058-app-icon-follows-the-accent.md) | accepted |
+| 0059 | [Maestro on EAS with a build that enters without Apple](0059-maestro-on-eas-with-an-e2e-build.md) | accepted |

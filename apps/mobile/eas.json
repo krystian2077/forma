@@ -1,14 +1,44 @@
 {
-  "cli": { "version": ">=27.0.0", "appVersionSource": "remote" },
+  "cli": {
+    "version": ">=27.0.0",
+    "appVersionSource": "remote"
+  },
   "build": {
-    "base": { "node": "24.11.0", "pnpm": "12.14.0", "ios": { "image": "latest" } },
+    "base": {
+      "node": "24.11.0",
+      "pnpm": "12.14.0",
+      "ios": {
+        "image": "latest"
+      }
+    },
     "development": {
       "extends": "base",
       "developmentClient": true,
       "distribution": "internal"
     },
-    "preview": { "extends": "base", "distribution": "store", "autoIncrement": true },
-    "production": { "extends": "base", "distribution": "store", "autoIncrement": true }
+    "preview": {
+      "extends": "base",
+      "distribution": "store",
+      "autoIncrement": true
+    },
+    "production": {
+      "extends": "base",
+      "distribution": "store",
+      "autoIncrement": true
+    },
+    "e2e-test": {
+      "extends": "base",
+      "withoutCredentials": true,
+      "ios": {
+        "simulator": true
+      },
+      "env": {
+        "FORMA_E2E": "1"
+      }
+    }
   },
-  "submit": { "preview": {}, "production": {} }
+  "submit": {
+    "preview": {},
+    "production": {}
+  }
 }
