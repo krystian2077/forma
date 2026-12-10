@@ -33,6 +33,18 @@
       "Garbienie się"
     ]
   },
+  "technique_en": {
+    "start": "Support yourself on straight arms with your body in a line.",
+    "steps": [
+      "Drive one knee toward your chest.",
+      "Switch legs at an even pace.",
+      "Keep your hips low."
+    ],
+    "mistakes": [
+      "Raising your hips",
+      "Hunching over"
+    ]
+  },
   "substitutes": [
     "plank",
     "crunch",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

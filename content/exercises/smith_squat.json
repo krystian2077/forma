@@ -33,6 +33,18 @@
       "Odrywanie lędźwi"
     ]
   },
+  "technique_en": {
+    "start": "Stand under the bar with your feet slightly forward and the bar on your upper back.",
+    "steps": [
+      "Unrack the bar.",
+      "Lower to a comfortable depth.",
+      "Stand up, pushing through the floor."
+    ],
+    "mistakes": [
+      "Knees drifting out of position",
+      "Lifting the lower back off"
+    ]
+  },
   "substitutes": [
     "smith_bulgarian_split_squat",
     "back_squat",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

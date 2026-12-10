@@ -34,6 +34,18 @@
       "Odrywanie pięt"
     ]
   },
+  "technique_en": {
+    "start": "Stand facing the machine's backrest, rest your chest against it and place your shoulders under the pads.",
+    "steps": [
+      "Release the safety and descend, pushing your hips back.",
+      "Go as low as you can while keeping a neutral back.",
+      "Stand up, pushing the platform away with your whole foot."
+    ],
+    "mistakes": [
+      "Rounding your lower back",
+      "Lifting your heels"
+    ]
+  },
   "substitutes": [
     "machine_hip_thrust",
     "hack_squat",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

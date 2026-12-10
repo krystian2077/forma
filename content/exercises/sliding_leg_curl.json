@@ -31,6 +31,18 @@
       "Zbyt szybki ruch"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your back with your heels on a towel and lift your hips.",
+    "steps": [
+      "Slide your heels out slowly.",
+      "Keep your hips lifted.",
+      "Pull your heels back in."
+    ],
+    "mistakes": [
+      "Sagging hips",
+      "Moving too fast"
+    ]
+  },
   "substitutes": [
     "nordic_curl",
     "leg_curl",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

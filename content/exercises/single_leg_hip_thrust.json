@@ -33,6 +33,18 @@
       "Opadanie miednicy na bok"
     ]
   },
+  "technique_en": {
+    "start": "Rest your shoulder blades on a bench, plant one foot on the floor and lift the other leg.",
+    "steps": [
+      "Lift your hips, pushing through the heel of your supporting leg.",
+      "Stop when your torso and thigh are in one line.",
+      "Lower your hips slowly and repeat."
+    ],
+    "mistakes": [
+      "Overarching the lower back",
+      "Letting the pelvis drop to the side"
+    ]
+  },
   "substitutes": [
     "single_leg_glute_bridge",
     "glute_bridge",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

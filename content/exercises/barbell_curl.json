@@ -32,6 +32,18 @@
       "Wyginanie nadgarstków"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall and grab the barbell with an underhand grip, shoulder-width apart.",
+    "steps": [
+      "Curl the barbell up to your shoulders.",
+      "Squeeze your biceps.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Swinging",
+      "Bending the wrists"
+    ]
+  },
   "substitutes": [
     "ez_bar_curl",
     "dumbbell_curl",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

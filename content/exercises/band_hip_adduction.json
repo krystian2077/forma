@@ -30,6 +30,18 @@
       "Szarpanie nogą"
     ]
   },
+  "technique_en": {
+    "start": "Anchor the band low to a stable point, loop it around the ankle of the nearer leg and stand sideways.",
+    "steps": [
+      "Bring your leg inward, in front of the standing leg.",
+      "Keep your torso upright throughout the movement.",
+      "Return slowly to the starting position."
+    ],
+    "mistakes": [
+      "Leaning the torso",
+      "Jerking the leg"
+    ]
+  },
   "substitutes": [
     "cable_hip_adduction",
     "hip_adduction",
@@ -40,5 +52,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

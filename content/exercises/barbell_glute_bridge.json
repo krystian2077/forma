@@ -33,6 +33,18 @@
       "Odpychanie się palcami"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your back, bend your knees and set a padded barbell on your hips.",
+    "steps": [
+      "Lift your hips, pushing through your heels.",
+      "Pause when your torso and thighs form a straight line.",
+      "Lower your hips slowly to the floor."
+    ],
+    "mistakes": [
+      "Overarching the lower back",
+      "Pushing through the toes"
+    ]
+  },
   "substitutes": [
     "barbell_hip_thrust",
     "glute_bridge",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

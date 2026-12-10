@@ -32,6 +32,18 @@
       "Rzucanie ciężarem w dół"
     ]
   },
+  "technique_en": {
+    "start": "Sit down, rest your arms on the pad and grab the handles with an underhand grip.",
+    "steps": [
+      "Bend your arms, pulling the handles toward your shoulders.",
+      "Pause briefly at the top.",
+      "Lower slowly to almost straight arms."
+    ],
+    "mistakes": [
+      "Lifting your arms off the pad",
+      "Dropping the weight down"
+    ]
+  },
   "substitutes": [
     "machine_curl",
     "preacher_curl",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

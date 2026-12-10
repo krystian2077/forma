@@ -37,6 +37,19 @@
       "Blokowanie kolan w wyproście"
     ]
   },
+  "technique_en": {
+    "start": "Sit with your back and hips against the backrest and place your feet on the platform hip-width apart.",
+    "steps": [
+      "Release the platform and bend your knees toward your toes.",
+      "Lower until your hips are about to come off the backrest.",
+      "Push the platform away with your whole foot, keeping your knees slightly bent."
+    ],
+    "mistakes": [
+      "Lifting your hips off the seat",
+      "Letting your knees cave inward",
+      "Locking out your knees"
+    ]
+  },
   "substitutes": [
     "hack_squat",
     "goblet_squat",
@@ -47,5 +60,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

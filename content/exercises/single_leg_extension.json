@@ -31,6 +31,18 @@
       "Rzucanie ciężarem w dół"
     ]
   },
+  "technique_en": {
+    "start": "Sit on the machine, rest your back against the pad and set the roller above the ankle of one leg.",
+    "steps": [
+      "Straighten your leg at the knee without lifting your hips off the seat.",
+      "Pause briefly at full extension.",
+      "Lower the weight slowly to the starting position."
+    ],
+    "mistakes": [
+      "Lifting your hips off the seat",
+      "Dropping the weight down"
+    ]
+  },
   "substitutes": [
     "leg_extension",
     "sissy_squat"
@@ -40,5 +52,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

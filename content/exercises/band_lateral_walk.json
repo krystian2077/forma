@@ -32,6 +32,18 @@
       "Wyprostowane nogi"
     ]
   },
+  "technique_en": {
+    "start": "Place the band above your knees and bend your legs slightly.",
+    "steps": [
+      "Take a step to the side.",
+      "Bring the other foot in without losing tension.",
+      "Return in the other direction."
+    ],
+    "mistakes": [
+      "Knees caving in",
+      "Straight legs"
+    ]
+  },
   "substitutes": [
     "clamshell",
     "hip_abduction",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

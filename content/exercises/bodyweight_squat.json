@@ -32,6 +32,18 @@
       "Garbienie się"
     ]
   },
+  "technique_en": {
+    "start": "Stand slightly wider than your hips with your arms in front of you.",
+    "steps": [
+      "Lower as if sitting down onto a chair.",
+      "Keep your heels on the ground.",
+      "Stand up to full extension."
+    ],
+    "mistakes": [
+      "Heels lifting off the floor",
+      "Hunching over"
+    ]
+  },
   "substitutes": [
     "bodyweight_bulgarian_split_squat",
     "split_squat",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

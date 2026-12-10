@@ -33,6 +33,18 @@
       "Zaokrąglanie pleców"
     ]
   },
+  "technique_en": {
+    "start": "Place the bar on your upper back and stand hip-width apart.",
+    "steps": [
+      "Push your hips back with a straight back.",
+      "Lean your torso forward to a comfortable range.",
+      "Return by squeezing your glutes."
+    ],
+    "mistakes": [
+      "Using too much weight",
+      "Rounding your back"
+    ]
+  },
   "substitutes": [
     "romanian_deadlift",
     "deadlift",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

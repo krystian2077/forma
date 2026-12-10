@@ -31,6 +31,18 @@
       "Uginanie kolan"
     ]
   },
+  "technique_en": {
+    "start": "Bend forward, rest your hips under the pad and place the balls of your feet on the edge of the step.",
+    "steps": [
+      "Lower your heels as far as you can with control.",
+      "Rise high onto your toes.",
+      "Pause briefly at the top."
+    ],
+    "mistakes": [
+      "Bouncing at the bottom",
+      "Bending your knees"
+    ]
+  },
   "substitutes": [
     "standing_calf_raise",
     "leg_press_calf_raise",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

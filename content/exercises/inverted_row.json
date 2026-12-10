@@ -34,6 +34,18 @@
       "Wysuwanie głowy"
     ]
   },
+  "technique_en": {
+    "start": "Lie under a low bar, grab it with an overhand grip and keep your body in one line.",
+    "steps": [
+      "Pull your shoulder blades together.",
+      "Pull your chest to the bar.",
+      "Lower yourself slowly."
+    ],
+    "mistakes": [
+      "Sagging hips",
+      "Poking your head forward"
+    ]
+  },
   "substitutes": [
     "towel_row",
     "seated_cable_row_v",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

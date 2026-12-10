@@ -33,6 +33,18 @@
       "Bujanie biodrami"
     ]
   },
+  "technique_en": {
+    "start": "Stand at the machine, rest your hips against the pad and set the roller above the heel of one leg.",
+    "steps": [
+      "Bend your knee, pulling your heel toward your glute.",
+      "Keep your hips against the pad throughout the movement.",
+      "Lower your leg slowly until it is straight."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Swinging the hips"
+    ]
+  },
   "substitutes": [
     "leg_curl",
     "lying_leg_curl"
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

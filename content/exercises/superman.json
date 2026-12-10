@@ -32,6 +32,18 @@
       "Szarpanie"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your stomach with your arms stretched out in front of you.",
+    "steps": [
+      "Lift your chest and legs.",
+      "Pause briefly.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Craning the head up",
+      "Jerking"
+    ]
+  },
   "substitutes": [
     "back_extension",
     "bird_dog",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

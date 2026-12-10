@@ -34,6 +34,18 @@
       "Przeprost w lędźwiach"
     ]
   },
+  "technique_en": {
+    "start": "Place a mini band above your knees, rest your shoulder blades on the bench and set a padded barbell on your hips.",
+    "steps": [
+      "Lift your hips, pushing your knees out against the band.",
+      "Pause when your torso and thighs form a straight line.",
+      "Lower your hips slowly, without letting your knees cave in."
+    ],
+    "mistakes": [
+      "Knees caving in",
+      "Overarching the lower back"
+    ]
+  },
   "substitutes": [
     "barbell_hip_thrust",
     "smith_hip_thrust",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

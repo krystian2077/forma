@@ -9,44 +9,87 @@ const DECIMAL_COMMA = ',';
 const DEFAULT_MAX_DECIMALS = 2;
 const POUND_DECIMALS = 1;
 
-const WEEKDAYS = [
-  'Poniedziałek',
-  'Wtorek',
-  'Środa',
-  'Czwartek',
-  'Piątek',
-  'Sobota',
-  'Niedziela',
-] as const;
-const MONTHS_GENITIVE = [
-  'stycznia',
-  'lutego',
-  'marca',
-  'kwietnia',
-  'maja',
-  'czerwca',
-  'lipca',
-  'sierpnia',
-  'września',
-  'października',
-  'listopada',
-  'grudnia',
-] as const;
+/** Names are listed by hand: Hermes on iOS does not guarantee Polish genitive month names. */
+const NAMES = {
+  pl: {
+    weekdays: ['Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'],
+    // "9 grudnia": the genitive, as a date is said.
+    monthsOfDay: [
+      'stycznia',
+      'lutego',
+      'marca',
+      'kwietnia',
+      'maja',
+      'czerwca',
+      'lipca',
+      'sierpnia',
+      'września',
+      'października',
+      'listopada',
+      'grudnia',
+    ],
+    months: [
+      'Styczeń',
+      'Luty',
+      'Marzec',
+      'Kwiecień',
+      'Maj',
+      'Czerwiec',
+      'Lipiec',
+      'Sierpień',
+      'Wrzesień',
+      'Październik',
+      'Listopad',
+      'Grudzień',
+    ],
+  },
+  en: {
+    weekdays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    monthsOfDay: [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ],
+    months: [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ],
+  },
+} as const;
 
-const MONTHS = [
-  'Styczeń',
-  'Luty',
-  'Marzec',
-  'Kwiecień',
-  'Maj',
-  'Czerwiec',
-  'Lipiec',
-  'Sierpień',
-  'Wrzesień',
-  'Październik',
-  'Listopad',
-  'Grudzień',
-] as const;
+export type DateLanguage = keyof typeof NAMES;
+
+let language: DateLanguage = 'pl';
+
+/** Follows the language of the app (`platform/i18n`); Polish until told otherwise. */
+export function setDateLanguage(next: string): void {
+  language = next === 'en' ? 'en' : 'pl';
+}
+
+const monthOfDay = (month: number): string => NAMES[language].monthsOfDay[month - 1] ?? '';
+
+/** "9 grudnia" or "December 9", the order of each language. */
+const dayAndMonth = (day: number, month: string): string =>
+  language === 'en' ? `${month} ${day}` : `${day} ${month}`;
 
 export type WeightUnit = 'kg' | 'lb';
 
@@ -87,31 +130,31 @@ export function formatDuration(duration: Duration): string {
     : `${minutes}:${padded(seconds)}`;
 }
 
-/** Names are listed by hand: Hermes on iOS does not guarantee Polish genitive month names. */
+/** "Środa, 9 grudnia" or "Wednesday, December 9". */
 export function formatLongDate(date: LocalDate): string {
-  const weekday = WEEKDAYS[date.isoWeekday - 1];
-  const month = MONTHS_GENITIVE[date.month - 1];
-  return `${weekday}, ${date.day} ${month}`;
+  const weekday = NAMES[language].weekdays[date.isoWeekday - 1] ?? '';
+  return `${weekday}, ${dayAndMonth(date.day, monthOfDay(date.month))}`;
 }
 
-/** "23 listopada" */
+/** "23 listopada" or "November 23" */
 export const formatDayMonth = (date: LocalDate): string =>
-  `${date.day} ${MONTHS_GENITIVE[date.month - 1]}`;
+  dayAndMonth(date.day, monthOfDay(date.month));
 
 /** "23 listopada", from a date as it is stored. */
 export function formatStoredDayMonth(date: string): string {
-  const [, month, day] = date.split('-').map(Number);
-  return `${day} ${MONTHS_GENITIVE[(month ?? 1) - 1] ?? ''}`;
+  const [, month = 1, day = 1] = date.split('-').map(Number);
+  return dayAndMonth(day, monthOfDay(month));
 }
 
-/** "Listopad 2026" */
+/** "Listopad 2026" or "November 2026" */
 export const formatMonth = ({ year, month }: { year: number; month: number }): string =>
-  `${MONTHS[month - 1]} ${year}`;
+  `${NAMES[language].months[month - 1] ?? ''} ${year}`;
 
-/** "5 paź", from a date as it is stored. */
+/** "5 paź" or "Oct 5", from a date as it is stored. */
 export function formatShortDate(date: string): string {
-  const [, month, day] = date.split('-').map(Number);
-  return `${day}${NBSP}${(MONTHS_GENITIVE[(month ?? 1) - 1] ?? '').slice(0, 3)}`;
+  const [, month = 1, day = 1] = date.split('-').map(Number);
+  const short = monthOfDay(month).slice(0, 3);
+  return language === 'en' ? `${short}${NBSP}${day}` : `${day}${NBSP}${short}`;
 }
 
 /** The hour on the clock of the phone: "17:05". */
@@ -120,10 +163,10 @@ export function formatTime(at: number): string {
   return `${date.getHours()}:${String(date.getMinutes()).padStart(2, '0')}`;
 }
 
-/** "lipca 2026" */
+/** "lipca 2026" or "July 2026" */
 export function formatSince(at: number): string {
   const date = new Date(at);
-  return `${MONTHS_GENITIVE[date.getMonth()]} ${date.getFullYear()}`;
+  return `${monthOfDay(date.getMonth() + 1)} ${date.getFullYear()}`;
 }
 
 /** Hours and minutes of a whole workout: "1:47". */

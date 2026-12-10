@@ -1,11 +1,14 @@
 {
   "key": "strength_basics_3",
-  "version": 1,
+  "version": 2,
   "name_pl": "Siła: podstawowe boje",
   "name_en": "Strength: the basic lifts",
   "subtitle_pl": "3× w tygodniu · siła",
+  "subtitle_en": "3× a week · strength",
   "description_pl": "Przysiad, wyciskanie, martwy ciąg i wiosłowanie w małej liczbie powtórzeń.",
+  "description_en": "Squat, bench press, deadlift and row in a low rep range.",
   "why_pl": "Siła rośnie od ciężkich serii z długą przerwą. Kilka podstawowych bojów ćwiczysz często i dokładasz ciężar małymi krokami.",
+  "why_en": "Strength grows from heavy sets with long rests. You train a few basic lifts often and add weight in small steps.",
   "level": "intermediate",
   "goal": "strength",
   "days_per_week": 3,
@@ -22,6 +25,7 @@
     {
       "key": "strength_a",
       "name_pl": "Siła A",
+      "name_en": "Strength A",
       "items": [
         {
           "exercise": "back_squat",
@@ -55,6 +59,7 @@
     {
       "key": "strength_b",
       "name_pl": "Siła B",
+      "name_en": "Strength B",
       "items": [
         {
           "exercise": "deadlift",
@@ -96,5 +101,6 @@
   "weekly_changes": [],
   "variants": {},
   "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "safety_en": "If you have an illness or injury, check the plan with a doctor or physiotherapist. If an exercise hurts, stop it.",
   "tags": []
 }

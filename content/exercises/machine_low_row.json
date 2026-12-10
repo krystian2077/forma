@@ -33,6 +33,18 @@
       "Szarpanie ciężarem"
     ]
   },
+  "technique_en": {
+    "start": "Sit down, rest your chest against the pad and grab the low handles.",
+    "steps": [
+      "Pull the handles toward your stomach, squeezing your shoulder blades together.",
+      "Pause briefly with your back tight.",
+      "Slowly return to straight arms."
+    ],
+    "mistakes": [
+      "Lifting your chest off the pad",
+      "Jerking the weight"
+    ]
+  },
   "substitutes": [
     "machine_row",
     "seated_cable_row_v",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

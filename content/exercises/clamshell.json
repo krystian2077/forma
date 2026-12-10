@@ -31,6 +31,18 @@
       "Zbyt szybki ruch"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your side with your knees bent and the band above them.",
+    "steps": [
+      "Lift your top knee.",
+      "Keep your feet together.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Rotating the torso",
+      "Moving too fast"
+    ]
+  },
   "substitutes": [
     "band_lateral_walk",
     "hip_abduction",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

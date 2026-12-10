@@ -1,5 +1,7 @@
 import { typography, type TextVariant, type ThemeColors } from '@forma/design';
 import {
+  Dimensions,
+  Platform,
   Text as NativeText,
   type TextProps as NativeTextProps,
   type TextStyle,
@@ -27,21 +29,46 @@ export interface TextProps extends Omit<NativeTextProps, 'style'> {
 
 const isAccentColor = (color: TextColor): boolean => color === 'accent' || color === 'onAccent';
 
+/** The tighter of the limit of the style and the limit of the place. */
+const tighter = (a: number | undefined, b: number | undefined): number | undefined =>
+  a === undefined ? b : b === undefined ? a : Math.min(a, b);
+
+/**
+ * The browser preview scales the styles up front (ADR 0044), so it cannot know the limit of a
+ * place. This brings such text back to its limit, so the preview shows what the phone shows.
+ */
+function limitInBrowser(font: TextStyle, styleLimit: number | undefined, limit: number): TextStyle {
+  if (Platform.OS !== 'web') return font;
+  const { fontScale } = Dimensions.get('window');
+  const factor = Math.min(fontScale, limit) / Math.min(fontScale, styleLimit ?? fontScale);
+  if (factor >= 1) return font;
+  const { fontSize, lineHeight, letterSpacing } = font;
+  return {
+    ...font,
+    ...(fontSize === undefined ? {} : { fontSize: fontSize * factor }),
+    ...(lineHeight === undefined ? {} : { lineHeight: lineHeight * factor }),
+    ...(letterSpacing === undefined ? {} : { letterSpacing: letterSpacing * factor }),
+  };
+}
+
 export function Text({
   variant = 'bodyRow',
   color = 'text',
   align,
   isUppercase,
+  maxFontSizeMultiplier: placeLimit,
   ...rest
 }: TextProps) {
   const {
-    maxFontSizeMultiplier,
+    maxFontSizeMultiplier: styleLimit,
     ...font
   }: (typeof typography)[TextVariant] & {
     maxFontSizeMultiplier?: number;
   } = typography[variant];
+  const maxFontSizeMultiplier = tighter(styleLimit, placeLimit);
+  const sized = placeLimit === undefined ? font : limitInBrowser(font, styleLimit, placeLimit);
   const base: TextStyle = {
-    ...font,
+    ...sized,
     ...(align ? { textAlign: align } : {}),
     ...(isUppercase ? { textTransform: 'uppercase' } : {}),
     ...rest.style,

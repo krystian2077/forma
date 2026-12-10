@@ -33,6 +33,18 @@
       "Łokcie na boki"
     ]
   },
+  "technique_en": {
+    "start": "Support yourself on your hands wider than your shoulders, with your body in one line.",
+    "steps": [
+      "Brace your abs and squeeze your glutes.",
+      "Lower your chest to just above the floor.",
+      "Push back up to straight arms."
+    ],
+    "mistakes": [
+      "Sagging hips",
+      "Flaring your elbows out"
+    ]
+  },
   "substitutes": [
     "dip",
     "incline_push_up",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

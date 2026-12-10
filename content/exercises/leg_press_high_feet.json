@@ -35,6 +35,18 @@
       "Blokowanie kolan w wyproście"
     ]
   },
+  "technique_en": {
+    "start": "Sit in the leg press and place your feet high on the platform, slightly wider than your hips.",
+    "steps": [
+      "Release the safety and lower the platform toward your chest.",
+      "Go as low as you can while keeping your hips against the backrest.",
+      "Push the platform away with your heels without locking your knees."
+    ],
+    "mistakes": [
+      "Lifting your hips off the backrest",
+      "Locking out your knees"
+    ]
+  },
   "substitutes": [
     "machine_hip_thrust",
     "leg_press",
@@ -45,5 +57,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

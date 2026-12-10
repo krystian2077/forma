@@ -34,10 +34,16 @@ export function AccentSurface(props: AccentSurfaceProps) {
   const { colors } = useTheme();
   const accent = useAnimatedColor(colors.accent);
   const shape: ViewStyle = { borderRadius: cornerRadius, borderCurve: 'continuous' };
-  const fill = useAnimatedStyle(() => ({ backgroundColor: accent.get() }));
-  const glow = shadow
-    ? { boxShadow: dropShadow(shadow, shadow.color ?? colors.accent) }
-    : undefined;
+  // The glow of its own color follows the fill when the accent changes (docs/10 #11).
+  const glowOf = shadow && !shadow.color ? shadow : null;
+  const fill = useAnimatedStyle(() => ({
+    backgroundColor: accent.get(),
+    ...(glowOf
+      ? { boxShadow: `0px ${glowOf.y}px ${glowOf.blur}px ${glowOf.spread}px ${accent.get()}` }
+      : {}),
+  }));
+  const glow =
+    shadow?.color === undefined ? undefined : { boxShadow: dropShadow(shadow, shadow.color) };
   const light = sheen === 'none' ? null : SHEENS[sheen];
   return (
     <Animated.View style={[shape, glow, style, fill]}>

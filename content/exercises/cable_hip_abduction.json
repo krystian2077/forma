@@ -31,6 +31,18 @@
       "Wymach"
     ]
   },
+  "technique_en": {
+    "start": "Stand sideways to the cable with the ankle strap on your far leg.",
+    "steps": [
+      "Move your leg out to the side.",
+      "Pause.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Leaning the torso",
+      "Swinging the leg"
+    ]
+  },
   "substitutes": [
     "hip_abduction",
     "band_lateral_walk",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

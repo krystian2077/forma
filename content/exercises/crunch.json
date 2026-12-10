@@ -32,6 +32,18 @@
       "Unoszenie całych pleców"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your back with your knees bent and your hands at your temples.",
+    "steps": [
+      "Lift your shoulder blades, bringing your ribs toward your pelvis.",
+      "Breathe out.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Pulling on your head",
+      "Lifting your whole back"
+    ]
+  },
   "substitutes": [
     "plank",
     "hanging_knee_raise",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

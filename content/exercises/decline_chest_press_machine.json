@@ -34,6 +34,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Sit on the machine and set the handles at lower chest height.",
+    "steps": [
+      "Pull your shoulder blades together and press your back into the pad.",
+      "Press the handles down and forward to full arm extension.",
+      "Return slowly to the starting position."
+    ],
+    "mistakes": [
+      "Lifting your back off the pad",
+      "Shrugging your shoulders"
+    ]
+  },
   "substitutes": [
     "machine_chest_press",
     "dip",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -33,6 +33,18 @@
       "Schodzenie kolan do środka"
     ]
   },
+  "technique_en": {
+    "start": "Stand on the platform with your shoulders under the pads and your back against the backrest.",
+    "steps": [
+      "Release the safeties and lower down, guiding your knees over your toes.",
+      "Go as deep as you can while keeping your back against the backrest.",
+      "Stand up, pushing the platform with your whole foot."
+    ],
+    "mistakes": [
+      "Lifting the heels",
+      "Letting the knees cave inward"
+    ]
+  },
   "substitutes": [
     "hack_squat",
     "leg_press",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

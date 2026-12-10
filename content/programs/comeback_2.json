@@ -1,11 +1,14 @@
 {
   "key": "comeback_2",
-  "version": 1,
+  "version": 2,
   "name_pl": "Powrót po przerwie",
   "name_en": "Comeback",
   "subtitle_pl": "2× w tygodniu · spokojny powrót",
+  "subtitle_en": "2× a week · an easy return",
   "description_pl": "Cztery tygodnie lekkich treningów przed powrotem do zwykłego planu.",
+  "description_en": "Four weeks of light workouts before you go back to your usual plan.",
   "why_pl": "Po przerwie mięśnie wracają szybciej niż ścięgna. Zaczynasz lekko, robisz mało serii i zostawiasz 3–4 powtórzenia w zapasie.",
+  "why_en": "After a break, muscles come back faster than tendons. You start light, do few sets and keep 3–4 reps in reserve.",
   "level": "beginner",
   "goal": "fitness",
   "days_per_week": 2,
@@ -24,6 +27,7 @@
     {
       "key": "back_a",
       "name_pl": "Powrót A",
+      "name_en": "Comeback A",
       "items": [
         {
           "exercise": "leg_press",
@@ -75,6 +79,7 @@
     {
       "key": "back_b",
       "name_pl": "Powrót B",
+      "name_en": "Comeback B",
       "items": [
         {
           "exercise": "goblet_squat",
@@ -133,5 +138,6 @@
   "weekly_changes": [],
   "variants": {},
   "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "safety_en": "If you have an illness or injury, check the plan with a doctor or physiotherapist. If an exercise hurts, stop it.",
   "tags": []
 }

@@ -31,6 +31,18 @@
       "Uginanie kolan"
     ]
   },
+  "technique_en": {
+    "start": "Rest the bar on your upper back and place the balls of your feet on a step.",
+    "steps": [
+      "Lower your heels as far as you can in a controlled way.",
+      "Rise high onto your toes.",
+      "Pause briefly at the top."
+    ],
+    "mistakes": [
+      "Bouncing out of the bottom",
+      "Bending the knees"
+    ]
+  },
   "substitutes": [
     "standing_calf_raise",
     "leg_press_calf_raise",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

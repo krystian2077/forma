@@ -31,6 +31,18 @@
       "Szarpanie ciężarem"
     ]
   },
+  "technique_en": {
+    "start": "Stand sideways to the low cable and hold the handle in your near hand at your side.",
+    "steps": [
+      "Bend slowly toward the cable.",
+      "Return to upright, squeezing the side of your abs on the opposite side.",
+      "Keep your hips still throughout the movement."
+    ],
+    "mistakes": [
+      "Leaning the torso forward",
+      "Jerking the weight"
+    ]
+  },
   "substitutes": [
     "woodchopper",
     "side_plank",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -33,6 +33,18 @@
       "Opuszczanie bez kontroli"
     ]
   },
+  "technique_en": {
+    "start": "Hang from the bar with your legs straight.",
+    "steps": [
+      "Raise your legs to parallel or higher.",
+      "Tuck your pelvis.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Swinging",
+      "Lowering without control"
+    ]
+  },
   "substitutes": [
     "plank",
     "crunch",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

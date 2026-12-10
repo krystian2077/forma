@@ -37,6 +37,19 @@
       "Oddalanie sztangi od nóg"
     ]
   },
+  "technique_en": {
+    "start": "Stand hip-width apart with the barbell at your thighs, your knees slightly bent and your back straight.",
+    "steps": [
+      "Push your hips back, keeping the barbell close to your legs.",
+      "Lower until you feel a stretch in your hamstrings, usually to mid-shin.",
+      "Squeeze your glutes and drive your hips forward to stand back up."
+    ],
+    "mistakes": [
+      "Rounding your back",
+      "Turning the movement into a squat",
+      "Letting the barbell drift away from your legs"
+    ]
+  },
   "substitutes": [
     "dumbbell_rdl",
     "good_morning",
@@ -47,5 +60,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

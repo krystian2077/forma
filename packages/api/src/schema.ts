@@ -1438,6 +1438,8 @@ export interface components {
             key: string;
             /** Name Pl */
             name_pl: string;
+            /** Name En */
+            name_en?: string | null;
             /** Items */
             items: components["schemas"]["ProgramItem"][];
         };
@@ -1453,10 +1455,16 @@ export interface components {
             name_en?: string | null;
             /** Subtitle Pl */
             subtitle_pl: string;
+            /** Subtitle En */
+            subtitle_en?: string | null;
             /** Description Pl */
             description_pl: string;
+            /** Description En */
+            description_en?: string | null;
             /** Why Pl */
             why_pl: string;
+            /** Why En */
+            why_en?: string | null;
             /**
              * Level
              * @enum {string}
@@ -1492,6 +1500,8 @@ export interface components {
             };
             /** Safety Pl */
             safety_pl: string;
+            /** Safety En */
+            safety_en?: string | null;
             /**
              * Tags
              * @default []
@@ -1542,6 +1552,8 @@ export interface components {
             change: string;
             /** Text Pl */
             text_pl: string;
+            /** Text En */
+            text_en?: string | null;
         };
         /** ShareOut */
         ShareOut: {

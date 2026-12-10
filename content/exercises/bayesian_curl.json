@@ -33,6 +33,18 @@
       "Bujanie tułowiem"
     ]
   },
+  "technique_en": {
+    "start": "Stand with your back to the low cable, holding the handle in one hand, with your arm slightly behind your torso.",
+    "steps": [
+      "Bend your arm without moving your elbow forward.",
+      "Pause briefly at the top.",
+      "Lower slowly to full extension."
+    ],
+    "mistakes": [
+      "Moving the elbow forward",
+      "Swinging the torso"
+    ]
+  },
   "substitutes": [
     "cable_curl",
     "incline_dumbbell_curl",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

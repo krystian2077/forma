@@ -33,6 +33,18 @@
       "Zbyt duży zakres skrętu"
     ]
   },
+  "technique_en": {
+    "start": "Sit on the machine, lock your legs in and rest your arms against the pads.",
+    "steps": [
+      "Rotate your torso to the side at a calm pace.",
+      "Stop within a comfortable range.",
+      "Return slowly to the center."
+    ],
+    "mistakes": [
+      "Jerking the weight",
+      "Twisting too far"
+    ]
+  },
   "substitutes": [
     "woodchopper",
     "pallof_press",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

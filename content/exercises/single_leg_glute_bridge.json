@@ -32,6 +32,18 @@
       "Wyginanie lędźwi"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your back with one knee bent and the other leg straight.",
+    "steps": [
+      "Drive your hips up with one leg.",
+      "Keep your pelvis level.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Tilting the hips",
+      "Arching the lower back"
+    ]
+  },
   "substitutes": [
     "glute_bridge",
     "quadruped_kickback",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -32,6 +32,18 @@
       "Garbienie się"
     ]
   },
+  "technique_en": {
+    "start": "Adjust the seat, rest your chest against the pad and grab the handles.",
+    "steps": [
+      "Pull your shoulders back.",
+      "Pull the handles toward your torso.",
+      "Slowly return to straight arms."
+    ],
+    "mistakes": [
+      "Jerking the weight",
+      "Hunching over"
+    ]
+  },
   "substitutes": [
     "chest_supported_row",
     "seated_cable_row_v",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

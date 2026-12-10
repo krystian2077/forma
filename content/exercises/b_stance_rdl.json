@@ -34,6 +34,18 @@
       "Przenoszenie ciężaru na tylną nogę"
     ]
   },
+  "technique_en": {
+    "start": "Stand holding dumbbells, step one foot back onto its toes and keep your body weight on the front leg.",
+    "steps": [
+      "Push your hips back, guiding the dumbbells close to your front thigh.",
+      "Lower with a straight back until you feel a stretch in your hamstring.",
+      "Return to standing, driving your hips forward."
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Shifting weight onto the back leg"
+    ]
+  },
   "substitutes": [
     "single_leg_rdl",
     "dumbbell_rdl",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

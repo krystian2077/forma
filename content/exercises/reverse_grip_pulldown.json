@@ -34,6 +34,18 @@
       "Skracanie ruchu na górze"
     ]
   },
+  "technique_en": {
+    "start": "Sit down, lock your thighs under the pads and grab the bar with an underhand grip at shoulder width.",
+    "steps": [
+      "Pull your shoulder blades down and lean back slightly.",
+      "Pull the bar to your upper chest, driving your elbows down.",
+      "Slowly return to full arm extension."
+    ],
+    "mistakes": [
+      "Swinging your torso",
+      "Cutting the movement short at the top"
+    ]
+  },
   "substitutes": [
     "lat_pulldown",
     "chin_up",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

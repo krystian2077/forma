@@ -35,6 +35,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall with dumbbells at your sides and your elbows slightly bent.",
+    "steps": [
+      "Raise your arms out to the sides to shoulder height.",
+      "Pause briefly.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Swinging your torso",
+      "Shrugging your shoulders"
+    ]
+  },
   "substitutes": [
     "cable_lateral_raise",
     "machine_lateral_raise",
@@ -45,5 +57,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

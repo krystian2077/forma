@@ -33,6 +33,18 @@
       "Wyginanie lędźwi"
     ]
   },
+  "technique_en": {
+    "start": "Kneel on all fours with your hands under your shoulders and your knees under your hips.",
+    "steps": [
+      "Lift your bent leg out to the side without tilting your torso.",
+      "Pause briefly at the top.",
+      "Lower slowly to the starting position."
+    ],
+    "mistakes": [
+      "Tilting your torso sideways",
+      "Arching your lower back"
+    ]
+  },
   "substitutes": [
     "clamshell",
     "side_lying_abduction",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

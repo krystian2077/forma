@@ -33,6 +33,19 @@
       "Opuszczanie ciężaru bez kontroli"
     ]
   },
+  "technique_en": {
+    "start": "Sit with your knees in line with the machine's pivot and the pad just above your feet.",
+    "steps": [
+      "Grab the handles and press your back into the backrest.",
+      "Straighten your legs and squeeze your quads at the top.",
+      "Lower slowly to an angle where your knees are comfortably bent."
+    ],
+    "mistakes": [
+      "Kicking the legs up with momentum",
+      "Lifting your hips off the seat",
+      "Lowering the weight without control"
+    ]
+  },
   "substitutes": [
     "sissy_squat",
     "leg_press",
@@ -43,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 3
+  "version": 4
 }

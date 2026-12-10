@@ -1,0 +1,12 @@
+# Settings: the light theme is one tap away and stays chosen.
+appId: pl.krystianpotaczek.forma
+tags: [core]
+---
+- runFlow: subflows/enter.yaml
+- tapOn: 'Me: profile and settings'
+- tapOn: 'Settings'
+- assertVisible: 'Search settings'
+- tapOn: 'Appearance.*'
+- tapOn: 'Light'
+- tapOn: 'Back'
+- assertVisible: 'Appearance, .*light'

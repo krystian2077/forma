@@ -34,6 +34,18 @@
       "Odrywanie przedniej pięty"
     ]
   },
+  "technique_en": {
+    "start": "Rest the bar on your upper back and set your feet in a split stance, one in front and one behind.",
+    "steps": [
+      "Lower until your back knee is close to the floor.",
+      "Keep your torso upright and your front knee over your foot.",
+      "Stand up, pushing off your front foot."
+    ],
+    "mistakes": [
+      "Feet too close together",
+      "Lifting the front heel"
+    ]
+  },
   "substitutes": [
     "split_squat",
     "smith_bulgarian_split_squat",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

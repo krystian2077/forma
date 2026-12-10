@@ -16,6 +16,7 @@ export const toOwnExercise = (row: OwnRow): Exercise => ({
   id: createId(row.id),
   key: row.id,
   namePl: row.name,
+  name: row.name,
   shortName: row.name,
   nameEn: row.name,
   aliases: [],
@@ -33,11 +34,29 @@ export const toOwnExercise = (row: OwnRow): Exercise => ({
   isOwn: true,
 });
 
-export const toExercise = (id: string, data: ExerciseData): Exercise => ({
+/** English texts are drafts (`reviewed_by: null`) shown only in English; missing ones stay Polish. */
+const texts = (data: ExerciseData, language: 'pl' | 'en') =>
+  language === 'en'
+    ? {
+        name: data.name_en,
+        shortName: data.name_en,
+        technique: data.technique_en ?? data.technique_pl,
+      }
+    : {
+        name: data.name_pl,
+        shortName: data.short_pl ?? data.name_pl,
+        technique: data.technique_pl,
+      };
+
+export const toExercise = (
+  id: string,
+  data: ExerciseData,
+  language: 'pl' | 'en' = 'pl',
+): Exercise => ({
   id: createId(id),
   key: data.base_key,
   namePl: data.name_pl,
-  shortName: data.short_pl ?? data.name_pl,
+  ...texts(data, language),
   nameEn: data.name_en,
   aliases: data.aliases ?? [],
   equipment: data.equipment,
@@ -49,7 +68,6 @@ export const toExercise = (id: string, data: ExerciseData): Exercise => ({
   isCompound: data.mechanic === 'compound',
   level: data.level,
   popularity: data.popularity ?? 0,
-  technique: data.technique_pl,
   substitutes: data.substitutes ?? [],
   isOwn: false,
 });

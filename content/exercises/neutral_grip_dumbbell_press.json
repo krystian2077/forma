@@ -33,6 +33,18 @@
       "Uderzanie hantlami o siebie"
     ]
   },
+  "technique_en": {
+    "start": "Lie on a bench with the dumbbells above your chest and your palms facing each other.",
+    "steps": [
+      "Lower the dumbbells to the sides of your chest, with your elbows close to your torso.",
+      "Pause when you feel a stretch in your chest.",
+      "Press the dumbbells up to straight arms."
+    ],
+    "mistakes": [
+      "Lifting your hips off the bench",
+      "Clanking the dumbbells together"
+    ]
+  },
   "substitutes": [
     "dumbbell_bench_press",
     "dumbbell_floor_press",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

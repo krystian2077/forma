@@ -34,6 +34,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Support yourself on the parallel bars with straight arms and lean your torso slightly forward.",
+    "steps": [
+      "Lower yourself by bending your elbows.",
+      "Stop at shoulder height.",
+      "Press up to full extension."
+    ],
+    "mistakes": [
+      "Going too deep",
+      "Shrugging your shoulders"
+    ]
+  },
   "substitutes": [
     "push_up",
     "incline_push_up",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

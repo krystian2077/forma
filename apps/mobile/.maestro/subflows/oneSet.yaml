@@ -1,0 +1,20 @@
+# A quick workout with one set, finished; leaves the summary on the screen.
+appId: pl.krystianpotaczek.forma
+---
+- tapOn: 'Start right away'
+- tapOn: 'Show the workout'
+- tapOn: 'Start the workout'
+- tapOn: 'Set 1, kilograms'
+- tapOn: '6'
+- tapOn: '0'
+- tapOn: 'Set 1, reps'
+- tapOn: '8'
+- tapOn: 'Save set'
+- tapOn: 'Finish'
+- assertVisible: 'Finish the workout?'
+- tapOn:
+    text: 'Finish'
+    index: 1
+- extendedWaitUntil:
+    visible: 'Your first workout is done'
+    timeout: 10000

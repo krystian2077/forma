@@ -32,6 +32,18 @@
       "Odrywanie pięt"
     ]
   },
+  "technique_en": {
+    "start": "Stand on the band with feet shoulder-width apart and hold its ends at shoulder height.",
+    "steps": [
+      "Squat down, tracking your knees over your toes.",
+      "Keep your torso upright and your core braced.",
+      "Stand up, pushing through your whole foot."
+    ],
+    "mistakes": [
+      "Knees caving in",
+      "Heels lifting off the floor"
+    ]
+  },
   "substitutes": [
     "bodyweight_squat",
     "goblet_squat",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

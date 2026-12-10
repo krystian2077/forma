@@ -31,6 +31,18 @@
       "Pomoc tułowiem"
     ]
   },
+  "technique_en": {
+    "start": "Stand between the low cable pulleys with the handles at your hips.",
+    "steps": [
+      "Raise your arms in an arc to eye level.",
+      "Squeeze your upper chest.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Bending your elbows",
+      "Helping with your torso"
+    ]
+  },
   "substitutes": [
     "cable_fly",
     "pec_deck",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

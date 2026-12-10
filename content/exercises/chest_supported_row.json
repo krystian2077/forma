@@ -35,6 +35,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Rest your chest on the pad and grab the handles with straight arms.",
+    "steps": [
+      "Pull your elbows back.",
+      "Squeeze your shoulder blades together.",
+      "Lower the weight slowly."
+    ],
+    "mistakes": [
+      "Lifting the chest off the pad",
+      "Shrugging your shoulders"
+    ]
+  },
   "substitutes": [
     "machine_row",
     "seated_cable_row_v",
@@ -45,5 +57,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

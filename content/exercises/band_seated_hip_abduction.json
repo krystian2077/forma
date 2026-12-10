@@ -33,6 +33,18 @@
       "Odrywanie stóp od podłogi"
     ]
   },
+  "technique_en": {
+    "start": "Sit on the edge of a bench and place a mini band just above your knees.",
+    "steps": [
+      "Push your knees apart against the resistance of the band.",
+      "Pause briefly at full spread.",
+      "Return slowly, keeping tension."
+    ],
+    "mistakes": [
+      "Returning too fast",
+      "Lifting your feet off the floor"
+    ]
+  },
   "substitutes": [
     "hip_abduction",
     "clamshell",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

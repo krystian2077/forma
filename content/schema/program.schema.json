@@ -14,6 +14,20 @@
           "title": "Name Pl",
           "type": "string"
         },
+        "name_en": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "pattern": "^[^\\x00]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name En"
+        },
         "items": {
           "items": {
             "$ref": "#/$defs/ProgramItem"
@@ -177,6 +191,20 @@
           "pattern": "^[^\\x00]*$",
           "title": "Text Pl",
           "type": "string"
+        },
+        "text_en": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "pattern": "^[^\\x00]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text En"
         }
       },
       "required": [
@@ -227,17 +255,59 @@
       "title": "Subtitle Pl",
       "type": "string"
     },
+    "subtitle_en": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "pattern": "^[^\\x00]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subtitle En"
+    },
     "description_pl": {
       "maxLength": 4000,
       "pattern": "^[^\\x00]*$",
       "title": "Description Pl",
       "type": "string"
     },
+    "description_en": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "pattern": "^[^\\x00]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description En"
+    },
     "why_pl": {
       "maxLength": 4000,
       "pattern": "^[^\\x00]*$",
       "title": "Why Pl",
       "type": "string"
+    },
+    "why_en": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "pattern": "^[^\\x00]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Why En"
     },
     "level": {
       "enum": [
@@ -329,6 +399,20 @@
       "pattern": "^[^\\x00]*$",
       "title": "Safety Pl",
       "type": "string"
+    },
+    "safety_en": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "pattern": "^[^\\x00]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Safety En"
     },
     "tags": {
       "default": [],

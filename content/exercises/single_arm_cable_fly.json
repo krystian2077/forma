@@ -33,6 +33,18 @@
       "Uginanie łokcia"
     ]
   },
+  "technique_en": {
+    "start": "Stand sideways to a cable set at shoulder height and take the handle with the hand closer to the stack.",
+    "steps": [
+      "Sweep your arm in an arc in front of you to the middle of your chest.",
+      "Keep a slight bend in your elbow and your torso free of twisting.",
+      "Return slowly to a stretch in your chest."
+    ],
+    "mistakes": [
+      "Twisting the torso",
+      "Bending the elbow"
+    ]
+  },
   "substitutes": [
     "cable_fly",
     "pec_deck",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

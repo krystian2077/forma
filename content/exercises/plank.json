@@ -32,6 +32,18 @@
       "Wypinanie pośladków"
     ]
   },
+  "technique_en": {
+    "start": "Support yourself on your forearms and toes.",
+    "steps": [
+      "Set your body in one straight line.",
+      "Brace your abs and squeeze your glutes.",
+      "Breathe calmly until time is up."
+    ],
+    "mistakes": [
+      "Sagging hips",
+      "Sticking your butt up"
+    ]
+  },
   "substitutes": [
     "crunch",
     "hanging_knee_raise",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

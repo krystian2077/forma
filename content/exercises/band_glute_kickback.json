@@ -32,6 +32,18 @@
       "Rotowanie bioder"
     ]
   },
+  "technique_en": {
+    "start": "Kneel on all fours, hook the band around the foot of one leg and hold its ends in your hands.",
+    "steps": [
+      "Push your leg back and up, squeezing your glute.",
+      "Stop without arching your lower back.",
+      "Return slowly to the starting position."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Rotating the hips"
+    ]
+  },
   "substitutes": [
     "quadruped_kickback",
     "cable_kickback",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -32,6 +32,18 @@
       "Pochylanie się"
     ]
   },
+  "technique_en": {
+    "start": "Stand in a split stance with dumbbells at your sides.",
+    "steps": [
+      "Lower your back knee toward the floor.",
+      "Keep your torso upright.",
+      "Stand up through your front leg."
+    ],
+    "mistakes": [
+      "Feet too close together",
+      "Leaning forward"
+    ]
+  },
   "substitutes": [
     "dumbbell_bulgarian_split_squat",
     "goblet_squat",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

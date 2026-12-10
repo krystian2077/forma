@@ -34,6 +34,18 @@
       "Unoszenie bioder jako pierwszych"
     ]
   },
+  "technique_en": {
+    "start": "Stand wide with your toes pointing out, grip the bar between your legs and straighten your back.",
+    "steps": [
+      "Push your knees out to the sides.",
+      "Drive through the floor and extend your hips.",
+      "Lower the bar close to your body."
+    ],
+    "mistakes": [
+      "Knees drifting out of position",
+      "Raising the hips first"
+    ]
+  },
   "substitutes": [
     "barbell_hip_thrust",
     "machine_hip_thrust",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

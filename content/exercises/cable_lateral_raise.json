@@ -32,6 +32,18 @@
       "Szarpanie"
     ]
   },
+  "technique_en": {
+    "start": "Stand sideways to the cable with the handle in your far hand.",
+    "steps": [
+      "Raise your arm out to the side up to shoulder height.",
+      "Pause.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Leaning the torso",
+      "Jerking"
+    ]
+  },
   "substitutes": [
     "lateral_raise",
     "machine_lateral_raise",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

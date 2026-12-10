@@ -34,6 +34,18 @@
       "Praca tułowiem"
     ]
   },
+  "technique_en": {
+    "start": "Stand facing the cable, leaning forward slightly, and hold the bar with straight arms.",
+    "steps": [
+      "Pull the bar in an arc down to your thighs.",
+      "Squeeze your lats at the bottom.",
+      "Return slowly to eye level."
+    ],
+    "mistakes": [
+      "Bending the elbows",
+      "Using the torso"
+    ]
+  },
   "substitutes": [
     "dumbbell_pullover",
     "lat_pulldown",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

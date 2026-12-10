@@ -29,6 +29,18 @@
       "Przeprost lędźwi"
     ]
   },
+  "technique_en": {
+    "start": "Sit down and hold a dumbbell with both hands overhead.",
+    "steps": [
+      "Lower the dumbbell behind your head.",
+      "Keep your elbows close.",
+      "Straighten your arms."
+    ],
+    "mistakes": [
+      "Flaring your elbows",
+      "Overarching your lower back"
+    ]
+  },
   "substitutes": [
     "dumbbell_kickback_triceps",
     "triceps_pushdown",
@@ -39,5 +51,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

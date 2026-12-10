@@ -32,6 +32,18 @@
       "Odchylanie pleców"
     ]
   },
+  "technique_en": {
+    "start": "Sit with the dumbbells in front of your shoulders, palms facing you.",
+    "steps": [
+      "Press the dumbbells up, rotating your palms outward.",
+      "Straighten your arms overhead.",
+      "Return the same way."
+    ],
+    "mistakes": [
+      "Rushing the rotation",
+      "Leaning back"
+    ]
+  },
   "substitutes": [
     "dumbbell_shoulder_press",
     "machine_shoulder_press",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

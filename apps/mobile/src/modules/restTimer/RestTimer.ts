@@ -35,6 +35,11 @@ export class RestTimer {
     return Math.max(0, Math.ceil((this.current.endsAt - this.deps.now()) / SECOND));
   }
 
+  /** Milliseconds to the end, for what moves continuously. */
+  msLeft(): number {
+    return this.current ? Math.max(0, this.current.endsAt - this.deps.now()) : 0;
+  }
+
   start(seconds: number): void {
     if (seconds <= 0) return;
     this.run({ total: seconds, endsAt: this.deps.now() + seconds * SECOND, isOpen: false });

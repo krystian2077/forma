@@ -31,6 +31,18 @@
       "Skręcanie bioder"
     ]
   },
+  "technique_en": {
+    "start": "Get on all fours with a straight back.",
+    "steps": [
+      "Raise your bent leg backward.",
+      "Squeeze your glute.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Arching your lower back",
+      "Twisting your hips"
+    ]
+  },
   "substitutes": [
     "glute_bridge",
     "single_leg_glute_bridge",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

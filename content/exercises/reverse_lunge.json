@@ -34,6 +34,18 @@
       "Pochylanie tułowia"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall with dumbbells at your sides.",
+    "steps": [
+      "Step one leg back and lower your knee.",
+      "Keep your weight on the front leg.",
+      "Return to standing."
+    ],
+    "mistakes": [
+      "Pushing off with the back leg",
+      "Leaning your torso forward"
+    ]
+  },
   "substitutes": [
     "sumo_squat",
     "dumbbell_hip_thrust",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

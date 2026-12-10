@@ -50,6 +50,7 @@ import {
 import { createSqliteRecipes, type RecipeRepository } from '@/features/recipes';
 import type { SupplementStore } from '@/features/supplements';
 import type { Notifier, ReminderStore } from '@/features/reminders';
+import { contentLanguage } from '@/platform/i18n/i18n';
 import { LocalDatabase } from '@/platform/db/LocalDatabase';
 import type { AppleHealth } from '@/features/health';
 import type { OpenDatabase } from '@/platform/db/DatabaseHandle';
@@ -124,7 +125,7 @@ export function openAccountScope(userId: string, deps: ScopeDependencies): Accou
   const settings = new SettingsStore(createSqliteSettingsRepository({ local, userId, clock }));
   const api = createScopeApi(userId, deps);
   const sync = createSynchronizer(local, api, deps);
-  const library = createSqliteLibrary(local);
+  const library = createSqliteLibrary(local, contentLanguage);
   const content = new ContentUpdater({
     store: library.store,
     gateway: createApiContentGateway(api),

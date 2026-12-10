@@ -31,6 +31,18 @@
       "Wymach"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your side with your legs straight.",
+    "steps": [
+      "Lift your top leg.",
+      "Pause briefly.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Rolling the hip",
+      "Swinging the leg"
+    ]
+  },
   "substitutes": [
     "hip_abduction",
     "cable_hip_abduction",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

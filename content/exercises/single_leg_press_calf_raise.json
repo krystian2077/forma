@@ -30,6 +30,18 @@
       "Skracanie ruchu"
     ]
   },
+  "technique_en": {
+    "start": "Sit on the leg press with the safeties on and place the balls of one foot on the lower edge of the platform.",
+    "steps": [
+      "Push the platform with your toes, extending your foot.",
+      "Lower the platform slowly, stretching your calf.",
+      "Keep your knee slightly bent throughout the movement."
+    ],
+    "mistakes": [
+      "Letting your foot slip off the platform",
+      "Cutting the range of motion short"
+    ]
+  },
   "substitutes": [
     "leg_press_calf_raise",
     "standing_calf_raise"
@@ -39,5 +51,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

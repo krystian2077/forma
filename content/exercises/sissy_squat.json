@@ -29,6 +29,18 @@
       "Zbyt głęboki zakres"
     ]
   },
+  "technique_en": {
+    "start": "Stand next to a support, up on the balls of your feet.",
+    "steps": [
+      "Lean your body back as you bend your knees.",
+      "Keep your hips extended.",
+      "Return to the top."
+    ],
+    "mistakes": [
+      "Bending at the hips",
+      "Going too deep"
+    ]
+  },
   "substitutes": [
     "wall_sit",
     "leg_extension",
@@ -39,5 +51,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

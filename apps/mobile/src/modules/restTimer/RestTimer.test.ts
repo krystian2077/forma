@@ -34,6 +34,7 @@ describe('the rest', () => {
     expect(timer.remaining()).toBe(360);
     pass(108);
     expect(timer.remaining()).toBe(252);
+    expect(timer.msLeft()).toBe(252_000);
     expect(timer.view()).toMatchObject({ total: 360 });
     pass(252);
     expect(onEnd).toHaveBeenCalledTimes(1);

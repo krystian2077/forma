@@ -30,6 +30,18 @@
       "Wyginanie lędźwi"
     ]
   },
+  "technique_en": {
+    "start": "Sit on a bench with back support and hold the EZ bar overhead with your arms straight.",
+    "steps": [
+      "Bend your elbows, lowering the bar behind your head.",
+      "Keep your elbows pointing up and close to your head.",
+      "Straighten your arms back to the starting position."
+    ],
+    "mistakes": [
+      "Letting your elbows flare out",
+      "Arching your lower back"
+    ]
+  },
   "substitutes": [
     "overhead_triceps_extension",
     "skull_crusher",
@@ -40,5 +52,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -31,6 +31,18 @@
       "Wyginanie lędźwi"
     ]
   },
+  "technique_en": {
+    "start": "Stand with your back to a low cable, hold the handle behind your head and point your elbow up.",
+    "steps": [
+      "Straighten your arm overhead.",
+      "Keep your elbow close to your head throughout the movement.",
+      "Lower slowly behind your head."
+    ],
+    "mistakes": [
+      "Letting the elbow drift out to the side",
+      "Arching the lower back"
+    ]
+  },
   "substitutes": [
     "overhead_triceps_extension",
     "dumbbell_overhead_extension",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -1,6 +1,6 @@
 import { accentColors, legibleAccentColors, type AccentColors, type AccentName } from './accents';
 import type { Hex } from './color';
-import { palettes, recordColor, semanticColors } from './palettes';
+import { legibleText, palettes, recordColor, semanticColors } from './palettes';
 import type { BackgroundName, Palette } from './palettes';
 
 export type ColorScheme = 'dark' | 'light';
@@ -33,6 +33,7 @@ export function createTheme({ accent, background }: ThemeChoice, isLegible = fal
     scheme,
     colors: {
       ...palettes[background],
+      ...(isLegible ? legibleText[scheme] : {}),
       ...(isLegible
         ? legibleAccentColors(accent, scheme, [
             palettes[background].bg,

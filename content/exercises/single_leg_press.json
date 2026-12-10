@@ -34,6 +34,18 @@
       "Uciekanie kolana do środka"
     ]
   },
+  "technique_en": {
+    "start": "Sit on the leg press and place one foot in the middle of the platform.",
+    "steps": [
+      "Release the safeties and lower the platform, keeping your knee over your foot.",
+      "Go as low as you can while keeping your hips against the backrest.",
+      "Press the platform with your whole foot without locking your knee."
+    ],
+    "mistakes": [
+      "Lifting your hips off the backrest",
+      "Letting the knee cave inward"
+    ]
+  },
   "substitutes": [
     "leg_press",
     "split_squat",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

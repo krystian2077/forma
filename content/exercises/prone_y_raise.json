@@ -32,6 +32,18 @@
       "Unoszenie barków do uszu"
     ]
   },
+  "technique_en": {
+    "start": "Lie face down with your arms extended diagonally overhead.",
+    "steps": [
+      "Raise your arms with your thumbs pointing up.",
+      "Squeeze your shoulder blades together.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Craning your head up",
+      "Shrugging your shoulders to your ears"
+    ]
+  },
   "substitutes": [
     "face_pull",
     "reverse_pec_deck",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

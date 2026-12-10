@@ -34,6 +34,18 @@
       "Uciekające kolana"
     ]
   },
+  "technique_en": {
+    "start": "Press your back and shoulders into the pads and place your feet on the platform.",
+    "steps": [
+      "Release the safety handles.",
+      "Lower to a right angle or below.",
+      "Push up through your whole foot."
+    ],
+    "mistakes": [
+      "Lifting your heels",
+      "Letting your knees drift"
+    ]
+  },
   "substitutes": [
     "leg_press",
     "back_squat",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

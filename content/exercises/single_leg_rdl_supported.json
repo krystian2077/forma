@@ -34,6 +34,18 @@
       "Zaokrąglanie pleców"
     ]
   },
+  "technique_en": {
+    "start": "Stand next to a support, hold on to it with one hand and hold a dumbbell in the other.",
+    "steps": [
+      "Take your free leg back and hinge forward, keeping the dumbbell close along your supporting leg.",
+      "Lower with a straight back until you feel a stretch in your hamstring.",
+      "Return to standing, squeezing your glute."
+    ],
+    "mistakes": [
+      "Rotating the hips to the side",
+      "Rounding the back"
+    ]
+  },
   "substitutes": [
     "single_leg_rdl",
     "dumbbell_rdl",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

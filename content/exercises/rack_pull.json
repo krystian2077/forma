@@ -33,6 +33,18 @@
       "Uginanie rąk"
     ]
   },
+  "technique_en": {
+    "start": "Set the barbell at knee height, grab it and straighten your back.",
+    "steps": [
+      "Brace your core.",
+      "Drive your hips forward.",
+      "Lower the barbell slowly."
+    ],
+    "mistakes": [
+      "Overextending at the top",
+      "Bending your arms"
+    ]
+  },
   "substitutes": [
     "back_extension",
     "bird_dog",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

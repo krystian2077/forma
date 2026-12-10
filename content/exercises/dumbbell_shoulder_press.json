@@ -34,6 +34,18 @@
       "Uderzanie hantlami"
     ]
   },
+  "technique_en": {
+    "start": "Sit with back support and hold the dumbbells at ear height.",
+    "steps": [
+      "Press the dumbbells overhead.",
+      "Do not lock your elbows hard.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Arching your lower back",
+      "Clanging the dumbbells together"
+    ]
+  },
   "substitutes": [
     "arnold_press",
     "machine_shoulder_press",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

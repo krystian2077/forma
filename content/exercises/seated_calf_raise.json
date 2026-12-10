@@ -22,12 +22,24 @@
     "start": "Usiądź z poduszką na udach, przednie części stóp na podeście.",
     "steps": [
       "Opuść pięty.",
-      "Wspnij się na palce.",
+      "Wespnij się na palce.",
       "Zatrzymaj i opuść."
     ],
     "mistakes": [
       "Odbijanie",
       "Skracanie ruchu"
+    ]
+  },
+  "technique_en": {
+    "start": "Sit with the pad on your thighs and the balls of your feet on the platform.",
+    "steps": [
+      "Lower your heels.",
+      "Rise up onto your toes.",
+      "Pause, then lower."
+    ],
+    "mistakes": [
+      "Bouncing",
+      "Cutting the range of motion short"
     ]
   },
   "substitutes": [
@@ -40,5 +52,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

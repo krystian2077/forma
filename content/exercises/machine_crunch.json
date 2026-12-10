@@ -35,6 +35,19 @@
       "Wstrzymywanie oddechu"
     ]
   },
+  "technique_en": {
+    "start": "Sit down, brace your feet, grab the handles and rest your torso against the pad.",
+    "steps": [
+      "Breathe out and bring your ribs toward your pelvis.",
+      "Hold the tension briefly.",
+      "Return slowly without resting the weight."
+    ],
+    "mistakes": [
+      "Pulling with your arms",
+      "Moving from your hips instead of your abs",
+      "Holding your breath"
+    ]
+  },
   "substitutes": [
     "cable_crunch",
     "crunch",
@@ -45,5 +58,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

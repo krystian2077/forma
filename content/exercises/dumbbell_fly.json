@@ -31,6 +31,18 @@
       "Prostowanie łokci"
     ]
   },
+  "technique_en": {
+    "start": "Lie down with the dumbbells above your chest and your elbows slightly bent.",
+    "steps": [
+      "Open your arms out to the sides in an arc.",
+      "Feel the stretch in your chest.",
+      "Bring the dumbbells together above your chest."
+    ],
+    "mistakes": [
+      "Using too much weight",
+      "Straightening your elbows"
+    ]
+  },
   "substitutes": [
     "pec_deck",
     "cable_fly",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

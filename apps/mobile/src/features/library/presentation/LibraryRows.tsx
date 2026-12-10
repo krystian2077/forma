@@ -79,7 +79,7 @@ function Trailing({ exercise, badge, onAdd }: TrailingProps) {
       color="accent"
       diameter={ADD}
       iconSize={14}
-      accessibilityLabel={`${t('library.add')}: ${exercise.namePl}`}
+      accessibilityLabel={`${t('library.add')}: ${exercise.name}`}
       onPress={() => onAdd(exercise)}
     />
   );
@@ -95,11 +95,11 @@ export const ExerciseRow = memo(function ExerciseRow({
   const styles = useStyles();
   const equipmentName = useEquipmentName();
   const { exercise, isFirst, isLast } = row;
-  const { namePl, shortName, primaryMuscles, secondaryMuscles } = exercise;
+  const { name, shortName, primaryMuscles, secondaryMuscles } = exercise;
   const equipment = equipmentName(exercise.equipmentDetail ?? exercise.equipment);
   const isLarge = useLargeText();
   const parts = [
-    shortName === namePl ? '' : shortName,
+    shortName === name ? '' : shortName,
     equipment,
     exercise.isUnilateral ? t('plan.oneSide') : '',
   ].filter(Boolean);
@@ -109,14 +109,14 @@ export const ExerciseRow = memo(function ExerciseRow({
       {isFirst ? null : <View style={styles.separator} />}
       <View style={styles.line}>
         <Touchable
-          accessibilityLabel={[namePl, detail, badge].filter(Boolean).join(', ')}
+          accessibilityLabel={[name, detail, badge].filter(Boolean).join(', ')}
           scale="card"
           onPress={() => onOpen(exercise)}
           style={styles.touch}
         >
           <ExerciseThumb main={primaryMuscles} helping={secondaryMuscles} />
           <View style={styles.texts}>
-            <Text variant="subheadStrong">{namePl}</Text>
+            <Text variant="subheadStrong">{name}</Text>
             <Text variant="footnote" color="textSecondary" numberOfLines={1}>
               {detail}
             </Text>

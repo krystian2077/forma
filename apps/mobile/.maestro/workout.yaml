@@ -1,0 +1,9 @@
+# The core: a workout with empty fields, one set saved, the summary.
+appId: pl.krystianpotaczek.forma
+tags: [core]
+---
+- runFlow: subflows/enter.yaml
+- runFlow: subflows/oneSet.yaml
+- assertVisible: 'Done'
+- tapOn: 'Done'
+- assertVisible: 'Workout'

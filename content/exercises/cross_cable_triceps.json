@@ -31,6 +31,18 @@
       "Bujanie tułowiem"
     ]
   },
+  "technique_en": {
+    "start": "Stand between the high pulleys and grab the opposite cables, crossed in front of you.",
+    "steps": [
+      "Straighten your arms down and out to the sides.",
+      "Keep your elbows in place.",
+      "Return slowly to the crossed position."
+    ],
+    "mistakes": [
+      "Moving your elbows",
+      "Swinging your torso"
+    ]
+  },
   "substitutes": [
     "triceps_pushdown",
     "rope_pushdown"
@@ -40,5 +52,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

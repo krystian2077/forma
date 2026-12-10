@@ -37,6 +37,19 @@
       "Łokcie na boki pod kątem prostym"
     ]
   },
+  "technique_en": {
+    "start": "Lie on the bench, pull your shoulder blades together, plant your feet on the floor and grip the bar wider than your shoulders.",
+    "steps": [
+      "Lower the barbell to your lower chest.",
+      "Keep your elbows at an angle to your torso.",
+      "Press the barbell up over your shoulders."
+    ],
+    "mistakes": [
+      "Bouncing the bar off the chest",
+      "Lifting the hips",
+      "Elbows flared out at 90 degrees"
+    ]
+  },
   "substitutes": [
     "incline_bench_press",
     "push_up",
@@ -47,5 +60,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

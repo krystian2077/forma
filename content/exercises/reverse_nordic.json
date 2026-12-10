@@ -33,6 +33,18 @@
       "Opadanie bez kontroli"
     ]
   },
+  "technique_en": {
+    "start": "Kneel on a mat with your knees hip-width apart and your torso and thighs in one line.",
+    "steps": [
+      "Lean back slowly, keeping your hips extended.",
+      "Go only as far as you can control.",
+      "Return to upright, squeezing your quads."
+    ],
+    "mistakes": [
+      "Bending at the hips",
+      "Dropping back without control"
+    ]
+  },
   "substitutes": [
     "sissy_squat",
     "leg_extension",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

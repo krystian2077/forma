@@ -32,6 +32,18 @@
       "Zbyt szybki powrót"
     ]
   },
+  "technique_en": {
+    "start": "Anchor the band low to a stable point, lie on your stomach and loop it around your ankle.",
+    "steps": [
+      "Bend your knee, pulling your heel toward your glute.",
+      "Keep your hips on the floor.",
+      "Return slowly to full extension."
+    ],
+    "mistakes": [
+      "Lifting the hips",
+      "Returning too fast"
+    ]
+  },
   "substitutes": [
     "sliding_leg_curl",
     "swiss_ball_leg_curl",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

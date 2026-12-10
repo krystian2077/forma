@@ -32,6 +32,18 @@
       "Uciekające kolano"
     ]
   },
+  "technique_en": {
+    "start": "Stand on one leg with your back to the bench and the other leg extended in front of you.",
+    "steps": [
+      "Slowly sit down onto the bench.",
+      "Do not put your full weight on it.",
+      "Stand up on the same leg."
+    ],
+    "mistakes": [
+      "Dropping onto the bench",
+      "Letting your knee drift inward"
+    ]
+  },
   "substitutes": [
     "bodyweight_squat",
     "bodyweight_bulgarian_split_squat",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

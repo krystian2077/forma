@@ -33,6 +33,18 @@
       "Zbyt szybkie tempo"
     ]
   },
+  "technique_en": {
+    "start": "Set the barbell on your upper back and rest the foot of your back leg on a bench.",
+    "steps": [
+      "Lower down until your front thigh is roughly parallel to the floor.",
+      "Keep your front knee over your foot and your torso stable.",
+      "Stand up, pushing through your front foot."
+    ],
+    "mistakes": [
+      "Front foot too close to the bench",
+      "Too fast a tempo"
+    ]
+  },
   "substitutes": [
     "dumbbell_bulgarian_split_squat",
     "smith_bulgarian_split_squat",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

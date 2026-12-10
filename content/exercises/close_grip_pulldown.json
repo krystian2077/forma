@@ -33,6 +33,18 @@
       "Skracanie ruchu"
     ]
   },
+  "technique_en": {
+    "start": "Sit under the cable and grab a narrow handle with a neutral grip.",
+    "steps": [
+      "Lift your chest.",
+      "Pull the handle down to your sternum.",
+      "Straighten your arms slowly."
+    ],
+    "mistakes": [
+      "Leaning back too far",
+      "Cutting the range short"
+    ]
+  },
   "substitutes": [
     "lat_pulldown",
     "single_arm_lat_pulldown",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

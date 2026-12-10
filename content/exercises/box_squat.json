@@ -33,6 +33,18 @@
       "Kołysanie się do tyłu na skrzyni"
     ]
   },
+  "technique_en": {
+    "start": "Set a box behind you and place the barbell on your upper back.",
+    "steps": [
+      "Push your hips back and descend under control until you lightly sit on the box.",
+      "Keep your core braced and do not relax on the box.",
+      "Stand up, pushing through the floor with your whole foot."
+    ],
+    "mistakes": [
+      "Dropping onto the box",
+      "Rocking back on the box"
+    ]
+  },
   "substitutes": [
     "back_squat",
     "front_squat",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

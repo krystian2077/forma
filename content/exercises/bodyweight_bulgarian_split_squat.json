@@ -31,6 +31,18 @@
       "Uciekające kolano"
     ]
   },
+  "technique_en": {
+    "start": "Rest your back foot on a chair and step your front foot forward.",
+    "steps": [
+      "Lower down.",
+      "Keep your heel on the ground.",
+      "Stand up through your front leg."
+    ],
+    "mistakes": [
+      "Too short a step",
+      "Knee drifting inward"
+    ]
+  },
   "substitutes": [
     "bodyweight_squat",
     "split_squat",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

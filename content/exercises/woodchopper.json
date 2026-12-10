@@ -31,6 +31,18 @@
       "Szarpanie"
     ]
   },
+  "technique_en": {
+    "start": "Stand sideways to the cable and grip the handle with both hands.",
+    "steps": [
+      "Pull the handle across your body diagonally.",
+      "Rotate your torso together with your hips.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Pulling with the arms",
+      "Jerking"
+    ]
+  },
   "substitutes": [
     "pallof_press",
     "side_plank",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -184,7 +184,7 @@ export function ExerciseScreen() {
   const { points } = records;
   return (
     <ScreenPush
-      title={exercise?.namePl ?? repository.nameOf(id)}
+      title={exercise?.name ?? repository.nameOf(id)}
       backLabel={t('back')}
       footer={add ? <AddToPlan id={id} /> : null}
     >

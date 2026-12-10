@@ -32,6 +32,18 @@
       "Uciekające kolana"
     ]
   },
+  "technique_en": {
+    "start": "Stand hip-width apart.",
+    "steps": [
+      "Lower into a half squat.",
+      "Jump explosively upward.",
+      "Land softly on bent legs."
+    ],
+    "mistakes": [
+      "Landing hard",
+      "Letting your knees cave in"
+    ]
+  },
   "substitutes": [
     "bodyweight_squat",
     "bodyweight_bulgarian_split_squat",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

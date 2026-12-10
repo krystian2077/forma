@@ -31,6 +31,18 @@
       "Praca barkami"
     ]
   },
+  "technique_en": {
+    "start": "Stand facing the cable with your elbows at your sides and the bar at chest height.",
+    "steps": [
+      "Straighten your elbows downward.",
+      "Squeeze your triceps.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Lifting the elbows",
+      "Using the shoulders"
+    ]
+  },
   "substitutes": [
     "rope_pushdown",
     "overhead_triceps_extension",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

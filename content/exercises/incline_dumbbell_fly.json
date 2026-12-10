@@ -32,6 +32,18 @@
       "Uginanie łokci jak przy wyciskaniu"
     ]
   },
+  "technique_en": {
+    "start": "Lie on an incline bench with the dumbbells above your chest, palms facing each other.",
+    "steps": [
+      "Open your arms out to the sides in an arc with slightly bent elbows.",
+      "Lower to a comfortable stretch in your chest.",
+      "Bring the dumbbells together in an arc above your chest."
+    ],
+    "mistakes": [
+      "Lowering your arms too deep",
+      "Bending your elbows like in a press"
+    ]
+  },
   "substitutes": [
     "dumbbell_fly",
     "incline_dumbbell_press",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

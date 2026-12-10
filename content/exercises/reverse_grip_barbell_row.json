@@ -35,6 +35,18 @@
       "Bujanie tułowiem"
     ]
   },
+  "technique_en": {
+    "start": "Grab the barbell with an underhand grip at shoulder width and lean your torso forward with a straight back.",
+    "steps": [
+      "Pull the barbell to your stomach, keeping your elbows close to your torso.",
+      "Keep your torso angle steady.",
+      "Lower the barbell slowly to straight arms."
+    ],
+    "mistakes": [
+      "Rounding your back",
+      "Swinging your torso"
+    ]
+  },
   "substitutes": [
     "barbell_row",
     "lat_pulldown",
@@ -45,5 +57,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -34,6 +34,18 @@
       "Zbyt szybki start"
     ]
   },
+  "technique_en": {
+    "start": "Stand on the side rails of the belt and start it at a slow pace.",
+    "steps": [
+      "Step onto the belt and walk.",
+      "Set the speed and incline.",
+      "Slow down gradually at the end."
+    ],
+    "mistakes": [
+      "Holding on to the handrails",
+      "Starting too fast"
+    ]
+  },
   "substitutes": [
     "stationary_bike",
     "elliptical",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

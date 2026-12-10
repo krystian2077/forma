@@ -32,6 +32,18 @@
       "Rzucanie ciężarem w dół"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall with the dumbbells at your sides, palms facing each other.",
+    "steps": [
+      "Bend your arm and curl the dumbbell diagonally toward the opposite shoulder.",
+      "Keep your elbow close to your torso.",
+      "Lower slowly to full extension."
+    ],
+    "mistakes": [
+      "Swinging your torso",
+      "Dropping the weight down"
+    ]
+  },
   "substitutes": [
     "hammer_curl",
     "dumbbell_curl",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

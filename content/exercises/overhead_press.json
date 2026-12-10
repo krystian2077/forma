@@ -36,6 +36,18 @@
       "Wysuwanie gryfu do przodu"
     ]
   },
+  "technique_en": {
+    "start": "Stand with the barbell on your shoulders, your hands just outside your shoulders and your glutes squeezed.",
+    "steps": [
+      "Press the barbell straight up.",
+      "Move your head forward under the bar.",
+      "Lower the barbell back to your shoulders."
+    ],
+    "mistakes": [
+      "Leaning back",
+      "Pushing the bar forward"
+    ]
+  },
   "substitutes": [
     "landmine_press",
     "machine_shoulder_press",
@@ -46,5 +58,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

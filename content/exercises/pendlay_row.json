@@ -35,6 +35,18 @@
       "Unoszenie tułowia przy przyciąganiu"
     ]
   },
+  "technique_en": {
+    "start": "Stand over the barbell and lean your torso almost parallel to the floor, with a straight back.",
+    "steps": [
+      "Pull the barbell from the floor to your lower chest.",
+      "Keep your torso still throughout the movement.",
+      "Set the barbell on the floor and reset for the next rep."
+    ],
+    "mistakes": [
+      "Rounding your back",
+      "Lifting your torso as you pull"
+    ]
+  },
   "substitutes": [
     "barbell_row",
     "t_bar_row",
@@ -45,5 +57,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

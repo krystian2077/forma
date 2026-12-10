@@ -32,6 +32,18 @@
       "Rozchylanie łokci"
     ]
   },
+  "technique_en": {
+    "start": "Get into a push-up position with your hands together under your chest.",
+    "steps": [
+      "Lower your chest to your hands.",
+      "Keep your elbows close.",
+      "Push back up."
+    ],
+    "mistakes": [
+      "Sagging hips",
+      "Flaring your elbows"
+    ]
+  },
   "substitutes": [
     "bench_dip",
     "close_grip_bench_press",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

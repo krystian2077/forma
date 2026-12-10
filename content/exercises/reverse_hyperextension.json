@@ -34,6 +34,18 @@
       "Przeprost w lędźwiach"
     ]
   },
+  "technique_en": {
+    "start": "Lie with your stomach on the pad, your hips at its edge, and grab the handles.",
+    "steps": [
+      "Raise your straight legs to the line of your torso, squeezing your glutes.",
+      "Pause without arching your lower back.",
+      "Lower your legs slowly, without swinging."
+    ],
+    "mistakes": [
+      "Swinging your legs",
+      "Overarching your lower back"
+    ]
+  },
   "substitutes": [
     "back_extension",
     "machine_hip_thrust",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

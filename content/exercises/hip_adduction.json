@@ -33,6 +33,19 @@
       "Puszczanie ciężaru przy powrocie"
     ]
   },
+  "technique_en": {
+    "start": "Sit with your back against the pad and place the pads on the inside of your thighs in a comfortable spread.",
+    "steps": [
+      "Squeeze your legs together in a smooth motion.",
+      "Hold the tension briefly.",
+      "Return slowly to a spread that does not hurt."
+    ],
+    "mistakes": [
+      "Starting with your legs too wide",
+      "Jerking",
+      "Letting the weight drop on the way back"
+    ]
+  },
   "substitutes": [
     "cable_hip_adduction",
     "copenhagen_plank",
@@ -43,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

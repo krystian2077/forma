@@ -33,6 +33,18 @@
       "Odrywanie pleców od oparcia"
     ]
   },
+  "technique_en": {
+    "start": "Sit down, rest your back against the pad and take one handle at mid-chest height.",
+    "steps": [
+      "Press the handle until your arm is straight.",
+      "Keep your torso still, without twisting.",
+      "Return slowly to the starting position."
+    ],
+    "mistakes": [
+      "Twisting the torso",
+      "Lifting your back off the pad"
+    ]
+  },
   "substitutes": [
     "machine_chest_press",
     "dumbbell_bench_press"
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

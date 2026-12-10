@@ -1,0 +1,16 @@
+# Plan tab: from no plan to a ready one, its days listed.
+appId: pl.krystianpotaczek.forma
+tags: [core]
+---
+- runFlow: subflows/enter.yaml
+- tapOn: 'Plan'
+- assertVisible: 'Choose a program or build your own plan.'
+- tapOn: 'Workout'
+- tapOn: 'Choose a ready plan'
+- tapOn: 'Full Body A/B.*'
+- scrollUntilVisible:
+    element: 'Use the whole plan'
+- tapOn: 'Use the whole plan'
+- tapOn: 'Plan'
+- assertVisible: 'Full Body A'
+- assertVisible: 'Full Body B'

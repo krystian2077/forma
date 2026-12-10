@@ -1,11 +1,14 @@
 {
   "key": "start_fullbody_2",
-  "version": 1,
+  "version": 2,
   "name_pl": "Start: całe ciało 2×",
   "name_en": "Start: full body 2×",
   "subtitle_pl": "2× w tygodniu · pierwsze kroki",
+  "subtitle_en": "2× a week · first steps",
   "description_pl": "Dwa krótkie treningi całego ciała na maszynach i wyciągach. Dla osób, które zaczynają albo mają mało czasu.",
+  "description_en": "Two short full-body workouts on machines and cables. For people who are just starting or short on time.",
   "why_pl": "Na początku najwięcej daje regularność. Dwa treningi tygodniowo wystarczą, żeby nauczyć się ruchów i zacząć się wzmacniać.",
+  "why_en": "At the start, consistency gives you the most. Two workouts a week are enough to learn the movements and start getting stronger.",
   "level": "beginner",
   "goal": "fitness",
   "days_per_week": 2,
@@ -24,6 +27,7 @@
     {
       "key": "full_a",
       "name_pl": "Całe ciało A",
+      "name_en": "Full body A",
       "items": [
         {
           "exercise": "leg_press",
@@ -72,6 +76,7 @@
     {
       "key": "full_b",
       "name_pl": "Całe ciało B",
+      "name_en": "Full body B",
       "items": [
         {
           "exercise": "goblet_squat",
@@ -133,6 +138,7 @@
   "weekly_changes": [],
   "variants": {},
   "safety_pl": "Przy chorobach lub kontuzjach skonsultuj plan z lekarzem lub fizjoterapeutą. Gdy ćwiczenie boli, przerwij je.",
+  "safety_en": "If you have an illness or injury, check the plan with a doctor or physiotherapist. If an exercise hurts, stop it.",
   "tags": [
     "popular"
   ]

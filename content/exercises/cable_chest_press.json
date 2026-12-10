@@ -33,6 +33,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Set the cables at chest height, grab the handles and stand in a slight lunge.",
+    "steps": [
+      "Press the handles forward until your arms are straight.",
+      "Keep your torso stable and your core braced.",
+      "Return slowly until you feel a stretch in your chest."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Shrugging your shoulders"
+    ]
+  },
   "substitutes": [
     "cable_fly",
     "machine_chest_press",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

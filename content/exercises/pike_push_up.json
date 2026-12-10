@@ -32,6 +32,18 @@
       "Łokcie na boki"
     ]
   },
+  "technique_en": {
+    "start": "Support yourself with your hips high and your body in an inverted V shape.",
+    "steps": [
+      "Lower your head between your hands.",
+      "Keep your hips high.",
+      "Push back up."
+    ],
+    "mistakes": [
+      "Letting your hips drop",
+      "Flaring your elbows out"
+    ]
+  },
   "substitutes": [
     "machine_shoulder_press",
     "dumbbell_shoulder_press",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -1,6 +1,8 @@
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+import { setDateLanguage } from '../format/format';
+
 import en from './en.json';
 import pl from './pl.json';
 
@@ -15,3 +17,9 @@ void i18n.use(initReactI18next).init({
   initAsync: false,
   interpolation: { escapeValue: false },
 });
+
+// Dates follow the texts: "Środa, 9 grudnia" or "Wednesday, December 9".
+i18n.on('languageChanged', setDateLanguage);
+
+/** Which texts of `content/` to show: English drafts where they exist, Polish otherwise. */
+export const contentLanguage = (): 'pl' | 'en' => (i18n.language === 'en' ? 'en' : 'pl');

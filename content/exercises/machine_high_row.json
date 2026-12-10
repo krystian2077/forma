@@ -34,6 +34,18 @@
       "Unoszenie barków"
     ]
   },
+  "technique_en": {
+    "start": "Sit down, lock your thighs under the pad and grab the handles above you.",
+    "steps": [
+      "Pull your shoulder blades down.",
+      "Pull the handles down and back, keeping your elbows close to your sides.",
+      "Slowly return to straight arms."
+    ],
+    "mistakes": [
+      "Swinging your torso",
+      "Shrugging your shoulders"
+    ]
+  },
   "substitutes": [
     "lat_pulldown",
     "machine_row",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

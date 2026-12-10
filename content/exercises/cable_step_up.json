@@ -33,6 +33,18 @@
       "Pochylanie się w stronę wyciągu"
     ]
   },
+  "technique_en": {
+    "start": "Set a box in front of the low cable, grab the handle and place one foot on the box.",
+    "steps": [
+      "Step up onto the box, pushing through the leg that is on it.",
+      "Stand tall at the top without pushing off with the other leg.",
+      "Step down slowly the same way."
+    ],
+    "mistakes": [
+      "Pushing off with the leg on the floor",
+      "Leaning toward the cable"
+    ]
+  },
   "substitutes": [
     "step_up",
     "cable_kickback",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -7,6 +7,7 @@ import { Symbol, type SymbolName } from './Symbol';
 import { Text, type TextColor } from './Text';
 import { makeStyles } from './theme/makeStyles';
 import { Touchable } from './Touchable';
+import { useLargeText } from './useLargeText';
 
 interface ButtonProps {
   readonly label: string;
@@ -37,13 +38,16 @@ const GLASS_HEIGHT = 40;
 
 function ButtonContent({ label, symbol, color, variant }: ContentProps) {
   const styles = useStyles();
+  // Large text breaks into a second line before it shrinks (Apple HIG, Dynamic Type).
+  const lines = useLargeText() ? 2 : 1;
   return (
     <View style={styles.content}>
       {symbol ? <Symbol name={symbol} size={ICON_SIZE} color={color} /> : null}
       <Text
         variant={variant}
         color={color}
-        numberOfLines={1}
+        align="center"
+        numberOfLines={lines}
         adjustsFontSizeToFit
         minimumFontScale={SMALLEST_LABEL}
         style={FITTING}

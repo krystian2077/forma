@@ -34,6 +34,18 @@
       "Rozchodzenie łokci na boki"
     ]
   },
+  "technique_en": {
+    "start": "Sit down, tuck your thighs under the roller and grip the handles at your sides.",
+    "steps": [
+      "Press the handles down until your arms are straight.",
+      "Keep your elbows close to your torso.",
+      "Return slowly without shrugging your shoulders."
+    ],
+    "mistakes": [
+      "Shrugging your shoulders up to your ears",
+      "Letting your elbows flare out to the sides"
+    ]
+  },
   "substitutes": [
     "assisted_dip",
     "triceps_pushdown",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

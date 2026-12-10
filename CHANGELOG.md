@@ -17,6 +17,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - Workout, Plan and History tabs with empty states.
 - Body module: the screen Ciało with the weight trend and photos of the figure (camera or library, pose, comparison), kept only on the phone (ADR 0053).
 - Voice entry: say a set in Polish ("sześćdziesiąt na dziesięć"), recognized on the iPhone and always confirmed before it is saved; 60 test sentences and an accuracy screen for developers (ADR 0054).
+- English techniques for every exercise and English texts of ready plans (drafts); dates follow the language of the app.
+- Every control is named for VoiceOver, checked in every test; buttons wrap their label in large text.
+- Accent icons and glows change color smoothly; the rest ring runs down evenly; "Bez" stops every animation.
+- Maestro flows on an iOS simulator in EAS, with a build that enters without Apple (ADR 0059).
 - iOS shortcuts: start a workout, log a set by voice, open supplements, in Shortcuts, Siri and the Action Button (ADR 0055).
 - Apple Health: weights fill the weight chart, finished workouts are saved as strength training; nothing leaves the phone (ADR 0056).
 - A plan from a photo of a sheet, read on the phone and corrected in Paste (ADR 0057).

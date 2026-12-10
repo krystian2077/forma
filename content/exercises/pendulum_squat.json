@@ -34,6 +34,18 @@
       "Odrywanie bioder od oparcia"
     ]
   },
+  "technique_en": {
+    "start": "Rest your back against the pad, place your shoulders under the pads and your feet in the middle of the platform.",
+    "steps": [
+      "Release the safety and descend, driving your knees over your toes.",
+      "Go as deep as you can while keeping your back against the pad.",
+      "Stand up, pushing the platform away with your whole foot."
+    ],
+    "mistakes": [
+      "Lifting your heels",
+      "Lifting your hips off the backrest"
+    ]
+  },
   "substitutes": [
     "hack_squat",
     "leg_press",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

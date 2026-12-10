@@ -33,6 +33,18 @@
       "Uciekające kolano"
     ]
   },
+  "technique_en": {
+    "start": "Place your whole foot on the box and hold dumbbells at your sides.",
+    "steps": [
+      "Step up, driving with your top leg.",
+      "Extend your hip.",
+      "Step down slowly."
+    ],
+    "mistakes": [
+      "Pushing off with the bottom leg",
+      "Letting the knee drift out of position"
+    ]
+  },
   "substitutes": [
     "reverse_lunge",
     "sumo_squat",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -33,6 +33,18 @@
       "Wysuwanie łokci"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall with the dumbbells at your sides and your elbows close to your torso.",
+    "steps": [
+      "Bend your elbows, turning your palms up.",
+      "Squeeze your biceps.",
+      "Lower the dumbbells slowly."
+    ],
+    "mistakes": [
+      "Swinging",
+      "Pushing your elbows forward"
+    ]
+  },
   "substitutes": [
     "hammer_curl",
     "incline_dumbbell_curl",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

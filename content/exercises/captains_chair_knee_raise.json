@@ -33,6 +33,18 @@
       "Odrywanie pleców od oparcia"
     ]
   },
+  "technique_en": {
+    "start": "Rest your forearms on the pads and your back against the backrest, with your legs hanging freely.",
+    "steps": [
+      "Raise your knees toward your chest, bracing your abs.",
+      "Pause briefly at the top.",
+      "Lower your legs slowly, without swinging."
+    ],
+    "mistakes": [
+      "Swinging the legs",
+      "Lifting your back off the backrest"
+    ]
+  },
   "substitutes": [
     "hanging_knee_raise",
     "reverse_crunch",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -34,6 +34,18 @@
       "Opuszczanie gryfu za głowę"
     ]
   },
+  "technique_en": {
+    "start": "Sit on a bench with a backrest under the bar and grip it slightly wider than your shoulders.",
+    "steps": [
+      "Unrack the bar and hold it at chin height.",
+      "Press the bar overhead until your arms are straight.",
+      "Lower slowly to chin height."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Lowering the bar behind your head"
+    ]
+  },
   "substitutes": [
     "machine_shoulder_press",
     "overhead_press",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

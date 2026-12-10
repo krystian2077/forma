@@ -34,6 +34,18 @@
       "Pochylanie tułowia do przodu"
     ]
   },
+  "technique_en": {
+    "start": "Put the belt around your hips and stand on the platform with feet hip-width apart.",
+    "steps": [
+      "Release the safety and descend, tracking your knees over your toes.",
+      "Keep your torso upright throughout the movement.",
+      "Stand up, pushing through the platform with your whole foot."
+    ],
+    "mistakes": [
+      "Knees caving in",
+      "Leaning the torso forward"
+    ]
+  },
   "substitutes": [
     "hack_squat",
     "leg_press",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

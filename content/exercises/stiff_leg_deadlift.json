@@ -35,6 +35,18 @@
       "Odsuwanie sztangi od nóg"
     ]
   },
+  "technique_en": {
+    "start": "Stand with the barbell in front of you, feet hip-width apart and knees slightly bent.",
+    "steps": [
+      "Push your hips back and lower the bar along your legs with a straight back.",
+      "Lower until you feel a stretch in your hamstrings.",
+      "Return to standing, squeezing your glutes."
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Letting the bar drift away from your legs"
+    ]
+  },
   "substitutes": [
     "romanian_deadlift",
     "dumbbell_rdl",
@@ -45,5 +57,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

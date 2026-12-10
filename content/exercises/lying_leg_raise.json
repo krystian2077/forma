@@ -31,6 +31,18 @@
       "Zbyt szybkie opuszczanie"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your back with your hands along your body.",
+    "steps": [
+      "Press your lower back into the floor.",
+      "Raise your legs to vertical.",
+      "Lower them as low as you can while keeping your lower back down."
+    ],
+    "mistakes": [
+      "Arching your lower back",
+      "Lowering your legs too fast"
+    ]
+  },
   "substitutes": [
     "plank",
     "crunch",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

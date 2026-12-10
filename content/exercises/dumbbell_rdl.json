@@ -33,6 +33,18 @@
       "Zbyt głębokie schodzenie"
     ]
   },
+  "technique_en": {
+    "start": "Stand hip-width apart with the dumbbells in front of your thighs and your knees slightly bent.",
+    "steps": [
+      "Push your hips back.",
+      "Lower the dumbbells along your legs until you feel a stretch in your hamstrings.",
+      "Return by squeezing your glutes."
+    ],
+    "mistakes": [
+      "Rounding your back",
+      "Going too deep"
+    ]
+  },
   "substitutes": [
     "single_leg_rdl",
     "romanian_deadlift",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

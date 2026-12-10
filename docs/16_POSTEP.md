@@ -21,7 +21,7 @@ Aktualizowany na końcu każdej sesji (komenda `/koniec-sesji`). Najnowszy wpis 
 | 12 | iOS natywnie | 🟡 kod gotowy: skróty (App Intents), Apple Zdrowie (waga, treningi), zdjęcie kartki (Vision), ikony w kolorze; widżety i Live Activity już były; czeka: build EAS i iPhone |
 | 13 | Wpis głosem | 🟡 kod gotowy: parser, panel Glos, rozpoznawanie Apple na iPhonie, 60 zdań testowych, ekran pomiaru; czeka: build EAS i pomiar trafności na iPhonie |
 | 14 | Apple Watch | ⬜ |
-| 15 | Jakość premium | ⬜ |
+| 15 | Jakość premium | 🟡 kod gotowy: kontrast jasnego motywu, treści po angielsku, strażnik etykiet VoiceOver, duży tekst, ruch (tryb „Bez”, pierścień przerwy, kolor ikon), 5 ścieżek Maestro; czeka: pierwsze uruchomienie Maestro na EAS, iPhone |
 | 16 | Panel w przeglądarce | ⬜ |
 | 17 | App Store | ⬜ |
 
@@ -34,8 +34,6 @@ _(wpisuj tutaj, z datą)_
 | średni | Na iPhonie niesprawdzone: zamykanie i pełna wysokość arkusza, „Ogranicz ruch”, VoiceOver, większy tekst, płynność animacji | Krystian: lista z wpisu Sesji 1 |
 | wysoki | Brak konta Apple Developer, więc brak development buildu (konto Expo jest) | komendy w docs/00 §8 |
 | niski | Kontrast poniżej 4,5:1. Biały na akcencie: niebieski 3,84, różowy 3,11, fioletowy 3,15, czerwony 3,41. Indygo jako tekst: 4,15 na czarnym, 3,73 na grafitowym. Jasny motyw: wszystkie poza indygo | kolory zostają (D-21); test w `packages/design` pilnuje listy, przegląd w Sesji 15 |
-| niski | Jasny motyw: przycisk drugorzędny (`fill1`) prawie zlewa się z tłem (wartości z docs/03) | Sesja 15 |
-| niski | Kolor ikon SF i poświaty przycisku zmienia się skokowo, nie przez 250 ms (docs/10 #11) | ocenić na iPhonie |
 | wysoki | Wymiana kodu i revoke w Apple sprawdzone tylko na fałszywym Apple | po założeniu konta Apple Developer, przed TestFlight |
 | wysoki | Brak stagingu, więc kopie, Sentry i TLS od Let's Encrypt nie działały jeszcze na prawdziwym serwerze | `backend/README.md`, gdy będzie konto Hetzner |
 | średni | Limit zapytań jest przybliżony (Ninja, liczniki nieatomowe), a Caddy bez wtyczki go nie ma | zapora Hetznera; ocenić przed publicznym wydaniem |
@@ -43,20 +41,49 @@ _(wpisuj tutaj, z datą)_
 | niski | `minimatch` (umiarkowana podatność) przez narzędzia Expo | przy aktualizacji Expo |
 | niski | Brak Dependabota (docs/12 §4); `pip-audit` i `pnpm audit` są w CI | Sesja 8 |
 | niski | Brak zdalnej flagi awaryjnej (docs/17 §16) | Sesja 8 |
-| wysoki | Opisy 163 ćwiczeń i 10 planów to wersje robocze (`reviewed_by: null`), pisane bez trenera | przegląd przed App Store |
-| niski | Treści tylko po polsku (`technique_en`, opisy planów) | przed angielską wersją |
+| wysoki | Opisy 283 ćwiczeń i 10 planów (po polsku i po angielsku) to wersje robocze (`reviewed_by: null`), pisane bez trenera | przegląd przed App Store |
 | niski | Publikacja treści na serwerze jest ręczna; obraz Dockera nie zawiera `content/` | przy wdrożeniu |
 | średni | Sentry: 1,5 MB kodu JS w paczce, nawet bez DSN; brak map źródeł; wysyłka niesprawdzona | przed TestFlight: `includeWebReplay: false`, projekt Sentry |
 | średni | Wygasła sesja: ponowne logowanie tylko z panelu deweloperskiego | Sesja 8 (Konto) |
 | niski | Jeden przedmiot w „…”: usunięcie ostatniej serii; przenoszenie ćwiczeń i notatki do serii później | Sesje 7 i 9 |
-| niski | Data po polsku także w angielskiej wersji (`formatLongDate`) | Sesja 8, razem z wyborem języka |
 | niski | `glob` (umiarkowana podatność) przez narzędzia Sentry | przy aktualizacji Sentry |
 | niski | ESLint 9 (ADR 0017), `expo-updates` nieobecne (R-07) | przy najbliższej okazji |
 | niski | Zmiana odrzucona za limit miejsca (`quota`, R-179) wraca do kolejki dopiero po edycji rekordu albo odtworzeniu serwera, nie po podniesieniu limitu | gdy czyjekolwiek konto zbliży się do limitu: ponowna próba parkowanych `quota` po wdrożeniu |
 
+| średni | Ścieżki Maestro napisane według podglądu; jeszcze nie uruchomione na symulatorze EAS | `eas workflow:run .eas/workflows/e2e-ios.yml` przed TestFlight; poprawić teksty po pierwszym uruchomieniu |
+| niski | Linijka wagi (docs/10 #15) nie istnieje: waga ustawiana przyciskami ±0,1/±1 kg | razem z ekranem Pomiary, jeśli trenerka zechce |
+| niski | Katalog ruchu, drobne różnice (audyt 10.12): #2 wartości w wierszu wjeżdżają z góry zamiast 4 pt; #3 nowe ćwiczenie 250 ms timing zamiast `smooth` 0,45 s i brak lekkiej haptyki przy auto-przejściu; #4 cyfry przerwy bez przewijania i bez pogrubienia pierścienia w ostatnich 3 s; #7 licznik czasu i „2/3” bez przewijanych cyfr; #8 haptyka edycji kart (złapanie `selection` zamiast lekkiej, brak przy upuszczeniu), brak cienia; #16 usunięcie serii bez zwijania wysokości i bez haptyki; tryb „Spokojne” skraca ruch do 150 ms zamiast zamieniać go na przenikanie | ocenić na iPhonie; poprawiać razem z tymi ekranami |
+| niski | Liczby w angielskiej wersji mają przecinek dziesiętny (`60,5 kg`) | decyzja o formacie liczb dla angielskiego |
+| średni | Przegląd pikseli z makietą zrobiony dla głównych ekranów (Trening, Plan, Historia, Ustawienia, sesja), nie dla wszystkich 110 | `/porownaj` ekran po ekranie, najlepiej na zrzutach z iPhone'a (podgląd nie rysuje natywnych kontrolek ani części poświat) |
 ---
 
 ## Wpisy
+
+### 10.12.2026 — Etap 10: jakość premium (Sesja 15)
+**Zrobione (gałąź `feat/premium-quality`, R-205–R-208, ADR 0059):**
+- **Kontrast:** ciche teksty czytelne w każdym motywie (drugorzędny ≥ 4,5:1, trzeciorzędny ≥ 3:1), pola jasnego motywu odcinają się od tła, „Zwiększ kontrast” daje wszystkim tekstom 4,5:1. Pilnuje test w `packages/design`.
+- **Angielski:** daty według języka apki, parser „Wklej” rozumie angielskie dni tygodnia, angielski przykład. Każde z 283 ćwiczeń ma `technique_en`, 10 planów ma angielskie opisy i nazwy dni (wersje robocze, `reviewed_by: null`). Apka po angielsku pokazuje angielską nazwę i technikę, wyszukiwanie zostaje przy polskiej. Wersje treści podniesione, żeby telefony je wzięły.
+- **Dostępność:** strażnik w Jest: po każdym teście, który coś wyrenderował, każdy przycisk musi mieć nazwę dla VoiceOver (sprawdza ok. 3100 kontrolek w 414 testach). Przycisk przy dużym tekście łamie napis. Limit tekstu miejsca i stylu daje mniejszy z nich, a podgląd go uwzględnia.
+- **Ruch:** ikony i poświata w akcencie przechodzą kolorem 250 ms (#11), pierścień przerwy opada równo zamiast skakać (#4), karta „Trwa trening” wchodzi sprężyście (#14), tryb „Bez” obejmuje każdą animację Reanimated (`ReducedMotionConfig`) i zatrzymuje mruganie kursora. Audyt całego katalogu docs/10: drobne różnice w „Znanych problemach”.
+- **Maestro:** build `e2e-test` dla symulatora wchodzi bez Apple i serwera, 5 ścieżek w `apps/mobile/.maestro/`, workflow `apps/mobile/.eas/workflows/e2e-ios.yml` uruchamiany ręcznie.
+
+**Sprawdzone:** `pnpm check` (5000 testów), `pnpm check:api` (485 testów, `check_content` 283 ćwiczenia i 10 planów), `pnpm bundle:check` (bez wejścia e2e), paczka e2e ma podmieniony korzeń; podgląd przy tekście 160% i 310% (Trening, Plan, Historia, Ustawienia, trening); poświata w podglądzie.
+**Nie sprawdzone:** ścieżki Maestro na symulatorze, przenikanie ikon SF i animowany `boxShadow` na iPhonie.
+**Sprawdź na iPhonie (nowy build EAS niepotrzebny: tylko JS i treść, wystarczy `pnpm dev`):**
+1. Wygląd → Jasny: pola i przyciski drugorzędne widać na tle; teksty szare czytelne.
+2. Wygląd → zmień kolor: ikony i poświata przycisku przechodzą płynnie, bez skoku.
+3. Trening → zapisz serię → przerwa: pierścień opada równo; „+15 s” przesuwa go bez skoku.
+4. Ustawienia iPhone'a → Język → English: daty, nazwy i technika ćwiczeń po angielsku.
+5. Ustawienia iPhone'a → Dostępność → Większy tekst na maksimum: przyciski łamią napis, nic się nie ucina.
+6. Wibracje i ruch → Bez: nic się nie rusza, kursor nie mruga.
+7. Raz przed TestFlight: `cd apps/mobile; eas workflow:run .eas/workflows/e2e-ios.yml`.
+
+**Do zrozumienia:**
+- *Strażnik w `jest.setupAfterEnv` zamiast osobnego testu ekranów:* każdy test już renderuje jakiś ekran, więc jedna reguła sprawdza wszystkie naraz i nie trzeba pamiętać o nowym ekranie. To ten sam pomysł co z `console.error`, który już wywala test.
+- *Przenikanie dwóch ikon zamiast animacji koloru:* `SymbolView` to natywny widok. Reanimated animuje style, a `tintColor` jest jego własnym propem. Zmiana przezroczystości działa z każdym widokiem i na wątku UI.
+- *Pierścień jednym `withTiming` do zera:* znamy koniec przerwy, więc wątek UI dostaje jedną animację na całą przerwę. Odświeżanie stanu co 250 ms przez React to praca JS i schodki, o których docs/18 mówi „nie animuj przez setState”.
+- *Build e2e podmienia tylko korzeń kompozycji:* to jedyne miejsce, gdzie porty spotykają adaptery. Testowane jest więc to samo, co trafia do sklepu, poza logowaniem, a `bundle:check` pilnuje, żeby wejście testowe nie wyciekło.
+- *Wersja treści w górę:* telefon bierze treść z paczki tylko wtedy, gdy wersja jest wyższa od tej, którą ma. Bez podbicia stare instalacje nie zobaczyłyby tłumaczeń.
 
 ### 9.12.2026 — Etap 9: iOS natywnie (Sesja 12 bez widżetów)
 **Zrobione (gałąź `feat/ios-native`, R-201–R-204, ADR 0055–0058):**

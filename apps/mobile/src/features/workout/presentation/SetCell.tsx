@@ -26,7 +26,10 @@ const variantOf = (isSide: boolean) => (isSide ? 'setValueSide' : 'setValue');
 function Cursor() {
   const styles = useStyles();
   const opacity = useSharedValue(1);
+  const isStill = useMotion() === 'none';
   useEffect(() => {
+    // Without animations the cursor stands still, like with reduced motion on iOS.
+    if (isStill) return;
     const blink = withSequence(
       withTiming(1, { duration: BLINK_MS }),
       withTiming(0, { duration: 0 }),
@@ -34,7 +37,7 @@ function Cursor() {
     );
     opacity.set(withRepeat(blink, -1));
     return () => cancelAnimation(opacity);
-  }, [opacity]);
+  }, [opacity, isStill]);
   const style = useAnimatedStyle(() => ({ opacity: opacity.get() }));
   return <Animated.View style={[styles.cursor, style]} />;
 }

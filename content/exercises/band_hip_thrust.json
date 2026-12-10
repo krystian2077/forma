@@ -32,6 +32,18 @@
       "Odpychanie się palcami"
     ]
   },
+  "technique_en": {
+    "start": "Rest your shoulder blades on the bench and pass the band over your hips, anchoring its ends low on both sides.",
+    "steps": [
+      "Lift your hips, pushing through your heels.",
+      "Pause when your torso and thighs form a straight line.",
+      "Lower your hips slowly, keeping tension in the band."
+    ],
+    "mistakes": [
+      "Overarching the lower back",
+      "Pushing through the toes"
+    ]
+  },
   "substitutes": [
     "glute_bridge",
     "frog_pump",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

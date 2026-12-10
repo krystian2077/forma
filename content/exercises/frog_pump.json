@@ -31,6 +31,18 @@
       "Zbyt szybkie tempo"
     ]
   },
+  "technique_en": {
+    "start": "Lie on your back with the soles of your feet together and your knees out.",
+    "steps": [
+      "Lift your hips.",
+      "Squeeze your glutes.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Arching your lower back",
+      "Going too fast"
+    ]
+  },
   "substitutes": [
     "glute_bridge",
     "single_leg_glute_bridge",
@@ -41,5 +53,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

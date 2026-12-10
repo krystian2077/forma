@@ -1,0 +1,9 @@
+# Starts the app clean and enters as the local person of the e2e build (ADR 0059).
+appId: pl.krystianpotaczek.forma
+---
+- launchApp:
+    clearState: true
+- tapOn: 'Continue with Apple'
+- extendedWaitUntil:
+    visible: 'Let’s start with a plan'
+    timeout: 15000

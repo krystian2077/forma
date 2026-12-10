@@ -33,6 +33,18 @@
       "Ciągnięcie rękami"
     ]
   },
+  "technique_en": {
+    "start": "Stand facing the low cable, grab the handle with both hands and step back.",
+    "steps": [
+      "Push your hips back, knees slightly bent, back straight.",
+      "Lower until you feel a stretch in your hamstrings.",
+      "Return to standing, driving your hips forward."
+    ],
+    "mistakes": [
+      "Rounding the back",
+      "Pulling with the arms"
+    ]
+  },
   "substitutes": [
     "cable_pull_through",
     "romanian_deadlift",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

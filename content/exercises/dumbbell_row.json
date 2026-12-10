@@ -34,6 +34,18 @@
       "Podrywanie tułowia"
     ]
   },
+  "technique_en": {
+    "start": "Stand with your feet slightly apart, hinge forward with a straight back and hold the dumbbells below your shoulders.",
+    "steps": [
+      "Pull the dumbbells toward your hips.",
+      "Squeeze your shoulder blades together.",
+      "Lower the dumbbells slowly."
+    ],
+    "mistakes": [
+      "Rounding your back",
+      "Jerking your torso up"
+    ]
+  },
   "substitutes": [
     "one_arm_dumbbell_row",
     "seated_cable_row_v",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

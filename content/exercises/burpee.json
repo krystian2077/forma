@@ -33,6 +33,18 @@
       "Twarde lądowanie"
     ]
   },
+  "technique_en": {
+    "start": "Stand tall with feet hip-width apart.",
+    "steps": [
+      "Move into a plank and lower your chest to the floor.",
+      "Return to a squat.",
+      "Jump up."
+    ],
+    "mistakes": [
+      "Sagging hips",
+      "Landing hard"
+    ]
+  },
   "substitutes": [
     "bodyweight_squat",
     "bodyweight_bulgarian_split_squat",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -34,6 +34,18 @@
       "Uciekające kolano"
     ]
   },
+  "technique_en": {
+    "start": "Rest your rear foot on a bench and hold the dumbbells at your sides.",
+    "steps": [
+      "Lower down, driving your knee over your toes.",
+      "Keep your torso stable.",
+      "Push up through the front leg."
+    ],
+    "mistakes": [
+      "Pushing off the back leg",
+      "Letting the knee drift"
+    ]
+  },
   "substitutes": [
     "goblet_squat",
     "walking_lunge",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

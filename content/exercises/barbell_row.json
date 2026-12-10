@@ -39,6 +39,20 @@
       "Szarpanie ciężaru"
     ]
   },
+  "technique_en": {
+    "start": "Stand hip-width apart, grab the barbell with an overhand grip and hinge your torso forward with a straight back to about 45 degrees.",
+    "steps": [
+      "Brace your core and look at the floor in front of you.",
+      "Pull the barbell toward your navel, driving your elbows back.",
+      "Squeeze your shoulder blades together at the top of the movement.",
+      "Lower the barbell under control, without changing your torso angle."
+    ],
+    "mistakes": [
+      "Straightening the torso on every rep",
+      "Rounded back",
+      "Jerking the weight"
+    ]
+  },
   "substitutes": [
     "chest_supported_row",
     "one_arm_dumbbell_row",
@@ -49,5 +63,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

@@ -31,6 +31,18 @@
       "Skręcanie tułowia"
     ]
   },
+  "technique_en": {
+    "start": "Support yourself sideways on your forearm, with your top leg resting on a bench.",
+    "steps": [
+      "Lift your hips.",
+      "Keep your body in a straight line.",
+      "Hold until time is up."
+    ],
+    "mistakes": [
+      "Sagging hips",
+      "Twisting the torso"
+    ]
+  },
   "substitutes": [
     "hip_adduction",
     "cable_hip_adduction"
@@ -40,5 +52,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

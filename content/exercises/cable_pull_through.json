@@ -32,6 +32,18 @@
       "Zamiana w przysiad"
     ]
   },
+  "technique_en": {
+    "start": "Stand with your back to the cable and hold the rope between your legs.",
+    "steps": [
+      "Push your hips back with a straight back.",
+      "Drive your hips forward.",
+      "Squeeze your glutes."
+    ],
+    "mistakes": [
+      "Pulling with the arms",
+      "Turning it into a squat"
+    ]
+  },
   "substitutes": [
     "machine_hip_thrust",
     "barbell_hip_thrust",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

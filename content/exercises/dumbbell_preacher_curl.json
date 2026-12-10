@@ -32,6 +32,18 @@
       "Rzucanie ciężarem w dół"
     ]
   },
+  "technique_en": {
+    "start": "Rest your upper arm on the preacher pad and hold the dumbbell with an underhand grip.",
+    "steps": [
+      "Bend your arm, curling the dumbbell toward your shoulder.",
+      "Pause briefly at the top.",
+      "Lower slowly to almost full extension."
+    ],
+    "mistakes": [
+      "Lifting your arm off the pad",
+      "Dropping the weight down"
+    ]
+  },
   "substitutes": [
     "preacher_curl",
     "concentration_curl",
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

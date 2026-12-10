@@ -33,6 +33,18 @@
       "Przeprost w plecach"
     ]
   },
+  "technique_en": {
+    "start": "Grab the end of the barbell with one hand at your shoulder and stand steady.",
+    "steps": [
+      "Press the barbell up and forward.",
+      "Straighten your arm.",
+      "Lower it back to your shoulder."
+    ],
+    "mistakes": [
+      "Twisting your torso",
+      "Arching your lower back"
+    ]
+  },
   "substitutes": [
     "overhead_press",
     "machine_shoulder_press",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

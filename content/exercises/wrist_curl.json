@@ -30,6 +30,18 @@
       "Zbyt duży ciężar"
     ]
   },
+  "technique_en": {
+    "start": "Rest your forearms on your thighs with your hands hanging past your knees.",
+    "steps": [
+      "Curl your wrists up.",
+      "Pause.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Lifting the forearms off",
+      "Using too much weight"
+    ]
+  },
   "substitutes": [
     "reverse_curl",
     "farmers_walk"
@@ -39,5 +51,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

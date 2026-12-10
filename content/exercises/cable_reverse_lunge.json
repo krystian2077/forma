@@ -33,6 +33,18 @@
       "Uciekanie przedniego kolana do środka"
     ]
   },
+  "technique_en": {
+    "start": "Stand facing the low cable with the handle in your hands and feet hip-width apart.",
+    "steps": [
+      "Step back with one leg and lower until your back knee is close to the floor.",
+      "Keep your weight on the front foot.",
+      "Return, pushing through your front leg."
+    ],
+    "mistakes": [
+      "Too short a step",
+      "Front knee caving in"
+    ]
+  },
   "substitutes": [
     "reverse_lunge",
     "walking_lunge",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

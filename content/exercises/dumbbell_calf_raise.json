@@ -20,12 +20,24 @@
     "start": "Stań na podeście z hantlami po bokach.",
     "steps": [
       "Opuść pięty.",
-      "Wspnij się na palce.",
+      "Wespnij się na palce.",
       "Opuść powoli."
     ],
     "mistakes": [
       "Odbijanie",
       "Pochylanie się"
+    ]
+  },
+  "technique_en": {
+    "start": "Stand on a platform with the dumbbells at your sides.",
+    "steps": [
+      "Lower your heels.",
+      "Rise onto your toes.",
+      "Lower slowly."
+    ],
+    "mistakes": [
+      "Bouncing",
+      "Leaning forward"
     ]
   },
   "substitutes": [
@@ -38,5 +50,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

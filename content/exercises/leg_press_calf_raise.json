@@ -30,6 +30,18 @@
       "Zsuwanie się stóp"
     ]
   },
+  "technique_en": {
+    "start": "Sit in the leg press and place the balls of your feet on the bottom of the platform.",
+    "steps": [
+      "Let your toes come back to stretch your calves.",
+      "Push the platform away with your toes.",
+      "Return slowly."
+    ],
+    "mistakes": [
+      "Bending your knees",
+      "Letting your feet slide"
+    ]
+  },
   "substitutes": [
     "standing_calf_raise",
     "seated_calf_raise",
@@ -40,5 +52,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

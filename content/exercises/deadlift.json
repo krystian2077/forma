@@ -39,6 +39,20 @@
       "Oddalanie gryfu"
     ]
   },
+  "technique_en": {
+    "start": "Stand with your feet under the bar, bend your legs, grab the bar and straighten your back.",
+    "steps": [
+      "Brace your abs and back.",
+      "Push the floor away with your legs, keeping the bar close to your body.",
+      "Extend your hips to lockout.",
+      "Set the bar down along the same path."
+    ],
+    "mistakes": [
+      "Rounding your back",
+      "Yanking the bar off the floor",
+      "Letting the bar drift away from you"
+    ]
+  },
   "substitutes": [
     "romanian_deadlift",
     "good_morning",
@@ -49,5 +63,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

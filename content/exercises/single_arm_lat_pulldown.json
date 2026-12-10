@@ -33,6 +33,18 @@
       "Unoszenie barku"
     ]
   },
+  "technique_en": {
+    "start": "Kneel or sit sideways under the cable and take the handle with one hand.",
+    "steps": [
+      "Lower your shoulder and brace your core.",
+      "Pull your elbow down to your side.",
+      "Straighten your arm slowly."
+    ],
+    "mistakes": [
+      "Twisting the torso",
+      "Shrugging the shoulder"
+    ]
+  },
   "substitutes": [
     "lat_pulldown",
     "close_grip_pulldown",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 2
+  "version": 3
 }

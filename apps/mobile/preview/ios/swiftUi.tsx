@@ -72,6 +72,8 @@ export const Picker = ({ label, selection, onSelectionChange, children }: Picker
           <Pressable
             key={value}
             accessibilityRole="button"
+            // SwiftUI names each segment by its text; so does the stand-in.
+            accessibilityLabel={String(option.props.children ?? '')}
             accessibilityState={{ selected: value === selection }}
             onPress={() => onSelectionChange(value as never)}
             style={{

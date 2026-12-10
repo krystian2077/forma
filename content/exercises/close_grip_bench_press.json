@@ -33,6 +33,18 @@
       "Rozchylanie łokci"
     ]
   },
+  "technique_en": {
+    "start": "Lie on the bench and grip the bar shoulder-width apart.",
+    "steps": [
+      "Lower the barbell, keeping your elbows close to your body.",
+      "Touch your lower chest.",
+      "Press up to lockout."
+    ],
+    "mistakes": [
+      "Grip too narrow",
+      "Flaring the elbows"
+    ]
+  },
   "substitutes": [
     "bench_dip",
     "diamond_push_up",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

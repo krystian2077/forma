@@ -34,6 +34,18 @@
       "Odchylanie tułowia do tyłu"
     ]
   },
+  "technique_en": {
+    "start": "Stand under the handles with your feet hip-width apart and the handles at shoulder height.",
+    "steps": [
+      "Brace your core and squeeze your glutes.",
+      "Press the handles overhead until your arms are straight.",
+      "Lower slowly to shoulder height."
+    ],
+    "mistakes": [
+      "Arching the lower back",
+      "Leaning your torso back"
+    ]
+  },
   "substitutes": [
     "machine_shoulder_press",
     "landmine_press",
@@ -44,5 +56,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

@@ -33,6 +33,18 @@
       "Zbyt szybki powrót"
     ]
   },
+  "technique_en": {
+    "start": "Sit on the machine, lock your thighs in with the pad and set the lower roller above the heel of one leg.",
+    "steps": [
+      "Bend your knee, pulling your heel under the seat.",
+      "Pause briefly at full contraction.",
+      "Return slowly to full extension."
+    ],
+    "mistakes": [
+      "Lifting your thigh off the seat",
+      "Returning too fast"
+    ]
+  },
   "substitutes": [
     "leg_curl",
     "lying_leg_curl"
@@ -42,5 +54,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }

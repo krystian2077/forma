@@ -33,6 +33,18 @@
       "Szarpanie ciężarem"
     ]
   },
+  "technique_en": {
+    "start": "Stand sideways to the low cable and grab the handle with both hands at your hip.",
+    "steps": [
+      "Move the handle diagonally up over your opposite shoulder.",
+      "Rotate your torso together with your hips, with your core braced.",
+      "Return slowly the same way."
+    ],
+    "mistakes": [
+      "Pulling with the arms only",
+      "Jerking the weight"
+    ]
+  },
   "substitutes": [
     "woodchopper",
     "pallof_press",
@@ -43,5 +55,5 @@
   "license": "own",
   "reviewed_by": null,
   "draft": false,
-  "version": 1
+  "version": 2
 }
