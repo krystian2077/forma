@@ -1,5 +1,5 @@
 import { layout, radius, spacing } from '@forma/design';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
@@ -21,6 +21,7 @@ import {
   Text,
   Touchable,
   useHaptics,
+  useMotion,
 } from '@/ui';
 
 import { RestTimer } from './RestTimer';
@@ -112,12 +113,29 @@ interface RestProps {
   readonly total: number;
 }
 
+/**
+ * The ring runs down at an even pace from where it is now, set again only when the end moves
+ * (+15 s). Without animations it steps with the seconds instead.
+ */
+function useRingRun(timer: RestTimer, total: number, remaining: number) {
+  const isStill = useMotion() === 'none';
+  const endsAt = timer.view()?.endsAt;
+  const run = useMemo(() => {
+    const ms = timer.msLeft();
+    return { progress: total > 0 ? ms / (total * 1000) : 0, runsOutIn: ms };
+    // The end of the rest is what starts a new run.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timer, total, endsAt]);
+  return isStill ? { progress: total > 0 ? remaining / total : 0 } : run;
+}
+
 function OpenRest({ timer, total }: RestProps) {
   const { t } = useTranslation();
   const styles = useStyles();
   const { top } = useSafeAreaInsets();
   const remaining = useRemaining(timer);
   const next = useNextText();
+  const ring = useRingRun(timer, total, remaining);
   const label = t('workout.rest.left', { time: timeText(remaining) });
   return (
     <Animated.View
@@ -138,12 +156,7 @@ function OpenRest({ timer, total }: RestProps) {
         <View style={styles.balance} />
       </View>
       <View style={styles.ring}>
-        <Ring
-          diameter={DIAMETER}
-          thickness={THICKNESS}
-          progress={total > 0 ? remaining / total : 0}
-          accessibilityLabel={label}
-        />
+        <Ring diameter={DIAMETER} thickness={THICKNESS} {...ring} accessibilityLabel={label} />
         <View style={styles.time} pointerEvents="none" accessibilityElementsHidden>
           <Text variant="timer">{timeText(remaining)}</Text>
           <Text variant="subhead" color="textSecondary">

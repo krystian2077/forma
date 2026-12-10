@@ -2,7 +2,7 @@ import { duration } from '@forma/design';
 import { Path, Skia } from '@shopify/react-native-skia';
 import { useEffect, useMemo } from 'react';
 import { View } from 'react-native';
-import { useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
+import { Easing, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 
 import { useMotion } from '../motion/MotionProvider';
 import { gentleSpring } from '../motion/presets';
@@ -17,25 +17,33 @@ interface RingProps {
   /** 0 to 1; values outside are clamped. */
   readonly progress: number;
   readonly accessibilityLabel: string;
+  /** Milliseconds: from `progress` it empties at an even pace, without a step (docs/10 #4). */
+  readonly runsOutIn?: number;
 }
 
 const clamp = (value: number): number => Math.min(1, Math.max(0, value));
 const TOP = -90;
 const FULL_TURN = 359.999;
 
-export function Ring({ diameter, thickness, progress, accessibilityLabel }: RingProps) {
+export function Ring(props: RingProps) {
+  const { diameter, thickness, progress, accessibilityLabel, runsOutIn } = props;
   const { colors } = useTheme();
   const accent = useAnimatedColor(colors.accent);
   const isReduced = useMotion() !== 'full';
   const end = useSharedValue(clamp(progress));
   useEffect(() => {
     const target = clamp(progress);
+    if (runsOutIn !== undefined) {
+      end.set(target);
+      end.set(withTiming(0, { duration: runsOutIn, easing: Easing.linear }));
+      return;
+    }
     end.set(
       isReduced
         ? withTiming(target, { duration: duration.fast })
         : withSpring(target, gentleSpring),
     );
-  }, [progress, end, isReduced]);
+  }, [progress, runsOutIn, end, isReduced]);
 
   const path = useMemo(() => {
     const inset = thickness / 2;

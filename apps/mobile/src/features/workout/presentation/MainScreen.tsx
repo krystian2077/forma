@@ -9,6 +9,7 @@ import { formatLongDate } from '@/platform/format/format';
 import { useIsOffline } from '@/platform/network/useIsOffline';
 import {
   Appear,
+  Arrive,
   makeStyles,
   OfflinePill,
   PrimaryButton,
@@ -170,7 +171,9 @@ export function MainScreen() {
     >
       <Appear style={styles.first}>
         {isRunning ? (
-          <RunningCard />
+          <Arrive key="running">
+            <RunningCard />
+          </Arrive>
         ) : (
           <TodayCard today={overview.today} upcoming={overview.upcoming} />
         )}
